@@ -141,7 +141,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 317,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
@@ -151,7 +151,7 @@
         {
           "path": "tools/orbit/architecture-observation.mjs",
           "line": 97,
-          "sha256": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768"
+          "sha256": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42"
         }
       ]
     },
@@ -191,7 +191,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 304,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
@@ -216,7 +216,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 171,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0"
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -226,7 +226,7 @@
         {
           "path": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
           "line": 21,
-          "sha256": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405"
+          "sha256": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937"
         }
       ]
     },
@@ -294,13 +294,13 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/monitoring.ts",
-          "line": 114,
-          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8"
+          "line": 132,
+          "sha256": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376"
         },
         {
           "path": "packages/orbit-core/src/monitoring.ts",
-          "line": 121,
-          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8"
+          "line": 139,
+          "sha256": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376"
         },
         {
           "path": "packages/orbit-ui/src/components/product-operations-panel.tsx",
@@ -325,7 +325,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 888,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0"
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -335,7 +335,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 100,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f"
         }
       ]
     },
@@ -355,7 +355,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 142,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0"
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
@@ -405,7 +405,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 1046,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0"
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa"
         },
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
@@ -511,7 +511,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 9,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f"
         }
       ]
     },
@@ -530,13 +530,13 @@
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-          "line": 548,
-          "sha256": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78"
+          "line": 555,
+          "sha256": "19b73dfe05b21f99d32d03bb833cd61ecbeb8ab8f1a90f65a4a30bc8960a262d"
         },
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 7,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
@@ -546,7 +546,7 @@
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
           "line": 204,
-          "sha256": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78"
+          "sha256": "19b73dfe05b21f99d32d03bb833cd61ecbeb8ab8f1a90f65a4a30bc8960a262d"
         },
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
@@ -581,7 +581,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 210,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0"
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
@@ -631,7 +631,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 441,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f"
         }
       ]
     },

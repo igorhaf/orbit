@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.317. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.344. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -230,7 +230,7 @@ Registro forms/submission. submission (Resposta): estado inicial draft. Transiç
 ## git · Git
 
 Versão 1.1.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/git/git.plugin.ts:1167.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/git/git.plugin.ts:1174.
 Capacidades Ler histórico Git (history.read) [repository.read]; Criar commits (commit.write) [repository.write]; Executar pipelines (pipeline.run) [process.execute].
 Ações Consultar commits do card (history); Criar commit Conventional Commits (commit); Executar add, push ou pull (operation); Operações Git de Delivery (repository_operation); Executar pipeline do projeto (deploy).
 Interfaces declaradas Git e deploy /profile?tab=projects.
@@ -537,7 +537,7 @@ O catálogo funcional revisado e vigente permite projetar entidades de plugins e
 
 ### monitoramento-agregados-ia
 
-O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita. Fontes packages/orbit-core/src/monitoring.ts:114; packages/orbit-core/src/monitoring.ts:121; packages/orbit-ui/src/components/product-operations-panel.tsx:27.
+O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita. Fontes packages/orbit-core/src/monitoring.ts:132; packages/orbit-core/src/monitoring.ts:139; packages/orbit-ui/src/components/product-operations-panel.tsx:27.
 
 ### recuperacao-progressiva-controlada
 
@@ -569,7 +569,7 @@ Assistência textual e documental admite orçamento por etapa. Registra estimati
 
 ### orcamento-planejamento-interativo
 
-Planejamento interativo Forge estima contexto visível e admite turnos por orçamento de etapa, saldo acumulado e tentativas, gravando recibo antes do envio. Histórico por ator, projeto e thread exclui recusas pré-despacho. Consumo cumulativo exige baseline e confirmação do turno; legado sem recibo fica desconhecido. Excesso em turno ativo solicita interrupção única, registrando o retorno RPC. A confirmação RPC não comprova corte de consumo. Fontes forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:55; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:548; packages/orbit-observability/src/infrastructure/observability-queries.ts:7; forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:30; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:204; packages/orbit-core/src/execution/token-budget.ts:104; forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:101.
+Planejamento interativo Forge estima contexto visível e admite turnos por orçamento de etapa, saldo acumulado e tentativas, gravando recibo antes do envio. Histórico por ator, projeto e thread exclui recusas pré-despacho. Consumo cumulativo exige baseline e confirmação do turno; legado sem recibo fica desconhecido. Excesso em turno ativo solicita interrupção única, registrando o retorno RPC. A confirmação RPC não comprova corte de consumo. Fontes forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:55; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:555; packages/orbit-observability/src/infrastructure/observability-queries.ts:7; forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:30; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:204; packages/orbit-core/src/execution/token-budget.ts:104; forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:101.
 
 ### consistencia-conhecimento-revisao-tecnica
 

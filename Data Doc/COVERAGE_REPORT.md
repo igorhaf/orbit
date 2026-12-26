@@ -88383,3 +88383,8 @@ G34 rastreou as 30 decisões a 24 responsáveis e revisou as entradas alteradas,
 ## P14 · R20 verificado em DEV por leitura nativa e fixture PostgreSQL
 
 R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite. Ver `Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md`.
+
+
+## P15 · Revalidação por delta do catálogo e das projeções
+
+Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada. [Relatório](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/P15_EVIDENCE.json)

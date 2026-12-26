@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "ded17d517cd657ca6363ebf0a7b045757d89a8fc",
-  "coreSourceVersion": "1.19.317",
+  "sourceCommit": "ac80499f1f1c0f1fd1fe8554df985867e4204427",
+  "coreSourceVersion": "1.19.344",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -5609,13 +5609,13 @@
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 307,
-          "sha256": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+          "sha256": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
           "status": "current"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 312,
-          "sha256": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+          "sha256": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
           "status": "current"
         }
       ],
@@ -5632,13 +5632,13 @@
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 386,
-          "sha256": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+          "sha256": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
           "status": "current"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 395,
-          "sha256": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+          "sha256": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
           "status": "current"
         }
       ],
@@ -5821,7 +5821,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 317,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
           "status": "current"
         },
         {
@@ -5833,13 +5833,13 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
           "line": 70,
-          "sha256": "f31707a68a2bfb9101052e8856b5fa4ab14a885928bc6d22b062ede7460318b4",
+          "sha256": "bd76a2bf0e9c0196af0a034e1369c27935f41056616787693ef4a8806fbfcac7",
           "status": "current"
         },
         {
           "path": "tools/orbit/architecture-observation.mjs",
           "line": 97,
-          "sha256": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768",
+          "sha256": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
           "status": "current"
         }
       ],
@@ -5886,7 +5886,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 304,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
           "status": "current"
         },
         {
@@ -5915,7 +5915,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 171,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
           "status": "current"
         },
         {
@@ -5927,7 +5927,7 @@
         {
           "path": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
           "line": 21,
-          "sha256": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+          "sha256": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937",
           "status": "current"
         }
       ],
@@ -6006,14 +6006,14 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/monitoring.ts",
-          "line": 114,
-          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+          "line": 132,
+          "sha256": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/monitoring.ts",
-          "line": 121,
-          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+          "line": 139,
+          "sha256": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
           "status": "current"
         },
         {
@@ -6042,7 +6042,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 888,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
           "status": "current"
         },
         {
@@ -6054,7 +6054,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 100,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
           "status": "current"
         }
       ],
@@ -6077,7 +6077,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 142,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
           "status": "current"
         },
         {
@@ -6136,7 +6136,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 1046,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
           "status": "current"
         },
         {
@@ -6159,8 +6159,8 @@
         },
         {
           "path": "tools/orbit/diff-module-targets.mjs",
-          "line": 139,
-          "sha256": "e99a5baefeb30f88dd659ec47a9563137f2e734725136677efba1821349e1a69",
+          "line": 232,
+          "sha256": "0d2b629f03e0d9df238a239bb25bb165dc2ddbbc7949147871ed7e414cceb5df",
           "status": "current"
         }
       ],
@@ -6266,7 +6266,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 9,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
           "status": "current"
         }
       ],
@@ -6295,13 +6295,13 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 210,
-          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "sha256": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
           "status": "current"
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
-          "line": 181,
-          "sha256": "5d2b6528c08d62777971fa3f51417b89ec88fef83a4b03edbd0680b3208e5bb5",
+          "line": 182,
+          "sha256": "61f1f188077248cd9974a42aaedacff1bd92b6bb3e73f6d29c49f8db57f75552",
           "status": "current"
         },
         {
@@ -6360,7 +6360,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 441,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
           "status": "current"
         }
       ],
@@ -6413,6 +6413,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "07fc09db9c058b5cd06d39afcf7756c7815b3675dd1698fc9a82d68984ba4ccc",
-  "capturedAt": "2026-12-22T13:23:49.584Z"
+  "fingerprint": "420b76e8dca32837f42239a6cbc8b11925233ed88d4d9670ca51353a03b9101a",
+  "capturedAt": "2026-12-26T09:41:27.073Z"
 }

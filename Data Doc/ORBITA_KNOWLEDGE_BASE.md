@@ -2633,3 +2633,8 @@ A migração 347 do Workspace mantém reservas persistentes por tipo. Antes de r
 ## P14 · R20 verificado em DEV por leitura nativa e fixture PostgreSQL
 
 R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite. Ver `Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md`.
+
+
+## P15 · Revalidação por delta do catálogo e das projeções
+
+O comando node tools/orbit/cli.mjs catalog --functional --verify confere os quatro produtos. As rotas e as regras exigem nova captura apenas quando o contrato, referências ou versões forem alterados. Para a projeção, conferir node tools/orbit/architecture/generate-diagrams.mjs --check-projection. Os recibos do OAM medem a janela, e uma origem silenciosa não pode ser presumida saudável. [Relatório](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/P15_EVIDENCE.json)

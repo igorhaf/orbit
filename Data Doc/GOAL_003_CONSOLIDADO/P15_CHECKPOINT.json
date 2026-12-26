@@ -1,120 +1,211 @@
 {
   "goal": "P15",
-  "status": "parcial",
-  "model": "GPT-6 Luna",
-  "model_id": "gpt-6-luna",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
+  "contract_sha256": "3ab28747d1774039b3e56e7ff67095e55ca34bd7006d8942dfbca5d2caa78dc9",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "parcial",
+  "revision": "goal003-consolidado-1",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "532a2fa77e18a88b718b859e8b594c1eba1a042f",
-      "environment": "main"
+      "commit": "ac80499f1f1c0f1fd1fe8554df985867e4204427",
+      "environment": "feature/P15, laboratório serial isolado"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
   "evidence": [
     "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json"
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json"
   ],
   "tests": [
     {
       "id": "R21",
       "status": "blocked",
       "type": "real",
-      "evidence": "P15_EVIDENCE.json · shared, functionalCatalog, knowledgeReview, oam, diagrams",
-      "reason": "Shared check e projeção dos 25 fluxos passaram. Catálogo dev falhou fingerprint; 26 KR stale/32 grupos e 1 indisponível. OAM recebeu 2 amostras sem prova assistida completa."
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "reason": "Shared íntegro. Identidade do catálogo e projeção reparadas. Quatro catálogos válidos e nenhuma regra vencida. A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host. Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão. OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto."
     },
     {
       "id": "R22",
       "status": "pass",
       "type": "static",
-      "evidence": "P15_EVIDENCE.json · coverage",
-      "reason": "22 deterministic steps, 104 subrequirements, 62/67 sections; five partial, assisted status partial, goalComplete false."
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "reason": "Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada. A prova de cobertura conserva as lacunas do produto."
     }
   ],
   "files": [
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/Functional Catalog/dev/catalog.json",
+    "Data Doc/Functional Catalog/dev/overview.md",
+    "Data Doc/Functional Catalog/dev/rules.json",
+    "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+    "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+    "Data Doc/Functional Catalog/prod/catalog.json",
+    "Data Doc/Functional Catalog/prod/overview.md",
+    "Data Doc/Functional Catalog/prod/rules.json",
+    "Data Doc/Functional Catalog/rumo/catalog.json",
+    "Data Doc/Functional Catalog/rumo/overview.md",
+    "Data Doc/Functional Catalog/rumo/rules.json",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md",
-    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
     "Data Doc/PROGRESS.md",
-    "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+    "workspace/app/apps/web/public/architecture-registry.json"
   ],
   "blockers": [
     {
-      "cause": "Catálogo funcional dev diverge e há 26 fontes stale em 32 grupos, uma indisponível.",
-      "scope": "R21, catálogo e registros de conhecimento afetados.",
-      "resume_condition": "Reconciliar cada fonte no owner adequado e repetir checks focados.",
+      "cause": "Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão.",
+      "scope": "R21 · referências do conhecimento versionado nos quatro produtos e no escopo compartilhado.",
+      "resume_condition": "Comparar as afirmações por proprietário no inventário. Registrar entregas, evidências de origem e revisões funcionais vigentes. Publicar revisões próprias pelo comando knowledge reconcile para os escopos legítimos e repetir o plano de revisão.",
       "kind": "local",
-      "evidence": "P15_EVIDENCE.json · functionalCatalog e knowledgeReview"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · knowledge.owners e knowledge.plan"
     },
     {
-      "cause": "OAM não observou receipts nas relações instrumentadas durante a janela de uma hora.",
-      "scope": "Telemetria operacional integrada.",
-      "resume_condition": "Obter receipts autorizados e correlacionados em janela pertinente.",
+      "cause": "OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto.",
+      "scope": "R21 · cobertura operacional de OAM.",
+      "resume_condition": "Reavaliar quando a fonte nativa do Workspace responder e houver dados correlacionáveis na janela aplicável ou quando mudar o escopo dessa leitura local. A dispensa de provedor segue ativa.",
       "kind": "external",
-      "evidence": "P15_EVIDENCE.json · oam"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime"
     }
   ],
   "next": "P16",
-  "branch_release": null,
-  "usage": {
-    "type": "unavailable",
-    "source": "Medição de uso do provider indisponível."
-  },
-  "revision": "goal003-consolidado-1",
-  "contract_sha256": "3ab28747d1774039b3e56e7ff67095e55ca34bd7006d8942dfbca5d2caa78dc9",
-  "input_fingerprint": "d99856b0fd1348dfdbfaa8b73b1f7f613cb833440caf45ef32e64c14780a4204",
+  "input_fingerprint": "e719c9bdfc0dffe631208376d0159987a26a610cd5ebdc575d2ac1a3338887f8",
   "reused_from": [
-    "P06 e P14 parciais, recibos e verificador de cobertura atual; sem reexecução de testes de UI."
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json"
   ],
   "verification": [
     {
-      "title": "R21 — CLI, projeções, catálogo, KR e OAM",
+      "title": "Verificar catálogo e coerência de projeção",
       "mode": "cli",
-      "location": "Raiz do monorepo",
+      "location": "node tools/orbit/cli.mjs catalog --functional --verify",
       "preconditions": [
-        "Node local",
-        "Bootstrap OAM disponível",
-        "Nenhum --write ou --run"
+        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
       ],
       "steps": [
-        "Executar node tools/orbit/cli.mjs shared check.",
-        "Executar node tools/orbit/cli.mjs catalog --functional --verify.",
-        "Executar node tools/orbit/cli.mjs knowledge review-plan --all --limit 100.",
-        "Executar node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap.",
-        "Executar node tools/orbit/architecture/generate-diagrams.mjs --check-projection."
+        "Executar node tools/orbit/cli.mjs shared check. Conferir os pacotes e projetores.",
+        "Rodar o catálogo em verificação. Conferir 24, 23, 8 e 15 regras por runtime e zero divergências.",
+        "Executar node tools/orbit/architecture/generate-diagrams.mjs --check-projection. Conferir os oito fluxos attached_ entre os 25 grafos e repetir os ensaios de dados se a origem mudar."
       ],
-      "expected": "Verificar identidade, fontes stale, receipts e projeção sem escrever.",
-      "observed": "Shared check e projeção dos 25 fluxos passaram. Catálogo dev falhou fingerprint; 26 KR stale/32 grupos e 1 indisponível. OAM recebeu 2 amostras sem prova assistida completa.",
-      "status": "blocked",
-      "evidence": "P15_EVIDENCE.json · checks",
+      "expected": "Igualdade de fonte e manifesto em quatro produtos. As regras permanecem ligadas às declarações verificadas.",
+      "observed": "A geração autenticada e a revisão de 43 referências sanaram a divergência. 70 regras vigentes e 25 fluxos na projeção.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
       "criteria": [
         "R21"
       ]
     },
     {
-      "title": "R22 — cobertura de seções e passos",
+      "title": "Verificar KR e telemetria read-only",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+      "preconditions": [
+        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
+      ],
+      "steps": [
+        "Conferir as entradas do plano de revisão por responsável no recibo. Comparar o hash do recibo P08 com o caminho de arquivo.",
+        "Executar node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap e confirmar a origem dos eventos e a cobertura observada.",
+        "Ler o preflight sem publicar e observar se há divergências. Registrar zero recepção como amostra insuficiente."
+      ],
+      "expected": "Registros funcionais e técnicos atuais, OAM com telemetria correlacionada por origem.",
+      "observed": "27 registros stale, 53 grupos de fonte, um realocado com hash preservado. Fonte Workspace indisponível no OAM. Zero de nove conexões observadas.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "criteria": [
+        "R21"
+      ]
+    },
+    {
+      "title": "Conferir evidência integrada e separação dos ramos",
       "mode": "cli",
       "location": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
       "preconditions": [
-        "Matriz de cobertura legível"
+        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
       ],
       "steps": [
-        "Executar o verificador live-bindings.",
-        "Conferir 67 seções, subrequisitos, 22 passos, E2E e goalComplete."
+        "Conferir os agregados e as seções 1, 32, 42, 52, 56, 57.",
+        "Conferir proof.liveBindingsVerified e o run de revisão e do fluxo determinístico. Preservar o run assistido independente.",
+        "Abrir a sobreposição consolidada da matriz e consultar as remissões R05/R10/R11 e a regra R20 de DEV."
       ],
-      "expected": "Contagens ligadas à matriz atual; parciais e GOAL incompleto continuam explícitos.",
-      "observed": "22 deterministic steps, 104 subrequirements, 62/67 sections; five partial, assisted status partial, goalComplete false.",
+      "expected": "Os 22 passos devem ter vínculo real e formar uma única execução sem usar trechos assistidos para fechar a prova determinística.",
+      "observed": "Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada.",
       "status": "pass",
-      "evidence": "P15_EVIDENCE.json · goalCoverage",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
       "criteria": [
         "R22"
       ]
+    },
+    {
+      "title": "Conferir mapa, dashboard e arquitetura",
+      "mode": "fixture",
+      "location": "bash -c 'cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts'",
+      "preconditions": [
+        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
+      ],
+      "steps": [
+        "Executar o grupo gráfico e as métricas pelo tsx do Workspace e a verificação de registros na raiz.",
+        "Conferir o mapa com faixas cíclicas, as métricas de componente, o recibo de catálogo vencido, e a invalidação de vínculo duplicado."
+      ],
+      "expected": "Os nós e as operações respeitam a origem, o escopo e as medições existentes.",
+      "observed": "A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "criteria": [
+        "R21"
+      ]
+    },
+    {
+      "title": "Dispensa e limite do escopo",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
+      "preconditions": [
+        "Decisão de dispensa de intervenção pessoal e provedor vigente."
+      ],
+      "steps": [
+        "Consultar recibos locais e rotas do GOAL integrado. Nenhum uso de conta com envio externo.",
+        "Preservar os ensaios visuais que exigem navegador para host autorizado e separar o que foi observado da operação em produção."
+      ],
+      "expected": "Rastreabilidade dos resultados e limitações.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. Provas visuais fora do host. Inspeção por HTTP, dados e automações locais.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "criteria": [
+        "R21",
+        "R22"
+      ]
     }
-  ]
+  ],
+  "branch_release": {
+    "branch": "feature/P15",
+    "base": "ac80499f1f1c0f1fd1fe8554df985867e4204427",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
 }

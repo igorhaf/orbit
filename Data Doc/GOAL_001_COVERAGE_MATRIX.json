@@ -4085,13 +4085,13 @@
           "R21",
           "R22"
         ],
-        "scope": "shared check e projeções passam; catálogo dev diverge; 26 fontes KR stale; OAM sem recibos de relações no intervalo.",
+        "scope": "Catálogo funcional e projeção sincronizados. Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada.",
         "evidence": [
           "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
           "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md"
         ],
-        "remaining": "Reconciliar catálogo e KR por owners e obter telemetria correlacionada; GOAL 001 continua aberto.",
-        "updatedAt": "2026-12-25T04:39:30.520110+00:00"
+        "remaining": "R21 parcial. Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão. OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto.",
+        "updatedAt": "2026-12-26T09:44:02.629Z"
       },
       {
         "goal": "P16",

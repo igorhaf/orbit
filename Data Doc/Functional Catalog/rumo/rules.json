@@ -74,7 +74,7 @@
         {
           "path": "packages/orbit-observability/src/integration-observation-collector.ts",
           "line": 21,
-          "sha256": "670c58dac2dbdbec223175b97469cbe66eaf617d2667db1bba1f0100d46b4de8"
+          "sha256": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts",
@@ -253,13 +253,13 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/monitoring.ts",
-          "line": 114,
-          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8"
+          "line": 132,
+          "sha256": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376"
         },
         {
           "path": "packages/orbit-core/src/monitoring.ts",
-          "line": 121,
-          "sha256": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8"
+          "line": 139,
+          "sha256": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376"
         },
         {
           "path": "packages/orbit-ui/src/components/product-operations-panel.tsx",
@@ -312,7 +312,7 @@
         {
           "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
           "line": 9,
-          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
+          "sha256": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f"
         }
       ]
     },
@@ -326,8 +326,8 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
-          "line": 88,
-          "sha256": "9a11bad740b9ba3f68a51727c3ebfaacf67cb1a805fc9107ee17380a6503c4f4"
+          "line": 89,
+          "sha256": "8ad7f4cca94bad52c335ec3a6ec4205315c019e186da5fce2a1677ff278e3b8c"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",

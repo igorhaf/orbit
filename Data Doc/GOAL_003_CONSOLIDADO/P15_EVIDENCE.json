@@ -1,38 +1,2011 @@
 {
-  "baseline": "532a2fa77e18a88b718b859e8b594c1eba1a042f",
-  "commands": {
-    "shared": "node tools/orbit/cli.mjs shared check",
-    "functionalCatalog": "node tools/orbit/cli.mjs catalog --functional --verify",
-    "knowledgeReview": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
-    "oam": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
-    "coverage": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
-    "diagrams": "node tools/orbit/architecture/generate-diagrams.mjs --check-projection"
+  "goal": "P15",
+  "baseline": "ac80499f1f1c0f1fd1fe8554df985867e4204427",
+  "policy": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+  "status": "parcial",
+  "inputs": {
+    ".orbit/orbit.yaml": "d8f81e50c5c89fe4ac90340a9d89b2f29c6581b75724f5f4d23ada893b192e4d",
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json": "d1bffe2cdb073920e1aa55e4c48e530b4499d4cd115fd1fa6e32f505b7722410",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+    "Data Doc/Functional Catalog/dev/catalog.json": "4def6de217a4f8c650192b4cd4619b73ad38d77c9cc414fe1172624cc22e4a11",
+    "Data Doc/Functional Catalog/dev/overview.md": "15cb40e932728c6afb9db6ff9301f1138d951ef2e5b65d1ce2425ea2030579c5",
+    "Data Doc/Functional Catalog/dev/rules.json": "b47edec2cb185faadfc1fcffa449a29933f70c2effe4835a2ce4d24f82ef167f",
+    "Data Doc/Functional Catalog/gastro-oceanica/catalog.json": "b7dd1057e583c6ff6c32b7b9780fe9986d21a9471d4bfab1ebe4326659ca021b",
+    "Data Doc/Functional Catalog/gastro-oceanica/overview.md": "847d9c4840632e80a63cf8e23bfbe025d5af954ab86f30d82c8b14998f64c309",
+    "Data Doc/Functional Catalog/gastro-oceanica/rules.json": "2522c6463c961a811a6a494a6d12f058e1c8d6568c4129b57b8c095a3a6f7475",
+    "Data Doc/Functional Catalog/prod/catalog.json": "96b1d7a125c3d0c3eb011f0f578e6df7f8ea1199bcfd33c0a055850fb3008459",
+    "Data Doc/Functional Catalog/prod/overview.md": "7a85c16e6a7273692a6836122a0a8cea8719103a5259244b3f62d64385572e57",
+    "Data Doc/Functional Catalog/prod/rules.json": "59c3b95674f87744c36335f7b860f6b310ec56bd8051a7b123799e1bc6252c0b",
+    "Data Doc/Functional Catalog/rumo/catalog.json": "70dd47ed5c47be308312d4e7b396814b2be79115938d7e016000360f0f58c0f9",
+    "Data Doc/Functional Catalog/rumo/overview.md": "3314e561189cc00d4ee3a486376a13b18fb4f35e78ae2891673f8d010c99108c",
+    "Data Doc/Functional Catalog/rumo/rules.json": "7f555f02e25fe337a079e29fc96f003b1d59c4531532de7dc94434f55facd551",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "860710c9986a44773a9589ae4105a0553b31522e95b4b230024cddb61de9438f",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json": "dbff0e1a8a45c3a89cc499774438e7fb55202efc669e8a05972cd49e3cea21c8",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json": "9b65164692663d284ff8acd996b4fedd740ccdf58cdd00566a656ccb31f4b6d2",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json": "31c24977c119eabde9d06a84ce52abd9b5867d163f604ddbe1d6fa8a5baaa4ad",
+    "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/a95cb7047d68db3e4515423cfabed891e62908e76b2853da7f5158631ee9025b.json": "c2fcb38175c4ae64d89eb5f387435b99fcb122c6f95a6023ef3de4a1e309a340",
+    "Data Doc/Knowledge Records/dev/functional-catalog/0be0539ea7ce86318175129a8afce3634f911d6775cb9e9f771514ef41b1f780.json": "080acee42be868ecdfeb90254c27243f5e79b6f7b0b92e52acc78d7c0d4506b7",
+    "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/cdb57b05c50fd5ac7f60d26d44024c2f833d3282934923b07f0e50ef791c2ba4.json": "88580c29aff3526a5c94ec2a5410436b6a710c1e5b715fc4b83922d0e5a18514",
+    "Data Doc/Knowledge Records/dev/runtime-integration-gate/70ed68490fc8b77fa5c14a3354355696f1a42d5032c8c648905621ffe4555511.json": "9e0d3fd49d16d142e7dc7ab81145a2f33aa0bd15a326200466c44e47e1e50129",
+    "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/6db486189d3027a550ef2fa192b8c28ba756eb0567f60d0c150a8873256062ef.json": "e29755cbafd2750c3862597ba6fb018b06f4915ec241766622ea2e1f9a3da81b",
+    "Data Doc/Knowledge Records/prod/budget-window-observability/16c883132cce60649bc4a8ed3337fecd55031e47fee04f41d996fae85637226c.json": "68d09fb7e7cec6408bd7be368ff582cb8fdb0512d7ced1a597028d1d1ce591de",
+    "Data Doc/Knowledge Records/prod/functional-catalog/18be7361aff2426123a88aba09dd5b4e10167f1ccb040704bf2270aa26d6bad9.json": "ba9774c7e8ecf41cbf350b31089f5ae14aa98121deccb5e59c07b5b7f1c6c1f6",
+    "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/a1c8714be86df42b3bddc552b8b14cb64cadc02196004cc4f5535d74e907e8ea.json": "be1692a5adc92a70b9c2c6833b11dfb3ffe85ac51e0ee691a60f366c9d5fec1d",
+    "Data Doc/Knowledge Records/prod/workspace-engineering-console/2476fcaf681082540af2fe930856057594aecc4e0bb0d5c24502270f8e650b3a.json": "60e5d4c70749e57e9700b2ca61d7e3caf1ba1ccb384fe3722264a12ec1c98a54",
+    "Data Doc/Knowledge Records/rumo/card-prompt-policy/5b9a7ec043c7f0d166e1a5691036fd28a4528f444975041b3d192b5138a5f729.json": "47e18e313168810e5748c55eba65910c18ce48ad60f0632a3a119315d1bd8fcf",
+    "Data Doc/Knowledge Records/rumo/functional-catalog/cf9c243ac4482ef8649ffa3b910b5608956641be2475ee797fb97c362ed62c65.json": "ecb2c370cba7e8a66a320da16a2f3c6bd6e71cb9c166e2d95d426bf3374ba52f",
+    "Data Doc/Knowledge Records/shared/architecture-operations/8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37.json": "e70c1e6a1684c17cd8922a502de2a923b1dedbf401dfbb99022d872ac0c05a00",
+    "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json": "0ba4d0603d236662398a2f0f1fd2b09f5046171ebcf7b876f3cddea2b2222612",
+    "Data Doc/Knowledge Records/shared/async-operation-correlation/c0f13aabe4b6e3eb18a568d381b44f284ddbb94961bcab9834d35696461799c4.json": "d9434e375ca17de7aacc888881b0d5e8b966eb0bef3ac7530c87ea2080c28705",
+    "Data Doc/Knowledge Records/shared/context-governance/d8eb590df069a36539b4e2b57aa4ba4d1fbf1b3b7fbdeea375839d22345faf19.json": "c28628c9d7a7184fcfa5a3a11a06f698907ec7f53f37373b638adb50d665bfc2",
+    "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/be662408522294f95034701feb257eb6feda6e604f62d002fb0945845414d942.json": "ffde6edfc728ce2c42f18cf095e297ce7574f9bb95b295143f777b9efbb06e97",
+    "Data Doc/Knowledge Records/shared/deterministic-efficiency/bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0.json": "7982d1a6faa73a25e2b8e057c64febbd1b7bab7341d296cdcb9d4f1feb8aee1b",
+    "Data Doc/Knowledge Records/shared/integrated-execution-read/1f1bb72a8d5121375f3109d6297a413557a3c340537785d0ef18d8aca1071a9e.json": "c16b49dbb375a72b515327f3b55ea1099ffd9f2758eed3d5a8f8192925c2ce03",
+    "Data Doc/Knowledge Records/shared/integrated-run-result/bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af.json": "e9f7ae8db34d33b232a1636e71a9ccc9bcb81f1bd09a835352c16dadc32df865",
+    "Data Doc/Knowledge Records/shared/knowledge-reconciliation/4c32ffa964eab352d5838b8d217e5030f3467d2c4fb18514a914e9fcf9a612f5.json": "a9d5e5299f849c9ff9c97b3126ea75ce726088f5bcfffde3da0b000fcb13466a",
+    "Data Doc/Knowledge Records/shared/live-model-evals/e83ab945e07123e0d5e7a4b8ef562e581474a19e181422cfb305e5a47167f948.json": "ac8fe8382c3d72aa89a6827db187dd1f00a5779999d3890cceff639bc8d5a0ee",
+    "Data Doc/Knowledge Records/shared/operational-memory/9b3794c62d9771ec41782c895585739f22e395ba0b387d1d00df3b6488b71c6c.json": "06e8b89f795bbaf22663fa3ee543e76c0f94af162af81b3f6c1b7edbbf964602",
+    "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/fd3f8aef5a89cb5b7564eb75304f16e6ebd4fbd61564a602a70146f61284c13c.json": "af816211e4a9ed2a36080f0757c666d0e4ba7730895f590605ea93763162edc6",
+    "Data Doc/Knowledge Records/shared/project-consistency/922ac4062eef7ea9e09d6938639eb03395a7d7bfb4dd62ba796d4e54956ceba6.json": "f4b17e2be9881a8a9bd33e87f44b77cef2f66076de338ba93fd3cf85a60e16bd",
+    "Data Doc/Knowledge Records/shared/scaffold-inventory/0dd7af4ff3d88f2c1dad066f5d1285643982854edc9c850c625e611c888e9844.json": "9fb2d8c8f3a2b93cc89b59354e8e7ddba1cf5e528250fe8ed7fd82dc898e2293",
+    "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/fcc545d753a27d6d615df1de043ca8307d881449ec9c49d2bd83c1bf0a4ee5f5.json": "55ab17b1a9de7ffd70b7880fea13286becb61fea3295c32d05123323c9c1e07a",
+    "Data Doc/Knowledge Records/shared/structural-diff/b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f.json": "deb119b3ee13598e8dbfc29135e47b797e31cad2f5a357123f0a5a489722b4a9",
+    "README.md": "0111da09e76af20149d8653b0452facf138f087381bb77e470595d22fc8fa81d",
+    "docs/acceleration/knowledge.md": "92bd4c20fbe93f9b8e0b368a18f986c8aa716d701c336323f41b8d954044a4e7",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "1e5d7d361d2ec299959e2cfe9abe8cf857724a621fc990890841fcee66654988",
+    "forge/app/apps/api/src/git/git.plugin.ts": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
+    "forge/app/apps/api/src/main.ts": "4c1061082329b127fc681015716cc6a842008e119b8be611e337e339a86bccf3",
+    "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts": "19b73dfe05b21f99d32d03bb833cd61ecbeb8ab8f1a90f65a4a30bc8960a262d",
+    "forge/app/apps/api/src/plugins/codex-ide/transport.ts": "1dae473e25468cfccfd1664f4b9de86742ab3e1bcc1beb1de9d60159a064bb28",
+    "goals/GOAL_001_P15_retomada.md": "3ab28747d1774039b3e56e7ff67095e55ca34bd7006d8942dfbca5d2caa78dc9",
+    "orbit.workspace.json": "43b3db1ed802c8bc361f751b445e45cb088021c632ab25df306de155b751b4dd",
+    "packages/orbit-core/scaffold/product-manifest.json": "e9342fe7754e2f37ed6dc5098ac8fa66c95d943ffbb78b0102a87f621cd45351",
+    "packages/orbit-core/src/adapters/execution-secret-redaction.ts": "85df7abf55b3499cff35989e3c5ee370462ce133b5faccbd826d50fbbb141ded",
+    "packages/orbit-core/src/domain/execution-input-validation.ts": "d0a0aa260b98d3c1c625f429d2db799d8fa29172ea42d2d733cc753ee2df1ad6",
+    "packages/orbit-core/src/domain/execution-resource-policy.ts": "b79964382f5957eafaa58f3932acc53bf4f7cab8aac7a3fa3a643c6f5286559a",
+    "packages/orbit-core/src/execution/context-bridge-mcp.ts": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937",
+    "packages/orbit-core/src/execution/execution.integration.spec.ts": "3c2a88c6af15ab3a3178cb928563f47be91387a1e862dbb7284989384d84d6f0",
+    "packages/orbit-core/src/execution/execution.service.ts": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+    "packages/orbit-core/src/execution/forge-run-service-client.ts": "95ba9d964d427739ec6a172a10536f5ba17c8b68c48ab4697ecf73fc393688bf",
+    "packages/orbit-core/src/execution/host-operations.ts": "785552de991e8a82061ae0bfbab01b8296f98de7da6b0e04760895d47a1e126a",
+    "packages/orbit-core/src/monitoring.ts": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+    "packages/orbit-core/src/orbit-architecture-prompt.ts": "8ad7f4cca94bad52c335ec3a6ec4205315c019e186da5fce2a1677ff278e3b8c",
+    "packages/orbit-core/src/plugins/integration-observation.ts": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+    "packages/orbit-core/src/ports/webhook-delivery.ts": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+    "packages/orbit-observability/src/domain/observability.ts": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+    "packages/orbit-observability/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+    "packages/orbit-observability/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "packages/orbit-ui/src/lib/api-contract.ts": "8bc3d73ed7dee6525a3c674eab04d36b9eb25281c1d8b8f95b0f2c02ac058727",
+    "roadmap/MATRIZ_ACEITE.md": "49fb38c394e4521620681db814cb7224788446f8a316bf0e78466513b28899c1",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "tools/orbit/architecture-observation.mjs": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+    "tools/orbit/architecture/check-goal-coverage.mjs": "2ec37562bf08dd87a75d5739b0541431e73914ead0c9dd84ef81636d7ad85d59",
+    "tools/orbit/architecture/component-metadata.mjs": "bfd2f6cd1f2c87587dedb1b9bcba88d2b2f9ef7615a8623b14bd48cf47996521",
+    "tools/orbit/architecture/generate-diagrams.mjs": "5f687267e3e2f663f75ac712e9ccc36da474ead674e321943c498b0e1038935b",
+    "tools/orbit/architecture/registry.mjs": "87961fd9ce846bd2df27e77851f2c2766ad10dc3aae4d0ac4af5dd5f8df19dee",
+    "tools/orbit/catalog.mjs": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f",
+    "tools/orbit/cli.mjs": "4680621de2a454f904d8d396f14919e449840c5c8e41af9bf8e6adec8644b62f",
+    "tools/orbit/desired-state.mjs": "55c2cee3d643fb25cc5b0692a2d52522663e88c5a00915059d4ad17d14d04efc",
+    "tools/orbit/diff-module-targets.mjs": "0d2b629f03e0d9df238a239bb25bb165dc2ddbbc7949147871ed7e414cceb5df",
+    "tools/orbit/functional-catalog.mjs": "5199a4db639b3e0eb8c25a8473bea1ea338dfb2d14796e264ddad5fa1a5692da",
+    "tools/orbit/integration-gate.mjs": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
+    "tools/orbit/knowledge-impact.mjs": "56928831ebefc5d64bade0ea58acbc42f3f391044f863944d4e5d147436df2f4",
+    "tools/orbit/knowledge.mjs": "0a763dddf077c0024b2864e22fed121f76f518705e94354bff3a486134d3e0f8",
+    "tools/orbit/observability.mjs": "9a76f2dfc08c47957ab5b5fd34ea1d7f250e26051577af9197e16bf41b821240",
+    "tools/orbit/operational-memory-postgres.mjs": "7b441172bd83e7428a0bfee5f79d571062f85e9aa764570f591c5d7beb1eed99",
+    "tools/orbit/regression.mjs": "73a84298601a9ee6e99c55d7d51e0fd4dbfc50eaa260f5588f1bd1aec0c086cd",
+    "tools/orbit/regression.test.mjs": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+    "tools/orbit/verify.mjs": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893",
+    "workspace/app/apps/api/src/main.ts": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
+    "workspace/app/apps/api/src/workspace-native-observability.ts": "45186f946755d003e813d97088e3a47a2d58825bf5c8c1d9564eeec445386505",
+    "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx": "4432f96cbb52d8633c99f7c1d1bb7f210d980f34974fee84d4490406b8b8b72c",
+    "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "bd76a2bf0e9c0196af0a034e1369c27935f41056616787693ef4a8806fbfcac7",
+    "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx": "61f1f188077248cd9974a42aaedacff1bd92b6bb3e73f6d29c49f8db57f75552",
+    "workspace/app/apps/web/public/architecture-registry.json": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6"
   },
-  "shared": {
-    "ok": true,
-    "packages": 5,
-    "updates": 0,
-    "locks": 0
+  "previous": {
+    "fingerprint": "bdde1ed2035011bff1485dc2cf475b20b996e1c096aedfd88fcef80619aaf06d",
+    "baseline": [
+      {
+        "repository": "orbit",
+        "commit": "532a2fa77e18a88b718b859e8b594c1eba1a042f",
+        "environment": "main"
+      }
+    ],
+    "priorCheckpointHash": "3a207fc6497c04cddf47068dde4f1bd0137bfc56382c5bea933684a28d0a315d"
   },
-  "functionalCatalog": {
+  "operator_limits": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+  "read_only": true,
+  "commands": [
+    "node tools/orbit/cli.mjs shared check",
+    "node tools/orbit/cli.mjs catalog --functional --verify",
+    "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+    "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
+    "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+    "node tools/orbit/architecture/generate-diagrams.mjs --check-projection"
+  ],
+  "receipts": {
+    "0": {
+      "command": "node tools/orbit/cli.mjs shared check",
+      "exit": 0,
+      "time": 0.406,
+      "digest": "68576f27e20f1db9289679f9f4b5c368fb2e34223718598c30ef08d164932aa9",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "1": {
+      "command": "node tools/orbit/cli.mjs catalog --functional --verify",
+      "exit": 1,
+      "time": 0.069,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrDigest": "709f8e4cabd3db6eddfcb875eb5dca6ed82b1e46fd03fe9e61a2527fa95c5674"
+    },
+    "2": {
+      "command": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+      "exit": 0,
+      "time": 1.346,
+      "digest": "7046266a6ef49f33104b007ff393b503e77ad8ddec0b5f7becb7653ba07e112a",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "3": {
+      "command": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
+      "exit": 1,
+      "time": 1.337,
+      "digest": "682c92ce4d11669109132bcab23b36a7023b0e6ce8f44f24f8c77abb03e438cb",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "4": {
+      "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+      "exit": 0,
+      "time": 0.629,
+      "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "5": {
+      "command": "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+      "exit": 1,
+      "time": 0.098,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrDigest": "ae2af2a92ed8ed64e2d8669d5c34ae99793501d1e7dcffd2ede954a511a0c0b3"
+    },
+    "dry": {
+      "command": "node tools/orbit/cli.mjs catalog --functional",
+      "exit": 0,
+      "time": 0.924,
+      "digest": "c267ae551e018c9576bf462552ffe5d742312ed0a1b4e880f853b7978e8204c2",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sync": {
+      "command": "node tools/orbit/cli.mjs catalog --functional --write",
+      "exit": 0,
+      "time": 0.595,
+      "digest": "5d262ad631043d6e4032b4b8381b86bdb7388a5248963e23506104575eccf4da",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post1": {
+      "command": "node tools/orbit/cli.mjs catalog --functional --verify",
+      "exit": 1,
+      "time": 0.262,
+      "digest": "f7d8902066a791314d1896f2f054d04a3d397e02fbefa64ee33ad7e823516255",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post2": {
+      "command": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+      "exit": 0,
+      "time": 1.462,
+      "digest": "87acd1a39c18c17f1ec1430b5d89539a3c0e1a49bee6a294bc4bcf6835df65cc",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rewrite": {
+      "command": "node tools/orbit/cli.mjs catalog --functional --write",
+      "exit": 0,
+      "time": 0.599,
+      "digest": "61d9309b26bff83fee1af6df98f7eabd1217c5bda67605ad8057b438bc214c95",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after0": {
+      "command": "node tools/orbit/cli.mjs shared check",
+      "exit": 0,
+      "time": 0.411,
+      "digest": "68576f27e20f1db9289679f9f4b5c368fb2e34223718598c30ef08d164932aa9",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after1": {
+      "command": "node tools/orbit/cli.mjs catalog --functional --verify",
+      "exit": 0,
+      "time": 0.237,
+      "digest": "b45651055efcc4dc9f44d6f90b275b27a6de7acb4325a0e1a2336494c021c1e1",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after2": {
+      "command": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+      "exit": 0,
+      "time": 1.406,
+      "digest": "59b45ae23f9a6add108a238f667d2e7d6d560ef99be0b0b5196c4acaba29d5d0",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after3": {
+      "command": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
+      "exit": 1,
+      "time": 1.503,
+      "digest": "da98e1d7671712136cae3ac02200dc37ba0364d180bd8dcbc02e5d042f986e4f",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after4": {
+      "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+      "exit": 0,
+      "time": 0.808,
+      "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post5": {
+      "command": "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+      "exit": 0,
+      "time": 0.106,
+      "digest": "078db5e37778adb5f7dfb9ccedba35c760b8fa2680b451811eb0bd16e8781096",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workspaceRead": {
+      "command": "node tools/orbit/cli.mjs preflight --runtime prod --state --live-health",
+      "exit": 1,
+      "time": 8.15,
+      "digest": "f198f2c1f5983e105fa5de6a5f8cb3a259888ed86b9c8da5bf729a0b3ab5c0ce",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "catalog": {
+    "initial": "CLI identificou diferença de identidade ou fingerprint em dev. O estado registrado usava revisão anterior do Core.",
+    "analysis": "As evidências de rotas foram reaproveitadas no protocolo oficial, com baseline verificada. Quarenta e três referências mudaram em 12 fontes. O comparador localizou as âncoras originais pelo blob SHA-256 e reencontrou o mesmo texto nas linhas atuais. Revisão dos efeitos em regras, incluindo ACL de quadros, verificação de sessão, autorização de ferramentas e recusa de decisão vencida.",
+    "sources": [
+      {
+        "runtime": "dev",
+        "id": "observabilidade-trafego-conexoes",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 317,
+        "now": 317,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "dc06e09fe147d6ca2b35f04d501b33cfa25c20176ce58d85f9e36fbca2e911ba"
+      },
+      {
+        "runtime": "dev",
+        "id": "observabilidade-trafego-conexoes",
+        "source": "tools/orbit/architecture-observation.mjs",
+        "was": 97,
+        "now": 97,
+        "old": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768",
+        "current": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+        "lineDigest": "007d2ac18162df403610e06e38f09e5d4f0e3648d0b22f08159a59d7cafb2556"
+      },
+      {
+        "runtime": "dev",
+        "id": "recuperacao-semantica-autorizada",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 304,
+        "now": 304,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "79670d534d07747fd07fd4e5503b5a69e940bd9d19a07e0c8cabb018131be2d6"
+      },
+      {
+        "runtime": "dev",
+        "id": "historico-conhecimento-versionado",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 171,
+        "now": 171,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "55485055ccebebabf96dbe61bafd9b53b3f727109a4d4530bb27f1f32e3e209e"
+      },
+      {
+        "runtime": "dev",
+        "id": "historico-conhecimento-versionado",
+        "source": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+        "was": 21,
+        "now": 21,
+        "old": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+        "current": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937",
+        "lineDigest": "44455812b07dfbfe30cfd5a11cdcc03b085cb68b3e2cfcc9a9cecbf0f3c43ef6"
+      },
+      {
+        "runtime": "dev",
+        "id": "monitoramento-agregados-ia",
+        "source": "packages/orbit-core/src/monitoring.ts",
+        "was": 114,
+        "now": 132,
+        "old": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+        "current": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+        "lineDigest": "952d7eb24dd86c104f9456baf33a7fc0fe6746aefc27b7841b37d796b1556b4a"
+      },
+      {
+        "runtime": "dev",
+        "id": "monitoramento-agregados-ia",
+        "source": "packages/orbit-core/src/monitoring.ts",
+        "was": 121,
+        "now": 139,
+        "old": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+        "current": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+        "lineDigest": "350a70acfa5bdda98a14d5e309897d1fa0437e999e50ac078c9cf7be6745f688"
+      },
+      {
+        "runtime": "dev",
+        "id": "recuperacao-progressiva-controlada",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 888,
+        "now": 888,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "53f25f441a2c3e861d683cee0ac98fbd4c49ca3cc0ab7f5f7c9d112f711250b3"
+      },
+      {
+        "runtime": "dev",
+        "id": "recuperacao-progressiva-controlada",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 100,
+        "now": 100,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "03678b6f7dd493a6025954ddf2659440825de0d16f50cc04db3c053fc6be0be0"
+      },
+      {
+        "runtime": "dev",
+        "id": "catalogo-agentes-desenvolvimento",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 142,
+        "now": 142,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "f6639e53de519f20b86ee96d961a1334c589bee5c0837f9265ee003cefce6010"
+      },
+      {
+        "runtime": "dev",
+        "id": "ferramentas-locais-deterministicas",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 1046,
+        "now": 1046,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "2a6855328a805c1bc626ac9b9dc0a323060499d1ea14159fec8fe8c03f85b48f"
+      },
+      {
+        "runtime": "dev",
+        "id": "orcamento-assistencia-textual",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 9,
+        "now": 9,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "d7d64bd2d1f43ffd01e30e012ad19da09d0e7ee774a1aa9c8518410d6814cb8f"
+      },
+      {
+        "runtime": "dev",
+        "id": "orcamento-planejamento-interativo",
+        "source": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+        "was": 548,
+        "now": 555,
+        "old": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78",
+        "current": "19b73dfe05b21f99d32d03bb833cd61ecbeb8ab8f1a90f65a4a30bc8960a262d",
+        "lineDigest": "eec99ea93e332a1b3e6f25bc212e4e76b586671a2ea7b94c31c9289fcfe49b37"
+      },
+      {
+        "runtime": "dev",
+        "id": "orcamento-planejamento-interativo",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 7,
+        "now": 7,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "d13d510ed15a107651a11759b14354036e2b24946b48267e6f8b1ab4c5509899"
+      },
+      {
+        "runtime": "dev",
+        "id": "orcamento-planejamento-interativo",
+        "source": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+        "was": 204,
+        "now": 204,
+        "old": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78",
+        "current": "19b73dfe05b21f99d32d03bb833cd61ecbeb8ab8f1a90f65a4a30bc8960a262d",
+        "lineDigest": "021d1c7f48e6cd1a88aad6e54a60712401a7cba7a9e0cd1b74607b6fd06db3f1"
+      },
+      {
+        "runtime": "dev",
+        "id": "consistencia-conhecimento-revisao-tecnica",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 210,
+        "now": 210,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "b208e35d3d2a7f82a5ad4d1fef566aa43d94488e3105b5b56490cc1da717af0c"
+      },
+      {
+        "runtime": "dev",
+        "id": "compactacao-contexto-autorizada",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 441,
+        "now": 441,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "ec85df32ac8a56bb8d83f28681da2e2725268397f738a697b5ae5712029d3ef8"
+      },
+      {
+        "runtime": "prod",
+        "id": "quadros-vinculados",
+        "source": "workspace/app/apps/api/src/main.ts",
+        "was": 307,
+        "now": 307,
+        "old": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+        "current": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
+        "lineDigest": "63a5382eaa68440a4cbf8ffffbf9020752db249a2b84301efe124ed61657817a"
+      },
+      {
+        "runtime": "prod",
+        "id": "quadros-vinculados",
+        "source": "workspace/app/apps/api/src/main.ts",
+        "was": 312,
+        "now": 312,
+        "old": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+        "current": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
+        "lineDigest": "199046e40132e867a63c5899a094a5ba24f6f28744d0f0ae354e3a0efad8b8cc"
+      },
+      {
+        "runtime": "prod",
+        "id": "ultimo-quadro-do-projeto",
+        "source": "workspace/app/apps/api/src/main.ts",
+        "was": 386,
+        "now": 386,
+        "old": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+        "current": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
+        "lineDigest": "a9eae13efb64bcc9ffb6d675d917743d0c4e8c0b24d970b1940d0b69e2f2f233"
+      },
+      {
+        "runtime": "prod",
+        "id": "ultimo-quadro-do-projeto",
+        "source": "workspace/app/apps/api/src/main.ts",
+        "was": 395,
+        "now": 395,
+        "old": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+        "current": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
+        "lineDigest": "35d8112072576eb41a3302615bf27f6cff3785b97dcaca4dc14bfdd0762eedb6"
+      },
+      {
+        "runtime": "prod",
+        "id": "observabilidade-trafego-conexoes",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 317,
+        "now": 317,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "dc06e09fe147d6ca2b35f04d501b33cfa25c20176ce58d85f9e36fbca2e911ba"
+      },
+      {
+        "runtime": "prod",
+        "id": "observabilidade-trafego-conexoes",
+        "source": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+        "was": 70,
+        "now": 70,
+        "old": "f31707a68a2bfb9101052e8856b5fa4ab14a885928bc6d22b062ede7460318b4",
+        "current": "bd76a2bf0e9c0196af0a034e1369c27935f41056616787693ef4a8806fbfcac7",
+        "lineDigest": "f38edc45db6088b19872fd2e4604495dc32f504acdc3e6446dff455d2804df39"
+      },
+      {
+        "runtime": "prod",
+        "id": "observabilidade-trafego-conexoes",
+        "source": "tools/orbit/architecture-observation.mjs",
+        "was": 97,
+        "now": 97,
+        "old": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768",
+        "current": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+        "lineDigest": "007d2ac18162df403610e06e38f09e5d4f0e3648d0b22f08159a59d7cafb2556"
+      },
+      {
+        "runtime": "prod",
+        "id": "recuperacao-semantica-autorizada",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 304,
+        "now": 304,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "79670d534d07747fd07fd4e5503b5a69e940bd9d19a07e0c8cabb018131be2d6"
+      },
+      {
+        "runtime": "prod",
+        "id": "historico-conhecimento-versionado",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 171,
+        "now": 171,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "55485055ccebebabf96dbe61bafd9b53b3f727109a4d4530bb27f1f32e3e209e"
+      },
+      {
+        "runtime": "prod",
+        "id": "historico-conhecimento-versionado",
+        "source": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+        "was": 21,
+        "now": 21,
+        "old": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+        "current": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937",
+        "lineDigest": "44455812b07dfbfe30cfd5a11cdcc03b085cb68b3e2cfcc9a9cecbf0f3c43ef6"
+      },
+      {
+        "runtime": "prod",
+        "id": "monitoramento-agregados-ia",
+        "source": "packages/orbit-core/src/monitoring.ts",
+        "was": 114,
+        "now": 132,
+        "old": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+        "current": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+        "lineDigest": "952d7eb24dd86c104f9456baf33a7fc0fe6746aefc27b7841b37d796b1556b4a"
+      },
+      {
+        "runtime": "prod",
+        "id": "monitoramento-agregados-ia",
+        "source": "packages/orbit-core/src/monitoring.ts",
+        "was": 121,
+        "now": 139,
+        "old": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+        "current": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+        "lineDigest": "350a70acfa5bdda98a14d5e309897d1fa0437e999e50ac078c9cf7be6745f688"
+      },
+      {
+        "runtime": "prod",
+        "id": "recuperacao-progressiva-controlada",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 888,
+        "now": 888,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "53f25f441a2c3e861d683cee0ac98fbd4c49ca3cc0ab7f5f7c9d112f711250b3"
+      },
+      {
+        "runtime": "prod",
+        "id": "recuperacao-progressiva-controlada",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 100,
+        "now": 100,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "03678b6f7dd493a6025954ddf2659440825de0d16f50cc04db3c053fc6be0be0"
+      },
+      {
+        "runtime": "prod",
+        "id": "catalogo-agentes-desenvolvimento",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 142,
+        "now": 142,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "f6639e53de519f20b86ee96d961a1334c589bee5c0837f9265ee003cefce6010"
+      },
+      {
+        "runtime": "prod",
+        "id": "ferramentas-locais-deterministicas",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 1046,
+        "now": 1046,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "2a6855328a805c1bc626ac9b9dc0a323060499d1ea14159fec8fe8c03f85b48f"
+      },
+      {
+        "runtime": "prod",
+        "id": "ferramentas-locais-deterministicas",
+        "source": "tools/orbit/diff-module-targets.mjs",
+        "was": 139,
+        "now": 232,
+        "old": "e99a5baefeb30f88dd659ec47a9563137f2e734725136677efba1821349e1a69",
+        "current": "0d2b629f03e0d9df238a239bb25bb165dc2ddbbc7949147871ed7e414cceb5df",
+        "lineDigest": "f90f328bb288df25db3582fb6b183b492532b322fe55f82f3c0d787aec7487be"
+      },
+      {
+        "runtime": "prod",
+        "id": "orcamento-assistencia-textual",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 9,
+        "now": 9,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "d7d64bd2d1f43ffd01e30e012ad19da09d0e7ee774a1aa9c8518410d6814cb8f"
+      },
+      {
+        "runtime": "prod",
+        "id": "consistencia-conhecimento-revisao-tecnica",
+        "source": "packages/orbit-core/src/execution/execution.service.ts",
+        "was": 210,
+        "now": 210,
+        "old": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "current": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "lineDigest": "b208e35d3d2a7f82a5ad4d1fef566aa43d94488e3105b5b56490cc1da717af0c"
+      },
+      {
+        "runtime": "prod",
+        "id": "consistencia-conhecimento-revisao-tecnica",
+        "source": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
+        "was": 181,
+        "now": 182,
+        "old": "5d2b6528c08d62777971fa3f51417b89ec88fef83a4b03edbd0680b3208e5bb5",
+        "current": "61f1f188077248cd9974a42aaedacff1bd92b6bb3e73f6d29c49f8db57f75552",
+        "lineDigest": "28fb75d80787d92658dbdf80171aada71e2fb7762c333ca6a50e4d71da28f655"
+      },
+      {
+        "runtime": "prod",
+        "id": "compactacao-contexto-autorizada",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 441,
+        "now": 441,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "ec85df32ac8a56bb8d83f28681da2e2725268397f738a697b5ae5712029d3ef8"
+      },
+      {
+        "runtime": "rumo",
+        "id": "olx-sessao-e-notificacao",
+        "source": "packages/orbit-observability/src/integration-observation-collector.ts",
+        "was": 21,
+        "now": 21,
+        "old": "670c58dac2dbdbec223175b97469cbe66eaf617d2667db1bba1f0100d46b4de8",
+        "current": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+        "lineDigest": "33941f598765d8ec604ebde4e266694ec201c6c9347835b566a95feabaf07d69"
+      },
+      {
+        "runtime": "rumo",
+        "id": "monitoramento-agregados-ia",
+        "source": "packages/orbit-core/src/monitoring.ts",
+        "was": 114,
+        "now": 132,
+        "old": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+        "current": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+        "lineDigest": "952d7eb24dd86c104f9456baf33a7fc0fe6746aefc27b7841b37d796b1556b4a"
+      },
+      {
+        "runtime": "rumo",
+        "id": "monitoramento-agregados-ia",
+        "source": "packages/orbit-core/src/monitoring.ts",
+        "was": 121,
+        "now": 139,
+        "old": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+        "current": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+        "lineDigest": "350a70acfa5bdda98a14d5e309897d1fa0437e999e50ac078c9cf7be6745f688"
+      },
+      {
+        "runtime": "rumo",
+        "id": "orcamento-assistencia-textual",
+        "source": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "was": 9,
+        "now": 9,
+        "old": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "current": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "lineDigest": "d7d64bd2d1f43ffd01e30e012ad19da09d0e7ee774a1aa9c8518410d6814cb8f"
+      },
+      {
+        "runtime": "rumo",
+        "id": "contexto-documental-olx",
+        "source": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+        "was": 88,
+        "now": 89,
+        "old": "9a11bad740b9ba3f68a51727c3ebfaacf67cb1a805fc9107ee17380a6503c4f4",
+        "current": "8ad7f4cca94bad52c335ec3a6ec4205315c019e186da5fce2a1677ff278e3b8c",
+        "lineDigest": "d93fb6c3a292c149385a069b5a17cfe5487a56c9f3ad6a8a8e6ba0aa33c857e3"
+      }
+    ],
+    "capture": [
+      {
+        "runtime": "dev",
+        "observedAt": "2026-12-26T09:41:27.022Z",
+        "fingerprint": "daa73cec8588ecc6a6fc30f869f2a7b805b2f17ca4ccfb1da7e29105002ce68d",
+        "plugins": 63,
+        "active": 45,
+        "recordKinds": 18,
+        "actions": 73,
+        "reviewedRules": 24,
+        "staleRules": 0,
+        "overviewBytes": 59917,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "prod",
+        "observedAt": "2026-12-26T09:41:27.075Z",
+        "fingerprint": "420b76e8dca32837f42239a6cbc8b11925233ed88d4d9670ca51353a03b9101a",
+        "plugins": 36,
+        "active": 36,
+        "recordKinds": 18,
+        "actions": 12,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "overviewBytes": 43886,
+        "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "observedAt": "2026-12-26T09:41:27.135Z",
+        "fingerprint": "ca73806bfbb79de21c9278fab9b910ed1b2a77719edc08981972a463e555dc4c",
+        "plugins": 31,
+        "active": 31,
+        "recordKinds": 35,
+        "actions": 1,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "overviewBytes": 37770,
+        "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "reused": true
+      },
+      {
+        "runtime": "rumo",
+        "observedAt": "2026-12-26T09:41:27.191Z",
+        "fingerprint": "a96384be9687c0ea1672736a9680b0004dc0fefe604023aef27f35ae5a6d3419",
+        "plugins": 37,
+        "active": 37,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 15,
+        "staleRules": 0,
+        "overviewBytes": 33852,
+        "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+        "reused": false
+      }
+    ],
+    "verification": [
+      {
+        "runtime": "dev",
+        "fingerprint": "daa73cec8588ecc6a6fc30f869f2a7b805b2f17ca4ccfb1da7e29105002ce68d",
+        "capturedAt": "2026-12-26T09:41:27.019Z",
+        "plugins": 63,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 24,
+        "staleRules": 0,
+        "chunks": 198,
+        "overviewBytes": 59917,
+        "sourceHashesVerified": 155
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "420b76e8dca32837f42239a6cbc8b11925233ed88d4d9670ca51353a03b9101a",
+        "capturedAt": "2026-12-26T09:41:27.073Z",
+        "plugins": 36,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "chunks": 142,
+        "overviewBytes": 43886,
+        "sourceHashesVerified": 130
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "fingerprint": "ca73806bfbb79de21c9278fab9b910ed1b2a77719edc08981972a463e555dc4c",
+        "capturedAt": "2026-12-26T09:39:34.341Z",
+        "plugins": 31,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "chunks": 119,
+        "overviewBytes": 37770,
+        "sourceHashesVerified": 61
+      },
+      {
+        "runtime": "rumo",
+        "fingerprint": "a96384be9687c0ea1672736a9680b0004dc0fefe604023aef27f35ae5a6d3419",
+        "capturedAt": "2026-12-26T09:41:27.185Z",
+        "plugins": 37,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 15,
+        "staleRules": 0,
+        "chunks": 128,
+        "overviewBytes": 33852,
+        "sourceHashesVerified": 87
+      }
+    ]
+  },
+  "registry": {
+    "sha": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
+    "source": "tools/orbit/architecture/registry.mjs",
+    "nodes": 148,
+    "views": 25,
+    "annotations": [
+      {
+        "id": "attached_layers",
+        "label": "Fluxo anexo 1 · Camadas",
+        "sequences": 2
+      },
+      {
+        "id": "attached_context",
+        "label": "Fluxo anexo 2 · OKE e contexto",
+        "sequences": 8
+      },
+      {
+        "id": "attached_agents",
+        "label": "Fluxo anexo 3 · Resolução e execução",
+        "sequences": 13
+      },
+      {
+        "id": "attached_knowledge",
+        "label": "Fluxo anexo 4 · Reconciliação de conhecimento",
+        "sequences": 7
+      },
+      {
+        "id": "attached_oam",
+        "label": "Fluxo anexo 5 · OAM",
+        "sequences": 9
+      },
+      {
+        "id": "attached_plugins",
+        "label": "Fluxo anexo 6 · Plugins",
+        "sequences": 9
+      },
+      {
+        "id": "attached_rumo",
+        "label": "Fluxo anexo 7 · Rumo",
+        "sequences": 9
+      },
+      {
+        "id": "attached_olx",
+        "label": "Fluxo anexo 8 · OLX",
+        "sequences": 4
+      }
+    ],
+    "changed": 78,
+    "limit": "Somente metadados de versão do pacote e da composição no ownership dos nós foram alterados. Mesmo grafo, caminhos e ligações."
+  },
+  "knowledge": {
+    "prior": {
+      "current": 6,
+      "stale": 26,
+      "sourceReferences": 149,
+      "uniqueReviewGroups": 44,
+      "avoidedRepeatedSourceReviews": 105,
+      "unavailableGroups": 1
+    },
+    "current": {
+      "current": 5,
+      "stale": 27,
+      "sourceReferences": 158,
+      "uniqueReviewGroups": 53,
+      "avoidedRepeatedSourceReviews": 105,
+      "unavailableGroups": 1
+    },
+    "plan": [
+      {
+        "id": "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+        "path": "packages/orbit-core/src/execution/execution.service.ts",
+        "expectedHash": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+        "observedHash": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+        "status": "changed",
+        "records": [
+          "dev/forge-codex-mcp-execution",
+          "dev/functional-catalog",
+          "dev/prompt-engine-reconciliation",
+          "prod/functional-catalog",
+          "prod/workspace-deterministic-execution",
+          "prod/workspace-engineering-console",
+          "shared/context-governance",
+          "shared/integrated-execution-read",
+          "shared/integrated-run-result",
+          "shared/knowledge-reconciliation",
+          "shared/live-model-evals",
+          "shared/operational-memory",
+          "shared/plugin-lifecycle-discovery",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+        "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+        "expectedHash": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+        "observedHash": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+        "status": "changed",
+        "records": [
+          "dev/functional-catalog",
+          "dev/prompt-engine-reconciliation",
+          "dev/runtime-integration-gate",
+          "prod/budget-window-observability",
+          "prod/functional-catalog",
+          "prod/workspace-deterministic-execution",
+          "rumo/card-prompt-policy",
+          "rumo/functional-catalog",
+          "shared/deterministic-efficiency",
+          "shared/knowledge-reconciliation",
+          "shared/operational-memory",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
+        "path": "packages/orbit-observability/src/domain/observability.ts",
+        "expectedHash": "20f147c8a1998652d89afa3df64d80a3ecd31e5f15d45eddf96b57d073f8715e",
+        "observedHash": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+        "status": "changed",
+        "records": [
+          "dev/prompt-engine-reconciliation",
+          "dev/runtime-integration-gate",
+          "prod/budget-window-observability",
+          "prod/workspace-deterministic-execution",
+          "rumo/card-prompt-policy",
+          "shared/deterministic-efficiency",
+          "shared/knowledge-reconciliation",
+          "shared/operational-memory",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec",
+        "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+        "expectedHash": "670c58dac2dbdbec223175b97469cbe66eaf617d2667db1bba1f0100d46b4de8",
+        "observedHash": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+        "status": "changed",
+        "records": [
+          "prod/budget-window-observability",
+          "rumo/functional-catalog",
+          "shared/architecture-operations",
+          "shared/architecture-registry-and-scaffold",
+          "shared/deterministic-efficiency",
+          "shared/operational-memory",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
+        "path": "packages/orbit-core/src/execution/host-operations.ts",
+        "expectedHash": "b4b31886dbdc94957497ce6e2f5566f8b782ae023633deee2961a6b4e0ef04d1",
+        "observedHash": "785552de991e8a82061ae0bfbab01b8296f98de7da6b0e04760895d47a1e126a",
+        "status": "changed",
+        "records": [
+          "dev/forge-codex-mcp-execution",
+          "prod/workspace-deterministic-execution",
+          "shared/integrated-execution-read",
+          "shared/live-model-evals",
+          "shared/operational-memory",
+          "shared/plugin-lifecycle-discovery"
+        ]
+      },
+      {
+        "id": "9c5653c212206d8a171c28a521ed1eda8e91bff080e1ad39d613ef836d013eb4",
+        "path": "tools/orbit/knowledge.mjs",
+        "expectedHash": "06eafe72d2bb8532421b7b5aaf96eda57e1580cba9721502bf479ac0fd826b94",
+        "observedHash": "0a763dddf077c0024b2864e22fed121f76f518705e94354bff3a486134d3e0f8",
+        "status": "changed",
+        "records": [
+          "shared/architecture-operations",
+          "shared/context-governance",
+          "shared/deterministic-efficiency",
+          "shared/integrated-execution-read",
+          "shared/knowledge-reconciliation",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "a12175c495b353e24fa22f7db0f8ee58650ea667774a4e7214db0b1845ceb50a",
+        "path": "packages/orbit-core/src/monitoring.ts",
+        "expectedHash": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+        "observedHash": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+        "status": "changed",
+        "records": [
+          "dev/functional-catalog",
+          "prod/functional-catalog",
+          "rumo/functional-catalog",
+          "shared/architecture-registry-and-scaffold",
+          "shared/deterministic-efficiency"
+        ]
+      },
+      {
+        "id": "2bd820caaea0aaab618925caabb3e0cbab3deb7e6d33b83a51d5c127a69f1e46",
+        "path": "packages/orbit-core/src/ports/webhook-delivery.ts",
+        "expectedHash": "cde6154a17bba858079d6631947c7f64d9442c98f0591c2e03b1f1a1aaba222f",
+        "observedHash": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+        "status": "changed",
+        "records": [
+          "dev/forge-codex-mcp-execution",
+          "shared/architecture-operations",
+          "shared/architecture-registry-and-scaffold",
+          "shared/integrated-execution-read",
+          "shared/scaffold-inventory"
+        ]
+      },
+      {
+        "id": "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
+        "path": "tools/orbit/catalog.mjs",
+        "expectedHash": "8604846d8eab706355badb30fdb4e53e87929b21a94476212fd603cf577dc299",
+        "observedHash": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f",
+        "status": "changed",
+        "records": [
+          "shared/architecture-operations",
+          "shared/architecture-registry-and-scaffold",
+          "shared/deterministic-efficiency",
+          "shared/knowledge-reconciliation",
+          "shared/structural-diff"
+        ]
+      },
+      {
+        "id": "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
+        "path": "tools/orbit/integration-gate.mjs",
+        "expectedHash": "fc523ba17542527a3f42bd5b3f7d698139adcdf05687f88dfa88dedc7b8b3c39",
+        "observedHash": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
+        "status": "changed",
+        "records": [
+          "dev/runtime-integration-gate",
+          "shared/architecture-registry-and-scaffold",
+          "shared/knowledge-reconciliation",
+          "shared/project-consistency",
+          "shared/structural-diff"
+        ]
+      },
+      {
+        "id": "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8",
+        "path": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+        "expectedHash": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+        "observedHash": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937",
+        "status": "changed",
+        "records": [
+          "dev/forge-codex-mcp-execution",
+          "dev/functional-catalog",
+          "prod/functional-catalog",
+          "shared/context-governance"
+        ]
+      },
+      {
+        "id": "8a460e0bd5229597206a7638dcbb34cec9a0cad1b2c29d96d963783f4a51ba68",
+        "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+        "expectedHash": "4f605a311e90cd68a48d52a865132560b7cf20047bef886ffdcf7bbfe40643bf",
+        "observedHash": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+        "status": "changed",
+        "records": [
+          "prod/budget-window-observability",
+          "shared/architecture-operations",
+          "shared/architecture-registry-and-scaffold",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "c6b803e4ad4679e4496b9296cfe2459df1fd0b3a4425301fb17214d98405c3d6",
+        "path": "packages/orbit-ui/src/lib/api-contract.ts",
+        "expectedHash": "2fd0d33b45a7e2124f529274edcf2a21878c288361479d7799225b12242f860e",
+        "observedHash": "8bc3d73ed7dee6525a3c674eab04d36b9eb25281c1d8b8f95b0f2c02ac058727",
+        "status": "changed",
+        "records": [
+          "shared/architecture-operations",
+          "shared/architecture-registry-and-scaffold",
+          "shared/deterministic-efficiency",
+          "shared/scaffold-inventory"
+        ]
+      },
+      {
+        "id": "ffad70d29008b612a7b77c8562fe2809beea521b61015eef4ae969a472e5905b",
+        "path": "tools/orbit/cli.mjs",
+        "expectedHash": "c3230031a01c6673dec1c2f6bce0fa3fc896455a97715a6b3cf7af31341facd0",
+        "observedHash": "4680621de2a454f904d8d396f14919e449840c5c8e41af9bf8e6adec8644b62f",
+        "status": "changed",
+        "records": [
+          "shared/architecture-operations",
+          "shared/deterministic-coverage-planning",
+          "shared/deterministic-efficiency",
+          "shared/knowledge-reconciliation"
+        ]
+      },
+      {
+        "id": "d4192a54dfe7a7f5a72a8924ec73301b6686a814da1553bc3e76615d4bb9284d",
+        "path": "tools/orbit/regression.mjs",
+        "expectedHash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+        "observedHash": "73a84298601a9ee6e99c55d7d51e0fd4dbfc50eaa260f5588f1bd1aec0c086cd",
+        "status": "changed",
+        "records": [
+          "dev/runtime-integration-gate",
+          "shared/deterministic-coverage-planning",
+          "shared/deterministic-efficiency",
+          "shared/knowledge-reconciliation"
+        ]
+      },
+      {
+        "id": "62ed5eb43c51fc69e0b9dcf6a4ff5de75458558d45672ab637b12dbc9c9309ce",
+        "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+        "expectedHash": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78",
+        "observedHash": "19b73dfe05b21f99d32d03bb833cd61ecbeb8ab8f1a90f65a4a30bc8960a262d",
+        "status": "changed",
+        "records": [
+          "dev/forge-codex-mcp-execution",
+          "dev/functional-catalog",
+          "dev/prompt-engine-reconciliation"
+        ]
+      },
+      {
+        "id": "fb7109d0e06c4fcd2ba323b6a2ef622a638fe2d3412771bb99ad297b34151557",
+        "path": "packages/orbit-core/scaffold/product-manifest.json",
+        "expectedHash": "486a4d5c83a996acbf8fa89e2572f5a1b9a1aa5f716b815efcfcd6cb101740c0",
+        "observedHash": "e9342fe7754e2f37ed6dc5098ac8fa66c95d943ffbb78b0102a87f621cd45351",
+        "status": "changed",
+        "records": [
+          "shared/architecture-registry-and-scaffold",
+          "shared/scaffold-inventory",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "561d709e0f83e07adb868b69d277aff177e182ed6a5c402668f4e8d6130d4ece",
+        "path": "packages/orbit-core/src/domain/execution-input-validation.ts",
+        "expectedHash": "912e56bb7fefd6bd0b28444bf3b203a8ce471934c3807d121762f87cf6daede4",
+        "observedHash": "d0a0aa260b98d3c1c625f429d2db799d8fa29172ea42d2d733cc753ee2df1ad6",
+        "status": "changed",
+        "records": [
+          "shared/architecture-registry-and-scaffold",
+          "shared/context-governance",
+          "shared/integrated-execution-read"
+        ]
+      },
+      {
+        "id": "b9cebdf5e9e40fe64e4db1ad7d3e543b48d6158ea267570c06a341accc6f1400",
+        "path": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+        "expectedHash": "d3792bbb61dce9dfe3b00f665d8fa583f712bae1f088cfdbef43ba3d889db716",
+        "observedHash": "3c2a88c6af15ab3a3178cb928563f47be91387a1e862dbb7284989384d84d6f0",
+        "status": "changed",
+        "records": [
+          "shared/context-governance",
+          "shared/integrated-execution-read",
+          "shared/knowledge-reconciliation"
+        ]
+      },
+      {
+        "id": "1833a277fd38e4ec42dc4d01db0a01138bcbf9263cc00183a5412772fbe8e5ae",
+        "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+        "expectedHash": "9a11bad740b9ba3f68a51727c3ebfaacf67cb1a805fc9107ee17380a6503c4f4",
+        "observedHash": "8ad7f4cca94bad52c335ec3a6ec4205315c019e186da5fce2a1677ff278e3b8c",
+        "status": "changed",
+        "records": [
+          "rumo/card-prompt-policy",
+          "rumo/functional-catalog",
+          "shared/deterministic-efficiency"
+        ]
+      },
+      {
+        "id": "7159cf995a6eff57d260ff80223ff1d2998749cf07a7a1bac91eee2d2568150c",
+        "path": "tools/orbit/architecture/component-metadata.mjs",
+        "expectedHash": "fa5f9991f7d22a12efdb628ca4a11b8eaea940b35f81e83c0c9619a7e0994a3f",
+        "observedHash": "bfd2f6cd1f2c87587dedb1b9bcba88d2b2f9ef7615a8623b14bd48cf47996521",
+        "status": "changed",
+        "records": [
+          "shared/architecture-operations",
+          "shared/architecture-registry-and-scaffold",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "2fd15b57167becb3e2b4026dc44bded5310750948875e0522c1213facf90b51f",
+        "path": "tools/orbit/desired-state.mjs",
+        "expectedHash": "f515cec7045d3833fd5022ed39d41588060486431e28116f40e243bf20b50bee",
+        "observedHash": "55c2cee3d643fb25cc5b0692a2d52522663e88c5a00915059d4ad17d14d04efc",
+        "status": "changed",
+        "records": [
+          "shared/knowledge-reconciliation",
+          "shared/project-consistency",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "25b261e3ddfc532cf44f8992257a9ac8539729aae3ef923ce6482088acaae796",
+        "path": "tools/orbit/verify.mjs",
+        "expectedHash": "e04ec5e4c9c9668d6c77f58b9ceb4cd5664cf14cfb15d163239d899fa45a77f0",
+        "observedHash": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893",
+        "status": "changed",
+        "records": [
+          "shared/architecture-registry-and-scaffold",
+          "shared/knowledge-reconciliation",
+          "shared/structural-diff"
+        ]
+      },
+      {
+        "id": "896b7ca702d874009be3a2e75a05291111f85b9a0e999ee737360159817e5e25",
+        "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+        "expectedHash": "f31707a68a2bfb9101052e8856b5fa4ab14a885928bc6d22b062ede7460318b4",
+        "observedHash": "bd76a2bf0e9c0196af0a034e1369c27935f41056616787693ef4a8806fbfcac7",
+        "status": "changed",
+        "records": [
+          "prod/budget-window-observability",
+          "prod/functional-catalog",
+          "prod/workspace-engineering-console"
+        ]
+      },
+      {
+        "id": "c0fcf46e1fcbe2084c1a799db72d7d9ee00bb8325db06a5aadee3d570fd71e10",
+        "path": ".orbit/orbit.yaml",
+        "expectedHash": "c2c62c57fd68845b9124b8adea9d447fd1487d49d568ac76a9155d80284c5625",
+        "observedHash": "d8f81e50c5c89fe4ac90340a9d89b2f29c6581b75724f5f4d23ada893b192e4d",
+        "status": "changed",
+        "records": [
+          "shared/context-governance",
+          "shared/knowledge-reconciliation"
+        ]
+      },
+      {
+        "id": "68bb1322189b33a1126b493f3b677ee1171f3c76dde32346b9e58eba5c2e971e",
+        "path": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+        "expectedHash": "7a08b08422ad1d392059eacaf68f2f7be0da9dba0f8d6761fa512cf9accd2543",
+        "observedHash": "1dae473e25468cfccfd1664f4b9de86742ab3e1bcc1beb1de9d60159a064bb28",
+        "status": "changed",
+        "records": [
+          "dev/forge-codex-mcp-execution",
+          "dev/prompt-engine-reconciliation"
+        ]
+      },
+      {
+        "id": "23a428b4f531f404f3a1a03f78663406e9fbfe24fff648a4423f3433cd9e5ffa",
+        "path": "packages/orbit-core/src/adapters/execution-secret-redaction.ts",
+        "expectedHash": "53160ea7fd7a48e271b1b44cf3df6e60cb953e236ba76c2c0ecfc81b4c649aa0",
+        "observedHash": "85df7abf55b3499cff35989e3c5ee370462ce133b5faccbd826d50fbbb141ded",
+        "status": "changed",
+        "records": [
+          "shared/architecture-operations",
+          "shared/context-governance"
+        ]
+      },
+      {
+        "id": "89af988d33085f9378ab7e0739c76a1a7be6b064b957996e7c08fd198bf732d2",
+        "path": "packages/orbit-core/src/domain/execution-resource-policy.ts",
+        "expectedHash": "f35b12f4717e263ae698fd003511faa23c169112c880593fc2e1af67ce132391",
+        "observedHash": "b79964382f5957eafaa58f3932acc53bf4f7cab8aac7a3fa3a643c6f5286559a",
+        "status": "changed",
+        "records": [
+          "shared/architecture-operations",
+          "shared/context-governance"
+        ]
+      },
+      {
+        "id": "d504dc194dedc2fd3b07b5725f144b474f1db745f78c2c04e737207cec127682",
+        "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
+        "expectedHash": "aa8e652e5909d70b9e25fb8bc3305f5bc36a68434cd2cbf826df6d08b223c4fc",
+        "observedHash": "95ba9d964d427739ec6a172a10536f5ba17c8b68c48ab4697ecf73fc393688bf",
+        "status": "changed",
+        "records": [
+          "dev/forge-codex-mcp-execution",
+          "prod/workspace-deterministic-execution"
+        ]
+      },
+      {
+        "id": "2f3b5e28ae25c03769ce587bdd74a7ef041ee63fba6955787021a7404f6f6a25",
+        "path": "tools/orbit/architecture-observation.mjs",
+        "expectedHash": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768",
+        "observedHash": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+        "status": "changed",
+        "records": [
+          "dev/functional-catalog",
+          "prod/functional-catalog"
+        ]
+      },
+      {
+        "id": "2e42b0d3040f2b0cc604c84747eac77d58b33cf42f570d623cfb37f100ddd67c",
+        "path": "tools/orbit/knowledge-impact.mjs",
+        "expectedHash": "b36ab0d404498b5f7ecccd275f3fd0a8cf91173f0ec2acd8ee5ed9090dac0c49",
+        "observedHash": "56928831ebefc5d64bade0ea58acbc42f3f391044f863944d4e5d147436df2f4",
+        "status": "changed",
+        "records": [
+          "shared/knowledge-reconciliation",
+          "shared/project-consistency"
+        ]
+      },
+      {
+        "id": "23fab781b20546d079e9b2c1ac9386cf28552e3bc8f0f92475a9244dc19004c2",
+        "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+        "expectedHash": "e325be02e7818994032af9357676e22f695b0384fe667440d51de0a1129c2401",
+        "observedHash": "45186f946755d003e813d97088e3a47a2d58825bf5c8c1d9564eeec445386505",
+        "status": "changed",
+        "records": [
+          "prod/budget-window-observability",
+          "prod/workspace-deterministic-execution"
+        ]
+      },
+      {
+        "id": "d32046f5210a6c2190d8e67880892298f219816a76d77c03b8198ed998774847",
+        "path": "Data Doc/Functional Catalog/dev/catalog.json",
+        "expectedHash": "23d8f3c923e1ea952183e9707f5f230ad09c7ad9efd0dab235cb7bd7f57fd7f5",
+        "observedHash": "4def6de217a4f8c650192b4cd4619b73ad38d77c9cc414fe1172624cc22e4a11",
+        "status": "changed",
+        "records": [
+          "dev/functional-catalog"
+        ]
+      },
+      {
+        "id": "86541bc7073258d5ff8e3cf9288c30217d17061e91f5cf2b21f6ca982f6e0975",
+        "path": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "expectedHash": "de120940debd0d93346421d357124c881ced6e07a22253453a6bdd16d53ac984",
+        "observedHash": "b7dd1057e583c6ff6c32b7b9780fe9986d21a9471d4bfab1ebe4326659ca021b",
+        "status": "changed",
+        "records": [
+          "gastro-oceanica/functional-catalog"
+        ]
+      },
+      {
+        "id": "2555d32e7c428be77d1dc8ea2a075592383b0298b9b8213a0790a257d47a8cdd",
+        "path": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "expectedHash": "99dcbaa6855d08e85348548f193f9a4edf159467add785ca765a3bd8894868ac",
+        "observedHash": "847d9c4840632e80a63cf8e23bfbe025d5af954ab86f30d82c8b14998f64c309",
+        "status": "changed",
+        "records": [
+          "gastro-oceanica/functional-catalog"
+        ]
+      },
+      {
+        "id": "415dbc97e965451d47c9d73c0fb0c9c011ac72b87cbb5bf8d73dd6f35e1ab0fb",
+        "path": "Data Doc/Functional Catalog/prod/catalog.json",
+        "expectedHash": "c472a1675459de11c284bb7d06d6e15b8dfb3eaa248551f920911b77dc51115f",
+        "observedHash": "96b1d7a125c3d0c3eb011f0f578e6df7f8ea1199bcfd33c0a055850fb3008459",
+        "status": "changed",
+        "records": [
+          "prod/functional-catalog"
+        ]
+      },
+      {
+        "id": "6a97ddec3b66913d590532bbc427c9a09967f29f12e54d5f5d8a56fc7f9e4584",
+        "path": "Data Doc/Functional Catalog/prod/overview.md",
+        "expectedHash": "2330e039fe625d3cc5d131a5b06cb5742dd13ff3830d8fa4389ed1c26b735d0f",
+        "observedHash": "7a85c16e6a7273692a6836122a0a8cea8719103a5259244b3f62d64385572e57",
+        "status": "changed",
+        "records": [
+          "prod/functional-catalog"
+        ]
+      },
+      {
+        "id": "1695d9d5d3d8560c4188b9af4c7cdd0bbcc1fad8883e17bc0f12e6271efb5520",
+        "path": "Data Doc/Functional Catalog/prod/rules.json",
+        "expectedHash": "c98bfc38b1b6ad8f1de23e37eda66fd51bd73bbd89cb1838cd0a3220f0d89aff",
+        "observedHash": "59c3b95674f87744c36335f7b860f6b310ec56bd8051a7b123799e1bc6252c0b",
+        "status": "changed",
+        "records": [
+          "prod/functional-catalog"
+        ]
+      },
+      {
+        "id": "fab8c6dcb277ef115397e5bbc6b1a702ed9080d8cb9762b8ca49a859fe802e4a",
+        "path": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "expectedHash": "3697b2ed4afe83185eee83dab45327026c78c2bad8e7fad7eed3dddfc7d61be5",
+        "observedHash": "70dd47ed5c47be308312d4e7b396814b2be79115938d7e016000360f0f58c0f9",
+        "status": "changed",
+        "records": [
+          "rumo/functional-catalog"
+        ]
+      },
+      {
+        "id": "6c570b87d259894047650a8ed90ccd25329a7b33fef2a47182a4f3dea43821df",
+        "path": "Data Doc/Functional Catalog/rumo/overview.md",
+        "expectedHash": "3139fc88bb5d272ec945181d6d805acc21578c560049de7b7b0b88c4ce5f56f6",
+        "observedHash": "3314e561189cc00d4ee3a486376a13b18fb4f35e78ae2891673f8d010c99108c",
+        "status": "changed",
+        "records": [
+          "rumo/functional-catalog"
+        ]
+      },
+      {
+        "id": "dd3e1342bd4c718f023ab8f264c786792f4cc45f3e89739d120e665f9d32b294",
+        "path": "Data Doc/Functional Catalog/rumo/rules.json",
+        "expectedHash": "36d0690e35b751a88d06c32ef2c56cb067e902c1d9367c9e2ce1c5a392ed20ad",
+        "observedHash": "7f555f02e25fe337a079e29fc96f003b1d59c4531532de7dc94434f55facd551",
+        "status": "changed",
+        "records": [
+          "rumo/functional-catalog"
+        ]
+      },
+      {
+        "id": "25b56782becdc9d56ef6f307c4f695529dcc04f7c795d34e3c286f0683033fc6",
+        "path": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+        "expectedHash": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+        "observedHash": null,
+        "status": "unavailable",
+        "records": [
+          "shared/async-operation-correlation"
+        ]
+      },
+      {
+        "id": "2bf0c4c0d0bb6a9f37a6259df3ffad874bbf82002ae34fbef876b070fdff5318",
+        "path": "docs/acceleration/knowledge.md",
+        "expectedHash": "9d40e0921b311a0990f0a4f9702699211c6efb95ae4a369541803a508383494b",
+        "observedHash": "92bd4c20fbe93f9b8e0b368a18f986c8aa716d701c336323f41b8d954044a4e7",
+        "status": "changed",
+        "records": [
+          "shared/knowledge-reconciliation"
+        ]
+      },
+      {
+        "id": "4abf32714b890f4a093272a99f38b0921902645b3acb2522b6059bdc3fe51471",
+        "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+        "expectedHash": "55cad03a0e4a493462b071c91aeebadc9e24a8b2e2309b0c781005341b0e6504",
+        "observedHash": "1e5d7d361d2ec299959e2cfe9abe8cf857724a621fc990890841fcee66654988",
+        "status": "changed",
+        "records": [
+          "dev/forge-codex-mcp-execution"
+        ]
+      },
+      {
+        "id": "a95ce8eab635ec841626c66437f905f315833826cbd99ddbf0b2653bdc0fe853",
+        "path": "forge/app/apps/api/src/git/git.plugin.ts",
+        "expectedHash": "596d68a27b5d4a7e59a32121a306e3534156e3a53736feb818b12dceea302b8a",
+        "observedHash": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
+        "status": "changed",
+        "records": [
+          "dev/functional-catalog"
+        ]
+      },
+      {
+        "id": "99b10c3d711f66e3ad20efde3162e25fe681e42e92f8fbc0650d4c2a40dde221",
+        "path": "forge/app/apps/api/src/main.ts",
+        "expectedHash": "1a574ecba42999a904c3e9121db07958ae7da737a21d504cc86980c6cccd4fd1",
+        "observedHash": "4c1061082329b127fc681015716cc6a842008e119b8be611e337e339a86bccf3",
+        "status": "changed",
+        "records": [
+          "dev/prompt-engine-reconciliation"
+        ]
+      },
+      {
+        "id": "b7668d4c67f1c0bdb1174efc63517926ece6f18f3ca5a7b68215fce839bb325b",
+        "path": "README.md",
+        "expectedHash": "9140229529d1cc50509da206929809fad71c848e81849fb515129c5e91f3b039",
+        "observedHash": "0111da09e76af20149d8653b0452facf138f087381bb77e470595d22fc8fa81d",
+        "status": "changed",
+        "records": [
+          "shared/knowledge-reconciliation"
+        ]
+      },
+      {
+        "id": "ed4e58617279309cce9229f520d6774e132a550489d8059ea704d2ce8c6bd050",
+        "path": "tools/orbit/diff-module-targets.mjs",
+        "expectedHash": "e99a5baefeb30f88dd659ec47a9563137f2e734725136677efba1821349e1a69",
+        "observedHash": "0d2b629f03e0d9df238a239bb25bb165dc2ddbbc7949147871ed7e414cceb5df",
+        "status": "changed",
+        "records": [
+          "prod/functional-catalog"
+        ]
+      },
+      {
+        "id": "9c95e1299b44196c1d2e68d906a7072ffa470ed9584fce1d62de5a088946eb49",
+        "path": "tools/orbit/operational-memory-postgres.mjs",
+        "expectedHash": "935abd14cdfd800afeeedc31394c7f814b09fe5633f38313a4c8d1059bfa15b8",
+        "observedHash": "7b441172bd83e7428a0bfee5f79d571062f85e9aa764570f591c5d7beb1eed99",
+        "status": "changed",
+        "records": [
+          "shared/operational-memory"
+        ]
+      },
+      {
+        "id": "18fa36630cd36a167ad809e04f86efdbb531764e2b4f9126255b2d1dfa337158",
+        "path": "tools/orbit/regression.test.mjs",
+        "expectedHash": "0399945483f865777e0baa9ea4ce7cde8df597366c980f0383f6fa6f108cfbe0",
+        "observedHash": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+        "status": "changed",
+        "records": [
+          "shared/deterministic-efficiency"
+        ]
+      },
+      {
+        "id": "621945cf457505a1009001a029b947d14d20e8e1123784fd8045e86708ce24b1",
+        "path": "workspace/app/apps/api/src/main.ts",
+        "expectedHash": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+        "observedHash": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
+        "status": "changed",
+        "records": [
+          "prod/functional-catalog"
+        ]
+      },
+      {
+        "id": "d9919c4389d8ee46ce28850e121ccf7a83030df4069587d54ec522cd8073daea",
+        "path": "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+        "expectedHash": "5acfaae16ef0b477b8950394b4bd008f3656938f959f679e5507813f9ff1e5a9",
+        "observedHash": "4432f96cbb52d8633c99f7c1d1bb7f210d980f34974fee84d4490406b8b8b72c",
+        "status": "changed",
+        "records": [
+          "prod/workspace-engineering-console"
+        ]
+      },
+      {
+        "id": "d34019d47cfac75c30faa4207b653e2acf568d5071b78603d141a19fc6ea428d",
+        "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
+        "expectedHash": "5d2b6528c08d62777971fa3f51417b89ec88fef83a4b03edbd0680b3208e5bb5",
+        "observedHash": "61f1f188077248cd9974a42aaedacff1bd92b6bb3e73f6d29c49f8db57f75552",
+        "status": "changed",
+        "records": [
+          "prod/functional-catalog"
+        ]
+      }
+    ],
+    "owners": [
+      {
+        "owner": "dev",
+        "reference": "dev/forge-codex-mcp-execution",
+        "revision": 57,
+        "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/a95cb7047d68db3e4515423cfabed891e62908e76b2853da7f5158631ee9025b.json",
+        "record_sha256": "c2fcb38175c4ae64d89eb5f387435b99fcb122c6f95a6023ef3de4a1e309a340",
+        "groups": [
+          "2bd820caaea0aaab618925caabb3e0cbab3deb7e6d33b83a51d5c127a69f1e46",
+          "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
+          "4abf32714b890f4a093272a99f38b0921902645b3acb2522b6059bdc3fe51471",
+          "62ed5eb43c51fc69e0b9dcf6a4ff5de75458558d45672ab637b12dbc9c9309ce",
+          "68bb1322189b33a1126b493f3b677ee1171f3c76dde32346b9e58eba5c2e971e",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "d504dc194dedc2fd3b07b5725f144b474f1db745f78c2c04e737207cec127682",
+          "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "dev",
+        "reference": "dev/functional-catalog",
+        "revision": 122,
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/0be0539ea7ce86318175129a8afce3634f911d6775cb9e9f771514ef41b1f780.json",
+        "record_sha256": "080acee42be868ecdfeb90254c27243f5e79b6f7b0b92e52acc78d7c0d4506b7",
+        "groups": [
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "2f3b5e28ae25c03769ce587bdd74a7ef041ee63fba6955787021a7404f6f6a25",
+          "62ed5eb43c51fc69e0b9dcf6a4ff5de75458558d45672ab637b12dbc9c9309ce",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "a12175c495b353e24fa22f7db0f8ee58650ea667774a4e7214db0b1845ceb50a",
+          "a95ce8eab635ec841626c66437f905f315833826cbd99ddbf0b2653bdc0fe853",
+          "d32046f5210a6c2190d8e67880892298f219816a76d77c03b8198ed998774847",
+          "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "dev",
+        "reference": "dev/prompt-engine-reconciliation",
+        "revision": 74,
+        "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/cdb57b05c50fd5ac7f60d26d44024c2f833d3282934923b07f0e50ef791c2ba4.json",
+        "record_sha256": "88580c29aff3526a5c94ec2a5410436b6a710c1e5b715fc4b83922d0e5a18514",
+        "groups": [
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "62ed5eb43c51fc69e0b9dcf6a4ff5de75458558d45672ab637b12dbc9c9309ce",
+          "68bb1322189b33a1126b493f3b677ee1171f3c76dde32346b9e58eba5c2e971e",
+          "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "99b10c3d711f66e3ad20efde3162e25fe681e42e92f8fbc0650d4c2a40dde221"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "dev",
+        "reference": "dev/runtime-integration-gate",
+        "revision": 28,
+        "path": "Data Doc/Knowledge Records/dev/runtime-integration-gate/70ed68490fc8b77fa5c14a3354355696f1a42d5032c8c648905621ffe4555511.json",
+        "record_sha256": "9e0d3fd49d16d142e7dc7ab81145a2f33aa0bd15a326200466c44e47e1e50129",
+        "groups": [
+          "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
+          "d4192a54dfe7a7f5a72a8924ec73301b6686a814da1553bc3e76615d4bb9284d"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "gastro-oceanica",
+        "reference": "gastro-oceanica/functional-catalog",
+        "revision": 121,
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/6db486189d3027a550ef2fa192b8c28ba756eb0567f60d0c150a8873256062ef.json",
+        "record_sha256": "e29755cbafd2750c3862597ba6fb018b06f4915ec241766622ea2e1f9a3da81b",
+        "groups": [
+          "2555d32e7c428be77d1dc8ea2a075592383b0298b9b8213a0790a257d47a8cdd",
+          "86541bc7073258d5ff8e3cf9288c30217d17061e91f5cf2b21f6ca982f6e0975"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "prod",
+        "reference": "prod/budget-window-observability",
+        "revision": 52,
+        "path": "Data Doc/Knowledge Records/prod/budget-window-observability/16c883132cce60649bc4a8ed3337fecd55031e47fee04f41d996fae85637226c.json",
+        "record_sha256": "68d09fb7e7cec6408bd7be368ff582cb8fdb0512d7ced1a597028d1d1ce591de",
+        "groups": [
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "23fab781b20546d079e9b2c1ac9386cf28552e3bc8f0f92475a9244dc19004c2",
+          "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
+          "896b7ca702d874009be3a2e75a05291111f85b9a0e999ee737360159817e5e25",
+          "8a460e0bd5229597206a7638dcbb34cec9a0cad1b2c29d96d963783f4a51ba68",
+          "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "prod",
+        "reference": "prod/functional-catalog",
+        "revision": 127,
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/18be7361aff2426123a88aba09dd5b4e10167f1ccb040704bf2270aa26d6bad9.json",
+        "record_sha256": "ba9774c7e8ecf41cbf350b31089f5ae14aa98121deccb5e59c07b5b7f1c6c1f6",
+        "groups": [
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "1695d9d5d3d8560c4188b9af4c7cdd0bbcc1fad8883e17bc0f12e6271efb5520",
+          "2f3b5e28ae25c03769ce587bdd74a7ef041ee63fba6955787021a7404f6f6a25",
+          "415dbc97e965451d47c9d73c0fb0c9c011ac72b87cbb5bf8d73dd6f35e1ab0fb",
+          "621945cf457505a1009001a029b947d14d20e8e1123784fd8045e86708ce24b1",
+          "6a97ddec3b66913d590532bbc427c9a09967f29f12e54d5f5d8a56fc7f9e4584",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "896b7ca702d874009be3a2e75a05291111f85b9a0e999ee737360159817e5e25",
+          "a12175c495b353e24fa22f7db0f8ee58650ea667774a4e7214db0b1845ceb50a",
+          "d34019d47cfac75c30faa4207b653e2acf568d5071b78603d141a19fc6ea428d",
+          "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8",
+          "ed4e58617279309cce9229f520d6774e132a550489d8059ea704d2ce8c6bd050"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "prod",
+        "reference": "prod/workspace-deterministic-execution",
+        "revision": 53,
+        "path": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/a1c8714be86df42b3bddc552b8b14cb64cadc02196004cc4f5535d74e907e8ea.json",
+        "record_sha256": "be1692a5adc92a70b9c2c6833b11dfb3ffe85ac51e0ee691a60f366c9d5fec1d",
+        "groups": [
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "23fab781b20546d079e9b2c1ac9386cf28552e3bc8f0f92475a9244dc19004c2",
+          "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
+          "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "d504dc194dedc2fd3b07b5725f144b474f1db745f78c2c04e737207cec127682"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "prod",
+        "reference": "prod/workspace-engineering-console",
+        "revision": 61,
+        "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/2476fcaf681082540af2fe930856057594aecc4e0bb0d5c24502270f8e650b3a.json",
+        "record_sha256": "60e5d4c70749e57e9700b2ca61d7e3caf1ba1ccb384fe3722264a12ec1c98a54",
+        "groups": [
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "896b7ca702d874009be3a2e75a05291111f85b9a0e999ee737360159817e5e25",
+          "d9919c4389d8ee46ce28850e121ccf7a83030df4069587d54ec522cd8073daea"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "rumo",
+        "reference": "rumo/card-prompt-policy",
+        "revision": 51,
+        "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/5b9a7ec043c7f0d166e1a5691036fd28a4528f444975041b3d192b5138a5f729.json",
+        "record_sha256": "47e18e313168810e5748c55eba65910c18ce48ad60f0632a3a119315d1bd8fcf",
+        "groups": [
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "1833a277fd38e4ec42dc4d01db0a01138bcbf9263cc00183a5412772fbe8e5ae",
+          "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "rumo",
+        "reference": "rumo/functional-catalog",
+        "revision": 124,
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/cf9c243ac4482ef8649ffa3b910b5608956641be2475ee797fb97c362ed62c65.json",
+        "record_sha256": "ecb2c370cba7e8a66a320da16a2f3c6bd6e71cb9c166e2d95d426bf3374ba52f",
+        "groups": [
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "1833a277fd38e4ec42dc4d01db0a01138bcbf9263cc00183a5412772fbe8e5ae",
+          "6c570b87d259894047650a8ed90ccd25329a7b33fef2a47182a4f3dea43821df",
+          "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec",
+          "a12175c495b353e24fa22f7db0f8ee58650ea667774a4e7214db0b1845ceb50a",
+          "dd3e1342bd4c718f023ab8f264c786792f4cc45f3e89739d120e665f9d32b294",
+          "fab8c6dcb277ef115397e5bbc6b1a702ed9080d8cb9762b8ca49a859fe802e4a"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/architecture-operations",
+        "revision": 127,
+        "path": "Data Doc/Knowledge Records/shared/architecture-operations/8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37.json",
+        "record_sha256": "e70c1e6a1684c17cd8922a502de2a923b1dedbf401dfbb99022d872ac0c05a00",
+        "groups": [
+          "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
+          "23a428b4f531f404f3a1a03f78663406e9fbfe24fff648a4423f3433cd9e5ffa",
+          "2bd820caaea0aaab618925caabb3e0cbab3deb7e6d33b83a51d5c127a69f1e46",
+          "7159cf995a6eff57d260ff80223ff1d2998749cf07a7a1bac91eee2d2568150c",
+          "89af988d33085f9378ab7e0739c76a1a7be6b064b957996e7c08fd198bf732d2",
+          "8a460e0bd5229597206a7638dcbb34cec9a0cad1b2c29d96d963783f4a51ba68",
+          "9c5653c212206d8a171c28a521ed1eda8e91bff080e1ad39d613ef836d013eb4",
+          "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec",
+          "c6b803e4ad4679e4496b9296cfe2459df1fd0b3a4425301fb17214d98405c3d6",
+          "ffad70d29008b612a7b77c8562fe2809beea521b61015eef4ae969a472e5905b"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/architecture-registry-and-scaffold",
+        "revision": 134,
+        "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json",
+        "record_sha256": "0ba4d0603d236662398a2f0f1fd2b09f5046171ebcf7b876f3cddea2b2222612",
+        "groups": [
+          "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
+          "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
+          "25b261e3ddfc532cf44f8992257a9ac8539729aae3ef923ce6482088acaae796",
+          "2bd820caaea0aaab618925caabb3e0cbab3deb7e6d33b83a51d5c127a69f1e46",
+          "561d709e0f83e07adb868b69d277aff177e182ed6a5c402668f4e8d6130d4ece",
+          "7159cf995a6eff57d260ff80223ff1d2998749cf07a7a1bac91eee2d2568150c",
+          "8a460e0bd5229597206a7638dcbb34cec9a0cad1b2c29d96d963783f4a51ba68",
+          "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec",
+          "a12175c495b353e24fa22f7db0f8ee58650ea667774a4e7214db0b1845ceb50a",
+          "c6b803e4ad4679e4496b9296cfe2459df1fd0b3a4425301fb17214d98405c3d6",
+          "fb7109d0e06c4fcd2ba323b6a2ef622a638fe2d3412771bb99ad297b34151557"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/async-operation-correlation",
+        "revision": 4,
+        "path": "Data Doc/Knowledge Records/shared/async-operation-correlation/c0f13aabe4b6e3eb18a568d381b44f284ddbb94961bcab9834d35696461799c4.json",
+        "record_sha256": "d9434e375ca17de7aacc888881b0d5e8b966eb0bef3ac7530c87ea2080c28705",
+        "groups": [
+          "25b56782becdc9d56ef6f307c4f695529dcc04f7c795d34e3c286f0683033fc6"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/context-governance",
+        "revision": 58,
+        "path": "Data Doc/Knowledge Records/shared/context-governance/d8eb590df069a36539b4e2b57aa4ba4d1fbf1b3b7fbdeea375839d22345faf19.json",
+        "record_sha256": "c28628c9d7a7184fcfa5a3a11a06f698907ec7f53f37373b638adb50d665bfc2",
+        "groups": [
+          "23a428b4f531f404f3a1a03f78663406e9fbfe24fff648a4423f3433cd9e5ffa",
+          "561d709e0f83e07adb868b69d277aff177e182ed6a5c402668f4e8d6130d4ece",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "89af988d33085f9378ab7e0739c76a1a7be6b064b957996e7c08fd198bf732d2",
+          "9c5653c212206d8a171c28a521ed1eda8e91bff080e1ad39d613ef836d013eb4",
+          "b9cebdf5e9e40fe64e4db1ad7d3e543b48d6158ea267570c06a341accc6f1400",
+          "c0fcf46e1fcbe2084c1a799db72d7d9ee00bb8325db06a5aadee3d570fd71e10",
+          "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/deterministic-coverage-planning",
+        "revision": 92,
+        "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/be662408522294f95034701feb257eb6feda6e604f62d002fb0945845414d942.json",
+        "record_sha256": "ffde6edfc728ce2c42f18cf095e297ce7574f9bb95b295143f777b9efbb06e97",
+        "groups": [
+          "d4192a54dfe7a7f5a72a8924ec73301b6686a814da1553bc3e76615d4bb9284d",
+          "ffad70d29008b612a7b77c8562fe2809beea521b61015eef4ae969a472e5905b"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/deterministic-efficiency",
+        "revision": 155,
+        "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0.json",
+        "record_sha256": "7982d1a6faa73a25e2b8e057c64febbd1b7bab7341d296cdcb9d4f1feb8aee1b",
+        "groups": [
+          "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "1833a277fd38e4ec42dc4d01db0a01138bcbf9263cc00183a5412772fbe8e5ae",
+          "18fa36630cd36a167ad809e04f86efdbb531764e2b4f9126255b2d1dfa337158",
+          "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
+          "9c5653c212206d8a171c28a521ed1eda8e91bff080e1ad39d613ef836d013eb4",
+          "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec",
+          "a12175c495b353e24fa22f7db0f8ee58650ea667774a4e7214db0b1845ceb50a",
+          "c6b803e4ad4679e4496b9296cfe2459df1fd0b3a4425301fb17214d98405c3d6",
+          "d4192a54dfe7a7f5a72a8924ec73301b6686a814da1553bc3e76615d4bb9284d",
+          "ffad70d29008b612a7b77c8562fe2809beea521b61015eef4ae969a472e5905b"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/integrated-execution-read",
+        "revision": 49,
+        "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/1f1bb72a8d5121375f3109d6297a413557a3c340537785d0ef18d8aca1071a9e.json",
+        "record_sha256": "c16b49dbb375a72b515327f3b55ea1099ffd9f2758eed3d5a8f8192925c2ce03",
+        "groups": [
+          "2bd820caaea0aaab618925caabb3e0cbab3deb7e6d33b83a51d5c127a69f1e46",
+          "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
+          "561d709e0f83e07adb868b69d277aff177e182ed6a5c402668f4e8d6130d4ece",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "9c5653c212206d8a171c28a521ed1eda8e91bff080e1ad39d613ef836d013eb4",
+          "b9cebdf5e9e40fe64e4db1ad7d3e543b48d6158ea267570c06a341accc6f1400"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/integrated-run-result",
+        "revision": 38,
+        "path": "Data Doc/Knowledge Records/shared/integrated-run-result/bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af.json",
+        "record_sha256": "e9f7ae8db34d33b232a1636e71a9ccc9bcb81f1bd09a835352c16dadc32df865",
+        "groups": [
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/knowledge-reconciliation",
+        "revision": 97,
+        "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/4c32ffa964eab352d5838b8d217e5030f3467d2c4fb18514a914e9fcf9a612f5.json",
+        "record_sha256": "a9d5e5299f849c9ff9c97b3126ea75ce726088f5bcfffde3da0b000fcb13466a",
+        "groups": [
+          "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
+          "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "25b261e3ddfc532cf44f8992257a9ac8539729aae3ef923ce6482088acaae796",
+          "2bf0c4c0d0bb6a9f37a6259df3ffad874bbf82002ae34fbef876b070fdff5318",
+          "2e42b0d3040f2b0cc604c84747eac77d58b33cf42f570d623cfb37f100ddd67c",
+          "2fd15b57167becb3e2b4026dc44bded5310750948875e0522c1213facf90b51f",
+          "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "9c5653c212206d8a171c28a521ed1eda8e91bff080e1ad39d613ef836d013eb4",
+          "b7668d4c67f1c0bdb1174efc63517926ece6f18f3ca5a7b68215fce839bb325b",
+          "b9cebdf5e9e40fe64e4db1ad7d3e543b48d6158ea267570c06a341accc6f1400",
+          "c0fcf46e1fcbe2084c1a799db72d7d9ee00bb8325db06a5aadee3d570fd71e10",
+          "d4192a54dfe7a7f5a72a8924ec73301b6686a814da1553bc3e76615d4bb9284d",
+          "ffad70d29008b612a7b77c8562fe2809beea521b61015eef4ae969a472e5905b"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/live-model-evals",
+        "revision": 38,
+        "path": "Data Doc/Knowledge Records/shared/live-model-evals/e83ab945e07123e0d5e7a4b8ef562e581474a19e181422cfb305e5a47167f948.json",
+        "record_sha256": "ac8fe8382c3d72aa89a6827db187dd1f00a5779999d3890cceff639bc8d5a0ee",
+        "groups": [
+          "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/operational-memory",
+        "revision": 58,
+        "path": "Data Doc/Knowledge Records/shared/operational-memory/9b3794c62d9771ec41782c895585739f22e395ba0b387d1d00df3b6488b71c6c.json",
+        "record_sha256": "06e8b89f795bbaf22663fa3ee543e76c0f94af162af81b3f6c1b7edbbf964602",
+        "groups": [
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
+          "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "9c95e1299b44196c1d2e68d906a7072ffa470ed9584fce1d62de5a088946eb49",
+          "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/plugin-lifecycle-discovery",
+        "revision": 39,
+        "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/fd3f8aef5a89cb5b7564eb75304f16e6ebd4fbd61564a602a70146f61284c13c.json",
+        "record_sha256": "af816211e4a9ed2a36080f0757c666d0e4ba7730895f590605ea93763162edc6",
+        "groups": [
+          "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/project-consistency",
+        "revision": 8,
+        "path": "Data Doc/Knowledge Records/shared/project-consistency/922ac4062eef7ea9e09d6938639eb03395a7d7bfb4dd62ba796d4e54956ceba6.json",
+        "record_sha256": "f4b17e2be9881a8a9bd33e87f44b77cef2f66076de338ba93fd3cf85a60e16bd",
+        "groups": [
+          "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
+          "2e42b0d3040f2b0cc604c84747eac77d58b33cf42f570d623cfb37f100ddd67c",
+          "2fd15b57167becb3e2b4026dc44bded5310750948875e0522c1213facf90b51f"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/scaffold-inventory",
+        "revision": 94,
+        "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/0dd7af4ff3d88f2c1dad066f5d1285643982854edc9c850c625e611c888e9844.json",
+        "record_sha256": "9fb2d8c8f3a2b93cc89b59354e8e7ddba1cf5e528250fe8ed7fd82dc898e2293",
+        "groups": [
+          "2bd820caaea0aaab618925caabb3e0cbab3deb7e6d33b83a51d5c127a69f1e46",
+          "c6b803e4ad4679e4496b9296cfe2459df1fd0b3a4425301fb17214d98405c3d6",
+          "fb7109d0e06c4fcd2ba323b6a2ef622a638fe2d3412771bb99ad297b34151557"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+        "revision": 119,
+        "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/fcc545d753a27d6d615df1de043ca8307d881449ec9c49d2bd83c1bf0a4ee5f5.json",
+        "record_sha256": "55ab17b1a9de7ffd70b7880fea13286becb61fea3295c32d05123323c9c1e07a",
+        "groups": [
+          "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
+          "2fd15b57167becb3e2b4026dc44bded5310750948875e0522c1213facf90b51f",
+          "7159cf995a6eff57d260ff80223ff1d2998749cf07a7a1bac91eee2d2568150c",
+          "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
+          "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
+          "8a460e0bd5229597206a7638dcbb34cec9a0cad1b2c29d96d963783f4a51ba68",
+          "9c5653c212206d8a171c28a521ed1eda8e91bff080e1ad39d613ef836d013eb4",
+          "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec",
+          "fb7109d0e06c4fcd2ba323b6a2ef622a638fe2d3412771bb99ad297b34151557"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      },
+      {
+        "owner": "shared",
+        "reference": "shared/structural-diff",
+        "revision": 102,
+        "path": "Data Doc/Knowledge Records/shared/structural-diff/b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f.json",
+        "record_sha256": "deb119b3ee13598e8dbfc29135e47b797e31cad2f5a357123f0a5a489722b4a9",
+        "groups": [
+          "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
+          "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
+          "25b261e3ddfc532cf44f8992257a9ac8539729aae3ef923ce6482088acaae796"
+        ],
+        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+      }
+    ],
+    "archivedEvidence": {
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json",
+      "sha256": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+      "expected": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+      "legacy": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+      "reusedAsCurrent": false
+    },
+    "decision": "Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão."
+  },
+  "observability": {
+    "verifiedAt": "2026-12-26T09:44:02.629Z",
+    "hours": 1,
     "ok": false,
-    "error": "Functional catalog identity or fingerprint differs: dev."
+    "status": "partial",
+    "sampleEvents": 3,
+    "metricEvents": 3,
+    "instrumentedConnections": 9,
+    "observedConnections": 0,
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "unavailable",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "unavailable",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "connectionSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "unavailable",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    }
   },
-  "knowledgeReview": {
-    "current": 6,
-    "stale": 26,
-    "sourceReferences": 125,
-    "uniqueReviewGroups": 32,
-    "avoidedRepeatedSourceReviews": 93,
-    "unavailableGroups": 1
-  },
-  "oam": {
-    "ok": true,
-    "status": "available",
-    "sampleEvents": 2,
-    "assistedStatus": null
+  "runtime": {
+    "operation": "project-state",
+    "scope": "source-and-local-observations",
+    "readOnly": true,
+    "written": false,
+    "status": "BLOCK",
+    "sourceStatus": "NOT_VERIFIED",
+    "runtimeHealth": {
+      "status": "divergent",
+      "scope": [
+        "prod"
+      ],
+      "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+    }
   },
   "coverage": {
+    "schemaVersion": 1,
+    "proof": {
+      "reviewRunId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+      "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "linkedEvents": 7,
+      "workspaceEvents": 24,
+      "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "assistedStatus": "PARCIAL",
+      "liveBindingsVerified": true
+    },
+    "coverageMatrixValid": true,
     "sections": 67,
     "sectionStatus": {
       "VALIDADO": 62,
@@ -44,10 +2017,198 @@
       "NÃO APLICÁVEL": 0
     },
     "subRequirements": 104,
+    "subRequirementStatus": {
+      "VALIDADO": 104,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 0,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
     "integratedSteps": 22,
+    "integratedStatus": {
+      "VALIDADO": 22,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 0,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
     "singleEndToEndProven": true,
     "goalComplete": false
   },
-  "diagrams": "projection synchronized; 25 flows",
-  "interpretation": "No functional catalog repair or stale KR reconciliation was authorized by evidence in this Goal; preserve as pending for owners."
+  "reviewOwners": {
+    "P03": "P03: recibo existente consultado nos limites da sessão autorizada. As ferramentas de descrição e recuperação emitiram respostas. O consumo final pelo modelo segue desconhecido.",
+    "P06": "P06/R10: a reconstrução recontou 29 agrupamentos e quatro candidatos, mas a origem histórica está truncada e o hash diverge. Preservado como parcial.",
+    "P07": "P07/R11: o delta e os cinco consumidores referenciam o mesmo contrato. A seleção foi confrontada com o recibo de integração G34 e a revisão isolada do Gate.",
+    "P14": "R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite."
+  },
+  "focused": {
+    "registryUI": {
+      "command": "bash -c 'cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts'",
+      "pass": 15,
+      "fail": 0,
+      "skip": 0,
+      "output_sha256": "b02bea056da9d7eca3b09765955b770b66c91ec1848df4ad2047eef22c8f2938"
+    },
+    "cli": {
+      "command": "node --test --test-concurrency=1 tools/orbit/functional-catalog.test.mjs tools/orbit/architecture/integrated-evidence.test.mjs tools/orbit/architecture/runtime-ownership.test.mjs",
+      "pass": 32,
+      "fail": 0,
+      "skipped": 0,
+      "output_sha256": "be677ead88f06d71d6f18cd20eb74479a2e54c7f9bfddd5029256fd108465397"
+    },
+    "knowledgeRetry": {
+      "name": "knowledge-retry.out",
+      "hash": "81c3bc7ec19294eda1892077f22fc72603fa0683cf84466fb02ab0ee4ffb4591",
+      "bytes": 1449,
+      "counts": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  },
+  "tests": [
+    {
+      "id": "R21",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "reason": "Shared íntegro. Identidade do catálogo e projeção reparadas. Quatro catálogos válidos e nenhuma regra vencida. A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host. Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão. OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto."
+    },
+    {
+      "id": "R22",
+      "status": "pass",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "reason": "Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada. A prova de cobertura conserva as lacunas do produto."
+    }
+  ],
+  "verification": [
+    {
+      "title": "Verificar catálogo e coerência de projeção",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs catalog --functional --verify",
+      "preconditions": [
+        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
+      ],
+      "steps": [
+        "Executar node tools/orbit/cli.mjs shared check. Conferir os pacotes e projetores.",
+        "Rodar o catálogo em verificação. Conferir 24, 23, 8 e 15 regras por runtime e zero divergências.",
+        "Executar node tools/orbit/architecture/generate-diagrams.mjs --check-projection. Conferir os oito fluxos attached_ entre os 25 grafos e repetir os ensaios de dados se a origem mudar."
+      ],
+      "expected": "Igualdade de fonte e manifesto em quatro produtos. As regras permanecem ligadas às declarações verificadas.",
+      "observed": "A geração autenticada e a revisão de 43 referências sanaram a divergência. 70 regras vigentes e 25 fluxos na projeção.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "criteria": [
+        "R21"
+      ]
+    },
+    {
+      "title": "Verificar KR e telemetria read-only",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+      "preconditions": [
+        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
+      ],
+      "steps": [
+        "Conferir as entradas do plano de revisão por responsável no recibo. Comparar o hash do recibo P08 com o caminho de arquivo.",
+        "Executar node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap e confirmar a origem dos eventos e a cobertura observada.",
+        "Ler o preflight sem publicar e observar se há divergências. Registrar zero recepção como amostra insuficiente."
+      ],
+      "expected": "Registros funcionais e técnicos atuais, OAM com telemetria correlacionada por origem.",
+      "observed": "27 registros stale, 53 grupos de fonte, um realocado com hash preservado. Fonte Workspace indisponível no OAM. Zero de nove conexões observadas.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "criteria": [
+        "R21"
+      ]
+    },
+    {
+      "title": "Conferir evidência integrada e separação dos ramos",
+      "mode": "cli",
+      "location": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+      "preconditions": [
+        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
+      ],
+      "steps": [
+        "Conferir os agregados e as seções 1, 32, 42, 52, 56, 57.",
+        "Conferir proof.liveBindingsVerified e o run de revisão e do fluxo determinístico. Preservar o run assistido independente.",
+        "Abrir a sobreposição consolidada da matriz e consultar as remissões R05/R10/R11 e a regra R20 de DEV."
+      ],
+      "expected": "Os 22 passos devem ter vínculo real e formar uma única execução sem usar trechos assistidos para fechar a prova determinística.",
+      "observed": "Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "criteria": [
+        "R22"
+      ]
+    },
+    {
+      "title": "Conferir mapa, dashboard e arquitetura",
+      "mode": "fixture",
+      "location": "bash -c 'cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts'",
+      "preconditions": [
+        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
+      ],
+      "steps": [
+        "Executar o grupo gráfico e as métricas pelo tsx do Workspace e a verificação de registros na raiz.",
+        "Conferir o mapa com faixas cíclicas, as métricas de componente, o recibo de catálogo vencido, e a invalidação de vínculo duplicado."
+      ],
+      "expected": "Os nós e as operações respeitam a origem, o escopo e as medições existentes.",
+      "observed": "A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "criteria": [
+        "R21"
+      ]
+    },
+    {
+      "title": "Dispensa e limite do escopo",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
+      "preconditions": [
+        "Decisão de dispensa de intervenção pessoal e provedor vigente."
+      ],
+      "steps": [
+        "Consultar recibos locais e rotas do GOAL integrado. Nenhum uso de conta com envio externo.",
+        "Preservar os ensaios visuais que exigem navegador para host autorizado e separar o que foi observado da operação em produção."
+      ],
+      "expected": "Rastreabilidade dos resultados e limitações.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. Provas visuais fora do host. Inspeção por HTTP, dados e automações locais.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "criteria": [
+        "R21",
+        "R22"
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "cause": "Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão.",
+      "scope": "R21 · referências do conhecimento versionado nos quatro produtos e no escopo compartilhado.",
+      "resume_condition": "Comparar as afirmações por proprietário no inventário. Registrar entregas, evidências de origem e revisões funcionais vigentes. Publicar revisões próprias pelo comando knowledge reconcile para os escopos legítimos e repetir o plano de revisão.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · knowledge.owners e knowledge.plan"
+    },
+    {
+      "cause": "OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto.",
+      "scope": "R21 · cobertura operacional de OAM.",
+      "resume_condition": "Reavaliar quando a fonte nativa do Workspace responder e houver dados correlacionáveis na janela aplicável ou quando mudar o escopo dessa leitura local. A dispensa de provedor segue ativa.",
+      "kind": "external",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime"
+    }
+  ],
+  "owner": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "contract": "goals/GOAL_001_P15_retomada.md",
+  "operationalPromotion": false,
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md"
 }
