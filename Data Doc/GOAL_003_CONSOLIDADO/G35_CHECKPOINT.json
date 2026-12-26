@@ -5,15 +5,15 @@
   "effort": "High",
   "speed": "Standard",
   "contract_sha256": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849",
-  "escalation_approved": true,
-  "escalation_reason": "Operador retomou o despacho G35 em GPT-6 Luna High Standard.",
+  "escalation_approved": false,
+  "escalation_reason": "",
   "status": "parcial",
   "revision": "goal003-consolidado-1",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "87eecc87f3564bd0958e9f2cb3705ecc6a3d9654d20da360dc92cf9b4729a225",
-      "environment": "main · fechamento determinístico G35"
+      "commit": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
+      "environment": "main · consolidação documental após G34"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md",
@@ -155,7 +155,7 @@
     }
   ],
   "next": null,
-  "input_fingerprint": "191647855e88be8e39beae6adfe0e31bf283544fee209d46767184ecaf1fa90e",
+  "input_fingerprint": "4abc6fd7308232dc2657081cb52a823f097bb6a5fd927ac3dd62579ba224e64a",
   "reused_from": [
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
@@ -364,9 +364,9 @@
     }
   ],
   "branch_release": {
-    "branch": "feature/G35",
-    "base": "d32d58677fd2e7e61ebd1a0ec7d0378a3132e997",
+    "branch": "main",
+    "base": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
     "release": null,
-    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+    "note": "Publicações 0d093c85 e 86a40634. Correção documental posterior registrada em G35_EVIDENCE.json."
   }
 }

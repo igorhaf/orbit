@@ -3,8 +3,8 @@
     "G35": {
       "baseline": [
         {
-          "commit": "87eecc87f3564bd0958e9f2cb3705ecc6a3d9654d20da360dc92cf9b4729a225",
-          "environment": "main · fechamento determinístico G35",
+          "commit": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
+          "environment": "main · consolidação documental após G34",
           "repository": "orbit"
         }
       ],
@@ -65,7 +65,7 @@
       "status": "parcial"
     }
   },
-  "baseline": "87eecc87f3564bd0958e9f2cb3705ecc6a3d9654d20da360dc92cf9b4729a225",
+  "baseline": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
   "gateCriteria": {
     "B01": {
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B01",
@@ -5109,8 +5109,8 @@
     {
       "baseline": [
         {
-          "commit": "87eecc87f3564bd0958e9f2cb3705ecc6a3d9654d20da360dc92cf9b4729a225",
-          "environment": "main · fechamento determinístico G35",
+          "commit": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
+          "environment": "main · consolidação documental após G34",
           "repository": "orbit"
         }
       ],
