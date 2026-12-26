@@ -78,12 +78,13 @@
       ],
       "steps": [
         "Executar o comando na raiz e conferir authenticated, version e catalogEntries no recibo.",
-        "Executar node --test --test-concurrency=1 tools/orbit/acm.test.mjs para conferir os seis casos isolados.",
-        "Conferir a evidência de cancelamento do transporte em laboratório e registrar a prova operacional quando houver host autorizado."
+        "Executar node --test --test-concurrency=1 tools/orbit/acm.test.mjs para conferir os oito casos isolados.",
+        "Conferir a evidência de cancelamento do transporte em laboratório e registrar a prova operacional quando houver host autorizado.",
+        "Executar node tools/orbit/acm-laboratory.mjs em DEV isolado. Abrir o endereço efêmero com o acesso privado do operador. Em Conexões ACM, cadastrar, conectar, verificar, revogar e reconectar a conta sintética. Encerrar com Ctrl+C."
       ],
-      "expected": "Conexão real autorizada e adapters locais com saúde, cancelamento, autenticação e metadados comprovados.",
-      "observed": "Codex CLI 0.180.0 confirmou sessão ChatGPT e o App Server devolveu nove entradas de catálogo. Seis testes sintéticos passaram. Acesso de inferência e cancelamento remoto permanecem pendentes.",
-      "status": "blocked",
+      "expected": "Confirmar a sessão oficial, consultar o catálogo e exercitar o ciclo administrativo, os adapters e o cancelamento em laboratório.",
+      "observed": "Codex CLI 0.180.0 confirmou sessão ChatGPT e o App Server devolveu nove entradas de catálogo. O laboratório passou nos oito casos ACM, inclusive os formulários assinados e a remoção do acesso temporário. A suíte do supervisor passou em dois núcleos após falhas de prazo em um núcleo. Operador dispensou testes em provedores reais e provas que exigem sua intervenção até segunda ordem. Inferência e cancelamento remoto dispensados. Ativação PROD sujeita à homologação.",
+      "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
       "criteria": [
         "T22"
@@ -106,6 +107,24 @@
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
       "criteria": [
         "T28"
+      ]
+    },
+    {
+      "mode": "document",
+      "title": "T22 · Prova remota dispensada pelo operador",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G18_RELATORIO.md",
+      "preconditions": [
+        "Na raiz do monorepo, Node 22 e Codex CLI oficial no PATH, com sessão autorizada do próprio operador."
+      ],
+      "steps": [
+        "Conferir os limites da homologação na seção de dispensa do relatório."
+      ],
+      "expected": "Uso remoto e cancelamento pelo provedor.",
+      "observed": "Operador dispensou testes em provedores reais e provas que exigem sua intervenção até segunda ordem. Inferência e cancelamento remoto dispensados. Ativação PROD sujeita à homologação.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
+      "criteria": [
+        "T22"
       ]
     }
   ],
@@ -160,5 +179,95 @@
       "log_hash": "da57d947b706171179b0bfb1c18d0f4fec5b9ba439b92601ea02eee8ce6b54f9",
       "measurement": "wall=1.68 rss_kb=97416"
     }
+  },
+  "operatorDecision": {
+    "scope": "Operador dispensou testes em provedores reais e provas que exigem sua intervenção até segunda ordem. Inferência e cancelamento remoto dispensados. Ativação PROD sujeita à homologação.",
+    "originalBlockers": [
+      {
+        "cause": "Consulta de metadados autorizada e realizada. A verificação de inferência e cancelamento real exige autorização específica para uma operação com o fornecedor.",
+        "scope": "T22 · autenticação e operação com conexão real",
+        "resume_condition": "Escopo de inferência e orçamento definidos pelo operador, com executor de teste isolado.",
+        "kind": "authorization",
+        "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json"
+      },
+      {
+        "cause": "O candidato usa os contratos do ACM e a saída observacional existente da BIOS. A montagem do executor CLI de produção, a administração visual de conexões e a ativação no CONTROL PROD continuam pendentes.",
+        "scope": "Montagem operacional do ACM",
+        "resume_condition": "host CONTROL homologado e perfil de conectividade provisionado",
+        "kind": "dependency",
+        "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json"
+      }
+    ],
+    "configuration": "gpt-6.2-sol High Standard",
+    "dispatchTests": 14
+  },
+  "controlPanel": {
+    "base": "452c2ed1823b9ae12cba0d1953c1a3ee16c68242",
+    "inputs": {
+      "tools/orbit/acm-control.mjs": "5994a9761f6b68e44045a0d7886c46d325444fe47cf35e363a535048427e9a47",
+      "tools/orbit/acm-laboratory.mjs": "db528bbf78e3fc1f1498c17715b26da7142467c259b301e140d107164a07c4e8",
+      "tools/orbit/acm.mjs": "95ce1e09eb3200fb589a0435e497544098df8fcf2e8dce821c81937b34539a93",
+      "tools/orbit/acm.test.mjs": "c4f779f52cf500aa0923f83e176403f20b9b42e61cbe9352930e1bd84e6ba7ae",
+      "tools/orbit/control/candidate.json": "4c1c5f0696d11432c23bf6dc1a4f9e42004deccfac281e6d25abf2591e000d27",
+      "tools/orbit/control/orbit-control.patch": "4d5b1d52e48ecd1f591c51f2e8c68569db3a948ad745fb0c25ef3754d9bf5d67",
+      "docs/acceleration/control.md": "322d183011d0849ee2a09952ed9be5ee1685f8110bacf8d5ec2937c3962daefa"
+    },
+    "input_fingerprint": "80373e824b17b907dc4902c06b208e5f833391665c412900f87997c4caf23757",
+    "prior_sha256": "c3d6021a154a91056afb209e3f9487c4b43dca370ad1d392e45dd974460bd75f",
+    "checks": [
+      {
+        "command": "node --test --test-concurrency=1 tools/orbit/acm.test.mjs",
+        "sha256": "17090a7caf35631a10da9a21d1a8783500fe07759dad52c4596bdfb247d64868",
+        "measurement": "wall=4.50 rss_kb=103652",
+        "summary": [
+          "# pass 8",
+          "# fail 0"
+        ]
+      },
+      {
+        "command": "taskset -c 0 nice -n 16 node tools/orbit/control-candidate.mjs test",
+        "sha256": "f25a70364d4ff2e018d43044080321250194b93cb3fbbfd3f72418cda5a7c352",
+        "measurement": "wall=28.93 rss_kb=108908",
+        "summary": [
+          "not ok 3 - T07 | timeout clears only its target and a later recovery succeeds",
+          "not ok 7 - T07 | a host restart reconciles stored intent and validates the event chain",
+          "# pass 7",
+          "# fail 2"
+        ]
+      },
+      {
+        "command": "taskset -c 1 nice -n 10 node tools/orbit/control-candidate.mjs test",
+        "sha256": "165585c7fb8e4b5da4a074e11971f49aa53f002f3811deed9aa4346a55c9cbd2",
+        "measurement": "wall=27.97 rss_kb=108300",
+        "summary": [
+          "not ok 3 - T07 | timeout clears only its target and a later recovery succeeds",
+          "not ok 7 - T07 | a host restart reconciles stored intent and validates the event chain",
+          "# pass 7",
+          "# fail 2"
+        ]
+      },
+      {
+        "command": "taskset -c 0,1 node tools/orbit/control-candidate.mjs test",
+        "sha256": "e3e5bfb122497b13439743eda4c498bf328a37936755689c593f845aa4c5ffb6",
+        "measurement": "wall=38.38 rss_kb=110236",
+        "summary": [
+          "# pass 9",
+          "# fail 0"
+        ]
+      }
+    ],
+    "impact": "6c7347a560032cbd3829ca7919f8e1afd426bea8e782aca5ceee5ba1aa582dc2",
+    "diagnostic": {
+      "mode": "laboratory",
+      "operatorActions": 5,
+      "metadataReads": 2,
+      "observerDenied": true,
+      "staleRejected": true,
+      "previewReadOnly": true,
+      "revoked": true,
+      "reconnected": true
+    },
+    "receipt": "4d5b1d52e48ecd1f591c51f2e8c68569db3a948ad745fb0c25ef3754d9bf5d67",
+    "nativeCommit": "58ee0f1ba305128fa28409d587b75538aea787a6"
   }
 }

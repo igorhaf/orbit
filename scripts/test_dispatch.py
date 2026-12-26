@@ -12,6 +12,28 @@ def resume(path,**overrides):
     d=pending(path);args={'ticket':d['ticket'],'confirmation':'operador'}|overrides
     return run('resume',path,*[x for k,v in args.items() for x in ('--'+k,str(v))])
 class Dispatch(unittest.TestCase):
+    def test_sol_high_is_local_reversible_and_preserves_an_active_ticket(self):
+        import dispatch
+        with tempfile.TemporaryDirectory() as folder, patch.object(R,'consolidated',return_value=True):
+            path=Path(folder)
+            with patch.object(dispatch,'CONTINUOUS',path/'local.json'):
+                original=dispatch.choose(path,retry='G03')
+                with self.assertRaisesRegex(ValueError,'continuidade'):
+                    dispatch.resume(path,original['ticket'],'continuo')
+                dispatch.preference(path,'sol-high')
+                selected=pending(path)
+                self.assertEqual(selected['model_id'],'gpt-6.2-sol')
+                self.assertNotEqual(original['ticket'],selected['ticket'])
+                with self.assertRaisesRegex(ValueError,'ticket'):
+                    dispatch.resume(path,original['ticket'],'operador')
+                dispatch.preference(path,'manual')
+                self.assertEqual(original['ticket'],pending(path)['ticket'])
+                dispatch.preference(path,'sol-high')
+                dispatch.resume(path,selected['ticket'],'continuo')
+                dispatch.preference(path,'manual')
+                self.assertEqual(pending(path)['status'],'em_execucao')
+                self.assertFalse(dispatch.continuous(path))
+
     def test_consolidated_handoff_preserves_partial_review(self):
         import dispatch
         with tempfile.TemporaryDirectory() as d, patch.object(R,'consolidated',return_value=True):

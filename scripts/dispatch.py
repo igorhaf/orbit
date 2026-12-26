@@ -32,6 +32,27 @@ def states(path):
 def ticket(d):
     data={k:d[k] for k in ('revision','goal','model_id','effort','speed','contract_sha256','manifest_sha256','checkpoint_set_sha256')}
     return hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
+# Operator override scoped to the current checkout, manifest and checkpoint directory.
+# Removing the file immediately withdraws pre-approval for pending tickets.
+CONTINUOUS=R.ROOT/'.orbit/local/goal003-sol-high.json'
+SOL={'model':'GPT-6.2 Sol','model_id':'gpt-6.2-sol','effort':'High','speed':'Standard'}
+def continuous(path):
+    if not R.consolidated(path) or not CONTINUOUS.is_file():return False
+    if CONTINUOUS.is_symlink() or json.loads(CONTINUOUS.read_text())!={**SOL,'manifest':manifest_hash()}:
+        raise ValueError('preferência local divergente; voltar ao modo manual ou renovar a seleção')
+    return True
+
+def preference(path,mode):
+    if not R.consolidated(path):raise ValueError('preferência exclusiva do despacho consolidado')
+    if mode=='manual':
+        CONTINUOUS.unlink(missing_ok=True)
+    elif mode=='sol-high':
+        atomic(CONTINUOUS,json.dumps({**SOL,'manifest':manifest_hash()},ensure_ascii=False)+'\n')
+    d=get(path)
+    if mode!='show' and d and d.get('status')=='aguardando_autorizacao':
+        choose(path,d['goal'],d.get('completed_goal'),d.get('escalated',False))
+    print('Modo local:', 'Sol High Standard contínuo' if continuous(path) else 'manual')
+
 def configuration(g,escalated=False):
     if not escalated:return {k:g[k] for k in ('model','model_id','effort','speed')}
     model,effort=[x.strip() for x in g['fallback'].split(' / ',1)]
@@ -51,6 +72,8 @@ def choose(path,retry=None,completed=None,escalated=False):
         g=R.G[gid]
         d={'revision':R.M['revision'],'status':'aguardando_autorizacao','goal':gid,'title':g['title'],'file':g['file'],'model':g['model'],'model_id':g['model_id'],'effort':g['effort'],'speed':g['speed'],'contract_sha256':R.digest(g),'manifest_sha256':manifest_hash(),'checkpoint_set_sha256':snapshot(path),'checkpoint_before':sha(path/f'{gid}_CHECKPOINT.json'),'completed_goal':completed,'resume_instruction':'Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.'}
         d.update(configuration(g,escalated));d['escalated']=escalated
+        if not escalated and continuous(path):
+            d.update(SOL,continuous=True,resume_instruction='Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.')
         d['ticket']=ticket(d)
     else:
         d={'revision':R.M['revision'],'status':'concluido_declarado' if all(v in R.GOOD for v in st.values()) else 'bloqueado_sem_elegivel','goal':None,'completed_goal':completed,'pending':{x:v for x,v in st.items() if v not in R.GOOD}}
@@ -64,13 +87,19 @@ def display(path,d):
             v=c['verification'][0]
             print(f"Checagem principal: {v['location']} — {v['steps'][0]}\nEsperado: {v['expected']} | Observado: {v['observed']}")
     if d.get('goal'):
+        if d.get('continuous'):
+            print(f"Despacho contínuo — {d['goal']} · {d['file']} · {d['model_id']} High Standard · {d['ticket']}")
+            return
         print(f"PARADA — {d['goal']}: {d['title']}\nModelo/versão: {d['model']} ({d['model_id']}) | {d['effort']} | {d['speed']}\nArquivo: {d['file']}\nTicket: {d['ticket']}\n{d['resume_instruction']}\nNão iniciar próximo Goal automaticamente.")
     else:print(f"PARADA — {d['status']}. Pendências: {d.get('pending',{})}. Não presumir conclusão operacional.")
 def validate_pending(path,d):
     if not d or d.get('status')!='aguardando_autorizacao':raise ValueError('nenhum despacho pendente de autorização')
     g=R.G[d['goal']]
     if d.get('revision')!=R.M['revision'] or d.get('manifest_sha256')!=manifest_hash() or d.get('contract_sha256')!=R.digest(g) or d.get('checkpoint_set_sha256')!=snapshot(path) or d.get('ticket')!=ticket(d):raise ValueError('despacho obsoleto; consultar status e solicitar refresh explícito')
-    if d.get('file')!=g['file'] or any(d.get(k)!=v for k,v in configuration(g,d.get('escalated',False)).items()):raise ValueError('despacho adulterado ou divergente')
+    fixed=continuous(path) and not d.get('escalated')
+    if bool(d.get('continuous'))!=fixed:raise ValueError('modo alterado; atualizar despacho')
+    expected=SOL if fixed else configuration(g,d.get('escalated',False))
+    if d.get('file')!=g['file'] or any(d.get(k)!=v for k,v in expected.items()):raise ValueError('despacho adulterado ou divergente')
     if not R.ready(g,states(path)):raise ValueError('dependências inválidas')
 def pause(path,retry=None,refresh=False,escalated=False):
     if escalated and not retry:raise ValueError('escalonamento requer --retry ID autorizado')
@@ -80,6 +109,7 @@ def pause(path,retry=None,refresh=False,escalated=False):
     display(path,choose(path,retry,d.get('completed_goal') if d else None,escalated))
 def resume(path,tid,confirmation,model_id=None,effort=None,speed=None):
     d=get(path);validate_pending(path,d)
+    if confirmation=='continuo' and not d.get('continuous'):raise ValueError('continuidade sem autorização local')
     if tid!=d['ticket']:raise ValueError('ticket divergente')
     if confirmation=='metadados' and None in (model_id,effort,speed):raise ValueError('informar configuração realmente observada')
     for k,val in [('model_id',model_id),('effort',effort),('speed',speed)]:
@@ -111,20 +141,27 @@ def finish(path,gid):
     if gid=='B00' and st[gid] in R.GOOD and (R.validation()!=0 or B.check(R.ROOT)!=0):raise ValueError('B00 não pode validar com pacote estruturalmente inválido')
     c=json.loads(p.read_text())
     if any(c.get(k)!=d[k] for k in ('model','model_id','effort','speed')):raise ValueError('checkpoint não corresponde ao modelo autorizado neste despacho')
+    if d.get('continuous') and configuration(R.G[gid])!=SOL and (
+        c.get('escalation_approved') is not True or not c.get('escalation_reason')):
+        raise ValueError('registrar a decisão do operador pelo perfil fixo no checkpoint')
     render_check(path,gid,c)
     display(path,choose(path,completed=gid))
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='cmd',required=True)
+    mode=sub.add_parser('mode')
+    mode.add_argument('setting',choices=('sol-high','manual','show'))
+    mode.add_argument('--checkpoints',type=Path,required=True)
     for cmd in ('pause','resume','finish','show'):
         a=sub.add_parser(cmd);a.add_argument('--checkpoints',type=Path,required=True)
         if cmd=='pause':a.add_argument('--retry',choices=R.G);a.add_argument('--refresh',action='store_true');a.add_argument('--escalate',action='store_true')
         if cmd=='resume':
-            a.add_argument('--ticket',required=True);a.add_argument('--confirmation',choices=('operador','metadados'),required=True)
+            a.add_argument('--ticket',required=True);a.add_argument('--confirmation',choices=('operador','metadados','continuo'),required=True)
             a.add_argument('--model-id');a.add_argument('--effort');a.add_argument('--speed')
         if cmd=='finish':a.add_argument('--goal',required=True,choices=R.G)
     a=p.parse_args()
     try:
-        if a.cmd=='pause':pause(a.checkpoints,a.retry,a.refresh,a.escalate)
+        if a.cmd=='mode':preference(a.checkpoints,a.setting)
+        elif a.cmd=='pause':pause(a.checkpoints,a.retry,a.refresh,a.escalate)
         elif a.cmd=='resume':resume(a.checkpoints,a.ticket,a.confirmation,a.model_id,a.effort,a.speed)
         elif a.cmd=='finish':finish(a.checkpoints,a.goal)
         else:

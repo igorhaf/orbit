@@ -39,3 +39,12 @@ P01–P16: sem descarte, inspeção visual manual, credenciais reais ou ações 
 
 ## Fechamento
 G35 produz relatório técnico e executivo consolidados sem sobrescrever GOAL 004 anterior. Nenhum fechamento apenas por checkpoint ou simulação. Se todos declarados validados, revisar evidências operacionais aplicáveis, atualidade e critérios antes de encerrar. Caso contrário, listar pendências e condições de retomada, mantendo status parcial. Documentos Data Doc/ são o handoff ao ChatGPT. PARAR.
+
+
+## Preferência reversível do operador para o GOAL 003
+
+Por decisão do operador, quando `python3 -B scripts/dispatch.py mode show --checkpoints "Data Doc/GOAL_003_CONSOLIDADO"` indicar modo contínuo local, aplicar GPT-6.2 Sol (`gpt-6.2-sol`), High, Standard e seguir a fila elegível diretamente após o fechamento Git. A autorização do operador abrange os tickets dessa fila com esse perfil e manifesto. Conferir show e usar resume com o ticket atual e `--confirmation continuo`. Registrar `escalation_approved: true` e `escalation_reason` com a escolha do operador quando houver diferença do perfil nominal. A seleção do cliente permanece sob controle do operador. Uma etapa de cada vez, sem subagentes automáticos. A autorização inclui a reavaliação por delta de parciais elegíveis quando existir solução ou mudança de aplicabilidade. Preservar P06/R10 parcial até conciliação histórica.
+
+Enquanto vigorar a decisão do operador, dispensar uso real de provedores e provas manuais ou externas que dependam da intervenção dele. Registrar cada dispensa, seu motivo e seu limite no relatório, evidências e roteiro. Usar `not_run` na verificação dispensada e `not_applicable` com justificativa para critério integralmente dispensado. Verificar os demais requisitos por testes locais determinísticos. Manter artefatos, dependências fortes, auditoria, política de segredos e gates de promoção. Pendência de implementação continua parcial.
+
+Para voltar às seleções manuais, executar `python3 -B scripts/dispatch.py mode manual --checkpoints "Data Doc/GOAL_003_CONSOLIDADO"`. A revogação alcança os próximos tickets e preserva o contrato já iniciado. Para reativar após decisão expressa do operador, usar o mesmo comando com `mode sol-high`. A preferência do checkout está em `.orbit/local/goal003-sol-high.json`, fora do Git. A ausência da preferência restaura o fluxo manual do Principal.

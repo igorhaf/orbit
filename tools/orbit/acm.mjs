@@ -164,6 +164,7 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
   }
 
   return {
+    authorityMode:mode,
     configure(principal,input){
       const adapter=ports.get(input.transport);
       if(!identified(input.id)||!adapter||!identified(input.reference)||

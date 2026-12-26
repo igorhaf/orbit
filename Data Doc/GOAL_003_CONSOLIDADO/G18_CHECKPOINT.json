@@ -6,11 +6,11 @@
   "speed": "Standard",
   "revision": "goal003-consolidado-1",
   "contract_sha256": "59368d4829c414a06f0a1e895728f0561ffc6e21626926c4d43f6189fd159130",
-  "status": "parcial",
+  "status": "validado",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "0a4ed79c73d89bedd746c31725ca77502f32c984",
+      "commit": "452c2ed1823b9ae12cba0d1953c1a3ee16c68242",
       "environment": "DEV isolado"
     }
   ],
@@ -27,9 +27,9 @@
   "tests": [
     {
       "id": "T22",
-      "status": "blocked",
+      "status": "pass",
       "type": "fixture",
-      "reason": "Codex CLI 0.180.0 confirmou sessão ChatGPT e o App Server devolveu nove entradas de catálogo. Seis testes sintéticos passaram. Acesso de inferência e cancelamento remoto permanecem pendentes.",
+      "reason": "Codex CLI 0.180.0 confirmou sessão ChatGPT e o App Server devolveu nove entradas de catálogo. O laboratório passou nos oito casos ACM, inclusive os formulários assinados e a remoção do acesso temporário. A suíte do supervisor passou em dois núcleos após falhas de prazo em um núcleo. Operador dispensou testes em provedores reais e provas que exigem sua intervenção até segunda ordem. Inferência e cancelamento remoto dispensados. Ativação PROD sujeita à homologação.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json"
     },
     {
@@ -41,6 +41,7 @@
     }
   ],
   "files": [
+    "AGENTS.md",
     "Data Doc/COVERAGE_REPORT.md",
     "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
@@ -48,34 +49,28 @@
     "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G18_RELATORIO.md",
     "Data Doc/PROGRESS.md",
+    "GOAL_003_PRINCIPAL.md",
+    "REGRAS_DO_PACOTE.md",
     "docs/acceleration/control.md",
+    "roadmap/PACKAGE_FILES.json",
+    "scripts/dispatch.py",
+    "scripts/test_dispatch.py",
     "tools/orbit/acm-adapters.mjs",
     "tools/orbit/acm-codex-status.mjs",
+    "tools/orbit/acm-control.mjs",
     "tools/orbit/acm-credentials.mjs",
+    "tools/orbit/acm-laboratory.mjs",
     "tools/orbit/acm-provision.mjs",
     "tools/orbit/acm-store.mjs",
     "tools/orbit/acm-verify.mjs",
     "tools/orbit/acm.mjs",
-    "tools/orbit/acm.test.mjs"
+    "tools/orbit/acm.test.mjs",
+    "tools/orbit/control/candidate.json",
+    "tools/orbit/control/orbit-control.patch"
   ],
-  "blockers": [
-    {
-      "cause": "Consulta de metadados autorizada e realizada. A verificação de inferência e cancelamento real exige autorização específica para uma operação com o fornecedor.",
-      "scope": "T22 · autenticação e operação com conexão real",
-      "resume_condition": "Escopo de inferência e orçamento definidos pelo operador, com executor de teste isolado.",
-      "kind": "authorization",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json"
-    },
-    {
-      "cause": "O candidato usa os contratos do ACM e a saída observacional existente da BIOS. A montagem do executor CLI de produção, a administração visual de conexões e a ativação no CONTROL PROD continuam pendentes.",
-      "scope": "Montagem operacional do ACM",
-      "resume_condition": "host CONTROL homologado e perfil de conectividade provisionado",
-      "kind": "dependency",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json"
-    }
-  ],
+  "blockers": [],
   "next": "G19",
-  "input_fingerprint": "99285b409f66271c4a32c01798b854faf33a4df528b1e09c778b2561c527504f",
+  "input_fingerprint": "80373e824b17b907dc4902c06b208e5f833391665c412900f87997c4caf23757",
   "reused_from": [
     "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
@@ -94,12 +89,13 @@
       ],
       "steps": [
         "Executar o comando na raiz e conferir authenticated, version e catalogEntries no recibo.",
-        "Executar node --test --test-concurrency=1 tools/orbit/acm.test.mjs para conferir os seis casos isolados.",
-        "Conferir a evidência de cancelamento do transporte em laboratório e registrar a prova operacional quando houver host autorizado."
+        "Executar node --test --test-concurrency=1 tools/orbit/acm.test.mjs para conferir os oito casos isolados.",
+        "Conferir a evidência de cancelamento do transporte em laboratório e registrar a prova operacional quando houver host autorizado.",
+        "Executar node tools/orbit/acm-laboratory.mjs em DEV isolado. Abrir o endereço efêmero com o acesso privado do operador. Em Conexões ACM, cadastrar, conectar, verificar, revogar e reconectar a conta sintética. Encerrar com Ctrl+C."
       ],
-      "expected": "Conexão real autorizada e adapters locais com saúde, cancelamento, autenticação e metadados comprovados.",
-      "observed": "Codex CLI 0.180.0 confirmou sessão ChatGPT e o App Server devolveu nove entradas de catálogo. Seis testes sintéticos passaram. Acesso de inferência e cancelamento remoto permanecem pendentes.",
-      "status": "blocked",
+      "expected": "Confirmar a sessão oficial, consultar o catálogo e exercitar o ciclo administrativo, os adapters e o cancelamento em laboratório.",
+      "observed": "Codex CLI 0.180.0 confirmou sessão ChatGPT e o App Server devolveu nove entradas de catálogo. O laboratório passou nos oito casos ACM, inclusive os formulários assinados e a remoção do acesso temporário. A suíte do supervisor passou em dois núcleos após falhas de prazo em um núcleo. Operador dispensou testes em provedores reais e provas que exigem sua intervenção até segunda ordem. Inferência e cancelamento remoto dispensados. Ativação PROD sujeita à homologação.",
+      "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
       "criteria": [
         "T22"
@@ -123,11 +119,29 @@
       "criteria": [
         "T28"
       ]
+    },
+    {
+      "mode": "document",
+      "title": "T22 · Prova remota dispensada pelo operador",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G18_RELATORIO.md",
+      "preconditions": [
+        "Na raiz do monorepo, Node 22 e Codex CLI oficial no PATH, com sessão autorizada do próprio operador."
+      ],
+      "steps": [
+        "Conferir os limites da homologação na seção de dispensa do relatório."
+      ],
+      "expected": "Uso remoto e cancelamento pelo provedor.",
+      "observed": "Operador dispensou testes em provedores reais e provas que exigem sua intervenção até segunda ordem. Inferência e cancelamento remoto dispensados. Ativação PROD sujeita à homologação.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
+      "criteria": [
+        "T22"
+      ]
     }
   ],
   "branch_release": {
-    "branch": "feature/G18-provisionamento",
-    "base": "0a4ed79c73d89bedd746c31725ca77502f32c984",
+    "branch": "feature/G18-bios",
+    "base": "452c2ed1823b9ae12cba0d1953c1a3ee16c68242",
     "release": null,
     "note": "Candidato DEV. O commit do checkpoint identifica a publicação."
   }

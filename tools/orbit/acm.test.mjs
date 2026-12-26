@@ -262,3 +262,79 @@ test('T22 provision uses an existing private test key and preserves prior grant 
   assert.equal(result.accountAccess,'observed');
   assert.doesNotMatch(JSON.stringify(result),/fixture-only-marker|test-account/);
 });
+
+test('T22/T28 signed CONTROL forms manage only preapproved laboratory bindings',async t=>{
+  const {controlConnections}=await import('./acm-control.mjs');
+  const root=candidate(t);
+  const {launch}=await import(pathToFileURL(join(root,'service.mjs')));
+  let probes=0;
+  const adapter=apiProviderAdapter('openai',{simulated:true,transport:async(url,options)=>{
+    assert.equal(options.method,'GET');
+    probes++;
+    return Response.json({id:'synthetic-model',private:secret});
+  }});
+  const manager=connectivityManager({adapters:[adapter],mode:'laboratory',authorize:rules,
+    vault:{resolve:async()=>({secret,billing:'usage',simulated:true})}});
+  const connections=controlConnections(manager,[cfg('openai-api')]);
+  const host=await launch({stage:'laboratory',connections});
+  t.after(()=>host.close());
+  const auth=role=>({authorization:'Basic '+Buffer.from(role+':'+host.credentials[role]).toString('base64')});
+  const page=async role=>{
+    const reply=await fetch(host.endpoint,{headers:auth(role)});
+    assert.equal(reply.status,200);
+    const html=await reply.text();
+    assert.doesNotMatch(html,/account-credential|fixture-only-marker|Synthetic message/);
+    return html;
+  };
+  const post=async(body,role=operator)=>fetch(host.endpoint+'/operation',{method:'POST',redirect:'manual',
+    headers:{...auth(role),origin:host.endpoint,'content-type':'application/x-www-form-urlencoded'},body});
+  function select(html,action){
+    const form=html.match(/<form [^>]*>[\s\S]*?<\/form>/g).find(value=>value.includes('value="acm-'+action+'"'));
+    assert.ok(form,action);
+    return new URLSearchParams([...form.matchAll(/name="([^"]+)" value="([^"]+)"/g)].map(m=>[m[1],m[2]]));
+  }
+  assert.doesNotMatch(await page(observer),/acm-register/);
+  const register=select(await page(operator),'register');
+  assert.equal((await post(register,observer)).status,403);
+  const tampered=new URLSearchParams(register);
+  tampered.set('target','another-account');
+  assert.equal((await post(tampered)).status,403);
+  assert.equal((await post(register)).status,303);
+  assert.equal((await post(register)).status,409);
+  const connected=await page(operator);
+  assert.equal((await post(select(connected,'connect'))).status,303);
+  const healthy=await page(operator);
+  assert.match(healthy,/Disponível/);
+  assert.match(healthy,/synthetic-model/);
+  assert.equal((await post(select(healthy,'check'))).status,303);
+  assert.equal(probes,2);
+  assert.equal((await post(select(healthy,'revoke'))).status,303);
+  assert.equal((await post(select(healthy,'reconnect'))).status,409);
+  const revoked=await page(operator);
+  assert.match(revoked,/Revogada/);
+  assert.doesNotMatch(revoked,/acm-check/);
+  assert.equal((await post(select(revoked,'reconnect'))).status,303);
+  assert.equal(manager.profile(observer,'account').connectionVersion,3);
+  const preview=await launch({stage:'dev'});
+  t.after(()=>preview.close());
+  const res=await fetch(preview.endpoint,{headers:{authorization:'Basic '+Buffer.from('operator:'+preview.credentials.operator).toString('base64')}});
+  assert.doesNotMatch(await res.text(),/acm-register/);
+  t.diagnostic(JSON.stringify({mode:'laboratory',operatorActions:5,metadataReads:probes,observerDenied:true,
+    staleRejected:true,previewReadOnly:true,revoked:true,reconnected:true}));
+});
+
+test('T22 operator rehearsal entry point serves the assembled panel and cleans up',async t=>{
+  const {startLaboratory}=await import('./acm-laboratory.mjs');
+  const {readFile,stat}=await import('node:fs/promises');
+  const lab=await startLaboratory();
+  t.after(()=>lab.close());
+  assert.equal((await stat(lab.access)).mode&0o077,0);
+  const {operator:key}=JSON.parse(await readFile(lab.access,'utf8'));
+  const response=await fetch(lab.endpoint,{headers:{authorization:'Basic '+Buffer.from('operator:'+key).toString('base64')}});
+  assert.equal(response.status,200);
+  const html=await response.text();
+  assert.match(html,/acm-register/);
+  assert.ok(!html.includes(key));
+  await lab.close();
+  await assert.rejects(stat(lab.access),{code:'ENOENT'});
+});

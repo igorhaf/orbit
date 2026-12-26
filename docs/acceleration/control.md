@@ -54,3 +54,11 @@ O comando faz um GET de metadados no endpoint oficial e emite somente o resultad
 O operador que já fez login pode executar `node tools/orbit/acm-codex-status.mjs` na raiz. Esse caminho usa a sessão do CLI no próprio perfil, confirma a autenticação por `codex login status` e consulta `account/read` e `model/list` no App Server com renovação desativada no pedido de conta. A saída mostra somente versão, confirmação de autenticação, contagem do catálogo e hora da observação. O acesso de inferência por modelo continua desconhecido. Este comando dispensa o arquivo de autorização da trilha de API.
 
 Para a trilha de API de teste, `node tools/orbit/acm-provision.mjs DIRETORIO PROVEDOR MODELO REFERENCIA GRUPO ATOR ARQUIVO_DE_APROVACAO` prepara um grant privado com validade de 15 minutos no diretório controlado pelo operador. O arquivo de aprovação é o recibo privado da autorização e a referência identifica uma chave já provisionada separadamente. O comando recusa sobrescrever um grant existente.
+
+### Painel de conexões do laboratório
+
+Execute `node tools/orbit/acm-laboratory.mjs` na raiz. A saída indica a URL efêmera de loopback e o caminho do arquivo temporário de acesso privado. Use o papel operator no painel Conexões ACM. Cadastre a conexão laboratorio e clique em Conectar e Verificar. Observe o modelo sintético e o horário. Revogue e confira o estado Revogada. Reconecte para usar a nova geração. Encerre com Ctrl+C para remover a instância e o acesso temporário.
+
+O formulário recebe uma assinatura temporária vinculada ao papel, à conexão, à geração e à ação. Apenas conexões previamente autorizadas pelo inventário do host podem ser cadastradas. A tela usa referências de cofre internas. O operador provisiona ou rotaciona as credenciais pelo fluxo oficial fora do formulário. A revogação fecha o acesso do ACM no ambiente. O responsável pelo provedor faz a invalidação da credencial na origem quando necessária.
+
+O port de administração é opcional e o host deve fornecê-lo ao iniciar o supervisor. O modo do port precisa coincidir com a autoridade do supervisor. O laboratório usa somente metadados e contas sintéticos. DEV e HOMOLOG seguem com prévia de leitura. A instalação efetiva depende da aprovação da versão estável.

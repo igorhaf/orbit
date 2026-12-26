@@ -48,10 +48,10 @@ index 0000000..afd8327
 +O operador instala o bootstrap em separado e fixa as chaves Ed25519 independentes de review e host. O processo estável recebe do bootstrap a função de validação. O envelope assinado inclui o alvo, ação, operação, antecessor, commit, tag, versão, digest homologado e prazo de até cinco minutos. globalGate é a projeção de produção da composição homologada e aprovada no Forge. Contém a matriz completa com recibos, hashes do inventário, origens, política, estados e homologação. O host confere os dois aprovadores, o alvo, os campos e o hash da matriz antes de aceitar uma unidade já preparada. No ciclo de recuperação do próprio supervisor a política externa verifica a seleção e a última imagem estável. A implantação da raiz de confiança continua pendente de autorização independente. O inventário independente fica no arquivo protegido global-inventory.json, schema orbit.global-registry/1, com a lista ids completa. A inclusão de um alvo exige que ele seja contemplado nas duas aprovações.
 diff --git a/api.mjs b/api.mjs
 new file mode 100644
-index 0000000..a73e046
+index 0000000..d5a6b4a
 --- /dev/null
 +++ b/api.mjs
-@@ -0,0 +1,139 @@
+@@ -0,0 +1,155 @@
 +import {createServer} from 'node:http';
 +import {createHmac,timingSafeEqual,randomBytes} from 'node:crypto';
 +import {check,Fault,exact} from './catalog.mjs';
@@ -71,7 +71,8 @@ index 0000000..a73e046
 +  }
 +  return Buffer.concat(chunks).toString('utf8');
 +}
-+export function controlApi(manager,mode,credentials){
++export function controlApi(manager,mode,credentials,connections){
++  if(connections)check(['laboratory','prod'].includes(mode)&&connections.mode===mode,'invalid-connectivity-authority',403);
 +  const proofKey=randomBytes(32);
 +  const requests=new Map();
 +  for(const [name,value] of Object.entries(credentials))
@@ -135,8 +136,13 @@ index 0000000..a73e046
 +      }
 +      check(online,'starting',503);
 +      if(req.method==='GET' && req.url==='/'){
++        // The supervisor remains usable during a connectivity outage.
++        let profiles=[];
++        if(connections&&role==='operator'){
++          try{profiles=connections.list(role);}catch{profiles=null;}
++        }
 +        const state=await manager.snapshot(role);
-+        return reply(res,200,bios(state,item=>signature(role,item,Date.now()+120000)),true);
++        return reply(res,200,bios({...state,profiles},item=>signature(role,item,Date.now()+120000)),true);
 +      }
 +      if(req.method==='GET' && req.url==='/v1/status')return reply(res,200,await manager.snapshot(role));
 +      if(req.method==='GET' && /^\/v1\/operations\/[a-f0-9-]{36}$/.test(req.url)){
@@ -159,6 +165,16 @@ index 0000000..a73e046
 +        exact(request,['id','action','baseline','target']);
 +        const expires=Number(proof?.split('.')[0]);
 +        check(Number.isSafeInteger(expires)&&expires>Date.now()&&constant(proof,signature(role,request,expires)),'form-expired',403);
++        if(request.action.startsWith('acm-')){
++          check(role==='operator'&&connections&&confirm==='yes','connection-denied',403);
++          for(const [key,until] of requests)if(until<Date.now())requests.delete(key);
++          check(!requests.has(request.id)&&requests.size<4096,'operation-replayed',409);
++          requests.set(request.id,expires);
++          try{await connections.perform(role,request);}
++          catch{throw new Fault('connection-operation-refused',409);}
++          res.writeHead(303,{Location:'/#connections','Cache-Control':'no-store'});
++          return res.end();
++        }
 +        input={...request,confirm:confirm==='yes',dryRun:false};
 +      }else{
 +        check(req.headers['content-type']==='application/json' && req.headers['x-orbit-control']==='1','protocol-required',415);
@@ -193,10 +209,10 @@ index 0000000..a73e046
 +}
 diff --git a/bios.mjs b/bios.mjs
 new file mode 100644
-index 0000000..d48dec9
+index 0000000..05a842c
 --- /dev/null
 +++ b/bios.mjs
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,116 @@
 +import {randomUUID} from 'node:crypto';
 +import {sensitive} from './catalog.mjs';
 +
@@ -263,6 +279,28 @@ index 0000000..d48dec9
 +    (row.drift?'<p role="alert">Estado divergente. Verifique a geração conhecida antes de recuperar.</p>':'')+
 +    operations(row,issue)+'</article>';
 +}
++function connectionPanel(profiles,issue){
++  if(profiles===null)return '<p role="alert">Consulta ao ACM indisponível.</p>';
++  const actions={register:'Cadastrar',connect:'Conectar',check:'Verificar',reconnect:'Reconectar',revoke:'Revogar'};
++  const states={'circuit-open':'Limite temporário',operational:'Disponível',unknown:'A verificar',
++    revoked:'Revogada',unconfigured:'A cadastrar','authentication-required':'Autenticação pendente'};
++  return profiles.map(row=>{
++    const buttons=row.version===0?['register']:row.health==='revoked'?['reconnect']:['connect','check','reconnect','revoke'];
++    const forms=buttons.map(key=>{
++      const request={id:randomUUID(),action:'acm-'+key,target:row.id,baseline:String(row.version)};
++      const hidden=Object.entries({...request,proof:issue(request)}).map(([name,value])=>
++        '<input type="hidden" name="'+name+'" value="'+escape(value)+'">').join('');
++      return '<form method="post" action="/operation">'+hidden+
++        '<button type="submit" name="confirm" value="yes">'+actions[key]+'</button></form>';
++    }).join('');
++    const models=row.models.map(item=>'<li>'+escape(item.name)+' · '+escape(item.access)+' · '+
++      escape(item.observedAt||'sem observação')+(item.retryAfterMs===null?'':' · aguarde '+escape(item.retryAfterMs)+' ms')+'</li>').join('');
++    return '<article><h3>'+escape(row.id)+' · '+escape(row.transport)+'</h3><p>'+
++      escape(states[row.health]??'Indisponível')+' · versão '+escape(row.version)+'</p>'+
++      (models?'<ul>'+models+'</ul>':'')+'<div class="controls">'+forms+'</div></article>';
++  }).join('');
++}
++
 +export function bios(snapshot,issue){
 +  const {matrix,environments,events,connections,mode,supervisor}=snapshot;
 +  const preview=['dev','homolog'].includes(mode);
@@ -288,6 +326,7 @@ index 0000000..d48dec9
 +      '<br>Capacidades: '+escape(row.capabilities.join(', ')||'sem dados')+
 +      ' · Limites: '+escape(row.limits?Object.entries(row.limits).map(([name,n])=>name+' '+n).join(', '):'sem dados')+
 +      (row.at?' · '+escape(row.at):'')+'</p>').join('')||'<p>Sem conexão registrada neste escopo.</p>')+
++    connectionPanel(snapshot.profiles??(snapshot.profiles===null?null:[]),issue)+
 +    '<h2 id="audit">Histórico operacional</h2><ol>'+logs+'</ol>');
 +}
 diff --git a/bootstrap.mjs b/bootstrap.mjs
@@ -566,10 +605,10 @@ index 0000000..c708e07
 +}
 diff --git a/control.test.mjs b/control.test.mjs
 new file mode 100644
-index 0000000..87728b3
+index 0000000..007c14a
 --- /dev/null
 +++ b/control.test.mjs
-@@ -0,0 +1,303 @@
+@@ -0,0 +1,305 @@
 +import {createHash} from 'node:crypto';
 +import {test} from 'node:test';
 +import assert from 'node:assert/strict';
@@ -707,7 +746,9 @@ index 0000000..87728b3
 +});
 +
 +test('T07 | timeout clears only its target and a later recovery succeeds',async t=>{
-+  const app=await rig(t,'laboratory',{timeout:630});
++  // The injected delay lasts 6s. Leave room for real process startup on a
++  // single throttled CPU while still requiring the delayed request to fail.
++  const app=await rig(t,'laboratory',{timeout:3000});
 +  app.backend.inject('orbit-dev','delay');
 +  const failed=await app.action(await app.task('orbit-dev','start'),'operator',409);
 +  assert.equal(failed.code,'timeout');
@@ -812,7 +853,7 @@ index 0000000..87728b3
 +
 +test('T07 | a host restart reconciles stored intent and validates the event chain',async t=>{
 +  const temp=mkdtempSync(join(tmpdir(),'orbit-state-'));
-+  const create=()=>supervisor({home:temp,adapter:laboratory(temp),identity:{branch:'laboratory'},timeout:950});
++  const create=()=>supervisor({home:temp,adapter:laboratory(temp),identity:{branch:'laboratory'}});
 +  const backend=create();
 +  await backend.initialize();
 +  assert.throws(create,/already-running/);
@@ -1167,7 +1208,7 @@ index 0000000..94c150f
 +WantedBy=multi-user.target
 diff --git a/service.mjs b/service.mjs
 new file mode 100644
-index 0000000..ac22f49
+index 0000000..0f2b6fd
 --- /dev/null
 +++ b/service.mjs
 @@ -0,0 +1,73 @@
@@ -1196,7 +1237,7 @@ index 0000000..ac22f49
 +  };
 +}
 +
-+export async function launch({stage,port=0,identity,credentials,home,adapter,timeout}){
++export async function launch({stage,port=0,identity,credentials,home,adapter,timeout,connections}){
 +  check(['dev','homolog','laboratory','prod'].includes(stage) && Number.isSafeInteger(port) && port>=0 && port<=65535,'invalid-binding');
 +  const demo=stage==='laboratory',stable=stage==='prod';
 +  check(stable?(adapter?.operationalAuthority && adapter.mode==='prod' && identity.branch==='control'):
@@ -1211,7 +1252,7 @@ index 0000000..ac22f49
 +    artifact:digest(readFileSync(import.meta.filename))};
 +  const backend=demo?laboratory(path):adapter;
 +  const manager=stable||demo?supervisor({home:path,adapter:backend,identity:fixed,timeout}):preview(stage,fixed);
-+  const api=controlApi(manager,stage,auth);
++  const api=controlApi(manager,stage,auth,connections);
 +  let endpoint;
 +  try{endpoint=await api.open(port);}
 +  catch(error){
