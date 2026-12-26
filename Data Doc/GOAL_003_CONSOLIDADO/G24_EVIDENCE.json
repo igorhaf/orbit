@@ -1,0 +1,402 @@
+{
+  "goal": "G24",
+  "baseline": "8cac20e1c064560a4393132a754915dbe71260b6",
+  "branch": "feature/G24",
+  "inputs": {
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json": "c26544e502cd923a97fef83aff7f8dade5886d1139c7281bcff3eb6627cb4c80",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json": "a400fb55d50e12bc940d3922c0fc11819af3695a83816e4f6bd724f30b633885",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_EVIDENCE.json": "92ea419c27fe4f1460befa65324172383b4afe58dd5b69cdf7a6a9619ca2c70e",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json": "6cf70f90f8d65250431d327c5e99c581e4ba16413a1c7d2552f325f9d3399ba0",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_EVIDENCE.json": "c6859e5b14e0bf004406123912cfd8a00dbff54da210bb8a3960101ad7a660a7",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json": "50250792e301f2de2c2466e31232bd4164850ab44f6d374024e4cfc39bc7a113",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json": "4c3c1da4ab9ad0b8254a3dbb4c8523f1092494f2f2bfbea486a5ef2b6dc898a4",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json": "639d1fc34dd7b51cb27cd67f54381510d368d2268914dc3020c56520898f82bc",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json": "ae13232ca274ad13e6b6037bedb005367d866018e4c8cc40b2fcee8dc4967843",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json": "21753bdabe0a9accb31aa281fad957555503cc5fc8f8c136ad1c6ed398e242bb",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json": "e4552a737f4065fb217865c5787999147723ad176db1c3c51f6dbddc2d9b7c81",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json": "1f5d096fc7998df6e2822668655b1bc5635cfb400f63e32200bc5a6dc7a2e910",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json": "99bb34032149bebc5ef1304465f20d9cb982912f2931e2782382bd956cc7883c",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+    "REGRAS_DO_PACOTE.md": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba",
+    "agents/contratos.md": "840d922bcb8f6773001a1450cb959c7acf9e7d1c0b924b1d43866b9eb3445428",
+    "goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md": "788b1082d7cc6fcabddf7d8cfbde7eee80fa7fa7194ea126ab1be9081f1f2cf0",
+    "packages/orbit-cards/src/card-dependency-graph.ts": "a972b4d1711e179250d238cd4a70b3d787e6b1275be0520aa31ba7bc70480cc9",
+    "roadmap/CONCILIACAO.json": "a0778b3fad491825ffc66a47294ec6ddae8e67dca24f99248c3d21e02cb44779",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "skills/orbita-context/SKILL.md": "3a0e5b1408145763c32429bd53ad2e77c8845a799dc9e5ff5e167379291348dc",
+    "skills/orbita-feature-journey/SKILL.md": "e742419992929cab48e244d055554f803b2844d76fb648150634f038392f2c34",
+    "tools/orbit/agent-continuity.mjs": "969490aa79c6ead4517979b95dc6fc385963958443c2c5a21e2d78b44d14753c",
+    "tools/orbit/cards-json.mjs": "00a8edc58e1270d7de213225b5d25414031b0761dde34da9c4e63ff8e4d4d116",
+    "tools/orbit/execution-checkpoint.mjs": "a336ebfad00ee4f8008ccf3c8facb2d8458f7b679ecc485ab85c2a556c53f055",
+    "tools/orbit/feature-board.test.mjs": "7385beed9613904691895665b1adfce879151afbe9c27d426f5f03afa98920d3",
+    "tools/orbit/feature-goal.mjs": "e348b831e86ab39c8e95e41f0e9ff84dfb580d949e6d2f0e66915a0432f8fcca",
+    "tools/orbit/feature-goal.sql": "af3aea133e2257690cd37c456b29e7e478f93a2e3dd99baeb3b68f17b462dfa6",
+    "tools/orbit/feature-goal.test.mjs": "5f0a89e2c5f0db215129aff2d7184327a989fbd5607aabdb733a2bd7d6248b49",
+    "tools/orbit/feature-laboratory.mjs": "10b649c81cb1ba43533270e2f02a28938db030f55b24faa1711c679d463f2afd",
+    "tools/orbit/feature-plan.mjs": "733c6784c4819b8f910ab1c80181fdfa2829346c24c3b2e4a24ab3aa93c52df1",
+    "tools/orbit/feature-workspace.mjs": "f36e80905d29087e6712538201f857a7a5b78bf72a62a809124927b1250ef425",
+    "tools/orbit/historical-context.mjs": "52f6ecffe717fcb89a9dcbab10a4ab95763c4172fdcf5914b5338eee3cce4b79",
+    "tools/orbit/historical-context.sql": "1610456c62a24a0942b3f195e639667f4df89ceb943e9b4fa40539049131f605",
+    "tools/orbit/pg16-fixture.mjs": "48992905a576ef519aaa1d32a66c2383c5110ae1a26e8265c8a158ad6acee7d3",
+    "tools/orbit/ucs-context.mjs": "9bd8d7838cbd9c5bd2ce1747a7571ad5fc1be448b5db1b361cb5d7b3f0524cfa",
+    "tools/orbit/ucs-contract.mjs": "da4c1125a78235e349af09de9fbd77e0abd5fd420725e4287d380d6b0960fd94",
+    "tools/orbit/ucs-ledger.sql": "0cdfbcc9972439a82f99aa14418302f6772876e6b82d1e411d98449039591a34",
+    "tools/orbit/ucs-projections.mjs": "32feed42aad53a27e8cbfeb5036a519d347a120802901b9c437fe4fa00fa3c0a",
+    "workspace/app/apps/api/sql/migrations/314_card_dependencies.sql": "14a7f1ce890585197e802721235205f3862f6d56eee46633338929a595cb5ce0",
+    "workspace/app/apps/api/sql/migrations/347_workspace_identity.sql": "eede5df3421683d78ae4eb6dbea63fbc7a32cca4e34575a696ac6eee57394746",
+    "workspace/app/apps/api/src/plugins/cards-board-cards.ts": "80b44ddf06b051c84d731d6f4b6a50bf4a26fe16b2c3caf81217ca98edd2622b",
+    "workspace/app/apps/api/src/plugins/cards-search.ts": "a5ca2cfe13380a0833e3d7b92ce27b93955952e32f822dbd12a12ee1bb1e3a75"
+  },
+  "dependencies": {
+    "G13": {
+      "tools/orbit/cards-json-fixture.mjs": "same",
+      "tools/orbit/cards-json.mjs": "updated",
+      "tools/orbit/cards-json.sql": "same",
+      "tools/orbit/cards-json.test.mjs": "same",
+      "tools/orbit/cli.mjs": "same",
+      "tools/orbit/diff-analysis.mjs": "updated",
+      "tools/orbit/ucs-context.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same",
+      "tools/orbit/ucs.mjs": "same",
+      "tools/orbit/ucs.test.mjs": "same"
+    },
+    "G15": {
+      "tools/orbit/historical-context.mjs": "updated",
+      "tools/orbit/historical-context.sql": "same",
+      "tools/orbit/historical-context.test.mjs": "updated",
+      "tools/orbit/ucs-ledger.mjs": "updated"
+    },
+    "G16": {
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/execution-checkpoint.sql": "same",
+      "tools/orbit/execution-checkpoint.test.mjs": "same",
+      "tools/orbit/evolution-laboratory.mjs": "same",
+      "tools/orbit/evolution.test.mjs": "same",
+      "tools/orbit/execution-tree-diff.mjs": "same",
+      "tools/orbit/diff-analysis.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same"
+    },
+    "G17": {
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/agent-continuity.sql": "same",
+      "tools/orbit/agent-continuity.test.mjs": "same",
+      "tools/orbit/operational-memory-postgres.mjs": "same"
+    },
+    "G23": {
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same",
+      "tools/orbit/epr-links.test.mjs": "same",
+      "tools/orbit/epr.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/historical-context.mjs": "same",
+      "tools/orbit/historical-context.sql": "same",
+      "tools/orbit/impact-evidence.mjs": "same",
+      "tools/orbit/knowledge-reconciliation.mjs": "same",
+      "tools/orbit/ocl.mjs": "same",
+      "tools/orbit/oke-laboratory.mjs": "same",
+      "tools/orbit/oke-sources.mjs": "same",
+      "tools/orbit/oke.mjs": "same",
+      "tools/orbit/oke.sql": "same",
+      "tools/orbit/oke.test.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same",
+      "tools/orbit/ucs-ledger.mjs": "same",
+      "tools/orbit/ucs-ledger.sql": "same",
+      "tools/orbit/ucs-projections.mjs": "same"
+    },
+    "G07": {
+      "tools/orbit/architecture/registry.mjs": "same",
+      "tools/orbit/dependency-cycles.mjs": "same",
+      "tools/orbit/diff-analysis.mjs": "same",
+      "tools/orbit/impact-evidence.mjs": "updated",
+      "tools/orbit/knowledge.mjs": "same",
+      "tools/orbit/verify.mjs": "updated",
+      "tools/orbit/verification-runtime.mjs": "updated",
+      "tools/orbit/regression.mjs": "same",
+      "tools/orbit/preflight.mjs": "same",
+      "tools/orbit/desired-state.mjs": "updated",
+      "tools/orbit/architecture-observation.test.mjs": "same",
+      "tools/orbit/architecture/integrated-evidence.test.mjs": "same",
+      "tools/orbit/architecture/runtime-ownership.test.mjs": "same",
+      "tools/orbit/card-revision-ui.test.mjs": "same",
+      "tools/orbit/card-revisions.postgres.test.mjs": "updated",
+      "tools/orbit/card-version-enqueue.test.mjs": "same",
+      "tools/orbit/catalog.test.mjs": "updated",
+      "tools/orbit/context-bridge-adapter.test.mjs": "same",
+      "tools/orbit/context-bridge-mcp-supervised.test.mjs": "same",
+      "tools/orbit/context-bridge-mcp.test.mjs": "same",
+      "tools/orbit/context-bridge-provider.test.mjs": "same",
+      "tools/orbit/context-bridge-workers.test.mjs": "same",
+      "tools/orbit/context-bridge.postgres.test.mjs": "same",
+      "tools/orbit/context-compiler-provider.test.mjs": "same",
+      "tools/orbit/context-compiler-workers.test.mjs": "same",
+      "tools/orbit/context-manifests.postgres.test.mjs": "same",
+      "tools/orbit/context-workers.test.mjs": "same",
+      "tools/orbit/core-environment.test.mjs": "same",
+      "tools/orbit/core-scaffold.test.mjs": "same",
+      "tools/orbit/credential-migration.postgres.test.mjs": "same",
+      "tools/orbit/demand-knowledge.postgres.test.mjs": "same",
+      "tools/orbit/desired-state.test.mjs": "same",
+      "tools/orbit/diff-analysis.test.mjs": "same",
+      "tools/orbit/discovery-editorial-access.test.mjs": "same",
+      "tools/orbit/discovery-journal-workers.test.mjs": "same",
+      "tools/orbit/discovery-journal.postgres.test.mjs": "same",
+      "tools/orbit/discovery-review-authority.postgres.test.mjs": "same",
+      "tools/orbit/dsr-dispatch.test.mjs": "same",
+      "tools/orbit/dsr-telemetry.test.mjs": "same",
+      "tools/orbit/evals.test.mjs": "same",
+      "tools/orbit/functional-catalog.test.mjs": "same",
+      "tools/orbit/generate.test.mjs": "same",
+      "tools/orbit/integration-gate.test.mjs": "same",
+      "tools/orbit/isolated-checkout.test.mjs": "same",
+      "tools/orbit/isolated-provider.test.mjs": "same",
+      "tools/orbit/isolated-workers.test.mjs": "same",
+      "tools/orbit/knowledge-bridge-workers.test.mjs": "same",
+      "tools/orbit/knowledge-lexical.test.mjs": "same",
+      "tools/orbit/knowledge-retrieval-workers.test.mjs": "same",
+      "tools/orbit/knowledge.test.mjs": "same",
+      "tools/orbit/local-embeddings.postgres.test.mjs": "same",
+      "tools/orbit/observability.test.mjs": "same",
+      "tools/orbit/p10-retention.postgres.test.mjs": "same",
+      "tools/orbit/p11-loss-recovery.postgres.test.mjs": "same",
+      "tools/orbit/plan.test.mjs": "same",
+      "tools/orbit/planning-map.test.mjs": "same",
+      "tools/orbit/plugin-state.test.mjs": "same",
+      "tools/orbit/preflight.test.mjs": "same",
+      "tools/orbit/reconcile.test.mjs": "same",
+      "tools/orbit/registry-foundation.test.mjs": "same",
+      "tools/orbit/regression.test.mjs": "same",
+      "tools/orbit/reverse-inventory.test.mjs": "same",
+      "tools/orbit/run-native.test.mjs": "same",
+      "tools/orbit/runtime-example-config.test.mjs": "same",
+      "tools/orbit/runtime-health.test.mjs": "same",
+      "tools/orbit/shared.test.mjs": "same",
+      "tools/orbit/topology.test.mjs": "same",
+      "tools/orbit/validator-blocks.test.mjs": "same",
+      "tools/orbit/verify.test.mjs": "same",
+      "tools/orbit/webhook-correlation.postgres.test.mjs": "same",
+      "tools/orbit/workspace-coordinator.postgres.test.mjs": "same",
+      "tools/orbit/workspace-identity.postgres.test.mjs": "same",
+      "tools/orbit/workspace-workers.test.mjs": "same"
+    }
+  },
+  "authorization": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "provider_access": {
+    "remote": "not_run",
+    "manual": "not_run",
+    "limited_to": "fixture",
+    "reason": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção."
+  },
+  "runs": [
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs tools/orbit/feature-goal.test.mjs",
+      "pass": 9,
+      "durationMs": 1103.746413,
+      "summary": [
+        "✔ N10 DEV • board selection before and after Workspace identifiers (1560.297649ms)",
+        "ℹ 342 · 42P01 confirmado no quadro, na busca simples e na busca avançada",
+        "ℹ 342 · compatibilidade de quadro e buscas OK, visitante 0 Cards",
+        "ℹ 347 · mesmo UUID e códigos preenchidos, buscas por código e isolamento",
+        "  ✔ N10 · authorized preview, primary, criteria and order (67.816357ms)",
+        "  ✔ N12 · cycle, duplicates, project boundaries, ACL and stale clients (252.121917ms)",
+        "  ✔ N14 · required criterion fails, resume at B, immutable receipt (697.807745ms)",
+        "  ✔ N13 · same scope, same manifest, no duplicate progress or execution (44.366189ms)",
+        "  ✔ N11 · review sources and diff, no stale dispatch, preserve C only (145.131894ms)",
+        "  ✔ N12 · recheck before effect and require drained runner before intervention (562.696955ms)",
+        "✔ N10–N14 • feature journey on PostgreSQL (2485.711856ms)",
+        "✔ N10–N14 · HTTP selection, review, stale form, execution and history (1567.543022ms)",
+        "ℹ tests 9",
+        "ℹ suites 0",
+        "ℹ pass 9",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 7338.003722"
+      ]
+    },
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/cards-json.test.mjs tools/orbit/historical-context.test.mjs tools/orbit/card-revisions.postgres.test.mjs",
+      "pass": 14,
+      "durationMs": 4665.917541,
+      "summary": [
+        "  ✔ baseline and legacy runs are classified without inventing historical revisions (6.837315ms)",
+        "  ✔ edits produce monotonic immutable snapshots; noop and movement do not advance demand (42.678174ms)",
+        "  ✔ the actual card PATCH SQL rejects concurrent stale overwrites in every runtime (30.931677ms)",
+        "  ✔ timestamp equality is stable across session time zones (335.644387ms)",
+        "  ✔ new generic and AI runs require the captured current revision and never rebind it (66.057267ms)",
+        "  ✔ freshness remains distinct from executor success in both queues (12.786967ms)",
+        "  ✔ completion captures the observed revision once and never fabricates legacy provenance (33.726626ms)",
+        "  ✔ card and history rollback atomically, and parent deletion preserves existing cascade behavior (13.001063ms)",
+        "  ✔ enqueue share locks prevent card mutation until the capture transaction ends (115.443115ms)",
+        "  ✔ a run prepared before a concurrent edit cannot bind an older snapshot after commit (106.901183ms)",
+        "✔ card revisions migration and helpers preserve history in an isolated native PostgreSQL cluster (2588.402381ms)",
+        "✔ T12/T16 isolate Card revisions, EVR, Git history and private CLI events (1932.3776ms)",
+        "ℹ {\"ok\":true,\"baseline\":\"8a2f4e2008388c644ae05775c94afe898d82b101\",\"commit\":\"ffb13881f7ff3c15c9d7d986c4b54eabdb5c23a3\",\"codeCommits\":1,\"metadataTags\":9,\"cardDiffFields\":[\"title\"],\"revisions\":2,\"attempts\":[{\"attempt\":1,\"status\":\"completed\",\"commit\":\"ffb13881f7ff3c15c9d7d986c4b54eabdb5c23a3\"},{\"attempt\":3,\"status\":\"interrupted\",\"commit\":null},{\"attempt\":4,\"status\":\"failed\",\"commit\":null},{\"attempt\":5,\"status\":\"canceled\",\"commit\":null},{\"attempt\":6,\"status\":\"transferred\",\"commit\":null},{\"attempt\":7,\"status\":\"completed\",\"commit\":null},{\"attempt\":1,\"status\":\"completed\",\"commit\":null}],\"noChange\":true,\"partial\":true,\"deliveries\":27,\"private\":{\"retainedEvents\":3,\"omittedEvents\":3,\"omittedFields\":2,\"contextHash\":\"e8b124ba5b12b93854aa40bd97bcbb296f8c8b038c889e079e8df8f9b086dfc9\",\"changedPaths\":1}}",
+        "✔ T02/T17/T19 opt in late, invalidate exact dependencies and replay pinned Git content (1748.241709ms)",
+        "ℹ {\"mode\":\"historical\",\"selectiveInvalidations\":2,\"independentPreserved\":true,\"dryRunWrites\":0,\"replayedBackfill\":true,\"current\":6,\"historical\":5,\"revocation\":true,\"sourcePreserved\":true,\"recoveredByExecution\":true,\"tags\":\"6\"}",
+        "✔ T13 restores old Card content as a new revision and keeps its impact preview (668.516044ms)",
+        "ℹ {\"revision\":3,\"from\":1,\"retained\":3,\"cas\":true}",
+        "ℹ tests 14",
+        "ℹ suites 0",
+        "ℹ pass 14",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 8430.387328"
+      ]
+    }
+  ],
+  "checks": {
+    "N10": "A principal e C, B, D compõem uma jornada versionada. A ordem C → A → B → D, os critérios, seus Cards e o quadro são preservados. O UUID do Card de quadro persiste de 342 a 347.",
+    "N11": "A revisão de A gera fontes e comparação para B e D, notificação para E e reuso do EVR de C. A segunda versão exige decisões e mantém a primeira íntegra.",
+    "N12": "ACL, ciclo, fronteira, duplicidade, prévia vencida, duas execuções concorrentes e mudança anterior ao efeito bloqueiam a ação indevida. Intervenção exige drenagem.",
+    "N13": "Permutar a mesma seleção devolve o mesmo Goal sem progresso adicional. A repetição da prévia não duplica solicitações.",
+    "N14": "B falha e impede D. A segunda tentativa de B preserva C e A. Cada critério obrigatório exige três classes de prova. Revogar a prova de B impede aproveitar D."
+  },
+  "verification": [
+    {
+      "title": "Composição e reconciliação da jornada",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs tools/orbit/feature-goal.test.mjs",
+      "preconditions": [
+        "Na raiz, usar Node 22 e PostgreSQL 16 isolado com ORBIT_TEST_PG16_BIN apontando para os binários DEV."
+      ],
+      "steps": [
+        "Executar a suíte em série. Conferir os cenários de prévia, ciclos, ACL e concorrência.",
+        "Acompanhar o erro no critério de B, o bloqueio de D e a retomada de B. Conferir a ordem C, A, B, B, D.",
+        "Comparar os EVRs depois de alterar A. Confirmar C reutilizado, impacto em B e D e a leitura histórica da v1.",
+        "Verificar o caso de mudança durante o despacho e a rejeição de prova de drenagem inválida."
+      ],
+      "expected": "Uma jornada versionada respeita a origem de cada critério, a ordem, os acessos e os checkpoints.",
+      "observed": "Nove testes passaram na seleção de impacto e mais 14 no delta dos contratos. Um efeito concorrente, uma confirmação vencida e novo agrupamento duplicado foram impedidos. A falha de B manteve a jornada incompleta até nova evidência.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "title": "Quadro e busca antes e depois da numeração",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs",
+      "preconditions": [
+        "Binários de teste disponíveis. As migrações são aplicadas somente ao PostgreSQL temporário."
+      ],
+      "steps": [
+        "Executar o teste do quadro e ler o diagnóstico de 342.",
+        "Conferir o Card e a busca para o membro, o resultado do visitante e o ensaio após a versão 347."
+      ],
+      "expected": "Reproduzir o erro com identidade prematura. A leitura compatível conserva o UUID e respeita autorização.",
+      "observed": "42P01 confirmado nas três consultas. O quadro e a busca leram o mesmo Card. O visitante recebeu zero Cards e o esquema novo forneceu os códigos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10"
+      ]
+    },
+    {
+      "title": "Seleção e execução no quadro DEV",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs tools/orbit/feature-goal.test.mjs",
+      "preconditions": [
+        "O teste HTTP cria uma sessão, Git descartável e banco sintético por processo. Usar a raiz do repositório."
+      ],
+      "steps": [
+        "Executar a suíte e conferir o cenário HTTP. O login local libera o formulário, uma origem externa recebe 403.",
+        "Revisar a seleção e o grafo, confirmar o escopo, observar rejeição do formulário vencido e executar quatro etapas.",
+        "Alterar a descrição na fixture e conferir três evidências obsoletas. Tentar aprovar sem as revisões e depois com todas elas."
+      ],
+      "expected": "O painel apresenta o histórico e quatro EVRs. Exige aprovação atual e bloqueia acesso revogado.",
+      "observed": "O ensaio HTTP passou. A seleção inicial, versão 2, bloqueios 403 e 409 e preservação da prova de C foram conferidos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "title": "Inspeção visual opcional do quadro local",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node tools/orbit/feature-workspace.mjs",
+      "preconditions": [
+        "Usar PostgreSQL 16 local aprovado, com ORBIT_TEST_PG16_BIN definido, em DEV descartável."
+      ],
+      "steps": [
+        "Rodar o comando e abrir o endereço local exibido com /workspace. Informar o código impresso no próprio terminal.",
+        "Na rota /workspace/quadros/jornadas escolher A, B, C e D e manter A como principal. Solicitar a prévia.",
+        "Conferir critérios e grafo, aceitar agrupamento e escopo e executar uma etapa por vez. Observar os hashes no histórico. Encerrar com Ctrl+C."
+      ],
+      "expected": "Ver C, A, B, D nessa ordem e o estado final validado com quatro EVRs.",
+      "observed": "Interface verificada por HTTP automatizado. Inspeção visual pessoal dispensada pelo operador.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "title": "Contratos de Cards e revisões",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/cards-json.test.mjs tools/orbit/historical-context.test.mjs tools/orbit/card-revisions.postgres.test.mjs",
+      "preconditions": [
+        "Mesmo checkout e binários PostgreSQL 16 locais. O ensaio usa bancos descartáveis."
+      ],
+      "steps": [
+        "Executar as três suítes em série e comparar os hashes de entrada das dependências G07, G13 e G15.",
+        "Conferir o isolamento do histórico, o fechamento por permissão, revisão monotônica e proteção dos recibos EVR."
+      ],
+      "expected": "Os contratos vigentes continuam aceitando eventos e restauração com revisão crescente.",
+      "observed": "14 aprovações e zero falhas. O ensaio histórico conservou a origem e restaurou a revisão anterior como revisão nova.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G24_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ]
+    }
+  ],
+  "release": null
+}

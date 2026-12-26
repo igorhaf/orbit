@@ -2856,3 +2856,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 O OKE usa revisão de conhecimento, evento UCS, referência Git e manifesto existentes. A nova projeção fixa a aprovação e a autoridade de cada fato. O ensaio de Card liga o EVR, o efeito confirmado, o EPR e uma árvore Git revisada antes de atualizar a regra e seus dependentes. As anotações humanas e os dados operacionais independentes preservaram suas revisões.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G23_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G23_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G23_EVIDENCE.json)
+
+## G24 · Jornada de feature com vários Cards em um Goal
+
+Um Goal de feature reúne os Cards selecionados, preserva o principal e vincula as revisões dos critérios ao projeto. A prévia no quadro permite aprovar escopo e alterações antes da execução em série. Os recibos guardam as tentativas, inclusive a falha em B e a retomada até D.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G24_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G24_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G24_EVIDENCE.json)

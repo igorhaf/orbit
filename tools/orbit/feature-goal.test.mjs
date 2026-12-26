@@ -1,0 +1,197 @@
+import {featurePreview,featurePath} from './feature-workspace.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {featureLaboratory} from './feature-laboratory.mjs';
+
+import {digest} from './ucs-contract.mjs';
+
+test('N10–N14 • feature journey on PostgreSQL',{timeout:90000},async t=>{
+  const {service,pool,ids,selection,state,approve,next,label,approval,link}=await featureLaboratory(t);
+  const preview=()=>service.preview(selection);
+  const edit=()=>pool.query("UPDATE cards SET description=description||' +' WHERE id=$1",[ids.A]);
+  const step=(goal,card)=>({feature:selection.feature,version:goal.version,expected:goal.rev,card});
+  const history=version=>service.history({feature:selection.feature,version});
+  let current;
+  await t.test('N10 · authorized preview, primary, criteria and order',async()=>{
+    const view=await preview();
+    assert.deepEqual(view.order.map(label),['C','A','B','D']);
+    assert.equal(view.cards.filter(item=>item.member).length,4);
+    assert.ok(view.cards.every(item=>item.criteria.every(rule=>rule.origin===item.id)));
+    assert.equal(view.selection.primary,ids.A);
+    await assert.rejects(service.approve({...approval(view),group:false}),/outstanding-context-review/);
+    current=await service.approve(approval(view));
+    assert.equal(current.version,1);
+    assert.equal((await history(1)).manifest.primary,ids.A);
+    assert.equal((await pool.query('SELECT count(*) FROM cards')).rows[0].count,'6');
+  });
+  await t.test('N12 · cycle, duplicates, project boundaries, ACL and stale clients',async()=>{
+    await assert.rejects(service.preview({...selection,members:[...selection.members,ids.B]}),/invalid-selection/);
+    await assert.rejects(service.preview({...selection,members:[...selection.members,ids.N]}),/incompatible-group/);
+    await assert.rejects(service.preview({...selection,members:[ids.A]}),/incompatible-group/);
+    const alias={...selection,feature:'alias'};
+    for(const member of selection.members)state.metadata.set(member,{feature:alias.feature});
+    await assert.rejects(service.preview(alias),/already-grouped/);
+    state.metadata.clear();
+    state.deny.add(ids.E);
+    await assert.rejects(preview(),/inaccessible-linked-card/);
+    state.deny.clear();
+    state.metadata.set(ids.C,{repository:'other'});
+    await assert.rejects(preview(),/unauthorized-material/);
+    state.metadata.clear();
+    await link('C','D');
+    await assert.rejects(preview(),/invalid-dependency-graph/);
+    await pool.query('DELETE FROM card_dependencies WHERE card_id=$1',[ids.C]);
+    await assert.rejects(service.execute(step(current,ids.D)),/step-not-ready/);
+    const stale=await preview();
+    const race=await Promise.allSettled([next(current),next(current)]);
+    assert.equal(race.filter(item=>item.status==='fulfilled').length,1);
+    current=race.find(item=>item.status==='fulfilled').value;
+    assert.equal(current.runs[ids.C].state,'verified');
+    assert.equal(state.sent.length,1);
+    await assert.rejects(service.approve(approval(stale)),/changed-since-preview/);
+  });
+  await t.test('N14 · required criterion fails, resume at B, immutable receipt',async()=>{
+    current=await next(current);
+    state.fail.add(ids.B);
+    current=await next(current);
+    assert.equal(current.state,'incomplete');
+    assert.equal(current.runs[ids.D].state,'pending');
+    const failed=current.runs[ids.B].evr;
+    const origin=current.runs[ids.C].evr;
+    await assert.rejects(service.execute(step(current,ids.D)),/step-not-ready/);
+    state.fail.clear();
+    current=await next(current);
+    assert.equal(current.runs[ids.B].attempt,2);
+    assert.equal(current.runs[ids.C].evr,origin);
+    current=await next(current);
+    assert.equal(current.state,'verified');
+    assert.ok((await history(1)).receipts.some(entry=>entry.body.runs[ids.B].evr===failed));
+    assert.deepEqual(state.sent.map(item=>item.card),['C','A','B','B','D']);
+    assert.equal(state.allAgents.length,5);
+    for(const [card,run] of Object.entries(current.runs)){
+      assert.equal(run.proofs.length,3);
+      assert.ok(run.proofs.every(proof=>proof.card===card&&proof.criterion==='c1'));
+    }
+  });
+  await t.test('N13 · same scope, same manifest, no duplicate progress or execution',async()=>{
+    const old=await history(1);
+    const again=await approve({...selection,members:[...selection.members].reverse()});
+    assert.equal(again.goal,current.goal);
+    assert.equal(again.replayed,true);
+    assert.deepEqual(await history(1),old);
+    assert.equal(state.sent.length,5);
+    assert.equal((await pool.query('SELECT count(*) FROM orbit_ucs.feature_goal')).rows[0].count,'1');
+  });
+  await t.test('N11 · review sources and diff, no stale dispatch, preserve C only',async()=>{
+    const original=await history(1);
+    const old=await preview();
+    await edit();
+    await assert.rejects(service.approve(approval(old)),/changed-since-preview/);
+    await assert.rejects(service.execute(step(current,ids.A)),/context-refresh-required/);
+    const changed=await preview();
+    const request=card=>changed.requests.find(item=>item.card===card);
+    assert.equal(changed.status,'needs-review');
+    assert.equal(request(ids.A).mode,'human');
+    assert.equal(request(ids.B).causes[0].card,ids.A);
+    assert.equal(request(ids.D).causes[0].card,ids.A);
+    assert.equal(request(ids.E).mode,'notice');
+    assert.deepEqual(changed.recovered,[ids.C]);
+    await assert.rejects(service.approve({...approval(changed),approvals:[]}),/outstanding-context-review/);
+    const count=async()=>(await pool.query('SELECT count(*) FROM orbit_ucs.feature_review')).rows[0].count;
+    const before=await count();
+    assert.deepEqual(await preview(),changed);
+    assert.equal(await count(),before);
+    current=await approve();
+    assert.equal(current.version,2);
+    assert.equal(current.runs[ids.B].state,'pending');
+    assert.equal(current.runs[ids.C].evr,original.receipts.at(-1).body.runs[ids.C].evr);
+    assert.deepEqual(await history(1),original);
+    assert.deepEqual((await pool.query('SELECT card_revision FROM cards WHERE id<>$1',[ids.A])).rows.map(r=>r.card_revision),[1,1,1,1,1]);
+  });
+  await t.test('N12 · recheck before effect and require drained runner before intervention',async()=>{
+    state.before=edit;
+    const sent=state.sent.length;
+    await assert.rejects(next(current),/context-refresh-required/);
+    assert.equal(state.sent.length,sent);
+    const view=await preview();
+    await assert.rejects(service.approve(approval(view)),/execution-in-flight/);
+    const receipt={feature:selection.feature,expected:view.expected};
+    await assert.rejects(service.intervene({...receipt,receipt:digest('wrong')}),/unverified-feature-proof/);
+    await service.intervene({...receipt,receipt:digest(['drained',view.runs[ids.A].executionId])});
+    state.before=null;
+    current=await approve();
+    for(let i=0;i<3;i++)current=await next(current);
+    assert.equal(current.state,'verified');
+    state.revoked.add(current.runs[ids.B].executionId);
+    const stale=await preview();
+    assert.equal(stale.status,'stale-proof');
+    assert.deepEqual(stale.recovered.map(label).sort(),['A','C']);
+    current=await approve();
+    assert.equal(current.runs[ids.D].state,'pending');
+  });
+});
+
+
+test('N10–N14 · HTTP selection, review, stale form, execution and history',async t=>{
+  const {origin,access,lab,close}=await featurePreview();
+  t.after(close);
+  const route=origin+featurePath;
+  const post=(url,body,cookie='',from=origin)=>fetch(url,{method:'POST',redirect:'manual',headers:{origin:from,cookie},body});
+  assert.equal((await fetch(route)).status,403);
+  const response=await post(origin+'/workspace',new URLSearchParams({code:access}));
+  assert.equal(response.status,303);
+  const cookie=response.headers.get('set-cookie').split(';')[0];
+  const get=()=>fetch(route,{headers:{cookie}});
+  const first=await (await get()).text();
+  assert.match(first,/Cards da jornada/);
+  const token=first.match(/name="token" value="([^"]+)"/)[1];
+  const {primary,members,feature}=lab.selection;
+  const form=new URLSearchParams({op:'preview',token,feature,primary});
+  for(const member of members)form.append('members',member);
+  assert.equal((await post(route,form,cookie,'http://different.invalid')).status,403);
+  assert.equal((await post(route,new URLSearchParams({op:'execute'}),cookie)).status,403);
+  const submit=async(data,status=200)=>{
+    const reply=await post(route,data,cookie);
+    const html=await reply.text();
+    assert.equal(reply.status,status,html.slice(-300));
+    return html;
+  };
+  const read=(html,op)=>{
+    const data=new URLSearchParams(form);
+    data.set('op',op);
+    for(const name of ['proposal','expected']){
+      data.set(name,html.match(new RegExp('name="'+name+'" value="([^"]*)"'))[1]);
+    }
+    for(const match of html.matchAll(/name="approvals" value="([^"]+)"/g))data.append('approvals',match[1]);
+    data.set('group','yes');
+    data.set('scope','yes');
+    return data;
+  };
+  const initial=await submit(form);
+  lab.state.writable=false;
+  await submit(read(initial,'approve'),403);
+  lab.state.writable=true;
+  assert.match(initial,/Dependências/);
+  assert.match(initial,/Principal/);
+  const grant=read(initial,'approve');
+  let page=await submit(grant);
+  assert.match(page,/Executar próxima etapa/);
+  await submit(grant,409);
+  for(let n=0;n<4;n++)page=await submit(read(page,'execute'));
+  assert.match(page,/Histórico da versão/);
+  assert.match(page,/Validado/);
+  assert.equal((page.match(/EVR [a-f0-9]{64}/g)??[]).length,4);
+  await lab.pool.query("UPDATE cards SET description='Novo valor' WHERE id=$1",[primary]);
+  page=await submit(form);
+  assert.match(page,/Revisão necessária/);
+  assert.match(page,/Evidência válida/);
+  assert.equal((page.match(/Evidência obsoleta/g)??[]).length,3);
+  const review=read(page,'approve');
+  review.delete('approvals');
+  await submit(review,409);
+  page=await submit(read(page,'approve'));
+  assert.match(page,/v2/);
+  lab.state.deny.add(primary);
+  assert.ok(!(await (await get()).text()).includes(lab.titles.A));
+  await submit(form,403);
+});

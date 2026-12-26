@@ -1,20 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G24",
-  "title": "Jornada de feature: múltiplos Cards em um Goal contextualizado",
-  "file": "goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md",
+  "goal": "G25",
+  "title": "Feature Goal → branch filha → release rastreável",
+  "file": "goals/GOAL_003_25_feature_goal_branch_filha_release_rastreavel.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "788b1082d7cc6fcabddf7d8cfbde7eee80fa7fa7194ea126ab1be9081f1f2cf0",
+  "contract_sha256": "8e92e21b958e806072650ceb7feffa20b39af74a17356793e936ef941e4b514c",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "8eb9ec91d80bef692163011f85f3ae260867f4ee0741e98dcf64a2b2817adf97",
+  "checkpoint_set_sha256": "437fbea8f0832c234d716aa6563050128a5ae45b74e97c1d4f54807a4ab7d083",
   "checkpoint_before": null,
-  "completed_goal": "G23",
+  "completed_goal": "G24",
   "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
   "escalated": false,
   "continuous": true,
-  "ticket": "b7e392f61881f6b85964dd8718f3eb103fe6938179122f963baa53eab248e91f"
+  "ticket": "af84e1521f1c9d22c21df92258331d4c93042d2dc093a34cb1ea17e2574b23e5"
 }

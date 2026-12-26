@@ -1,0 +1,249 @@
+{
+  "goal": "G24",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "788b1082d7cc6fcabddf7d8cfbde7eee80fa7fa7194ea126ab1be9081f1f2cf0",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "8cac20e1c064560a4393132a754915dbe71260b6",
+      "environment": "feature/G24, DEV isolado com jornada sintética"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G24_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "N10",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A principal e C, B, D compõem uma jornada versionada. A ordem C → A → B → D, os critérios, seus Cards e o quadro são preservados. O UUID do Card de quadro persiste de 342 a 347.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json"
+    },
+    {
+      "id": "N11",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A revisão de A gera fontes e comparação para B e D, notificação para E e reuso do EVR de C. A segunda versão exige decisões e mantém a primeira íntegra.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json"
+    },
+    {
+      "id": "N12",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "ACL, ciclo, fronteira, duplicidade, prévia vencida, duas execuções concorrentes e mudança anterior ao efeito bloqueiam a ação indevida. Intervenção exige drenagem.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json"
+    },
+    {
+      "id": "N13",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Permutar a mesma seleção devolve o mesmo Goal sem progresso adicional. A repetição da prévia não duplica solicitações.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json"
+    },
+    {
+      "id": "N14",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "B falha e impede D. A segunda tentativa de B preserva C e A. Cada critério obrigatório exige três classes de prova. Revogar a prova de B impede aproveitar D.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "tools/orbit/feature-board.test.mjs",
+    "tools/orbit/feature-goal.mjs",
+    "tools/orbit/feature-goal.sql",
+    "tools/orbit/feature-goal.test.mjs",
+    "tools/orbit/feature-laboratory.mjs",
+    "tools/orbit/feature-plan.mjs",
+    "tools/orbit/feature-workspace.mjs"
+  ],
+  "blockers": [],
+  "next": "G25",
+  "input_fingerprint": "6508df63b03f5fcd582c9bc8462145beb07d4a96ec2a020b0b71c52166857add",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "Composição e reconciliação da jornada",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs tools/orbit/feature-goal.test.mjs",
+      "preconditions": [
+        "Na raiz, usar Node 22 e PostgreSQL 16 isolado com ORBIT_TEST_PG16_BIN apontando para os binários DEV."
+      ],
+      "steps": [
+        "Executar a suíte em série. Conferir os cenários de prévia, ciclos, ACL e concorrência.",
+        "Acompanhar o erro no critério de B, o bloqueio de D e a retomada de B. Conferir a ordem C, A, B, B, D.",
+        "Comparar os EVRs depois de alterar A. Confirmar C reutilizado, impacto em B e D e a leitura histórica da v1.",
+        "Verificar o caso de mudança durante o despacho e a rejeição de prova de drenagem inválida."
+      ],
+      "expected": "Uma jornada versionada respeita a origem de cada critério, a ordem, os acessos e os checkpoints.",
+      "observed": "Nove testes passaram na seleção de impacto e mais 14 no delta dos contratos. Um efeito concorrente, uma confirmação vencida e novo agrupamento duplicado foram impedidos. A falha de B manteve a jornada incompleta até nova evidência.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "title": "Quadro e busca antes e depois da numeração",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs",
+      "preconditions": [
+        "Binários de teste disponíveis. As migrações são aplicadas somente ao PostgreSQL temporário."
+      ],
+      "steps": [
+        "Executar o teste do quadro e ler o diagnóstico de 342.",
+        "Conferir o Card e a busca para o membro, o resultado do visitante e o ensaio após a versão 347."
+      ],
+      "expected": "Reproduzir o erro com identidade prematura. A leitura compatível conserva o UUID e respeita autorização.",
+      "observed": "42P01 confirmado nas três consultas. O quadro e a busca leram o mesmo Card. O visitante recebeu zero Cards e o esquema novo forneceu os códigos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10"
+      ]
+    },
+    {
+      "title": "Seleção e execução no quadro DEV",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs tools/orbit/feature-goal.test.mjs",
+      "preconditions": [
+        "O teste HTTP cria uma sessão, Git descartável e banco sintético por processo. Usar a raiz do repositório."
+      ],
+      "steps": [
+        "Executar a suíte e conferir o cenário HTTP. O login local libera o formulário, uma origem externa recebe 403.",
+        "Revisar a seleção e o grafo, confirmar o escopo, observar rejeição do formulário vencido e executar quatro etapas.",
+        "Alterar a descrição na fixture e conferir três evidências obsoletas. Tentar aprovar sem as revisões e depois com todas elas."
+      ],
+      "expected": "O painel apresenta o histórico e quatro EVRs. Exige aprovação atual e bloqueia acesso revogado.",
+      "observed": "O ensaio HTTP passou. A seleção inicial, versão 2, bloqueios 403 e 409 e preservação da prova de C foram conferidos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "title": "Inspeção visual opcional do quadro local",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node tools/orbit/feature-workspace.mjs",
+      "preconditions": [
+        "Usar PostgreSQL 16 local aprovado, com ORBIT_TEST_PG16_BIN definido, em DEV descartável."
+      ],
+      "steps": [
+        "Rodar o comando e abrir o endereço local exibido com /workspace. Informar o código impresso no próprio terminal.",
+        "Na rota /workspace/quadros/jornadas escolher A, B, C e D e manter A como principal. Solicitar a prévia.",
+        "Conferir critérios e grafo, aceitar agrupamento e escopo e executar uma etapa por vez. Observar os hashes no histórico. Encerrar com Ctrl+C."
+      ],
+      "expected": "Ver C, A, B, D nessa ordem e o estado final validado com quatro EVRs.",
+      "observed": "Interface verificada por HTTP automatizado. Inspeção visual pessoal dispensada pelo operador.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "title": "Contratos de Cards e revisões",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/cards-json.test.mjs tools/orbit/historical-context.test.mjs tools/orbit/card-revisions.postgres.test.mjs",
+      "preconditions": [
+        "Mesmo checkout e binários PostgreSQL 16 locais. O ensaio usa bancos descartáveis."
+      ],
+      "steps": [
+        "Executar as três suítes em série e comparar os hashes de entrada das dependências G07, G13 e G15.",
+        "Conferir o isolamento do histórico, o fechamento por permissão, revisão monotônica e proteção dos recibos EVR."
+      ],
+      "expected": "Os contratos vigentes continuam aceitando eventos e restauração com revisão crescente.",
+      "observed": "14 aprovações e zero falhas. O ensaio histórico conservou a origem e restaurou a revisão anterior como revisão nova.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N13",
+        "N14"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G24_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+      "criteria": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G24",
+    "base": "8cac20e1c064560a4393132a754915dbe71260b6",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, agente principal fixado."
+  }
+}

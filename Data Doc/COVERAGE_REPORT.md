@@ -88430,3 +88430,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 T32 no escopo de G23 passou em PostgreSQL privado e Git descartável. A regra, o validador, o mapa e a página derivada tiveram quatro revisões localizadas. O contrato anterior permaneceu disponível pelo manifesto autorizado. Houve 38 aprovações e zero falhas na suíte final. A apresentação completa do portal OKP cabe a G28.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G23_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G23_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G23_EVIDENCE.json)
+
+## G24 · Jornada de feature com vários Cards em um Goal
+
+N10 a N14 passaram em DEV com PostgreSQL 16, Git temporário, HTTP autenticado e executor determinístico. Nove testes passaram. A alteração em A preservou a evidência de C e invalidou A, B e D. O quadro isolado reproduziu 42P01 com a projeção de identidade antecipada e recuperou o mesmo Card após 347. A correção do ambiente Workspace instalado permanece pendente.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G24_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G24_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G24_EVIDENCE.json)
