@@ -1,4 +1,5 @@
 // WCX is a Workspace adapter for the disposable DEV host. Base owns demand and facet revisions.
+import {installAuthoring} from './card-authoring.mjs';
 import {boardColumns} from './card-board.mjs';
 import {randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -26,7 +27,7 @@ const populated=value=>text(value)||(Array.isArray(value)&&value.length>0&&value
 
 function readiness(base,management,development,policy,blocked){
   const {complexity='simple',nature='task'}=management;
-  const full=complexity==='complex'||nature==='engineering'||policy.technical;
+  const full=complexity==='complex'||nature==='engineering'||policy.technical||Boolean(management.wcx_business);
   const requirements=full?{management:shared,development:[...shared,'specification','components','tests']}:{};
   const missing=['title','description'].filter(key=>!text(base[key]));
   for(const facet of facets){
@@ -88,7 +89,7 @@ async function trace(lab,id,revision){
   return {snapshots:[...snapshots].map(([hash,version])=>({hash,version})),attempts};
 }
 
-export async function installCardPerspectives(lab,policy={}){
+export async function installCardPerspectives(lab,policy={},library=null){
   const {pool,host,scope,listId,actor}=lab;
   requireThat(scope.environment==='dev'&&scope.runtimeId==='dev'&&actor===host.actor,'invalid-wcx-host');
   const userId=randomUUID();
@@ -136,11 +137,23 @@ export async function installCardPerspectives(lab,policy={}){
     const binding=digest([scope,base.id,base.card_revision,authored,development.revision,links,blocked,policy]);
     const stamp=digest([binding,management.revision,base.list_id,base.completed]);
     const refinement=readiness(base,management.content,development.content,policy,blocked);
+    if(management.content.wcx_business&&!authors?.approved({base,management})){
+      refinement.stage='business';
+      refinement.ready=false;
+      refinement.missing.push('management.approval');
+    }
+    if(management.content.wcx_business&&refinement.stage==='acceptance'){
+      const checks=development.content;
+      if(shared.some(key=>management.content[key]!==checks[key])){
+        refinement.stage='specification';
+        refinement.missing.push('development.acceptance_criteria');
+      }
+    }
     if(refinement.stage==='acceptance'&&wcx_review===binding){
       refinement.ready=true;
       refinement.stage='preparation';
     }
-    return {base,management,development,visible,stamp,refinement,binding};
+    return {base,management,development,visible,stamp,refinement,binding,blocked};
   }
   lab.state.ensureReady=async(db,id)=>{
     const card=await current(db,id);
@@ -159,29 +172,41 @@ export async function installCardPerspectives(lab,policy={}){
       return id;
     });
   }
+  async function apply(db,card,facet,patch,{review=false}={}){
+    const id=card.base.id;
+    if(facet==='move'){
+      requireThat(board.columns.has(patch)&&permit(id,'move-card'),'invalid-list');
+      await db.query('UPDATE cards SET list_id=$2 WHERE id=$1',[id,patch]);
+    }else if(facet==='base'){
+      requireThat(Object.keys(patch).every(k=>['title','description'].includes(k)),'invalid-field');
+      const [title,description]=demand({...card.base,...patch});
+      await db.query('UPDATE cards SET title=$2,description=$3 WHERE id=$1 AND card_revision=$4',
+        [id,title,description,card.base.card_revision]);
+    }else{
+      if(facet==='review'){
+        requireThat(card.refinement.stage==='acceptance'&&patch===true,'review-unavailable');
+        facet='management';
+        patch={wcx_review:card.binding};
+      }else if(!review)validate(facet,patch);
+      const prior=card[facet];
+      const content={...prior.content,...patch};
+      if(facet==='management'&&!patch.wcx_review){
+        delete content.wcx_review;
+        if(!review&&Object.hasOwn(prior.content,'wcx_business')){
+          // An amended agreement requires renewed approval even when a simple task would otherwise be ready.
+          content.wcx_business='requires-review';
+        }
+      }
+      await writeCardFacetInTransaction(db,id,userId,facet,{expected_revision:prior.revision,content,request_key:randomUUID()},{allowReplacement:true});
+    }
+  }
+  const authors=library?.authorRoute?await installAuthoring({lab,route:library.authorRoute,transaction,
+    current,permit,apply,redact:redactContext,policy:policy.authoring}):null;
   async function edit(id,expected,facet,patch){
     return transaction(id,true,async db=>{
       const card=await current(db,id,true);
       requireThat(expected===card.stamp,'stale-card');
-      if(facet==='move'){
-        requireThat(board.columns.has(patch)&&permit(id,'move-card'),'invalid-list');
-        await db.query('UPDATE cards SET list_id=$2 WHERE id=$1',[id,patch]);
-      }else if(facet==='base'){
-        requireThat(Object.keys(patch).every(k=>['title','description'].includes(k)),'invalid-field');
-        const [title,description]=demand({...card.base,...patch});
-        await db.query('UPDATE cards SET title=$2,description=$3 WHERE id=$1 AND card_revision=$4',
-          [id,title,description,card.base.card_revision]);
-      }else{
-        if(facet==='review'){
-          requireThat(card.refinement.stage==='acceptance'&&patch===true,'review-unavailable');
-          facet='management';
-          patch={wcx_review:card.binding};
-        }else validate(facet,patch);
-        const prior=card[facet];
-        const content={...prior.content,...patch};
-        if(facet==='management'&&!patch.wcx_review)delete content.wcx_review;
-        await writeCardFacetInTransaction(db,id,userId,facet,{expected_revision:prior.revision,content,request_key:randomUUID()},{allowReplacement:true});
-      }
+      await apply(db,card,facet,patch);
       return (await current(db,id)).stamp;
     });
   }
@@ -210,6 +235,8 @@ export async function installCardPerspectives(lab,policy={}){
       const {rows:[{valid}]}=await db.query('SELECT count(*)=$2::int AS valid FROM card_revisions WHERE card_id=$1',[id,base.card_revision]);
       requireThat(valid,'incomplete-card-history');
       const history=await versions(db,id);
+      const authorship=authors?await authors.history(db,id):[];
+      const businessSigned=authors?.approved({base,management})??false;
       const {snapshots,attempts}=await trace(lab,id,base.card_revision);
       const last=attempts.length>0;
       let active=null,progress=null;
@@ -231,13 +258,13 @@ export async function installCardPerspectives(lab,policy={}){
       const project=(facet,entry)=>Object.fromEntries(fields[facet].filter(key=>Object.hasOwn(entry.content,key))
         .map(key=>[key,entry.content[key]]));
       const identity=await board.identity(db,id);
-      return {id,...identity,revision:base.card_revision,stamp,kanban:{list:base.list_id,completed:base.completed},refinement,
+      return {id,...identity,businessSigned,revision:base.card_revision,stamp,kanban:{list:base.list_id,completed:base.completed},refinement,
         business:{title:base.title,description:base.description,...project('management',management),
           links:visible.filter(item=>item.kind!=='execution')},
         development:{...project('development',development),links:visible.filter(item=>item.kind==='execution'),
           diff:active?.changes??null},
         execution:{status:active?.status??(last?'historical':'idle'),progress,current:active??null,metrics:null,console:active?.executionId??null},
-        audit:{history,snapshots,attempts,release:null}};
+        audit:{history,snapshots,attempts,authorship,release:null}};
     });
   }
   async function compare(id,{family='base',left,right,execution}={}){
@@ -283,5 +310,5 @@ export async function installCardPerspectives(lab,policy={}){
         choices:rows.map(({revision,at})=>({revision,at})),runs:attempts.map(({executionId,revision,attempt})=>({executionId,revision,attempt}))};
     });
   }
-  return {create,edit,read,compare,list:board.listing,columns:board.columns,journey:board.journey};
+  return {create,edit,read,compare,authors,list:board.listing,columns:board.columns,journey:board.journey};
 }

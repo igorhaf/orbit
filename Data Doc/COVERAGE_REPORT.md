@@ -88361,3 +88361,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 Os sete critérios do G31 passaram em ensaios locais. Foram 29 testes da experiência e das dependências, mais três testes das projeções de quadro e numeração com o carregador TS. A autorização atual dispensa capturas e inspeção interativa no navegador. O roteiro documenta as conferências visuais opcionais.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G31_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G31_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G31_EVIDENCE.json)
+
+## G32 · WCX e autoria revisada por campo
+
+Passaram 36 testes em 32,04 s com PostgreSQL isolado, HTTP autenticado, revisão concorrente, revogação, histórico e execução da demanda aceita. A autoria usou regras locais, com zero chamadas externas. A inspeção visual em navegador está dispensada pelo operador.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G32_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G32_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G32_EVIDENCE.json)

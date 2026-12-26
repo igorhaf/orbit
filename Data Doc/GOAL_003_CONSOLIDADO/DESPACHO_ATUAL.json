@@ -1,20 +1,15 @@
 {
   "revision": "goal003-consolidado-1",
-  "status": "aguardando_autorizacao",
-  "goal": "G32",
-  "title": "WCX: BAA, TSA, QAA e autoria assistida",
-  "file": "goals/GOAL_003_32_wcx_baa_tsa_qaa_e_autoria_assistida.md",
-  "model": "GPT-6.2 Sol",
-  "model_id": "gpt-6.2-sol",
-  "effort": "High",
-  "speed": "Standard",
-  "contract_sha256": "2c8b7cd8cc264316147166aa0d35c4264fd536ec4625e5213fcdc71feef77cf8",
-  "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "f546f72163711750d040e9bba6fc742dbd58b534cc13b71a17c9dcc83ef016ad",
-  "checkpoint_before": null,
-  "completed_goal": "G31",
-  "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
-  "escalated": false,
-  "continuous": true,
-  "ticket": "3fa2e05251feb5d8a7df057699360a96a124164b827abdedf629396e0afb9a2e"
+  "status": "bloqueado_sem_elegivel",
+  "goal": null,
+  "completed_goal": "G32",
+  "pending": {
+    "P06": "parcial",
+    "P14": "parcial",
+    "P15": "parcial",
+    "P16": "parcial",
+    "G33": "parcial",
+    "G34": "parcial",
+    "G35": "parcial"
+  }
 }

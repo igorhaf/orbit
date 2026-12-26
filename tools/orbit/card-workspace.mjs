@@ -1,3 +1,4 @@
+import {actionMenu,authorTrail,refinementRequests,authorDecision} from './authoring-workspace.mjs';
 import {agentPanel} from './agent-library-workspace.mjs';
 import {fileURLToPath} from 'node:url';
 import {comparisonPanel} from './version-comparison.mjs';
@@ -108,7 +109,7 @@ function audit({history,snapshots,attempts}){
 }
 
 export async function mountCardHost(lab,{agents}={}){
-  const service=await installCardPerspectives(lab);
+  const service=await installCardPerspectives(lab,{},agents);
   async function handle({form,post,token}){
     const {op,id,view='overview',stamp,mode='board'}=Object.fromEntries(form);
     if(!Object.hasOwn(tabs,view)||!['board','list'].includes(mode))throw Error('invalid-view');
@@ -131,7 +132,15 @@ export async function mountCardHost(lab,{agents}={}){
           '<form method="post">'+hidden('token',token)+hidden('id',id)+hidden('view','audit')+
           hidden('op','compare')+comparisonPanel(data,form,html,hidden)+'</form>';
       }
-      if(op==='create'){
+      if(op==='suggest'){
+        if(!service.authors||!lab.state.writable)throw Error('card-forbidden');
+        const card=await service.read(id);
+        return refinementRequests({authors:service.authors,card,form,wrap,hidden,html,names});
+      }
+      if(['accept-patch','decline-patch','business-contract'].includes(op)){
+        if(!service.authors)throw Error('card-forbidden');
+        notice=await authorDecision(service.authors,id,op,form);
+      }else if(op==='create'){
         selected=await service.create({title:form.get('title'),description:form.get('description')});
         notice='Card criado.';
       }else if(op==='move'){
@@ -223,6 +232,11 @@ export async function mountCardHost(lab,{agents}={}){
         '<option value="'+key+'">'+label+'</option>').join('')+'</select></label>'+
         '<button name="op" value="compare">Comparar versões</button>',selected)+audit(card.audit);
     }
+    if(service.authors){
+      if(view==='audit')panel+=authorTrail(card.audit.authorship,html,names);
+      if(lab.state.writable&&['overview','business','development'].includes(view))panel+=actionMenu({card,view,wrap,html,hidden,
+        profiles:await agents.authorProfiles()});
+    }
     if(visible&&lab.selection.members.includes(selected)&&['overview','development','execution'].includes(view)){
       const feature=await service.journey(selected);
       if(feature){
@@ -253,9 +267,22 @@ export async function mountCardHost(lab,{agents}={}){
       const content=await handle(request);
       return {content:'<section class="wcx" aria-label="Cards do quadro">'+content+'</section>'+guard(request.nonce)};
     }catch(error){
+      if(['intent-required','business-acceptance-required','incomplete-business','invalid-author-fields',
+        'explicit-approval-required','explicit-acceptance-required','author-limit','unknown-author-action','restricted-author-context',
+        'invalid-author-output','ineligible-author','author-scope-drift','incomplete-author-context','design-evidence-required',
+        'missing-author-draft','author-input-budget','author-output-budget','insufficient-author-budget','stale-author-policy','unauthorized-author-profile']
+        .includes(error.message)){
+        const reason=error.message==='business-acceptance-required'?'Confirme os requisitos de negócio antes da especificação.':
+          error.message==='design-evidence-required'?'Descreva um problema observável de interação para a revisão de design.':
+          error.message.includes('budget')||error.message==='author-limit'?'Reduza o contexto ou confira o limite da sessão.':
+          'A proposta precisa de revisão. Confira a versão, os campos selecionados e as permissões da equipe.';
+        return {status:409,content:'<section class="wcx"><h2 role="alert">'+reason+'</h2>'+
+          '<a href="'+cardPath+'">Voltar aos Cards</a></section>'};
+      }
       if(!['stale-card','invalid-demand','invalid-value','invalid-field','invalid-list'].includes(error.message))throw error;
       const stale=error.message==='stale-card';
-      const draft=[...request.form].filter(([key])=>Object.hasOwn(names,key));
+      const draft=[...request.form].map(([key,value])=>[key.replace(/^value\./,''),value])
+        .filter(([key])=>Object.hasOwn(names,key));
       return {status:409,content:'<section class="wcx"><h2 role="alert">'+(stale?'O Card mudou. Revise a versão atual.':
         'Revise os campos antes de salvar.')+'</h2><p>Rascunho para copiar</p>'+draft.map(([key,value])=>
         '<label>'+html(names[key])+'<textarea readonly>'+html(value)+'</textarea></label>').join('')+

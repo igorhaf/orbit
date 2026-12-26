@@ -2787,3 +2787,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 No Workspace DEV, o quadro e a lista abrem a mesma demanda pelo número G04. A visão geral orienta o próximo passo e permite editar o contexto e mover o Card. O detalhe reúne refinamento, desenvolvimento, execução e histórico, com equipe e situação de entrega sob demanda.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G31_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G31_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G31_EVIDENCE.json)
+
+## G32 · WCX e autoria revisada por campo
+
+O laboratório DEV do Workspace oferece refinamento intencional no Card. A pessoa revisa o diff, escolhe os campos, edita e confirma a versão que seguirá para o Forge de teste.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G32_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G32_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G32_EVIDENCE.json)

@@ -166,7 +166,9 @@ export async function agentPanel(lab){
       return link+'<p role="alert">Revise a equipe antes de executar.</p>';
     }
   }
-  return {path:libraryPath,render,chips};
+  const authorProfiles=async()=>(await library.browse()).filter(entry=>entry.eligible).map(({id,role,label,revision,eligible})=>
+    ({id,role,label,revision,eligible}));
+  return {path:libraryPath,render,chips,authorProfiles,authorRoute:library.authorRoute};
 }
 
 export function libraryPreview(){

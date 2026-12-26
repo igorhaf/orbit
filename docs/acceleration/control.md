@@ -160,3 +160,7 @@ O G14 usa a árvore de packages/orbit-ui no laboratório DEV e valida a montagem
 ## G31 · WCX · Kanban, lista e detalhe acessível
 
 Usar a matriz WCX do G31 para mudanças de ordem, miniaturas, permissões, aceite e release. Para dependências do quadro real, ativar o carregador TypeScript por comando e limitar PostgreSQL à instância privada. A matriz usa uma CPU e não aciona provedor. O roteiro local está em Data Doc/GOAL_003_CONSOLIDADO/G31_COMO_TESTAR.md.
+
+## G32 · WCX e autoria revisada por campo
+
+Para reproduzir a autoria, use o roteiro de G32 em Data Doc/GOAL_003_CONSOLIDADO. O ensaio isolado requer PostgreSQL 16 e executa em série. Revalide as entradas do G32_EVIDENCE.json ao alterar os contratos de Cards, autoria ou execução.

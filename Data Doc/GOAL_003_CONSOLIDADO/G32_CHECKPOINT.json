@@ -1,0 +1,251 @@
+{
+  "goal": "G32",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "2c8b7cd8cc264316147166aa0d35c4264fd536ec4625e5213fcdc71feef77cf8",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "8d93ad35b69385b3cfc4b67b122dc569e2b5600c",
+      "environment": "feature/G32, DEV isolado com portas ACM sintéticas"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G32_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "U02",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A estruturação com BAA preservou o conteúdo fornecido e explicitou as lacunas.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    },
+    {
+      "id": "U03",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Critérios derivados de resultados declarados. O ensaio marcou repetições e falta de resultado observável.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    },
+    {
+      "id": "U04",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "TSA exigiu negócio confirmado, referências técnicas e revisão vigente.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    },
+    {
+      "id": "U05",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "QAA sugeriu cenários positivos, negativos e de regressão, com pendências de evidência.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    },
+    {
+      "id": "U06",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A prévia HTTP permitiu editar, rejeitar ou aceitar campos com confirmação explícita e recusou versão obsoleta.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    },
+    {
+      "id": "U07",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "CRUD e movimentação do quadro mantiveram os contadores de execução, sem inferência adicional.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    },
+    {
+      "id": "U11",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Histórico vinculou decisão, campos, origem, autor e revisão ao Card e à versão.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    },
+    {
+      "id": "U12",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A demanda revisada entrou no manifesto do Forge de teste após validação do vínculo com a equipe.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    },
+    {
+      "id": "U14",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A autorização foi reavaliada no aceite. A troca de escopo e a perda de permissão impediram gravação.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    },
+    {
+      "id": "N22",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Os papéis BAA, TSA, QAA e DSA usaram perfis locais, prévia e aceite. Design exigiu evidência, com limites de sessão e histórico.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_RELATORIO.md",
+    "Data Doc/GOAL_004_REPORT.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "tools/orbit/agent-library-workspace.mjs",
+    "tools/orbit/agent-library.mjs",
+    "tools/orbit/authoring-workspace.mjs",
+    "tools/orbit/card-authoring.mjs",
+    "tools/orbit/card-authoring.test.mjs",
+    "tools/orbit/card-perspectives.mjs",
+    "tools/orbit/card-workspace.mjs",
+    "tools/orbit/feature-laboratory.mjs"
+  ],
+  "blockers": [],
+  "next": "G33",
+  "input_fingerprint": "7764b74ba9fe1e2e91782b1cba25b28b44a69cfa7646615806dc1f4f16d8baca",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "Estruturar e escolher campos",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/card-authoring.test.mjs tools/orbit/card-perspectives.test.mjs tools/orbit/card-board.test.mjs tools/orbit/agent-library.test.mjs tools/orbit/feature-goal.test.mjs tools/orbit/ucs.test.mjs tools/orbit/agent-continuity.test.mjs",
+      "preconditions": [
+        "PostgreSQL 16 descartável e Node disponíveis. Usar a demanda sintética de card-authoring.test.mjs."
+      ],
+      "steps": [
+        "Executar a suíte em série e conferir a prévia de negócio com lacunas e critérios.",
+        "Conferir edição, descarte, aceite, concorrência, acesso revogado e histórico nas asserções HTTP.",
+        "Conferir a movimentação e as contagens de execução do quadro."
+      ],
+      "expected": "Apenas decisões autorizadas e atuais alteram os campos selecionados. O uso cotidiano mantém os contadores de inferência.",
+      "observed": "Passaram os casos de diff, recusa, edição, histórico, isolamento e movimentação.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+      "criteria": [
+        "U02",
+        "U03",
+        "U06",
+        "U07",
+        "U11",
+        "U14"
+      ]
+    },
+    {
+      "title": "Revisar e executar a demanda",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/card-authoring.test.mjs tools/orbit/card-perspectives.test.mjs tools/orbit/card-board.test.mjs tools/orbit/agent-library.test.mjs tools/orbit/feature-goal.test.mjs tools/orbit/ucs.test.mjs tools/orbit/agent-continuity.test.mjs",
+      "preconditions": [
+        "Usar os resultados da mesma suíte com equipe DEV local."
+      ],
+      "steps": [
+        "Conferir o bloqueio de especificação antes de confirmar o negócio.",
+        "Verificar a proposta técnica, a qualidade, as restrições de design e o orçamento.",
+        "Conferir a revisão aceita e a equipe no envio ao Forge de teste."
+      ],
+      "expected": "O manifesto usa o conteúdo revisado e mantém o vínculo com o Card autorizado.",
+      "observed": "A validação integrada passou. O teste de design exigiu evidência e a revisão vencida foi recusada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+      "criteria": [
+        "U04",
+        "U05",
+        "U12",
+        "N22"
+      ]
+    },
+    {
+      "title": "Inspeção visual no laboratório DEV",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node tools/orbit/card-workspace.mjs",
+      "preconditions": [
+        "Somente em host autorizado para navegador, com PostgreSQL 16 disponível no caminho indicado ou ajustado ao host."
+      ],
+      "steps": [
+        "Abrir o endereço local /workspace impresso pelo processo e inserir o código temporário da sessão.",
+        "Abrir Cards e criar um Card com título e descrição contendo Objetivo e Resultado esperado em linhas separadas.",
+        "Em Refinar com assistência, estruturar a demanda, revisar Antes e a proposta, descartar e repetir escolhendo os campos.",
+        "Salvar, sugerir critérios em Negócio e confirmar a versão. Em Desenvolvimento, propor especificação e cenários. Conferir Histórico e encerrar com Ctrl+C."
+      ],
+      "expected": "Cada alteração mostra uma prévia antes do aceite e o histórico identifica os campos aceitos.",
+      "observed": "Dispensa de inspeção visual pelo operador. O ensaio HTTP automatizado passou.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+      "criteria": [
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U11",
+        "U12",
+        "U14",
+        "N22"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G32_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+      "criteria": [
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U11",
+        "U12",
+        "U14",
+        "N22"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G32",
+    "base": "8d93ad35b69385b3cfc4b67b122dc569e2b5600c",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
+}

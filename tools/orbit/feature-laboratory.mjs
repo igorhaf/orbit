@@ -144,12 +144,18 @@ export async function featureLaboratory(t,{actor='reviewer'}={}){
       if(digest([card.title,card.description])!==source.semantic)throw Error('changed-source');
       const knowledge=envelope(exampleMetadata({id:'contract-1',scope:cardScope,visibility:metadata.visibility}),
         'rule',{statement:'Preserve authenticated membership.',mandatory:true});
+      const accepted=await state.reviewedContract?.(run.card,source.related);
+      const references=[knowledge];
+      if(accepted)references.push(envelope({...exampleMetadata({scope:cardScope,visibility:metadata.visibility}),id:'approved-demand',version:run.revision,
+        dependencies:[{id:knowledge.id,version:knowledge.version,hash:knowledge.hash}]},
+        'evidence',{criterion:'wcx-approved',essential:true,summary:accepted.body,
+          blob:{hash:digest(accepted.body),key:'wcx-'+accepted.pin,bytes:Buffer.byteLength(accepted.body)}}));
       const answer={record,metadata,checkpoint:runner,continuity,tree:()=>state.history.get(run.executionId).tree,
         content:{...card,criteria:source.criteria},definition:governance.definition,
         baseline:existing??git('rev-parse','HEAD'),worktree:governance.git,
         compiler:{actorId:actor,product:scope.runtimeId,at:run.at??'2026-12-25T12:00:00.000Z',
           maxBytes:state.manifestBudget,aclVersion:'v1',authorize:()=>state.allow},
-        knowledge:[knowledge],knowledgeReceipt:digest(knowledge),actionReceipt:digest([source,run.session]),
+        knowledge:references,knowledgeReceipt:accepted?digest(references):digest(knowledge),actionReceipt:digest([source,run.session]),
         contextReceipt:source.context,process:processAttempt,execute:runLocal};
       state.setup.set(run.executionId,answer.baseline);
       return answer;

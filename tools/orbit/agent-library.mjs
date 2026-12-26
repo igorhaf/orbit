@@ -261,6 +261,27 @@ export function engineeringLibrary({pool,owner,scope,actor,authorize,entry,workf
       policy:leader.receipt.policyHash,configuration:digest([defaults.configuration,choice.id]),
       collaborators:choice.team.slice(1).map(entry=>entry.id)};
   };
+  // Intentional advisory actions reuse the reviewer capability. This route cannot dispatch a run.
+  async function authorRoute(db,{card,role,revision,title,agent=null}){
+    requireAccess('read-card',{card});
+    check(['BAA','TSA','QAA','DSA'].includes(role)&&ticket(card)&&Number.isSafeInteger(revision)&&revision>0,
+      'invalid-author-request');
+    const {catalog,project,policy}=await library(db);
+    const permissions=['filesystem.read'];
+    check(policy.limit>0&&permissions.every(value=>policy.tools.includes(value)),'insufficient-author-budget');
+    const available=[...catalog.values()].filter(row=>row.role===role&&row.online&&policy.allowed.includes(row.id)&&
+      row.profile.executor==='codex'&&row.profile.action==='review-code'&&permissions.every(name=>row.profile.permissions.includes(name))&&
+      authorize({action:'select-agent',actor,scope:host,context:{id:row.id}})===true);
+    check(available.length&&(!agent||available.some(row=>row.id===agent)),'ineligible-author');
+    const receipt=await resolveRole({project,boardId:host.boardId,documents:available.map(row=>row.doc),
+      action:'review-code',permissions,selected:agent,preferred:available.map(row=>row.id),prior:null,revision,title});
+    const match=available.find(row=>row.id===receipt.agentId);
+    check(match&&match.doc.hash===receipt.documentHash&&(!agent||agent===match.id),'ineligible-author');
+    requireAccess('select-agent',{id:match.id});
+    return {id:match.id,role,instance:match.details.instance,version:match.version.revision,document:match.doc.hash,
+      configuration:match.instance.pin,profile:policy.modelProfile,policy:policy.revision,rule:receipt.policyHash,
+      selection:receipt.strategy,limit:policy.limit};
+  }
   async function reviewDesign(feature){
     requireAccess('design',{feature});
     const choice=await current(feature);
@@ -294,5 +315,5 @@ export function engineeringLibrary({pool,owner,scope,actor,authorize,entry,workf
         .map(item=>({kind:item.kind,agent:item.agent,proof:item.proof,actor:digest(item.actor),position:item.seq}));
     });
   }
-  return Object.freeze({browse,publish,preview,accept,current,scopeFor,observed,reviewDesign,acceptDesign,activity});
+  return Object.freeze({browse,publish,preview,accept,current,scopeFor,observed,reviewDesign,acceptDesign,activity,authorRoute});
 }
