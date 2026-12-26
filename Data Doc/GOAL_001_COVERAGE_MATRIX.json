@@ -23,7 +23,7 @@
         "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_ACTIVATION.json",
         "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
       ],
-      "remaining": "§1 · A jornada determinística de uma única execução foi conferida. A missão global ainda depende do fechamento auditável dos requisitos essenciais de análise e telemetria.",
+      "remaining": "§1 · Os 22 passos determinísticos preservam o vínculo de uma execução. O aceite integral exige demonstrar os efeitos aplicáveis em §32 e a cobertura operacional de §42.",
       "components": []
     },
     {
@@ -1459,7 +1459,7 @@
         "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
         "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
       ],
-      "remaining": "§42 · Leitura local e fixtures da sessão em P14/R20 aceitas no escopo autorizado. Sessão real desconhecida. Permanecem atribuição a operações assíncronas, cobertura de retenção das demais fontes e correlação de telemetria no escopo observável. Três eventos amostrados em 1 h. OAM com origem nativa do Workspace indisponível e 0/9 conexões observadas. GPU e recursos de hardware fora da medição continuam desconhecidos. Não inferir custo ou atividade a partir da janela. Sem exigência de login interativo ou operação externa enquanto vigorar a dispensa.",
+      "remaining": "§42 · O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347. P14/R20 preserva o aceite de sessão local no escopo permitido. Atribuição de operações assíncronas, retenção das demais fontes e correlação de eventos seguem parciais. Custo, atividade e consumo de hardware sem medição direta permanecem desconhecidos. O operador dispensou a prova com provedor e login externo.",
       "components": [
         "telemetry",
         "metrics",
@@ -1896,7 +1896,7 @@
         "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json",
         "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
       ],
-      "remaining": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06.",
+      "remaining": "§56 · Oito dos 13 critérios do quadro de aceite permanecem validados. R24 parcial até comprovar os requisitos essenciais §§1, 32 e 42. P15 encerrou as revisões KR. O aceite de R21 depende da fonte do Workspace e da cobertura operacional aplicável.",
       "components": []
     },
     {
@@ -1909,7 +1909,7 @@
         "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json",
         "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
       ],
-      "remaining": "§57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais.",
+      "remaining": "§57 · Síntese intermediária disponível. Emitir o encerramento após validar §56 e repetir a conciliação da matriz com os vínculos atuais.",
       "components": []
     }
   ],
@@ -4109,13 +4109,13 @@
           "R23",
           "R24"
         ],
-        "scope": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. Aceites locais de P14 passaram em sete ensaios. Catálogo e projeção corrigidos em P15. A conciliação do conhecimento e a janela operacional do Workspace seguem em aberto. O recibo anterior não sustenta uma aprovação integral.",
+        "scope": "R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais. O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347.",
         "evidence": [
           "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
           "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md"
         ],
-        "remaining": "P06/R10, P15/R21 e os requisitos essenciais ainda em condição parcial, com §§56 e 57 dependentes de nova leitura da matriz.",
-        "updatedAt": "2026-12-26T09:44:02.629Z"
+        "remaining": "R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis.",
+        "updatedAt": "2026-12-26T13:23:10.936Z"
       }
     ]
   }

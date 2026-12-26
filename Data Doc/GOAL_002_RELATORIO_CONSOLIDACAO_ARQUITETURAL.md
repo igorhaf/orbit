@@ -2199,3 +2199,59 @@ P16 em 62ccc871 · R23 passou na conciliação de 67 seções, 104 subrequisitos
 §56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06.
 
 §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais. Consulte `Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md` e `P16_COMO_TESTAR.md`.
+
+## P16 · Decisão após as 27 revisões de P15
+
+**GOAL 001 parcial.** R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais. R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto.
+
+### Mudança desde o recibo anterior
+
+A base `main/4f6748f1dc5f27b042c6be0a425510b700c3e352` incorpora a revisão de P15. A versão anterior de P16 está em `172d1da1cbd2e0564386a92900e469e3711a3c89`. As seis entradas diferentes são checkpoint e evidência de P15, G33 e G34. Os demais 13 hashes do corte anterior continuam válidos. O novo inventário também protege as 27 versões publicadas e o teste do adaptador de telemetria. A versão de G33 anterior à contagem atual preserva a decisão parcial de R10, R21 e R24. Os 30 testes aprovados de G34 continuam limitados à revisão transversal.
+
+O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. Cada entrega possui elo com a anterior. O auditor conferiu 27 revisões por responsável. 671 fontes distintas e 2.120 referências conferidas. A identidade preservada de P08 está vinculada ao arquivo de V4. A entrega de P15 retirou a dependência do arquivo local ignorado do Forge da revisão atual do executor.
+
+O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347. 300 testes de contrato e uma prova PostgreSQL 16 em laboratório passaram no corte de P15. O adaptador real falhou por ausência da tabela de identidades até o esquema 346. Após a migração 347, recuperou o cartão e a execução anteriores e respeitou o escopo vazio. A diferença de esquema explica a falha reproduzida. O diagnóstico em uso é a resposta parcial documentada em [P15](<GOAL_003_CONSOLIDADO/P15_RELATORIO.md>).
+
+### Critérios §§52 a 55
+
+Execução determinística `0880cec8-2c18-4327-8d2d-e839ce05856c` com revisão `d87240dd-31ca-46c8-90bc-41cd89180ee8`. Os sete vínculos e 24 eventos preservam a execução original. O ciclo assistido `5cb185b3-4e17-4648-bd9b-ae4f77651ba6` mantém avaliação própria em PARCIAL. §52 validado no ramo determinístico. A verificação antes e depois de atualizar as causas produziu o mesmo JSON e preservou o hash das duas leituras. O relato de P03 confirma respostas do adaptador de contexto e mantém o consumo final pelo modelo em aberto.
+
+§53 vincula os documentos e os checkpoints. §54 preserva a síntese principal, seus recortes e o roteiro de homologação. §55 mantém os artefatos estruturados com matriz, vínculos vivos e a projeção de arquitetura conferida em P15. Os três permanecem aceitos.
+
+### Checagem do §56
+
+O quadro original de 24/12 no relatório principal delimita 13 itens. A revisão confirmou os 482 vínculos com 343 arquivos distintos. Os oito requisitos já validados mantêm seus limites de produto, versão e ambiente. A matriz preserva as referências históricas. O objeto `acceptanceReview` identifica a lista de referências de cada linha pelo resumo SHA-256.
+
+| Seção | Requisito | Resultado | Prova vigente ou condição de aceite |
+|---|---|---|---|
+| §1 | Missão integral | PARCIAL | Os 22 passos determinísticos preservam o vínculo de uma execução. O aceite integral exige demonstrar os efeitos aplicáveis em §32 e a cobertura operacional de §42. |
+| §4 | Arquitetura em camadas | VALIDADO | Conferidos o registro de responsabilidades e a projeção dos 25 fluxos em P15. Contratos e cópias do corte mantêm seus responsáveis. |
+| §9 | PCE | VALIDADO | O mapa causal registra dependências e consumidores por revisão. O vínculo de impacto atual foi revisto em R11. |
+| §20 | Token Budget Manager | VALIDADO | Recibos do orçamento separam estimativa, consumo acumulado e medições do ciclo autorizado. A revisão de P15 cobriu as regras de reserva. |
+| §21 | Context Compactor | VALIDADO | A evidência do compilador distingue conteúdo obrigatório, limites e origem. A entrega local manteve a política de compactação no escopo da matriz. |
+| §32 | Diff Analyzer | PARCIAL | P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado. |
+| §42 | Telemetry Engine | PARCIAL | P15 fechou KR. A leitura do Workspace, a correlação e a retenção seguem pendentes no OAM. |
+| §43 | Métricas por componente | VALIDADO | As métricas por componente preservam a comprovação específica do DSR. A conectividade entre todas as origens é verificada em §42. |
+| §46 | Prompt Engine | VALIDADO | O contrato do Prompt Engine e as políticas de turno têm prova nas entregas Forge e produto em P15. A revisão limitou a produção de contexto ao escopo efetivo. |
+| §48 | Práticas transversais | VALIDADO | Práticas de contexto, determinismo e isolamento conferidas por manifesto, histórico de entrega e recusa do vínculo vencido. |
+| §49 | Produtos e plugins | VALIDADO | Shared, catálogos e KR conferidos por runtime. Os quatro inventários validados vinculam 70 regras a fontes atuais. |
+| §56 | Definition of Done | PARCIAL | Oito dos 13 critérios do quadro de aceite permanecem validados. R24 parcial até comprovar os requisitos essenciais §§1, 32 e 42. P15 encerrou as revisões KR. O aceite de R21 depende da fonte do Workspace e da cobertura operacional aplicável. |
+| §57 | Saída final | PARCIAL | Síntese intermediária disponível. Emitir o encerramento após validar §56 e repetir a conciliação da matriz com os vínculos atuais. |
+
+### Condições para reabrir
+
+- P06/R10 · §32. Reconciliar a origem histórica dos 29 agrupamentos e quatro candidatos com a captura original ou equivalente rastreável. Preservar os testes por símbolo, as decisões de efeito e os casos que exigem revisão dinâmica.
+- P15/R21 · §42. Conferir o histórico de migrações no ambiente autorizado. Após a regularização por operação própria do ambiente, consultar a saúde local e repetir a leitura assinada de OAM com cobertura por origem e conexão na janela aplicável. Cobrir atribuição assíncrona, retenção e correlação nas origens aplicáveis, com identificação da janela e das execuções.
+- P16/R24 · §§1, 56 e 57. Recalcular os critérios essenciais e o resultado final com os aceites aplicáveis de P06 e P15. A revisão do GOAL 001 permanece restrita a P16.
+
+### Roteiro de homologação por delta
+
+1. No checkout deste recibo, compare o hash da matriz com `matrixCut.after`. Confira os 47 hashes em `inputs` e os 140 do P15, consultando registros e documentos locais em modo leitura.
+2. Execute `node tools/orbit/cli.mjs knowledge review-plan --all --limit 100`. Verifique 32 atuais e zero pendentes, incluindo os quatro catálogos e o escopo compartilhado. Compare os recibos de entrega pelas chaves em `r21Delta.inventory`.
+3. Execute `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings` e confira 67 seções, 104 subrequisitos e 22 passos. Compare os IDs dos ciclos e as contagens de eventos com o campo `coverage.proof`. O resultado desta revisão foi `goalComplete=false`.
+4. Consulte a seção §52 e o relatório de P15. O teste com banco descartável confirma a dependência de esquema. Em ambiente autorizado, use o roteiro de leitura de P15 para conferir HTTP, migrações, origens e conexões nas duas janelas. Uma base íntegra com emissão de prova atribuível permite rever §42.
+5. Reavalie a lista do §56 e confira o registro de R10 antes de concluir a missão. As provas dispensadas têm estado próprio e devem ser reavaliadas se a dispensa mudar. Preservar no Git a unidade da evidência anterior e a autoria do novo corte.
+
+Reprodução em DEV por CLI e análise documental. O recibo PostgreSQL comprova a dependência de esquema em DEV. A causa exata do erro interno no ambiente em uso segue sem recibo direto. A leitura externa ou pessoal e o uso de provedores reais seguem dispensados por decisão do operador. Essa dispensa preserva as provas locais, a ausência de medição e o limite de promoção.
+
+A etapa está em `feature/P16-corte-kr`, com recibos em [P16](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>). Localize a revisão desta decisão pelo histórico do checkpoint. O corte técnico de G33 a G35 permanece identificado pelos commits originais até a revisão do impacto por seus responsáveis.

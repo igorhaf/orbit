@@ -1,36 +1,68 @@
-# P16 · Recontagem após P14/R20 e conciliação de P15
+# P16 · Decisão de encerramento após as revisões de conhecimento de P15
 
-**Trilha parcial.** R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. Aceites locais de P14 passaram em sete ensaios. Catálogo e projeção corrigidos em P15. A conciliação do conhecimento e a janela operacional do Workspace seguem em aberto. O recibo anterior não sustenta uma aprovação integral.
+**Saída intermediária do §57.** O GOAL 001 permanece parcial.
 
-## Corte de revisão
+R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais.
 
-Revisão de `main/62ccc871b0c8890b31c78dd6b94a6bd490757ec0`, branch feature/P16. Para a recontagem, os 105 hashes de entrada de P15 conferiram. A nova execução do verificador após editar a matriz devolveu objeto idêntico ao do corte P15. Os recibos de P14 e P15 substituem a leitura histórica de “P14 parcial”. Os recibos de revisão parcial só fundamentam a evolução observada no próprio recorte. A matriz histórica foi preservada, com aditivo na camada consolidada. O status da seção 52 está validado.
+O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes.
 
-## Prova integrada
+R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto.
 
-- O vínculo determinístico `0880cec8-2c18-4327-8d2d-e839ce05856c` e a revisão `d87240dd-31ca-46c8-90bc-41cd89180ee8` permitem rastrear os 22 passos. O verificador confirmou os bindings atuais e a prova de ponta a ponta. O painel conserva os 24 eventos, com sete vínculos específicos.
-- O ramo assistido `5cb185b3-4e17-4648-bd9b-ae4f77651ba6` continua parcial. P03: recibo existente consultado nos limites da sessão autorizada. As ferramentas de descrição e recuperação emitiram respostas. O consumo final pelo modelo segue desconhecido. A prova do P03 preserva o limite do requisito R05. Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.
-- R10 e R11 mantêm decisões distintas. R11 mostra os cinco consumidores na mesma revisão de impacto. O arquivo de P07 contém o recibo determinístico. G34 comprovou os critérios próprios e fechou somente a revisão do delta em DEV. A validação do programa exige conciliar as dependências.
+P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis.
 
-## Critérios em aberto
+## Evidência que mudou
 
-§1 · A jornada determinística de uma única execução foi conferida. A missão global ainda depende do fechamento auditável dos requisitos essenciais de análise e telemetria.
+Corte Git `4f6748f1dc5f27b042c6be0a425510b700c3e352` em `feature/P16-corte-kr`. P15/R21 continua parcial pela observação do Workspace. A entrega aprovada do conhecimento remove a dependência das 27 revisões do plano. Foram verificados 2120 vínculos em 671 fontes distintas. A comparação por proposta DSR cobriu 27 chaves em modo de leitura e a consulta atual do OKE confirmou 32 registros atuais e zero obsoletos.
 
-§32 · P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado.
+300 testes de contrato e uma prova PostgreSQL 16 em laboratório passaram no corte de P15. O adaptador real falhou por ausência da tabela de identidades até o esquema 346. Após a migração 347, recuperou o cartão e a execução anteriores e respeitou o escopo vazio.
 
-§42 · Leitura local e fixtures da sessão em P14/R20 aceitas no escopo autorizado. Sessão real desconhecida. Permanecem atribuição a operações assíncronas, cobertura de retenção das demais fontes e correlação de telemetria no escopo observável. Três eventos amostrados em 1 h. OAM com origem nativa do Workspace indisponível e 0/9 conexões observadas. GPU e recursos de hardware fora da medição continuam desconhecidos. Não inferir custo ou atividade a partir da janela. Sem exigência de login interativo ou operação externa enquanto vigorar a dispensa.
+O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347. Uma janela sem dados de conexão não comprova inatividade. A prova com migrações em banco descartável identifica a ausência da relação de identidades nos cortes até 346. A situação atual da fonte nativa precisa de observação após a regularização autorizada do ambiente.
 
-§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06.
+A versão anterior de P16 está em `172d1da1cbd2e0564386a92900e469e3711a3c89`. Os hashes das 19 entradas foram confrontados com o histórico. As seis diferenças atingem P15, G33 e G34 nos pares de checkpoint e evidência. Os 140 hashes de P15 conferem. O novo recibo de P16 aponta para 47 entradas e mantém a identidade das revisões anteriores de conhecimento. Cada referência de fonte e contexto foi validada por SHA-256 de arquivo. A extração do fluxo assistido permaneceu separada da prova determinística.
 
-§57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais.
+## R23 · Prova vinculada e documentação
 
-A dispensa de acesso ao provedor e comprovação pessoal vale até segunda ordem. A sessão atual da OLX segue desconhecida. A leitura do OAM continua sendo uma prova local distinta. A divergência do Workspace permanece observada. Na avaliação R22 de P15, as provas determinísticas de §52 satisfazem a recontagem. A comprovação do encerramento exige um critério adicional, R24. A decisão continua parcial.
+Execução determinística `0880cec8-2c18-4327-8d2d-e839ce05856c` com revisão `d87240dd-31ca-46c8-90bc-41cd89180ee8`. Os sete vínculos e 24 eventos preservam a execução original. O ciclo assistido `5cb185b3-4e17-4648-bd9b-ae4f77651ba6` mantém avaliação própria em PARCIAL. A consulta com vínculos ativos detecta mudança de run, sequência inválida ou prova ausente. As verificações antes e depois geraram o mesmo SHA-256 `7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033`. O critério R23 cobre a fidelidade da conciliação. O aceite integral permanece sujeito a R24. Os §§53, 54 e 55 seguem validados com atualização documental, histórico Git, relatório principal e entradas estruturadas. A revalidação conservou todos os estados e alterou apenas as causas correntes de §§1, 42, 56 e 57 e o registro de retomada.
 
-## Verificação e referência
+## Checagem do §56
 
-Na raiz, conferir `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings`. O resultado esperado é 22 entradas validadas na jornada e resultado global parcial. Comparar a matriz com P15 após conferir a integridade dos insumos. O comando histórico é `git log -1 --format=%H -- "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"`. Relatório anterior no Git em `3743dbf455a4a3376e6f9ed30c0e8d56b1ba7d4e`. O objetivo desta revisão é reconciliar as saídas, com a condição de retomada local no roteiro do mesmo diretório. Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.
+O quadro original de 24/12 no relatório principal delimita 13 itens. A revisão confirmou os 482 vínculos com 343 arquivos distintos. Os oito requisitos já validados mantêm seus limites de produto, versão e ambiente. A matriz preserva as referências históricas. O objeto `acceptanceReview` identifica a lista de referências de cada linha pelo resumo SHA-256.
 
-## Arquivos
+| Seção | Requisito | Resultado | Prova vigente ou condição de aceite |
+|---|---|---|---|
+| §1 | Missão integral | PARCIAL | Os 22 passos determinísticos preservam o vínculo de uma execução. O aceite integral exige demonstrar os efeitos aplicáveis em §32 e a cobertura operacional de §42. |
+| §4 | Arquitetura em camadas | VALIDADO | Conferidos o registro de responsabilidades e a projeção dos 25 fluxos em P15. Contratos e cópias do corte mantêm seus responsáveis. |
+| §9 | PCE | VALIDADO | O mapa causal registra dependências e consumidores por revisão. O vínculo de impacto atual foi revisto em R11. |
+| §20 | Token Budget Manager | VALIDADO | Recibos do orçamento separam estimativa, consumo acumulado e medições do ciclo autorizado. A revisão de P15 cobriu as regras de reserva. |
+| §21 | Context Compactor | VALIDADO | A evidência do compilador distingue conteúdo obrigatório, limites e origem. A entrega local manteve a política de compactação no escopo da matriz. |
+| §32 | Diff Analyzer | PARCIAL | P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado. |
+| §42 | Telemetry Engine | PARCIAL | P15 fechou KR. A leitura do Workspace, a correlação e a retenção seguem pendentes no OAM. |
+| §43 | Métricas por componente | VALIDADO | As métricas por componente preservam a comprovação específica do DSR. A conectividade entre todas as origens é verificada em §42. |
+| §46 | Prompt Engine | VALIDADO | O contrato do Prompt Engine e as políticas de turno têm prova nas entregas Forge e produto em P15. A revisão limitou a produção de contexto ao escopo efetivo. |
+| §48 | Práticas transversais | VALIDADO | Práticas de contexto, determinismo e isolamento conferidas por manifesto, histórico de entrega e recusa do vínculo vencido. |
+| §49 | Produtos e plugins | VALIDADO | Shared, catálogos e KR conferidos por runtime. Os quatro inventários validados vinculam 70 regras a fontes atuais. |
+| §56 | Definition of Done | PARCIAL | Oito dos 13 critérios do quadro de aceite permanecem validados. R24 parcial até comprovar os requisitos essenciais §§1, 32 e 42. P15 encerrou as revisões KR. O aceite de R21 depende da fonte do Workspace e da cobertura operacional aplicável. |
+| §57 | Saída final | PARCIAL | Síntese intermediária disponível. Emitir o encerramento após validar §56 e repetir a conciliação da matriz com os vínculos atuais. |
+
+## Condições de encerramento
+
+- P06/R10 · §32. Reconciliar a origem histórica dos 29 agrupamentos e quatro candidatos com a captura original ou equivalente rastreável. Preservar os testes por símbolo, as decisões de efeito e os casos que exigem revisão dinâmica.
+- P15/R21 · §42. Conferir o histórico de migrações no ambiente autorizado. Após a regularização por operação própria do ambiente, consultar a saúde local e repetir a leitura assinada de OAM com cobertura por origem e conexão na janela aplicável. Cobrir atribuição assíncrona, retenção e correlação nas origens aplicáveis, com identificação da janela e das execuções.
+- P16/R24 · §§1, 56 e 57. Recalcular os critérios essenciais e o resultado final com os aceites aplicáveis de P06 e P15. A revisão do GOAL 001 permanece restrita a P16.
+
+### Roteiro de homologação por delta
+
+1. No checkout deste recibo, compare o hash da matriz com `matrixCut.after`. Confira os 47 hashes em `inputs` e os 140 do P15, consultando registros e documentos locais em modo leitura.
+2. Execute `node tools/orbit/cli.mjs knowledge review-plan --all --limit 100`. Verifique 32 atuais e zero pendentes, incluindo os quatro catálogos e o escopo compartilhado. Compare os recibos de entrega pelas chaves em `r21Delta.inventory`.
+3. Execute `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings` e confira 67 seções, 104 subrequisitos e 22 passos. Compare os IDs dos ciclos e as contagens de eventos com o campo `coverage.proof`. O resultado desta revisão foi `goalComplete=false`.
+4. Consulte a seção §52 e o relatório de P15. O teste com banco descartável confirma a dependência de esquema. Em ambiente autorizado, use o roteiro de leitura de P15 para conferir HTTP, migrações, origens e conexões nas duas janelas. Uma base íntegra com emissão de prova atribuível permite rever §42.
+5. Reavalie a lista do §56 e confira o registro de R10 antes de concluir a missão. As provas dispensadas têm estado próprio e devem ser reavaliadas se a dispensa mudar. Preservar no Git a unidade da evidência anterior e a autoria do novo corte.
+
+Reprodução em DEV por CLI e análise documental. O recibo PostgreSQL comprova a dependência de esquema em DEV. A causa exata do erro interno no ambiente em uso segue sem recibo direto. A leitura externa ou pessoal e o uso de provedores reais seguem dispensados por decisão do operador. Essa dispensa preserva as provas locais, a ausência de medição e o limite de promoção.
+
+## Git e artefatos do corte
+
+Histórico anterior em `git show 4f6748f1dc5f27b042c6be0a425510b700c3e352:"Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"`. Resolver o commit desta revisão por `git log -1 --format=%H -- "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"`. O uso de hashes para reaproveitar as provas existentes preserva as decisões originais e dispensa novas execuções de suítes sem mudanças de entrada. Este corte de P16 requer revisão dos vínculos da regressão G33, de G34 e da consolidação G35.
 
 - `Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md`
 - `Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json`

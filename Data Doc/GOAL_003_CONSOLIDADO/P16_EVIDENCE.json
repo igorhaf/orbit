@@ -1,45 +1,76 @@
 {
   "goal": "P16",
   "result": "parcial",
-  "baseline": "62ccc871b0c8890b31c78dd6b94a6bd490757ec0",
+  "baseline": "4f6748f1dc5f27b042c6be0a425510b700c3e352",
   "previous": {
-    "checkpoint_sha256": "3755b3d8d9a9f639d56df6e0511d256023e53e01c9593281c6cc5ebdef3615fa",
-    "evidence_sha256": "6ab6a06e3a4f3b7df41a24ec228d1d17ffc420143b06718fbd2ab1f287ca8a62",
+    "checkpoint_sha256": "abeb566549d03c85518f3ddac6291a938634429da20323d544e485fb07c3119b",
+    "evidence_sha256": "ca983d3f0fdb13f840f981daf494996385562c02c3ebb935df922a8702d72256",
     "baseline": [
       {
         "repository": "orbit",
-        "commit": "7bb79b54a2dc64a1986cb5f0a5ae957958260c80",
-        "environment": "main"
+        "commit": "4f6748f1dc5f27b042c6be0a425510b700c3e352",
+        "environment": "feature/P16-corte-kr, auditoria local em série"
       }
-    ]
+    ],
+    "lastReceiptCommit": "172d1da1cbd2e0564386a92900e469e3711a3c89",
+    "matrix_sha256": "892fddae71e06a1a2a9c6ede60f54905e7a506c51739fa999a2fea28e04ae481",
+    "previousInputSignature": "f6ce319a9b7ed17d32938ba2061a999cd583461e5d372c9d4ebb507565099f61"
   },
   "inputs": {
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json": "9b65164692663d284ff8acd996b4fedd740ccdf58cdd00566a656ccb31f4b6d2",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "860710c9986a44773a9589ae4105a0553b31522e95b4b230024cddb61de9438f",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "cc1f7a009817bf6747305575132f5d1b9883568f8df02487283c8a69a72ee90c",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "20cd8e13ac2019972ef489acc6fef882a24519d9c1c87911332ff84442285071",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json": "dbff0e1a8a45c3a89cc499774438e7fb55202efc669e8a05972cd49e3cea21c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
     "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json": "31c24977c119eabde9d06a84ce52abd9b5867d163f604ddbe1d6fa8a5baaa4ad",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": "e0c01f00a8ece9605fdc2cfbcd26d7c675259fd66fea239fbbf1fc3abae57592",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "8e42548a14b08a2316b00e10071e72593abe63b6efabf174add5f81e1bb93bbf",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "914dbb6815e1210a62fb4048e90b0979da898f95c6cb00a1a9573e545c88bdfe",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": "c3d35788c2604326d0a03a941a5f2df82f5a93ef80dc6822c6839c6454acd9b2",
     "goals/GOAL_001_P16_retomada.md": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0",
     "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
     "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
     "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
     "tools/orbit/architecture/check-goal-coverage.mjs": "2ec37562bf08dd87a75d5739b0541431e73914ead0c9dd84ef81636d7ad85d59",
-    "roadmap/MATRIZ_ACEITE.md": "49fb38c394e4521620681db814cb7224788446f8a316bf0e78466513b28899c1"
+    "roadmap/MATRIZ_ACEITE.md": "49fb38c394e4521620681db814cb7224788446f8a316bf0e78466513b28899c1",
+    "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/883d802272c25cb339441f1a2e384202599cd2020cc86ea1eda0188e9b4b02ca.json": "b157f98e122dabe8a5140d22cc138f688ba7aacb7669a6eeb64e451c8bebb768",
+    "Data Doc/Knowledge Records/dev/functional-catalog/e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a.json": "4ad494be3082916b54d32abe32aff99e4120c87bb345d0b3be9957336c816c5f",
+    "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f.json": "7e99eec3f2ef01c87ea5934ddb2aad433c11d7050029d6de751a5da1ff35b442",
+    "Data Doc/Knowledge Records/dev/runtime-integration-gate/2c98fea5c1b47014e3f27ac006bf949ea853a60a12216aa9f2fc1d59d7b1c62f.json": "da8795e66169468a3b4ebfcf59c857b1aead59a9638df68b0103cf4b2348df37",
+    "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/3f09f688c153e1691db259ed87a8133fb35185fc40d88c35779ce60fd9fa685d.json": "be666618283f5bb947f727c3ab12775bbc4b1785d63984951786800557de09dc",
+    "Data Doc/Knowledge Records/prod/budget-window-observability/13293dc3b4a8d494064159f2eff0586f2449a22e6960a775093c301d24d462e7.json": "f05d0edc882d33850b1d4f05c64e22e328df6a7ac11ccd44724cbc8ea61dddac",
+    "Data Doc/Knowledge Records/prod/functional-catalog/5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64.json": "3a913929e94964c6e2205c9362cd81df79771fcf436dd2bb8e00fc12cf54df97",
+    "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/fabaa7237642c1568cf507cc92bdfdec95f9d2a2c27ebba58d1762c4e330885a.json": "969844c807f7d0a780bd78452e6dfd463c643275f575c7683581c3ab1b594914",
+    "Data Doc/Knowledge Records/prod/workspace-engineering-console/9abb92b87644a676b670a680f073568fe30149ec038fb3892674c7607d713459.json": "da26b5c71f7c4fc6ad319301d1b04f76424ca7de7ce60684c563f6dd662c4176",
+    "Data Doc/Knowledge Records/rumo/card-prompt-policy/b2dab282afc80e49e1bea7c3fe2d3cca947ea3310167bb4030f179f9bd8f809d.json": "4b0e4ef3aa7bb1c1329a6d8cf3d46f88e5401173a696d4c62fafb8d53f8e8d5b",
+    "Data Doc/Knowledge Records/rumo/functional-catalog/5e8eba091cb5f00a73f5c7dab69e0bfe537c3ba5d8956c421e68814c60c078d7.json": "cdcda89233269b113bd5c22096f2d69594176ee27f7c085406ecb47cb10c2216",
+    "Data Doc/Knowledge Records/shared/architecture-operations/faaa72257ee5e34c985a6662dc3ea4d41aa90488f874f901268138c49b614523.json": "94a45506dabef5e89397e811ac48bd36e6513d5d39bdf5e82ee135a7e24598da",
+    "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/665551f00245da670eb6d8c2c58640d9146d6f72d250cd3bdb0efa1550b4694c.json": "677a0919d90448a7d0e0694191f12916a1fbfb51121c7d6f2441adaa79d8527c",
+    "Data Doc/Knowledge Records/shared/async-operation-correlation/2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351.json": "9ef9700d08609c3167754e4935b0ef26ec13b9c876bc4198012072f1ad84c78e",
+    "Data Doc/Knowledge Records/shared/context-governance/d905f97033ea56c510b3793b0e04ec578281bfb2d2737150bb5c3f6df24d8900.json": "b62cc597c405f551b8220e1035192d1ec866d62c3b8b71edd2e0930d6166d986",
+    "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/88c177a81de4ccdfe03b7989fe4c40a6db3d6a08c79624a6a054cffecdf1585b.json": "04b9547072e0546237beeab3b4c70b4562f0006665e1a35b70f76c80d392af28",
+    "Data Doc/Knowledge Records/shared/deterministic-efficiency/a30019f7d5a1db87585af7af3ad2289ebe743fd775fe29d2c6e02ab5faaef575.json": "0b24ee2d208575ad1351a849446b8cac0151adaa4a67976fbc179c3763647890",
+    "Data Doc/Knowledge Records/shared/integrated-execution-read/2d6e13834a406b837fd5eafc6d10c4659589c42c5278f6017ed592a2a5dee404.json": "b934d72c43372213cda9a6c29d53073dcd83d08d1d00a846f8f79b15aa159695",
+    "Data Doc/Knowledge Records/shared/integrated-run-result/1b4af965a75538ef742d2ecf42597ee3f3904a911bd0326af2e5e40b138348d2.json": "a74b3b86f3bebd01931d0d5ea0e57559605dab5e042a7232b3e2f292d863890d",
+    "Data Doc/Knowledge Records/shared/knowledge-reconciliation/20cafcfbaf8fd8c0c426e37a0d3f25cf7cfd375f6e87d8b506ecb318c0a955b4.json": "bda9c2458fbbed4791397b2b8487648c9f4ccd2b111cb261c10483713f708001",
+    "Data Doc/Knowledge Records/shared/live-model-evals/06633964146f0bdd9169b9ead47fa4cab609a0b0b27eda7b83977226eabcb234.json": "8c7329d7830ff874dc4959443b29c74910b0ef0f88ed369c6999fb5a83208321",
+    "Data Doc/Knowledge Records/shared/operational-memory/9cb24ea8eb7d7f3208c7ba4784d029eb4f143d636459b099bb64452879052974.json": "4505189f460a22dd3cd061204459ecb8305d763dfe58232a51fc984ddc27c1f4",
+    "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/d9a67c51d38e5e9c3306e0f26b81a905c42ee9c0fe4423439b109ad05e0870f1.json": "448f7999472a329734f4e377908495c84041c9100b8738b78e94eee8640401ed",
+    "Data Doc/Knowledge Records/shared/project-consistency/883c55dc680fcda2e61a76fdfbe7580939acd16592d8593ff82d1431621ba0c9.json": "cc7a13497f8c0a81dfa2a1cb3029d2ba8c22b29db1d1354e4836011159ef8945",
+    "Data Doc/Knowledge Records/shared/scaffold-inventory/41af09859e2b8364350e2ed002c5f744ae077634a4dde08510fd592c46de0eed.json": "a9725e1fb9c7b88ac6ef1da55ad09b65fc239c284b2b8d535918fdb23314fb95",
+    "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/15369fb4038f1034d0afe751f6f9c0708187c755302a8eadda002becabec1a42.json": "d73cec27bd0d32c9813cc9386174f2d400800bce76921025f9fd638759b3a7c3",
+    "Data Doc/Knowledge Records/shared/structural-diff/d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111.json": "9f91928f2007892ec45204cad7b91f4a5d445982954e8276c3268453c4d647d8",
+    "tools/orbit/workspace-oam-identity.postgres.test.mjs": "2f01a6eb818bb30d5e92c7ea9cbba5e3250e15e0a472d02f006da5bc6ead7c2a"
   },
   "dispatch": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
   "operatorWaiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
-  "limits": "A dispensa de acesso ao provedor e comprovação pessoal vale até segunda ordem. A sessão atual da OLX segue desconhecida. A leitura do OAM continua sendo uma prova local distinta. A divergência do Workspace permanece observada.",
+  "limits": "O recibo PostgreSQL comprova a dependência de esquema em DEV. A causa exata do erro interno no ambiente em uso segue sem recibo direto. A leitura externa ou pessoal e o uso de provedores reais seguem dispensados por decisão do operador. Essa dispensa preserva as provas locais, a ausência de medição e o limite de promoção. P14 passou em R20 no laboratório DEV. O adaptador do produto respondeu na verificação atual. Uso externo continua dispensado.",
   "contract": "goals/GOAL_001_P16_retomada.md",
   "inputChangesSinceP15": {},
-  "inputCount": 105,
+  "inputCount": 140,
   "reviewed": {
     "P03": "validado",
     "P06": "parcial",
@@ -51,16 +82,16 @@
   },
   "archivalProof": {
     "P03": "P03: recibo existente consultado nos limites da sessão autorizada. As ferramentas de descrição e recuperação emitiram respostas. O consumo final pelo modelo segue desconhecido.",
-    "P06": "P06/R10: a reconstrução recontou 29 agrupamentos e quatro candidatos, mas a origem histórica está truncada e o hash diverge. Preservado como parcial.",
+    "P06": "P06/R10: a reconstrução recontou 29 agrupamentos e quatro candidatos, mas a origem histórica está truncada e o hash diverge. A origem continua parcial em R10. Preservada a identidade das oito entradas da revalidação anterior.",
     "P07": "P07/R11: o delta e os cinco consumidores referenciam o mesmo contrato. A seleção foi confrontada com o recibo de integração G34 e a revisão isolada do Gate.",
-    "P14": "R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite."
+    "P14": "P14 passou em R20 no laboratório DEV. O adaptador do produto respondeu na verificação atual. Uso externo continua dispensado."
   },
   "sectionGate": {
-    "1": "§1 · A jornada determinística de uma única execução foi conferida. A missão global ainda depende do fechamento auditável dos requisitos essenciais de análise e telemetria.",
+    "1": "§1 · Os 22 passos determinísticos preservam o vínculo de uma execução. O aceite integral exige demonstrar os efeitos aplicáveis em §32 e a cobertura operacional de §42.",
     "32": "§32 · P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado.",
-    "42": "§42 · Leitura local e fixtures da sessão em P14/R20 aceitas no escopo autorizado. Sessão real desconhecida. Permanecem atribuição a operações assíncronas, cobertura de retenção das demais fontes e correlação de telemetria no escopo observável. Três eventos amostrados em 1 h. OAM com origem nativa do Workspace indisponível e 0/9 conexões observadas. GPU e recursos de hardware fora da medição continuam desconhecidos. Não inferir custo ou atividade a partir da janela. Sem exigência de login interativo ou operação externa enquanto vigorar a dispensa.",
-    "56": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06.",
-    "57": "§57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais."
+    "42": "§42 · O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347. P14/R20 preserva o aceite de sessão local no escopo permitido. Atribuição de operações assíncronas, retenção das demais fontes e correlação de eventos seguem parciais. Custo, atividade e consumo de hardware sem medição direta permanecem desconhecidos. O operador dispensou a prova com provedor e login externo.",
+    "56": "§56 · Oito dos 13 critérios do quadro de aceite permanecem validados. R24 parcial até comprovar os requisitos essenciais §§1, 32 e 42. P15 encerrou as revisões KR. O aceite de R21 depende da fonte do Workspace e da cobertura operacional aplicável.",
+    "57": "§57 · Síntese intermediária disponível. Emitir o encerramento após validar §56 e repetir a conciliação da matriz com os vínculos atuais."
   },
   "coverage": {
     "schemaVersion": 1,
@@ -108,38 +139,38 @@
     "goalComplete": false
   },
   "scope": "P16 decide o encerramento do GOAL 001 diante das evidências e dependências.",
-  "decision": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false.",
-  "observedAt": "2026-12-26T09:44:02.629Z",
+  "decision": "R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais. R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347.",
+  "observedAt": "2026-12-26T13:23:10.936Z",
   "tests": [
     {
       "id": "R23",
       "status": "pass",
       "type": "real",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "reason": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false."
+      "reason": "R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais. O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. A prova automática recalculada manteve o mesmo resumo no corte atualizado."
     },
     {
       "id": "R24",
       "status": "blocked",
       "type": "static",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "reason": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06. §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais."
+      "reason": "R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis."
     }
   ],
   "blockers": [
     {
-      "cause": "Faltam a identidade histórica de R10 e a aceitação dos requisitos essenciais de §§1, 32 e 42.",
-      "scope": "Encerramento GOAL 001 e respectiva saída final; não impede Goals independentes do GOAL 003.",
-      "resume_condition": "Comprovar a origem histórica e o delta de análise com o dono P06. Recalcular §§1,32,42,56,57 com os novos vínculos e revalidar a mesma execução.",
+      "cause": "§32 · P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado.",
+      "scope": "P06/R10, §§32, 1, 56 e 57. Independe da disponibilidade do OAM.",
+      "resume_condition": "No recorte P06, obter a captura original ou fonte equivalente com origem comprovada e reconciliar vínculos, efeitos, testes e destinos por símbolo. Confirmar R10 e revisar a matriz.",
       "kind": "dependency",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json · sectionGate e Programa P06."
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json · sectionGate e archivalProof"
     },
     {
-      "cause": "P15 ainda aberto em R21 por fontes de conhecimento e cobertura operacional. Catálogo e projeção voltaram a passar.",
-      "scope": "P15/R21 e aceite formal de R24.",
-      "resume_condition": "Conferir o plano de 27 registros, as referências dos respectivos owners e a fonte local do Workspace. Revalidar P15 e este delta e aplicar a regra do manifesto.",
+      "cause": "O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347. 300 testes de contrato e uma prova PostgreSQL 16 em laboratório passaram no corte de P15. O adaptador real falhou por ausência da tabela de identidades até o esquema 346. Após a migração 347, recuperou o cartão e a execução anteriores e respeitou o escopo vazio.",
+      "scope": "P15/R21 e homologação de §42. Impacta R24 e §§1, 56 e 57.",
+      "resume_condition": "Conferir o histórico de migrações no ambiente autorizado. Após a regularização por operação própria do ambiente, consultar a saúde local e repetir a leitura assinada de OAM com cobertura por origem e conexão na janela aplicável. Correlacionar eventos reais autorizados, atribuição e retenção. Recalcular §§42, 1, 56 e 57 em P16.",
       "kind": "local",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime"
     }
   ],
   "verification": [
@@ -151,14 +182,34 @@
         "Raiz do checkout com os recibos locais e a matriz do GOAL 001."
       ],
       "steps": [
-        "Executar a verificação com bindings. Conferir a prova determinística e a prova assistida em campos próprios.",
-        "Conferir que P14 está validado localmente, P15 está parcial, R11 e R22 aceitos. R10 continua com hash histórico divergente.",
-        "Comparar 22 passos, 104 subrequisitos e as contagens das 67 seções."
+        "Executar o verificador com o parâmetro de vínculos ao vivo e comparar a saída JSON com coverage e os dois hashes de execução em P16_EVIDENCE.json.",
+        "Confrontar as identidades das três execuções e as associações entre os 22 passos, sete vínculos e 24 eventos.",
+        "Verificar os 67 IDs, 104 subrequisitos, 22 passos e as seções 52 a 57. Manter o resultado assistido na sua própria execução."
       ],
       "expected": "Ter uma única execução determinística correlacionada e identificar resultados assistidos separadamente.",
-      "observed": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. A revisão usou o recibo de P15 após conferência de 105 entradas por SHA-256.",
+      "observed": "R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "criteria": [
+        "R23"
+      ]
+    },
+    {
+      "title": "Conferir a atualização de conhecimento dos cinco escopos",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+      "preconditions": [
+        "Na raiz com a revisão de P15 aplicada, usar o Node do checkout. Consulta de fontes locais, sem escrita de registros."
+      ],
+      "steps": [
+        "Conferir o resumo e a contagem por escopo em r21Delta. Comparar as 27 referências com a cadeia anterior de cada chave.",
+        "Conferir a identidade do recibo realocado de P08 pelo SHA-256 em r21Delta.bindings e o campo de divergências aferido por P15 na proposta DSR.",
+        "Usar a janela de OAM de P15 para verificar que o aceite do conhecimento tem condição de encerramento independente da saúde do ambiente."
+      ],
+      "expected": "Todos os registros atuais para o corte e continuidade da cadeia por produto. R21 depende da evidência operacional específica.",
+      "observed": "O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. 27 revisões por responsável. 671 fontes distintas e 2.120 referências conferidas.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json · r21Delta",
       "criteria": [
         "R23"
       ]
@@ -171,12 +222,13 @@
         "Estado de P15 e recibos de P06 e P07 atuais."
       ],
       "steps": [
-        "Localizar §§1,32,42,52,56,57 e verificar as causas descritas com a propriedade de cada prova.",
-        "Conferir o estado de R10, a exigência da revisão de P15 e o cálculo goalComplete.",
-        "Conferir as ações de retomada para separar a recuperação de origem e o registro de execução assistida."
+        "Conferir as 13 linhas de §56 em acceptanceReview e os cinco campos remaining parciais na matriz.",
+        "Comparar os hashes de P15 e a lista de entradas de P16. Conferir P06/R10 e as decisões separadas de P07/R11, P14/R20 e P15/R22.",
+        "Confrontar as janelas do OAM com a diferença do esquema local e o escopo do teste isolado. Rever a atribuição e a retenção em §42.",
+        "Confirmar a dispensa vigente e a conclusão condicionada de §§56 e 57. Verificar goalComplete no JSON do comando principal."
       ],
       "expected": "Declarar o fechamento integral apenas quando cada dependência estiver comprovada.",
-      "observed": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06. §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais.",
+      "observed": "R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis.",
       "status": "blocked",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
       "criteria": [
@@ -195,7 +247,7 @@
         "Preservar atualizações reais apenas com confirmação de versão e ambiente pelos respectivos responsáveis."
       ],
       "expected": "Manter o estado histórico e o estado real separados.",
-      "observed": "A dispensa de acesso ao provedor e comprovação pessoal vale até segunda ordem. A sessão atual da OLX segue desconhecida. A leitura do OAM continua sendo uma prova local distinta. A divergência do Workspace permanece observada.",
+      "observed": "O recibo PostgreSQL comprova a dependência de esquema em DEV. A causa exata do erro interno no ambiente em uso segue sem recibo direto. A leitura externa ou pessoal e o uso de provedores reais seguem dispensados por decisão do operador. Essa dispensa preserva as provas locais, a ausência de medição e o limite de promoção. P14 passou em R20 no laboratório DEV. O adaptador do produto respondeu na verificação atual. Uso externo continua dispensado.",
       "status": "not_run",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
       "criteria": [
@@ -207,9 +259,679 @@
   "afterMatrixUpdate": {
     "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
     "exit": 0,
-    "time": 0.76,
+    "time": 0.41138683,
     "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033",
     "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "comparison": "Resultado estrutural e vínculos idênticos antes e depois da atualização da matriz, inclusive IDs de run."
+  "comparison": "Resultados JSON idênticos antes e depois da mudança descritiva, inclusive as três identidades e as contagens. R23 aceito para a revisão da matriz. R24 depende da comprovação dos requisitos aplicáveis.",
+  "comparisonSinceP16": {
+    "head": "4f6748f1dc5f27b042c6be0a425510b700c3e352",
+    "priorReceipt": "172d1da1cbd2e0564386a92900e469e3711a3c89",
+    "changed": {
+      "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": {
+        "previous": "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
+        "current": "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c",
+        "ownerCut": "4f6748f1dc5f27b042c6be0a425510b700c3e352"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": {
+        "previous": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
+        "current": "cc1f7a009817bf6747305575132f5d1b9883568f8df02487283c8a69a72ee90c",
+        "ownerCut": "fa8fe0d011abba1388e18d3de45c565b075d6969"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": {
+        "previous": "860710c9986a44773a9589ae4105a0553b31522e95b4b230024cddb61de9438f",
+        "current": "20cd8e13ac2019972ef489acc6fef882a24519d9c1c87911332ff84442285071",
+        "ownerCut": "d32d58677fd2e7e61ebd1a0ec7d0378a3132e997"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": {
+        "previous": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
+        "current": "8e42548a14b08a2316b00e10071e72593abe63b6efabf174add5f81e1bb93bbf",
+        "ownerCut": "4f6748f1dc5f27b042c6be0a425510b700c3e352"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": {
+        "previous": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
+        "current": "914dbb6815e1210a62fb4048e90b0979da898f95c6cb00a1a9573e545c88bdfe",
+        "ownerCut": "fa8fe0d011abba1388e18d3de45c565b075d6969"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": {
+        "previous": "e0c01f00a8ece9605fdc2cfbcd26d7c675259fd66fea239fbbf1fc3abae57592",
+        "current": "c3d35788c2604326d0a03a941a5f2df82f5a93ef80dc6822c6839c6454acd9b2",
+        "ownerCut": "d32d58677fd2e7e61ebd1a0ec7d0378a3132e997"
+      }
+    },
+    "stableCount": 13,
+    "priorHashCheck": "Cada versão anterior divergente confere com o blob no commit de P16. Seis novos hashes para P15, G33 e G34.",
+    "propagatedInputs": [
+      "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/883d802272c25cb339441f1a2e384202599cd2020cc86ea1eda0188e9b4b02ca.json",
+      "Data Doc/Knowledge Records/dev/functional-catalog/e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a.json",
+      "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f.json",
+      "Data Doc/Knowledge Records/dev/runtime-integration-gate/2c98fea5c1b47014e3f27ac006bf949ea853a60a12216aa9f2fc1d59d7b1c62f.json",
+      "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/3f09f688c153e1691db259ed87a8133fb35185fc40d88c35779ce60fd9fa685d.json",
+      "Data Doc/Knowledge Records/prod/budget-window-observability/13293dc3b4a8d494064159f2eff0586f2449a22e6960a775093c301d24d462e7.json",
+      "Data Doc/Knowledge Records/prod/functional-catalog/5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64.json",
+      "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/fabaa7237642c1568cf507cc92bdfdec95f9d2a2c27ebba58d1762c4e330885a.json",
+      "Data Doc/Knowledge Records/prod/workspace-engineering-console/9abb92b87644a676b670a680f073568fe30149ec038fb3892674c7607d713459.json",
+      "Data Doc/Knowledge Records/rumo/card-prompt-policy/b2dab282afc80e49e1bea7c3fe2d3cca947ea3310167bb4030f179f9bd8f809d.json",
+      "Data Doc/Knowledge Records/rumo/functional-catalog/5e8eba091cb5f00a73f5c7dab69e0bfe537c3ba5d8956c421e68814c60c078d7.json",
+      "Data Doc/Knowledge Records/shared/architecture-operations/faaa72257ee5e34c985a6662dc3ea4d41aa90488f874f901268138c49b614523.json",
+      "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/665551f00245da670eb6d8c2c58640d9146d6f72d250cd3bdb0efa1550b4694c.json",
+      "Data Doc/Knowledge Records/shared/async-operation-correlation/2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351.json",
+      "Data Doc/Knowledge Records/shared/context-governance/d905f97033ea56c510b3793b0e04ec578281bfb2d2737150bb5c3f6df24d8900.json",
+      "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/88c177a81de4ccdfe03b7989fe4c40a6db3d6a08c79624a6a054cffecdf1585b.json",
+      "Data Doc/Knowledge Records/shared/deterministic-efficiency/a30019f7d5a1db87585af7af3ad2289ebe743fd775fe29d2c6e02ab5faaef575.json",
+      "Data Doc/Knowledge Records/shared/integrated-execution-read/2d6e13834a406b837fd5eafc6d10c4659589c42c5278f6017ed592a2a5dee404.json",
+      "Data Doc/Knowledge Records/shared/integrated-run-result/1b4af965a75538ef742d2ecf42597ee3f3904a911bd0326af2e5e40b138348d2.json",
+      "Data Doc/Knowledge Records/shared/knowledge-reconciliation/20cafcfbaf8fd8c0c426e37a0d3f25cf7cfd375f6e87d8b506ecb318c0a955b4.json",
+      "Data Doc/Knowledge Records/shared/live-model-evals/06633964146f0bdd9169b9ead47fa4cab609a0b0b27eda7b83977226eabcb234.json",
+      "Data Doc/Knowledge Records/shared/operational-memory/9cb24ea8eb7d7f3208c7ba4784d029eb4f143d636459b099bb64452879052974.json",
+      "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/d9a67c51d38e5e9c3306e0f26b81a905c42ee9c0fe4423439b109ad05e0870f1.json",
+      "Data Doc/Knowledge Records/shared/project-consistency/883c55dc680fcda2e61a76fdfbe7580939acd16592d8593ff82d1431621ba0c9.json",
+      "Data Doc/Knowledge Records/shared/scaffold-inventory/41af09859e2b8364350e2ed002c5f744ae077634a4dde08510fd592c46de0eed.json",
+      "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/15369fb4038f1034d0afe751f6f9c0708187c755302a8eadda002becabec1a42.json",
+      "Data Doc/Knowledge Records/shared/structural-diff/d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111.json",
+      "tools/orbit/workspace-oam-identity.postgres.test.mjs"
+    ],
+    "currentInputs": 47,
+    "historicalDependents": [
+      "G33",
+      "G34",
+      "G35"
+    ],
+    "origin": "Este recibo reconta apenas P16. A regressão e sua síntese mantêm os próprios compromissos por referência Git. A revisão de impacto pertence a G33, G34 e G35."
+  },
+  "r21Delta": {
+    "ledger": {
+      "current": 32,
+      "stale": 0,
+      "sourceReferences": 0,
+      "uniqueReviewGroups": 0,
+      "avoidedRepeatedSourceReviews": 0,
+      "unavailableGroups": 0
+    },
+    "planBefore": {
+      "current": 5,
+      "stale": 27,
+      "sourceReferences": 158,
+      "uniqueReviewGroups": 53,
+      "avoidedRepeatedSourceReviews": 105,
+      "unavailableGroups": 1
+    },
+    "records": 27,
+    "deliveries": 27,
+    "reviewGroups": 53,
+    "references": 2120,
+    "distinctCurrentFiles": 671,
+    "sourceHashFingerprint": "d2869d214cacf4c3b24f0886319d698e7749686e152c240992130da2ac5c50ef",
+    "recordsByRuntime": {
+      "dev": 4,
+      "gastro-oceanica": 1,
+      "prod": 4,
+      "rumo": 2,
+      "shared": 16
+    },
+    "inventory": {
+      "dev/forge-codex-mcp-execution": {
+        "file": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/883d802272c25cb339441f1a2e384202599cd2020cc86ea1eda0188e9b4b02ca.json",
+        "sha256": "b157f98e122dabe8a5140d22cc138f688ba7aacb7669a6eeb64e451c8bebb768",
+        "digest": "883d802272c25cb339441f1a2e384202599cd2020cc86ea1eda0188e9b4b02ca",
+        "prior": "a95cb7047d68db3e4515423cfabed891e62908e76b2853da7f5158631ee9025b",
+        "revision": 58
+      },
+      "dev/functional-catalog": {
+        "file": "Data Doc/Knowledge Records/dev/functional-catalog/e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a.json",
+        "sha256": "4ad494be3082916b54d32abe32aff99e4120c87bb345d0b3be9957336c816c5f",
+        "digest": "e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a",
+        "prior": "0be0539ea7ce86318175129a8afce3634f911d6775cb9e9f771514ef41b1f780",
+        "revision": 123
+      },
+      "dev/prompt-engine-reconciliation": {
+        "file": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f.json",
+        "sha256": "7e99eec3f2ef01c87ea5934ddb2aad433c11d7050029d6de751a5da1ff35b442",
+        "digest": "8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f",
+        "prior": "cdb57b05c50fd5ac7f60d26d44024c2f833d3282934923b07f0e50ef791c2ba4",
+        "revision": 75
+      },
+      "dev/runtime-integration-gate": {
+        "file": "Data Doc/Knowledge Records/dev/runtime-integration-gate/2c98fea5c1b47014e3f27ac006bf949ea853a60a12216aa9f2fc1d59d7b1c62f.json",
+        "sha256": "da8795e66169468a3b4ebfcf59c857b1aead59a9638df68b0103cf4b2348df37",
+        "digest": "2c98fea5c1b47014e3f27ac006bf949ea853a60a12216aa9f2fc1d59d7b1c62f",
+        "prior": "70ed68490fc8b77fa5c14a3354355696f1a42d5032c8c648905621ffe4555511",
+        "revision": 29
+      },
+      "gastro-oceanica/functional-catalog": {
+        "file": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/3f09f688c153e1691db259ed87a8133fb35185fc40d88c35779ce60fd9fa685d.json",
+        "sha256": "be666618283f5bb947f727c3ab12775bbc4b1785d63984951786800557de09dc",
+        "digest": "3f09f688c153e1691db259ed87a8133fb35185fc40d88c35779ce60fd9fa685d",
+        "prior": "6db486189d3027a550ef2fa192b8c28ba756eb0567f60d0c150a8873256062ef",
+        "revision": 122
+      },
+      "prod/budget-window-observability": {
+        "file": "Data Doc/Knowledge Records/prod/budget-window-observability/13293dc3b4a8d494064159f2eff0586f2449a22e6960a775093c301d24d462e7.json",
+        "sha256": "f05d0edc882d33850b1d4f05c64e22e328df6a7ac11ccd44724cbc8ea61dddac",
+        "digest": "13293dc3b4a8d494064159f2eff0586f2449a22e6960a775093c301d24d462e7",
+        "prior": "16c883132cce60649bc4a8ed3337fecd55031e47fee04f41d996fae85637226c",
+        "revision": 53
+      },
+      "prod/functional-catalog": {
+        "file": "Data Doc/Knowledge Records/prod/functional-catalog/5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64.json",
+        "sha256": "3a913929e94964c6e2205c9362cd81df79771fcf436dd2bb8e00fc12cf54df97",
+        "digest": "5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64",
+        "prior": "18be7361aff2426123a88aba09dd5b4e10167f1ccb040704bf2270aa26d6bad9",
+        "revision": 128
+      },
+      "prod/workspace-deterministic-execution": {
+        "file": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/fabaa7237642c1568cf507cc92bdfdec95f9d2a2c27ebba58d1762c4e330885a.json",
+        "sha256": "969844c807f7d0a780bd78452e6dfd463c643275f575c7683581c3ab1b594914",
+        "digest": "fabaa7237642c1568cf507cc92bdfdec95f9d2a2c27ebba58d1762c4e330885a",
+        "prior": "a1c8714be86df42b3bddc552b8b14cb64cadc02196004cc4f5535d74e907e8ea",
+        "revision": 54
+      },
+      "prod/workspace-engineering-console": {
+        "file": "Data Doc/Knowledge Records/prod/workspace-engineering-console/9abb92b87644a676b670a680f073568fe30149ec038fb3892674c7607d713459.json",
+        "sha256": "da26b5c71f7c4fc6ad319301d1b04f76424ca7de7ce60684c563f6dd662c4176",
+        "digest": "9abb92b87644a676b670a680f073568fe30149ec038fb3892674c7607d713459",
+        "prior": "2476fcaf681082540af2fe930856057594aecc4e0bb0d5c24502270f8e650b3a",
+        "revision": 62
+      },
+      "rumo/card-prompt-policy": {
+        "file": "Data Doc/Knowledge Records/rumo/card-prompt-policy/b2dab282afc80e49e1bea7c3fe2d3cca947ea3310167bb4030f179f9bd8f809d.json",
+        "sha256": "4b0e4ef3aa7bb1c1329a6d8cf3d46f88e5401173a696d4c62fafb8d53f8e8d5b",
+        "digest": "b2dab282afc80e49e1bea7c3fe2d3cca947ea3310167bb4030f179f9bd8f809d",
+        "prior": "5b9a7ec043c7f0d166e1a5691036fd28a4528f444975041b3d192b5138a5f729",
+        "revision": 52
+      },
+      "rumo/functional-catalog": {
+        "file": "Data Doc/Knowledge Records/rumo/functional-catalog/5e8eba091cb5f00a73f5c7dab69e0bfe537c3ba5d8956c421e68814c60c078d7.json",
+        "sha256": "cdcda89233269b113bd5c22096f2d69594176ee27f7c085406ecb47cb10c2216",
+        "digest": "5e8eba091cb5f00a73f5c7dab69e0bfe537c3ba5d8956c421e68814c60c078d7",
+        "prior": "cf9c243ac4482ef8649ffa3b910b5608956641be2475ee797fb97c362ed62c65",
+        "revision": 125
+      },
+      "shared/architecture-operations": {
+        "file": "Data Doc/Knowledge Records/shared/architecture-operations/faaa72257ee5e34c985a6662dc3ea4d41aa90488f874f901268138c49b614523.json",
+        "sha256": "94a45506dabef5e89397e811ac48bd36e6513d5d39bdf5e82ee135a7e24598da",
+        "digest": "faaa72257ee5e34c985a6662dc3ea4d41aa90488f874f901268138c49b614523",
+        "prior": "8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37",
+        "revision": 128
+      },
+      "shared/architecture-registry-and-scaffold": {
+        "file": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/665551f00245da670eb6d8c2c58640d9146d6f72d250cd3bdb0efa1550b4694c.json",
+        "sha256": "677a0919d90448a7d0e0694191f12916a1fbfb51121c7d6f2441adaa79d8527c",
+        "digest": "665551f00245da670eb6d8c2c58640d9146d6f72d250cd3bdb0efa1550b4694c",
+        "prior": "94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8",
+        "revision": 135
+      },
+      "shared/async-operation-correlation": {
+        "file": "Data Doc/Knowledge Records/shared/async-operation-correlation/2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351.json",
+        "sha256": "9ef9700d08609c3167754e4935b0ef26ec13b9c876bc4198012072f1ad84c78e",
+        "digest": "2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351",
+        "prior": "c0f13aabe4b6e3eb18a568d381b44f284ddbb94961bcab9834d35696461799c4",
+        "revision": 5
+      },
+      "shared/context-governance": {
+        "file": "Data Doc/Knowledge Records/shared/context-governance/d905f97033ea56c510b3793b0e04ec578281bfb2d2737150bb5c3f6df24d8900.json",
+        "sha256": "b62cc597c405f551b8220e1035192d1ec866d62c3b8b71edd2e0930d6166d986",
+        "digest": "d905f97033ea56c510b3793b0e04ec578281bfb2d2737150bb5c3f6df24d8900",
+        "prior": "d8eb590df069a36539b4e2b57aa4ba4d1fbf1b3b7fbdeea375839d22345faf19",
+        "revision": 59
+      },
+      "shared/deterministic-coverage-planning": {
+        "file": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/88c177a81de4ccdfe03b7989fe4c40a6db3d6a08c79624a6a054cffecdf1585b.json",
+        "sha256": "04b9547072e0546237beeab3b4c70b4562f0006665e1a35b70f76c80d392af28",
+        "digest": "88c177a81de4ccdfe03b7989fe4c40a6db3d6a08c79624a6a054cffecdf1585b",
+        "prior": "be662408522294f95034701feb257eb6feda6e604f62d002fb0945845414d942",
+        "revision": 93
+      },
+      "shared/deterministic-efficiency": {
+        "file": "Data Doc/Knowledge Records/shared/deterministic-efficiency/a30019f7d5a1db87585af7af3ad2289ebe743fd775fe29d2c6e02ab5faaef575.json",
+        "sha256": "0b24ee2d208575ad1351a849446b8cac0151adaa4a67976fbc179c3763647890",
+        "digest": "a30019f7d5a1db87585af7af3ad2289ebe743fd775fe29d2c6e02ab5faaef575",
+        "prior": "bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0",
+        "revision": 156
+      },
+      "shared/integrated-execution-read": {
+        "file": "Data Doc/Knowledge Records/shared/integrated-execution-read/2d6e13834a406b837fd5eafc6d10c4659589c42c5278f6017ed592a2a5dee404.json",
+        "sha256": "b934d72c43372213cda9a6c29d53073dcd83d08d1d00a846f8f79b15aa159695",
+        "digest": "2d6e13834a406b837fd5eafc6d10c4659589c42c5278f6017ed592a2a5dee404",
+        "prior": "1f1bb72a8d5121375f3109d6297a413557a3c340537785d0ef18d8aca1071a9e",
+        "revision": 50
+      },
+      "shared/integrated-run-result": {
+        "file": "Data Doc/Knowledge Records/shared/integrated-run-result/1b4af965a75538ef742d2ecf42597ee3f3904a911bd0326af2e5e40b138348d2.json",
+        "sha256": "a74b3b86f3bebd01931d0d5ea0e57559605dab5e042a7232b3e2f292d863890d",
+        "digest": "1b4af965a75538ef742d2ecf42597ee3f3904a911bd0326af2e5e40b138348d2",
+        "prior": "bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af",
+        "revision": 39
+      },
+      "shared/knowledge-reconciliation": {
+        "file": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/20cafcfbaf8fd8c0c426e37a0d3f25cf7cfd375f6e87d8b506ecb318c0a955b4.json",
+        "sha256": "bda9c2458fbbed4791397b2b8487648c9f4ccd2b111cb261c10483713f708001",
+        "digest": "20cafcfbaf8fd8c0c426e37a0d3f25cf7cfd375f6e87d8b506ecb318c0a955b4",
+        "prior": "4c32ffa964eab352d5838b8d217e5030f3467d2c4fb18514a914e9fcf9a612f5",
+        "revision": 98
+      },
+      "shared/live-model-evals": {
+        "file": "Data Doc/Knowledge Records/shared/live-model-evals/06633964146f0bdd9169b9ead47fa4cab609a0b0b27eda7b83977226eabcb234.json",
+        "sha256": "8c7329d7830ff874dc4959443b29c74910b0ef0f88ed369c6999fb5a83208321",
+        "digest": "06633964146f0bdd9169b9ead47fa4cab609a0b0b27eda7b83977226eabcb234",
+        "prior": "e83ab945e07123e0d5e7a4b8ef562e581474a19e181422cfb305e5a47167f948",
+        "revision": 39
+      },
+      "shared/operational-memory": {
+        "file": "Data Doc/Knowledge Records/shared/operational-memory/9cb24ea8eb7d7f3208c7ba4784d029eb4f143d636459b099bb64452879052974.json",
+        "sha256": "4505189f460a22dd3cd061204459ecb8305d763dfe58232a51fc984ddc27c1f4",
+        "digest": "9cb24ea8eb7d7f3208c7ba4784d029eb4f143d636459b099bb64452879052974",
+        "prior": "9b3794c62d9771ec41782c895585739f22e395ba0b387d1d00df3b6488b71c6c",
+        "revision": 59
+      },
+      "shared/plugin-lifecycle-discovery": {
+        "file": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/d9a67c51d38e5e9c3306e0f26b81a905c42ee9c0fe4423439b109ad05e0870f1.json",
+        "sha256": "448f7999472a329734f4e377908495c84041c9100b8738b78e94eee8640401ed",
+        "digest": "d9a67c51d38e5e9c3306e0f26b81a905c42ee9c0fe4423439b109ad05e0870f1",
+        "prior": "fd3f8aef5a89cb5b7564eb75304f16e6ebd4fbd61564a602a70146f61284c13c",
+        "revision": 40
+      },
+      "shared/project-consistency": {
+        "file": "Data Doc/Knowledge Records/shared/project-consistency/883c55dc680fcda2e61a76fdfbe7580939acd16592d8593ff82d1431621ba0c9.json",
+        "sha256": "cc7a13497f8c0a81dfa2a1cb3029d2ba8c22b29db1d1354e4836011159ef8945",
+        "digest": "883c55dc680fcda2e61a76fdfbe7580939acd16592d8593ff82d1431621ba0c9",
+        "prior": "922ac4062eef7ea9e09d6938639eb03395a7d7bfb4dd62ba796d4e54956ceba6",
+        "revision": 9
+      },
+      "shared/scaffold-inventory": {
+        "file": "Data Doc/Knowledge Records/shared/scaffold-inventory/41af09859e2b8364350e2ed002c5f744ae077634a4dde08510fd592c46de0eed.json",
+        "sha256": "a9725e1fb9c7b88ac6ef1da55ad09b65fc239c284b2b8d535918fdb23314fb95",
+        "digest": "41af09859e2b8364350e2ed002c5f744ae077634a4dde08510fd592c46de0eed",
+        "prior": "0dd7af4ff3d88f2c1dad066f5d1285643982854edc9c850c625e611c888e9844",
+        "revision": 95
+      },
+      "shared/semantic-retrieval-and-dsr-telemetry": {
+        "file": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/15369fb4038f1034d0afe751f6f9c0708187c755302a8eadda002becabec1a42.json",
+        "sha256": "d73cec27bd0d32c9813cc9386174f2d400800bce76921025f9fd638759b3a7c3",
+        "digest": "15369fb4038f1034d0afe751f6f9c0708187c755302a8eadda002becabec1a42",
+        "prior": "fcc545d753a27d6d615df1de043ca8307d881449ec9c49d2bd83c1bf0a4ee5f5",
+        "revision": 120
+      },
+      "shared/structural-diff": {
+        "file": "Data Doc/Knowledge Records/shared/structural-diff/d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111.json",
+        "sha256": "9f91928f2007892ec45204cad7b91f4a5d445982954e8276c3268453c4d647d8",
+        "digest": "d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111",
+        "prior": "b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f",
+        "revision": 103
+      }
+    },
+    "dsr": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "written": false,
+      "authority": "proposal",
+      "readOnly": true,
+      "psrStatus": "NOT_VERIFIED",
+      "requested": 27,
+      "discrepancies": [],
+      "impactDigest": null
+    },
+    "livePlan": {
+      "command": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+      "exit": 0,
+      "time": 1.489141389,
+      "digest": "1a69ce693f49ea939ba56500270e58439a342be546038f8baaa56d9040863bb2",
+      "summary": {
+        "current": 32,
+        "stale": 0,
+        "sourceReferences": 0,
+        "uniqueReviewGroups": 0,
+        "avoidedRepeatedSourceReviews": 0,
+        "unavailableGroups": 0
+      }
+    },
+    "catalog": {
+      "dev": {
+        "reviewedRules": 24,
+        "staleRules": 0,
+        "fingerprint": "daa73cec8588ecc6a6fc30f869f2a7b805b2f17ca4ccfb1da7e29105002ce68d"
+      },
+      "gastro-oceanica": {
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "fingerprint": "ca73806bfbb79de21c9278fab9b910ed1b2a77719edc08981972a463e555dc4c"
+      },
+      "prod": {
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "fingerprint": "420b76e8dca32837f42239a6cbc8b11925233ed88d4d9670ca51353a03b9101a"
+      },
+      "rumo": {
+        "reviewedRules": 15,
+        "staleRules": 0,
+        "fingerprint": "a96384be9687c0ea1672736a9680b0004dc0fefe604023aef27f35ae5a6d3419"
+      }
+    },
+    "position": "O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes.",
+    "bindings": {
+      "P08": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json"
+    },
+    "testReuse": {
+      "accepted": 301,
+      "authority": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "limit": "300 testes de contrato e uma prova PostgreSQL 16 em laboratório passaram no corte de P15. O adaptador real falhou por ausência da tabela de identidades até o esquema 346. Após a migração 347, recuperou o cartão e a execução anteriores e respeitou o escopo vazio.",
+      "environment": "isolated-live-postgres16",
+      "contract": "tools/orbit/workspace-oam-identity.postgres.test.mjs",
+      "sha256": "2f01a6eb818bb30d5e92c7ea9cbba5e3250e15e0a472d02f006da5bc6ead7c2a"
+    },
+    "localRead": {
+      "origin": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "scope": "OAM e preflight assinados em P15. Reaproveitados como observações datadas do diagnóstico em leitura local.",
+      "windows": [
+        {
+          "verifiedAt": "2026-12-26T12:49:53.561Z",
+          "hours": 1,
+          "status": "partial",
+          "sampleEvents": 0,
+          "observedConnections": 0,
+          "instrumentedConnections": 9,
+          "sourceStatus": {
+            "forge": "available",
+            "workspaceNative": "unavailable",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          }
+        },
+        {
+          "verifiedAt": "2026-12-26T12:53:15.066Z",
+          "hours": 24,
+          "status": "partial",
+          "sampleEvents": 20,
+          "observedConnections": 0,
+          "instrumentedConnections": 9,
+          "sourceStatus": {
+            "forge": "available",
+            "workspaceNative": "unavailable",
+            "rumoNative": "available",
+            "gastroNative": "available"
+          }
+        }
+      ],
+      "schema": {
+        "status": "divergent",
+        "expectedCount": 190,
+        "appliedCount": 185,
+        "missing": [
+          "343_webhook_operation_correlation.sql",
+          "344_gateway_run_correlation.sql",
+          "345_credential_migration_recovery.sql",
+          "346_credential_migration_transport.sql",
+          "347_workspace_identity.sql"
+        ],
+        "mismatches": [],
+        "acceptedReplacements": [
+          "226_board_project_environment.sql"
+        ],
+        "extraApplied": []
+      },
+      "api": 200,
+      "web": 200,
+      "status": "divergent",
+      "decision": "O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347.",
+      "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção."
+    }
+  },
+  "acceptanceReview": {
+    "source": "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+    "sourceCommit": "4f6748f1dc5f27b042c6be0a425510b700c3e352",
+    "criterion": "§56",
+    "method": "As linhas de Definition of Done seguem o quadro do relatório principal na referência Git. A auditoria documental percorreu 482 vínculos e confirmou a presença dos 343 arquivos distintos. Para as seções reabertas o aceite usa a verificação por mudança. O escopo técnico de cada outra prova segue o recibo original.",
+    "requirements": [
+      {
+        "id": "1",
+        "title": "Missão integral",
+        "status": "PARCIAL",
+        "evidenceCount": 6,
+        "sourcesDigest": "064ed81815794f0cc28a0719e9a9b1a33d2e4d3b07ccefd7cdeda663f2dab20f",
+        "decision": "§1 · Os 22 passos determinísticos preservam o vínculo de uma execução. O aceite integral exige demonstrar os efeitos aplicáveis em §32 e a cobertura operacional de §42."
+      },
+      {
+        "id": "4",
+        "title": "Arquitetura em camadas",
+        "status": "VALIDADO",
+        "evidenceCount": 185,
+        "sourcesDigest": "1bc89a998273770a7825c49a9fcae44f57f4f3a81a124e89085716be2e2ee6e1",
+        "decision": "Conferidos o registro de responsabilidades e a projeção dos 25 fluxos em P15. Contratos e cópias do corte mantêm seus responsáveis."
+      },
+      {
+        "id": "9",
+        "title": "PCE",
+        "status": "VALIDADO",
+        "evidenceCount": 13,
+        "sourcesDigest": "6d236719f3c869fa02ba4709d18339365ffc817c46ba96d2b6e77274c5a8d657",
+        "decision": "O mapa causal registra dependências e consumidores por revisão. O vínculo de impacto atual foi revisto em R11."
+      },
+      {
+        "id": "20",
+        "title": "Token Budget Manager",
+        "status": "VALIDADO",
+        "evidenceCount": 20,
+        "sourcesDigest": "6d40917b0d4bbffd863017e0b73e66746264f8b623f7604d53f2f0d1f7e08859",
+        "decision": "Recibos do orçamento separam estimativa, consumo acumulado e medições do ciclo autorizado. A revisão de P15 cobriu as regras de reserva."
+      },
+      {
+        "id": "21",
+        "title": "Context Compactor",
+        "status": "VALIDADO",
+        "evidenceCount": 5,
+        "sourcesDigest": "4a37b14c49b0cda1142a3482cf2daf14bc474f6e2e69a5ef9cb2b9b4f2deca4c",
+        "decision": "A evidência do compilador distingue conteúdo obrigatório, limites e origem. A entrega local manteve a política de compactação no escopo da matriz."
+      },
+      {
+        "id": "32",
+        "title": "Diff Analyzer",
+        "status": "PARCIAL",
+        "evidenceCount": 59,
+        "sourcesDigest": "304caf76c75abfbee3cba5c85e8847618895ba533a276d95885549be057e0ec3",
+        "decision": "§32 · P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado."
+      },
+      {
+        "id": "42",
+        "title": "Telemetry Engine",
+        "status": "PARCIAL",
+        "evidenceCount": 81,
+        "sourcesDigest": "00d00bc92cccd5561fcf60b35c405948e0a41f712c1a9dd219afbbde7298434a",
+        "decision": "§42 · O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347. P14/R20 preserva o aceite de sessão local no escopo permitido. Atribuição de operações assíncronas, retenção das demais fontes e correlação de eventos seguem parciais. Custo, atividade e consumo de hardware sem medição direta permanecem desconhecidos. O operador dispensou a prova com provedor e login externo."
+      },
+      {
+        "id": "43",
+        "title": "Métricas por componente",
+        "status": "VALIDADO",
+        "evidenceCount": 55,
+        "sourcesDigest": "75a9a816fe7badf11d6734e8f95f2524147e638f8455477127cb79ab9877a5d2",
+        "decision": "As métricas por componente preservam a comprovação específica do DSR. A conectividade entre todas as origens é verificada em §42."
+      },
+      {
+        "id": "46",
+        "title": "Prompt Engine",
+        "status": "VALIDADO",
+        "evidenceCount": 25,
+        "sourcesDigest": "2ef20580d47959a45d1c98605c1632f4f1c46dc37775623bf9a52ef2f989a56f",
+        "decision": "O contrato do Prompt Engine e as políticas de turno têm prova nas entregas Forge e produto em P15. A revisão limitou a produção de contexto ao escopo efetivo."
+      },
+      {
+        "id": "48",
+        "title": "Práticas transversais",
+        "status": "VALIDADO",
+        "evidenceCount": 13,
+        "sourcesDigest": "13597b6eec151dcd9b86485686e3a1dadcf837c62f9fe8fe450307c6262999c9",
+        "decision": "Práticas de contexto, determinismo e isolamento conferidas por manifesto, histórico de entrega e recusa do vínculo vencido."
+      },
+      {
+        "id": "49",
+        "title": "Produtos e plugins",
+        "status": "VALIDADO",
+        "evidenceCount": 11,
+        "sourcesDigest": "b147941df893e9231d471161bf58f6135b5301e53b2f9da2953991c4c0a3df92",
+        "decision": "Shared, catálogos e KR conferidos por runtime. Os quatro inventários validados vinculam 70 regras a fontes atuais."
+      },
+      {
+        "id": "56",
+        "title": "Definition of Done",
+        "status": "PARCIAL",
+        "evidenceCount": 6,
+        "sourcesDigest": "cac5a2e8eb07360813a3f66d5f23afc407a63ccf765588d11dddae9cc0214129",
+        "decision": "§56 · Oito dos 13 critérios do quadro de aceite permanecem validados. R24 parcial até comprovar os requisitos essenciais §§1, 32 e 42. P15 encerrou as revisões KR. O aceite de R21 depende da fonte do Workspace e da cobertura operacional aplicável."
+      },
+      {
+        "id": "57",
+        "title": "Saída final",
+        "status": "PARCIAL",
+        "evidenceCount": 3,
+        "sourcesDigest": "173a099358ce5ca7a6b1eefa757b2ac431f4b421a0f5a2c90c7c7b018ccdf9e4",
+        "decision": "§57 · Síntese intermediária disponível. Emitir o encerramento após validar §56 e repetir a conciliação da matriz com os vínculos atuais."
+      }
+    ],
+    "applicableOwners": {
+      "P06/R10": "parcial",
+      "P07/R11": "validado",
+      "P14/R20": "validado em DEV",
+      "P15/R21": "bloqueado na telemetria",
+      "P15/R22": "conferido com vínculos vivos"
+    },
+    "sections": 13,
+    "accepted": 8,
+    "partial": 5,
+    "references": 482,
+    "distinctFiles": 343,
+    "eligiblePromotion": false,
+    "formalConclusion": false,
+    "controlCut": {
+      "git": "4f6748f1dc5f27b042c6be0a425510b700c3e352",
+      "sourceAtHeadSha256": "f56a4f2a81e1fc86de102abdb0e88307ecae267b873a1d07b5444708d1601706",
+      "firstRow": "§1",
+      "lastRow": "§57",
+      "result": "parcial"
+    },
+    "gate52": {
+      "matrixStatus": "VALIDADO",
+      "proof": {
+        "reviewRunId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+        "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+        "linkedEvents": 7,
+        "workspaceEvents": 24,
+        "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+        "assistedStatus": "PARCIAL",
+        "liveBindingsVerified": true
+      },
+      "boundary": "A prova de fluxo único é determinística. Identidades assistidas permanecem em ramo separado, com decisão parcial e dispensa do operador vigente."
+    }
+  },
+  "matrixCut": {
+    "file": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "before": "892fddae71e06a1a2a9c6ede60f54905e7a506c51739fa999a2fea28e04ae481",
+    "after": "9a99f3d3c567faa07bd9966d8323971ac630de6e64150f96804689ee3f1854c6",
+    "changedRemaining": [
+      "1",
+      "42",
+      "56",
+      "57"
+    ],
+    "changedStatuses": [],
+    "structuralChanges": false,
+    "historicalRoot": {
+      "branch": "main",
+      "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+      "latestCheckpoint": "ded17d517cd657ca6363ebf0a7b045757d89a8fc"
+    },
+    "bindingsCommand": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+    "run": {
+      "reviewRunId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+      "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "linkedEvents": 7,
+      "workspaceEvents": 24,
+      "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "assistedStatus": "PARCIAL",
+      "liveBindingsVerified": true
+    },
+    "sameRun": true
+  },
+  "beforeMatrixUpdate": {
+    "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+    "exit": 0,
+    "time": 0.367337249,
+    "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033",
+    "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "coverageMatrixHash": "9a99f3d3c567faa07bd9966d8323971ac630de6e64150f96804689ee3f1854c6",
+  "inputFingerprint": "82c1303f8a08bd6553997b64d4372f10ab7d3128dddd4bca11d64e1242cf76ff",
+  "policy": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "coverageCommand": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+  "coverageRuns": {
+    "before": {
+      "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+      "exit": 0,
+      "time": 0.367337249,
+      "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after": {
+      "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+      "exit": 0,
+      "time": 0.41138683,
+      "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033",
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "sectionsReviewed": {
+    "52": {
+      "status": "VALIDADO",
+      "title": "Fluxo integrado obrigatório",
+      "notes": "Percurso end-to-end determinístico em demanda real: CVM, PSR, PCE, DSR, PCR/CE, RAG/OKE, compilação, ARP, executor LTE, validação, evidência Git, KR, OKE, Regis"
+    },
+    "53": {
+      "status": "VALIDADO",
+      "title": "Documentação obrigatória",
+      "notes": "Base de conhecimento, progresso, cobertura, relatório e recibos estruturados mantidos a cada checkpoint; os registros revisados e o índice OKE são conciliados p"
+    },
+    "54": {
+      "status": "VALIDADO",
+      "title": "Relatório principal",
+      "notes": "Relatório consolidado com as 14 seções, resumo executivo vigente, validações rastreáveis, roteiro e critérios das pendências. O documento explicita o estado par"
+    },
+    "55": {
+      "status": "VALIDADO",
+      "title": "Artefatos estruturados",
+      "notes": "Registro, relações, diagramas, matriz de cobertura, validações e snapshot versionáveis."
+    },
+    "56": {
+      "status": "PARCIAL",
+      "title": "Definition of Done",
+      "notes": "§56 · Oito dos 13 critérios do quadro de aceite permanecem validados. R24 parcial até comprovar os requisitos essenciais §§1, 32 e 42. P15 encerrou as revisões KR. O aceite de R21 depende da fonte do Workspace e da cobertura operacional aplicável."
+    },
+    "57": {
+      "status": "PARCIAL",
+      "title": "Saída final",
+      "notes": "§57 · Síntese intermediária disponível. Emitir o encerramento após validar §56 e repetir a conciliação da matriz com os vínculos atuais."
+    }
+  },
+  "documentedRefs": {
+    "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md": {
+      "baseBlob": "ffde113895fbb995bbacd40462ddd755e62e05b5",
+      "content_sha256": "f3eedb3e1b3a660a127786d4da23176b47f8c0a89c213370f3ff1d9ac10beaf9"
+    },
+    "Data Doc/PROGRESS.md": {
+      "baseBlob": "515a114b72985226bce550e9cb1138f64deb620f",
+      "content_sha256": "f67b784ba61b93357038108732367ef2f808b1e1890e31b952ed0434fd2a6f34"
+    },
+    "Data Doc/COVERAGE_REPORT.md": {
+      "baseBlob": "18c843532b2733f866d8a30256a224e7a1ab015c",
+      "content_sha256": "c14e96c2f6384dd4b57b87495f5bc46635590c33790f2b50bf41367a378ef84a"
+    },
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md": {
+      "baseBlob": "b6c151be9bc5536f24737ed4c0ef7d81c977440e",
+      "content_sha256": "fa577c5eab792a512f56c3ce1762f56416cc0629369389c42fab5c582e652382"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md": {
+      "baseBlob": "651609bb9f4e2ccc194d3a65838ca67860a7680a",
+      "content_sha256": "56c0961ed49bd83c83331a2c6320156dae477cb4fdf2d9d932ac5f2d2a9ca628"
+    }
+  }
 }
