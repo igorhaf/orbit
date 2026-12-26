@@ -2,10 +2,9 @@
   "revision": "goal003-consolidado-1",
   "status": "bloqueado_sem_elegivel",
   "goal": null,
-  "completed_goal": "G34",
+  "completed_goal": "P14",
   "pending": {
     "P06": "parcial",
-    "P14": "parcial",
     "P15": "parcial",
     "P16": "parcial",
     "G33": "parcial",

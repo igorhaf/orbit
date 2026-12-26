@@ -1,97 +1,275 @@
 {
   "goal": "P14",
-  "result": "parcial",
-  "baseline": "6696f03871075448bb4708b4ace0fbb5f9af9c41",
-  "model": {
-    "name": "GPT-6 Luna",
-    "id": "gpt-6-luna",
-    "effort": "High",
-    "speed": "Standard"
+  "result": "validado",
+  "scope": "DEV local e leitura dos metadados disponíveis. Conta real desconhecida.",
+  "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+  "limits": "A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite.",
+  "policy": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "branch": "feature/P14",
+  "baseline": "ed18bde4d4505bcf4af8ffba1d942569a40bde8f",
+  "history": {
+    "base": "532a2fa77e18a88b718b859e8b594c1eba1a042f",
+    "receipt": "3a6ec2a80a206c07dc07ef6c123d33de348a81d9adf1073d7b529f12098d7fdf",
+    "evidence": "5c6553abef635d6db120f1d3c203fd0904aab6d185f98642efe3264f587dfa3c",
+    "prior": {
+      "goal": "P14",
+      "result": "parcial",
+      "baseline": "6696f03871075448bb4708b4ace0fbb5f9af9c41",
+      "model": {
+        "name": "GPT-6 Luna",
+        "id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "oam": {
+        "command": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
+        "verifiedAt": "2026-12-25T04:33:23.900Z",
+        "status": "available",
+        "sources": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "sampleEvents": 100,
+        "rumoComponentObservations": 0,
+        "olxComponentObservations": 0,
+        "interpretation": "Fonte Rumo respondeu. A resposta agregada atual não contém componente OLX e não expõe estado de sessão. Ausência de evento não comprova sessão válida nem expirada."
+      },
+      "rumoHealth": {
+        "command": "node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health",
+        "status": "BLOCK",
+        "runtimeHealth": "divergent",
+        "sourceStatus": "NOT_VERIFIED",
+        "providerHealth": "not verified by this command",
+        "limitations": [
+          "desired-state-not-compared",
+          "provider-health-not-verified",
+          "external-provider-and-functional-health-not-certified"
+        ]
+      },
+      "fixtures": {
+        "command": "cd products/rumo/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/rumo-olx/browser-session.spec.ts apps/api/src/rumo-marketplace-observability.spec.ts",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 1,
+        "durationMs": 6339,
+        "proof": "local fixture / synthetic responses; no OLX request",
+        "covers": [
+          "explicit authentication evidence classified expired",
+          "ambiguous/403 state remains unknown",
+          "expiration alert only on transition",
+          "network failure remains unknown",
+          "no credentials/cookies/URLs in observations",
+          "OAM query filters and bounds samples"
+        ]
+      },
+      "reused": {
+        "archive_index": "Data Doc/Backup de Documentos/GOAL_003/SHA256.json",
+        "receipts": [
+          "P14_CHECKPOINT.json",
+          "P14_EVIDENCE.json"
+        ],
+        "historical_live_session": "not current; not treated as evidence of present session"
+      },
+      "blocker": {
+        "kind": "external",
+        "cause": "OAM não emitiu amostra OLX na janela e a leitura bootstrap não expõe estado atual da sessão do ator.",
+        "scope": "R20: sessão, expiração e alerta OLX atuais no Rumo.",
+        "resume_condition": "Obter evento atual olx_session_check no OAM ou uma leitura read-only autorizada do estado de sessão do Rumo, após autenticação humana normal se necessária.",
+        "evidence": "oam, rumoHealth e fixtures acima"
+      },
+      "baselineCurrent": "bbc1d6fee5f7ec07c8bc91e8bd309268be335078",
+      "oamCurrent": {
+        "verifiedAt": "2026-12-25T12:08:39.369Z",
+        "command": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
+        "status": "available",
+        "sampleEvents": 100,
+        "rumoSource": "available",
+        "olxComponentObservations": 0,
+        "interpretation": "Read-only OAM responded, but the sample contained no OLX component observation."
+      },
+      "rumoHealthCurrent": {
+        "command": "node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health",
+        "status": "BLOCK",
+        "runtimeHealth": "divergent",
+        "sourceStatus": "NOT_VERIFIED",
+        "limits": [
+          "provider-health-not-verified",
+          "external-provider-and-functional-health-not-certified"
+        ]
+      },
+      "fixturesCurrent": {
+        "command": "cd products/rumo/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/rumo-olx/browser-session.spec.ts apps/api/src/rumo-marketplace-observability.spec.ts",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 1,
+        "durationMs": 1741.9,
+        "kind": "fixture"
+      }
+    }
   },
-  "oam": {
-    "command": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
-    "verifiedAt": "2026-12-25T04:33:23.900Z",
-    "status": "available",
-    "sources": {
-      "forge": "available",
-      "workspaceNative": "available",
-      "rumoNative": "available",
-      "gastroNative": "available"
+  "inputs": {
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json": "c26544e502cd923a97fef83aff7f8dade5886d1139c7281bcff3eb6627cb4c80",
+    "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+    "goals/GOAL_001_P14_retomada.md": "df7cd121d69c981cc8a2ddea6174e363d1c27b28bc009177dcb184a488dc56bd",
+    "products/rumo/app/apps/api/src/domain/observability.ts": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+    "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+    "products/rumo/app/apps/api/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.spec.ts": "e9a237df4303f0b6b3465cac6f32a89c01fb2ae3f88dfc9866d9bf84c776946e",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts": "e192f790d38cf3cc644bfa71acfcf05a3b4b6308aac5a60535538785ac8b4412",
+    "products/rumo/app/apps/api/src/product-native-observability.ts": "e547122189fc191582fd26bff9673230ca96fe005691cd3d99aca8048c70ab2b",
+    "products/rumo/app/apps/api/src/rumo-marketplace-observability.spec.ts": "4814a3c28835eacc74e9d37df70d52e7b870243f705b02c65a39528c22faa910",
+    "products/rumo/app/apps/api/src/rumo-marketplace-observability.ts": "34634745560e1a8783f7e562552b57090c41c07ba4e52a9d57165f2f390ce05b",
+    "products/rumo/app/package-lock.json": "58a1c634d7499b7c70458a87c6deffc4c785561146a6f1ba3e3d18526c76fa10",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "tools/orbit/observability.mjs": "9a76f2dfc08c47957ab5b5fd34ea1d7f250e26051577af9197e16bf41b821240",
+    "tools/orbit/pg16-fixture.mjs": "48992905a576ef519aaa1d32a66c2383c5110ae1a26e8265c8a158ad6acee7d3",
+    "tools/orbit/regression.mjs": "73a84298601a9ee6e99c55d7d51e0fd4dbfc50eaa260f5588f1bd1aec0c086cd",
+    "tools/orbit/rumo-olx-oam.postgres.test.mjs": "d2386ed29843879bf482e1d32cee610b8ac6ba1bc92c71d7bb1537ff379a863f"
+  },
+  "checks": [
+    {
+      "id": "R20",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json"
     },
-    "sampleEvents": 100,
-    "rumoComponentObservations": 0,
-    "olxComponentObservations": 0,
-    "interpretation": "Fonte Rumo respondeu. A resposta agregada atual não contém componente OLX e não expõe estado de sessão. Ausência de evento não comprova sessão válida nem expirada."
-  },
-  "rumoHealth": {
-    "command": "node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health",
-    "status": "BLOCK",
-    "runtimeHealth": "divergent",
-    "sourceStatus": "NOT_VERIFIED",
-    "providerHealth": "not verified by this command",
-    "limitations": [
-      "desired-state-not-compared",
-      "provider-health-not-verified",
-      "external-provider-and-functional-health-not-certified"
-    ]
+    {
+      "id": "R20-fixture",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O coletor registrou três recibos sintéticos em banco descartável. O snapshot nativo preservou as classes valid, expired e unknown. O OAM contou três eventos e duas falhas. Uma ACL limitada a um Card aleatório retornou zero eventos e zero linhas de métrica.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json"
+    }
+  ],
+  "recheck": {
+    "window": 24,
+    "oam": {
+      "exitCode": 1,
+      "verifiedAt": "2026-12-26T09:24:49.858Z",
+      "status": "partial",
+      "sampleEvents": 18,
+      "rumoNative": "available",
+      "rumoNativeMetrics": "available",
+      "olx_session_check": 0,
+      "session": "unknown",
+      "comment": "Na consulta local de 24 horas em 26/12 o OAM devolveu resposta parcial com 18 eventos amostrados. A fonte de eventos e a de métricas do Rumo responderam. O componente olx_session_check teve zero observações. Estado efetivo da sessão desconhecido. O preflight indicou BLOCK, divergent e NOT_VERIFIED."
+    },
+    "preflight": {
+      "exitCode": 1,
+      "status": "BLOCK",
+      "runtimeHealth": "divergent",
+      "sourceStatus": "NOT_VERIFIED"
+    }
   },
   "fixtures": {
-    "command": "cd products/rumo/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/rumo-olx/browser-session.spec.ts apps/api/src/rumo-marketplace-observability.spec.ts",
-    "passed": 5,
-    "failed": 0,
-    "skipped": 1,
-    "durationMs": 6339,
-    "proof": "local fixture / synthetic responses; no OLX request",
-    "covers": [
-      "explicit authentication evidence classified expired",
-      "ambiguous/403 state remains unknown",
-      "expiration alert only on transition",
-      "network failure remains unknown",
-      "no credentials/cookies/URLs in observations",
-      "OAM query filters and bounds samples"
-    ]
-  },
-  "reused": {
-    "archive_index": "Data Doc/Backup de Documentos/GOAL_003/SHA256.json",
-    "receipts": [
-      "P14_CHECKPOINT.json",
-      "P14_EVIDENCE.json"
+    "environment": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin",
+    "independent": [
+      "ℹ tests 1",
+      "ℹ suites 0",
+      "ℹ pass 1",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 4625.354221",
+      ""
     ],
-    "historical_live_session": "not current; not treated as evidence of present session"
+    "focused": [
+      "✔ R20 real SQL, captura simulada (7202.191878ms)",
+      "ℹ ",
+      "ℹ ✔ classifies only explicit authentication evidence as expired (0.831479ms)",
+      "✔ defaults interval without persisting secrets and validates settings (1.429781ms)",
+      "✔ session capture and periodic checks record only authorized metadata, never authentication body sizes (154.830944ms)",
+      "✔ Rumo agrega somente metadados do ledger OLX, respeita filtro e limita amostra (4.051889ms)",
+      "✔ marketplace metadata extension preserves the global shared resource history (1.396013ms)",
+      "✔ Rumo source supplies scoped provider counters from the native integration receipts (966.028441ms)",
+      "ℹ tests 6",
+      "ℹ suites 0",
+      "ℹ pass 6",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 5626.197707",
+      "ℹ tests 1",
+      "ℹ suites 0",
+      "ℹ pass 1",
+      "ℹ fail 0",
+      "ℹ cancelled 0"
+    ],
+    "driver": "import test from \"node:test\";\nimport {spawnSync} from \"node:child_process\";\nimport {isolatedPostgres} from \"./tools/orbit/pg16-fixture.mjs\";\ntest(\"R20 real SQL, captura simulada\",async t=>{\n const pool=await isolatedPostgres(t);\n const {host,port,user,database}=pool.options\n const bin=process.execPath;\n const env={PATH:process.env.PATH,NODE_ENV:'test',ORBIT_TEST_RUNTIME:'rumo',TSX_TSCONFIG_PATH:'apps/api/tsconfig.json',\n DATABASE_URL:`postgresql://${user}@localhost/${database}?host=${encodeURIComponent(host)}&port=${port}`};\n const bootstrap=(await import(\"node:fs\")).readFileSync('tools/orbit/regression.mjs','utf8').match(/^const bootstrap=\\x60(.+)\\x60;$/m)[1]\n env.ORBIT_REGRESSION_DATA_DIRECTORY=(await pool.query('show data_directory')).rows[0].data_directory\n for (const args of [[\"--import\",\"tsx\",\"-e\",bootstrap],[\"--import\",\"tsx\",\"--test\",\"--test-concurrency=1\",\"apps/api/src/plugins/rumo-olx/browser-session.spec.ts\",\"apps/api/src/rumo-marketplace-observability.spec.ts\"]]){\n   if(args.includes(\"-e\"))delete env.TSX_TSCONFIG_PATH;else env.TSX_TSCONFIG_PATH=\"apps/api/tsconfig.json\";\n   const z=spawnSync(bin,args,{cwd:args.includes(\"-e\")?\"products/rumo/app/apps/api\":\"products/rumo/app\",env,encoding:\"utf8\",timeout:42000})\n   t.diagnostic(z.stdout.split('\\n').filter(s=>s.match(/^(ℹ |# |✔)/)).join('\\n').slice(-822))\n   if(z.status!==0)throw Error('Falha: '+z.status+' '+z.stderr.split('\\n').filter(s=>s.includes(\"Ephemeral\")||s.includes('Error:')).map(s=>s.split(':')[0]).join(' ').slice(-145))\n }"
   },
-  "blocker": {
-    "kind": "external",
-    "cause": "OAM não emitiu amostra OLX na janela e a leitura bootstrap não expõe estado atual da sessão do ator.",
-    "scope": "R20: sessão, expiração e alerta OLX atuais no Rumo.",
-    "resume_condition": "Obter evento atual olx_session_check no OAM ou uma leitura read-only autorizada do estado de sessão do Rumo, após autenticação humana normal se necessária.",
-    "evidence": "oam, rumoHealth e fixtures acima"
-  },
-  "baselineCurrent": "bbc1d6fee5f7ec07c8bc91e8bd309268be335078",
-  "oamCurrent": {
-    "verifiedAt": "2026-12-25T12:08:39.369Z",
-    "command": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
-    "status": "available",
-    "sampleEvents": 100,
-    "rumoSource": "available",
-    "olxComponentObservations": 0,
-    "interpretation": "Read-only OAM responded, but the sample contained no OLX component observation."
-  },
-  "rumoHealthCurrent": {
-    "command": "node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health",
-    "status": "BLOCK",
-    "runtimeHealth": "divergent",
-    "sourceStatus": "NOT_VERIFIED",
-    "limits": [
-      "provider-health-not-verified",
-      "external-provider-and-functional-health-not-certified"
-    ]
-  },
-  "fixturesCurrent": {
-    "command": "cd products/rumo/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/rumo-olx/browser-session.spec.ts apps/api/src/rumo-marketplace-observability.spec.ts",
-    "passed": 5,
-    "failed": 0,
-    "skipped": 1,
-    "durationMs": 1741.9,
-    "kind": "fixture"
-  }
+  "commands": [
+    "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
+    "node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health",
+    "cd products/rumo/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/rumo-olx/browser-session.spec.ts apps/api/src/rumo-marketplace-observability.spec.ts",
+    "node --test --test-concurrency=1 tools/orbit/rumo-olx-oam.postgres.test.mjs"
+  ],
+  "provider": "not_run",
+  "verification": [
+    {
+      "title": "Conferir a leitura de saúde e o limite da amostra",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
+      "preconditions": [
+        "Bootstrap local de leitura autorizado e CLI na raiz."
+      ],
+      "steps": [
+        "Executar a consulta sem persistir corpos de respostas.",
+        "Conferir sourceStatus.rumoNative, metricSourceStatus.rumoNative e os contadores de olx_session_check.",
+        "Comparar com node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health. Manter desconhecido quando a janela vier vazia."
+      ],
+      "expected": "Separar disponibilidade de fonte, saúde operacional e situação da conta.",
+      "observed": "Na consulta local de 24 horas em 26/12 o OAM devolveu resposta parcial com 18 eventos amostrados. A fonte de eventos e a de métricas do Rumo responderam. O componente olx_session_check teve zero observações. Estado efetivo da sessão desconhecido. O preflight indicou BLOCK, divergent e NOT_VERIFIED.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+      "criteria": [
+        "R20"
+      ]
+    },
+    {
+      "title": "Reproduzir o delta de expiração e escopo",
+      "mode": "fixture",
+      "location": "node --test --test-concurrency=1 tools/orbit/rumo-olx-oam.postgres.test.mjs",
+      "preconditions": [
+        "PostgreSQL 16 nativo em ORBIT_TEST_PG16_BIN, dependências locais do Forge e Rumo e conta sem privilégio. Ambiente DEV isolado."
+      ],
+      "steps": [
+        "Rodar o comando local em série na raiz. A fixture inicia e confere um socket privado.",
+        "Conferir a amostra vazia, os três resultados e os contadores, depois validar a recusa por escopo.",
+        "Para reproduzir a prova complementar de aviso e privacidade, executar fixtures.driver do recibo com Node em modo ESM pela entrada padrão e ORBIT_TEST_PG16_BIN definido. O banco é migrado localmente e o transporte é simulado."
+      ],
+      "expected": "Expiração explícita dispara alerta. Falha inconclusiva permanece desconhecida. Nenhuma consulta a conta ou envio ao fornecedor.",
+      "observed": "O coletor registrou três recibos sintéticos em banco descartável. O snapshot nativo preservou as classes valid, expired e unknown. O OAM contou três eventos e duas falhas. Uma ACL limitada a um Card aleatório retornou zero eventos e zero linhas de métrica. Um teste de ponta a ponta no banco e seis testes de classificação, privacidade e transporte passaram. Zero skips.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+      "criteria": [
+        "R20",
+        "R20-fixture"
+      ]
+    },
+    {
+      "title": "Escopo dispensado",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md",
+      "preconditions": [
+        "Dispensa de provedor vigente."
+      ],
+      "steps": [
+        "Ler os limites do aceite.",
+        "Conferir o motivo de dispensa e a ausência de conclusão sobre sessão do ator. Não abrir navegador neste host."
+      ],
+      "expected": "Qualquer leitura autorizada futura deve se limitar aos metadados.",
+      "observed": "A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+      "criteria": [
+        "R20"
+      ]
+    }
+  ]
 }

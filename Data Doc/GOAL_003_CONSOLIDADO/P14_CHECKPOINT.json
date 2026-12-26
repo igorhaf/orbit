@@ -1,36 +1,40 @@
 {
   "goal": "P14",
-  "status": "parcial",
-  "model": "GPT-6 Luna",
-  "model_id": "gpt-6-luna",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
+  "contract_sha256": "df7cd121d69c981cc8a2ddea6174e363d1c27b28bc009177dcb184a488dc56bd",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "bbc1d6fee5f7ec07c8bc91e8bd309268be335078",
-      "environment": "main"
+      "commit": "ed18bde4d4505bcf4af8ffba1d942569a40bde8f",
+      "environment": "feature/P14, laboratório serial isolado"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md",
   "evidence": [
     "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P14_CHECKPOINT.json"
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json"
   ],
   "tests": [
     {
       "id": "R20",
-      "status": "blocked",
-      "type": "real",
-      "evidence": "P14_EVIDENCE.json · oamCurrent, rumoHealthCurrent",
-      "reason": "OAM atual respondeu sem evento OLX (0 observações de componente); preflight Rumo retorna BLOCK, divergent e NOT_VERIFIED. Estado de sessão continua desconhecido."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json"
     },
     {
       "id": "R20-fixture",
       "status": "pass",
       "type": "fixture",
-      "evidence": "P14_EVIDENCE.json · fixturesCurrent",
-      "reason": "5 passaram, 1 skip, sem request OLX."
+      "reason": "O coletor registrou três recibos sintéticos em banco descartável. O snapshot nativo preservou as classes valid, expired e unknown. O OAM contou três eventos e duas falhas. Uma ACL limitada a um Card aleatório retornou zero eventos e zero linhas de métrica.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json"
     }
   ],
   "files": [
@@ -41,70 +45,82 @@
     "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
     "Data Doc/PROGRESS.md",
     "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "tools/orbit/rumo-olx-oam.postgres.test.mjs",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json"
   ],
-  "blockers": [
-    {
-      "cause": "Não há evento OLX na janela OAM e leitura bootstrap não revela sessão do ator.",
-      "scope": "R20: validade de sessão e expiração atual OLX no Rumo.",
-      "resume_condition": "Obter evento olx_session_check atual ou fonte read-only autorizada do estado de sessão do Rumo.",
-      "kind": "external",
-      "evidence": "P14_EVIDENCE.json · blocker"
-    }
-  ],
+  "blockers": [],
   "next": "P15",
-  "branch_release": null,
-  "usage": {
-    "type": "unavailable",
-    "source": "Medição de uso do provider indisponível."
-  },
-  "revision": "goal003-consolidado-1",
-  "contract_sha256": "df7cd121d69c981cc8a2ddea6174e363d1c27b28bc009177dcb184a488dc56bd",
-  "input_fingerprint": "b2757760e69dc82d1fb03b333c891e678ff1b108de442c1b5aa044d9c3c42b0b",
+  "input_fingerprint": "54992bdb8a8c560e0d0ac8b5b03339e62d21741d474ee1c7c94651b5bbec46b2",
   "reused_from": [
-    "Recibo P14 arquivado e hash indexado; fixtures históricas reusadas após nova validação atual."
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json"
   ],
   "verification": [
     {
-      "title": "R20 — OAM e saúde OLX",
+      "title": "Conferir a leitura de saúde e o limite da amostra",
       "mode": "cli",
-      "location": "Raiz do monorepo; fontes OAM e health read-only",
+      "location": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
       "preconditions": [
-        "Atores/bootstrap configurados",
-        "Nenhum login ou chamada OLX necessária"
+        "Bootstrap local de leitura autorizado e CLI na raiz."
       ],
       "steps": [
-        "Executar node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24.",
-        "Conferir fontes Rumo e componentObservations sem expor corpos de eventos.",
-        "Executar node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health e conferir status e limitações."
+        "Executar a consulta sem persistir corpos de respostas.",
+        "Conferir sourceStatus.rumoNative, metricSourceStatus.rumoNative e os contadores de olx_session_check.",
+        "Comparar com node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health. Manter desconhecido quando a janela vier vazia."
       ],
-      "expected": "Evento OLX atual correlacionado ou estado explicitamente não observado; health não deve ser confundido com provider.",
-      "observed": "OAM disponível sem observação OLX; preflight Rumo BLOCK/NOT_VERIFIED. Fixture 5 pass, 1 skip.",
-      "status": "blocked",
-      "evidence": "P14_EVIDENCE.json · oam e rumoHealth",
+      "expected": "Separar disponibilidade de fonte, saúde operacional e situação da conta.",
+      "observed": "Na consulta local de 24 horas em 26/12 o OAM devolveu resposta parcial com 18 eventos amostrados. A fonte de eventos e a de métricas do Rumo responderam. O componente olx_session_check teve zero observações. Estado efetivo da sessão desconhecido. O preflight indicou BLOCK, divergent e NOT_VERIFIED.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
       "criteria": [
         "R20"
       ]
     },
     {
-      "title": "Expiração e observabilidade em fixture",
+      "title": "Reproduzir o delta de expiração e escopo",
       "mode": "fixture",
-      "location": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.spec.ts e apps/api/src/rumo-marketplace-observability.spec.ts",
+      "location": "node --test --test-concurrency=1 tools/orbit/rumo-olx-oam.postgres.test.mjs",
       "preconditions": [
-        "Node e tsx local",
-        "respostas sintéticas"
+        "PostgreSQL 16 nativo em ORBIT_TEST_PG16_BIN, dependências locais do Forge e Rumo e conta sem privilégio. Ambiente DEV isolado."
       ],
       "steps": [
-        "Executar o comando completo em P14_EVIDENCE.json · fixtures.command.",
-        "Conferir contagens e testes de resposta ambígua, expiração e redação."
+        "Rodar o comando local em série na raiz. A fixture inicia e confere um socket privado.",
+        "Conferir a amostra vazia, os três resultados e os contadores, depois validar a recusa por escopo.",
+        "Para reproduzir a prova complementar de aviso e privacidade, executar fixtures.driver do recibo com Node em modo ESM pela entrada padrão e ORBIT_TEST_PG16_BIN definido. O banco é migrado localmente e o transporte é simulado."
       ],
-      "expected": "Expiração só com prova explícita; estado ambíguo/rede desconhecida; sem segredos nos eventos.",
-      "observed": "OAM disponível sem observação OLX; preflight Rumo BLOCK/NOT_VERIFIED. Fixture 5 pass, 1 skip.",
+      "expected": "Expiração explícita dispara alerta. Falha inconclusiva permanece desconhecida. Nenhuma consulta a conta ou envio ao fornecedor.",
+      "observed": "O coletor registrou três recibos sintéticos em banco descartável. O snapshot nativo preservou as classes valid, expired e unknown. O OAM contou três eventos e duas falhas. Uma ACL limitada a um Card aleatório retornou zero eventos e zero linhas de métrica. Um teste de ponta a ponta no banco e seis testes de classificação, privacidade e transporte passaram. Zero skips.",
       "status": "pass",
-      "evidence": "P14_EVIDENCE.json · fixtures",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+      "criteria": [
+        "R20",
+        "R20-fixture"
+      ]
+    },
+    {
+      "title": "Escopo dispensado",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md",
+      "preconditions": [
+        "Dispensa de provedor vigente."
+      ],
+      "steps": [
+        "Ler os limites do aceite.",
+        "Conferir o motivo de dispensa e a ausência de conclusão sobre sessão do ator. Não abrir navegador neste host."
+      ],
+      "expected": "Qualquer leitura autorizada futura deve se limitar aos metadados.",
+      "observed": "A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
       "criteria": [
         "R20"
       ]
     }
-  ]
+  ],
+  "branch_release": {
+    "branch": "feature/P14",
+    "base": "ed18bde4d4505bcf4af8ffba1d942569a40bde8f",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
 }

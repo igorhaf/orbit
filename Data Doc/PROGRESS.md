@@ -2804,3 +2804,8 @@ G33 parcial. Quatro ambientes DEV descartáveis passaram nas oito inicializaçõ
 O manifesto conserva G34 parcial enquanto G33 aguarda R10, R20, R21 e R24. Os 30 critérios próprios têm prova no escopo declarado.
 
 Os 30 critérios de G34 foram aceitos no escopo registrado. A reavaliação local cobriu as seis pendências da primeira revisão. A decisão não promove produtos. [Revisão](GOAL_003_CONSOLIDADO/G34_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G34_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G34_EVIDENCE.json)
+
+
+## P14 · R20 verificado em DEV por leitura nativa e fixture PostgreSQL
+
+R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite. Ver `Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md`.

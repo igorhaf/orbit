@@ -2628,3 +2628,8 @@ G03 incremental inventory revalidated. Missing OAM/deployment is kept unknown. E
 ### G04 · Identidade global
 
 A migração 347 do Workspace mantém reservas persistentes por tipo. Antes de restaurar, isolar o escritor e conciliar o teto externo de cada série. Ver GOAL_003_CONSOLIDADO/G04_OPERACAO.md.
+
+
+## P14 · R20 verificado em DEV por leitura nativa e fixture PostgreSQL
+
+R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite. Ver `Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md`.
