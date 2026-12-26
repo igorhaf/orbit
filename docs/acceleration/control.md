@@ -185,3 +185,7 @@ P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo 
 ## G34 · Revisão dos 30 critérios depois da conciliação de P14 a P16
 
 Os 30 critérios de G34 foram conciliados com a rodada G33 atual. Todas as 91 entradas estáveis do corte anterior tiveram hashes conferidos. Os seis insumos divergentes são recibos e relatórios posteriores. O aceite local de R20 elevou a matriz integrada para 108/111. Restam R10, R21 e R24 na dependência forte de fechamento. G34 conserva o estado parcial por revisão. Ver `Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md` e `G34_COMO_TESTAR.md`.
+
+## GOAL 003 · G33 após P15 e P16 · 1d9bf904
+
+Conferir no commit do checkpoint com `python3 -B scripts/regression_matrix.py --check`. Uma divergência exige revisão das entradas afetadas. G33 parcial com 108 de 111 critérios aceitos. R10 exige conciliação histórica, R21 depende de telemetria nativa do Workspace e R24 depende da cobertura global. Ver Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md e G33_EVIDENCE.json em deltaReview.

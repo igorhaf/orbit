@@ -1,3 +1,44 @@
+# G33 · Regressão integrada após a revisão de P15 e P16
+
+**Parcial em 1d9bf904.** A matriz conserva 108 aceites em 111 critérios. Os responsáveis sustentam 107 e a integração DEV sustenta T37. Três critérios exigem nova prova. As 14 etapas validadas na origem e as 32 validadas na retomada totalizam 46 de 52 etapas. P06, P15, P16, G33, G34 e G35 seguem parciais neste corte.
+
+## Decisões para a próxima revisão
+
+| Critério | Evidência disponível | Condição de aceite |
+| --- | --- | --- |
+| R10 · P06 | Oito arquivos conferidos. A captura original está truncada. | Recuperar fonte histórica verificável e reconciliar os 29 agrupamentos e quatro candidatos por símbolo, decisão e teste. |
+| R21 · P15 | OKE confirmou 32 chaves vigentes, zero vencidas e 70 regras atuais. A revisão das 27 chaves resolveu 53 grupos. A leitura de uma hora registrou a fonte nativa do Workspace indisponível, com 0/9 conexões instrumentadas. | Conferir a regularização do esquema pelo responsável do ambiente e repetir a leitura autorizada. Validar origem, correlação, atribuição e retenção no recibo de P15. |
+| R24 · P16 | A matriz mantém 62/67 seções e 104/104 subrequisitos aceitos. Permanecem parciais §§1, 32, 42, 56 e 57. | Recontar após a conciliação histórica e a telemetria operacional. Conferir os efeitos dinâmicos nas seções afetadas. |
+
+O preflight de P15 registrou 185/190 migrações. A fixture PostgreSQL 16 reproduziu a dependência de esquema da 347. A causa interna da falha no serviço permanece indeterminada. R22 e R23 mantêm a prova de 22 passos determinísticos vinculados à mesma execução. O ramo assistido segue parcial.
+
+## Conferência da regressão
+
+A opção `python3 -B scripts/regression_matrix.py --check` confere os 49 responsáveis, as 252 entradas, a correspondência com os critérios e o estado parcial. No corte anterior a comparação detectou P15 e P16 divergentes. A revisão atual reavaliou R21 a R24 e registrou as referências históricas de P16 com a revisão de origem. A saída esperada contém `consistent: true`, `status: parcial`, 108 aceites e R10, R21 e R24 bloqueados. O comando retorna 1 quando a prova diverge.
+
+O Orbit CLI avaliou 57 arquivos. Os três scripts Python sem classificação ampliaram a seleção consultiva. A comparação das árvores de aplicação orientou o reuso dos builds e das migrações nos cortes de origem. Os totais dos lotes anteriores estão em `deltaReview.legacyScopes`. Conferir o recibo anterior com `git show fa8fe0d011abba1388e18d3de45c565b075d6969:"Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json"`. O registro de arquitetura vincula 32 módulos, 101 contratos e 48 conceitos. Vinte módulos constam como implementados e doze como parciais.
+
+Passaram 36 testes Python, incluindo sete do verificador. As execuções Node registraram 99 aprovações somadas, com sobreposição de filtros. A jornada teve 32 aprovações e uma falha no carregamento TypeScript do quadro. O caso isolado passou com TSX. A fixture nova de identidade usou PostgreSQL 16 isolado. A prova de jornada combina componentes, contratos HTTP, Git temporário e evidências de integração anteriores. A projeção visual segue sob dispensa.
+
+## Reprodução em DEV
+
+No commit de publicação de G33, rodar primeiro o verificador acima. Conferir `criteriaIndex`, `inventory.sources` e `deltaReview` em [G33_EVIDENCE.json](G33_EVIDENCE.json). Comparar as condições de retomada no [checkpoint](G33_CHECKPOINT.json). Ao trocar um recibo, revisar os critérios afetados e conservar o resultado anterior em seu corte Git.
+
+Executar em série com CPU limitada, diretório temporário privado, dados sintéticos e ORBIT_TEST_PG16_BIN apontando para os binários PostgreSQL 16. A lista registra as chamadas originais. Para repetir a jornada já com o carregador correto, retirar o arquivo feature-board.test.mjs da segunda chamada e executá-lo na terceira.
+
+    python3 -B -m unittest discover -s scripts -p 'test_*.py'
+    node --test --test-concurrency=1 tools/orbit/workspace-oam-identity.postgres.test.mjs
+    timeout 164s node --max-old-space-size=600 --test --test-concurrency=1 tools/orbit/feature-board.test.mjs tools/orbit/feature-goal.test.mjs tools/orbit/feature-release.test.mjs tools/orbit/agent-library.test.mjs tools/orbit/agent-continuity.test.mjs tools/orbit/ucs.test.mjs tools/orbit/global-reconciliation.test.mjs
+    node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs
+    node --max-old-space-size=384 --test --test-concurrency=1 --test-name-pattern='impact through verification and gate|impact carries migration risks|impact requires review|verification import consumes|verification plans commands' tools/orbit/integration-gate.test.mjs tools/orbit/verify.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/catalog.test.mjs
+    timeout 115s node --max-old-space-size=480 --test --test-concurrency=1 tools/orbit/knowledge.test.mjs tools/orbit/observability.test.mjs tools/orbit/regression.test.mjs tools/orbit/architecture/integrated-evidence.test.mjs
+
+O [roteiro](G33_COMO_TESTAR.md) detalha os cenários e os limites. Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. A verificação visual opcional em DEV usa o quadro da fixture, a revisão do Card, o histórico do Goal e o candidato local. Conferir o vínculo e a revisão após recarregar. Preservar a marca de dispensa até haver observação efetiva.
+
+## Histórico até fa8fe0d0
+
+A pendência de 27 registros mencionada nas rodadas abaixo foi resolvida em P15. Os resultados de cada rodada valem para os arquivos e ambientes indicados na ocasião.
+
 # G33 · Conciliação dos recibos P14, P15 e P16
 
 **Parcial.** P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.

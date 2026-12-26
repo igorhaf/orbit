@@ -12,8 +12,8 @@
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "172d1da1cbd2e0564386a92900e469e3711a3c89",
-      "environment": "feature/G33, conciliação do delta documental de DEV após P16"
+      "commit": "1d9bf904704bee6e8e99c85a502db9e40c0ea91c",
+      "environment": "feature/G33-regressao-kr · ensaio DEV em série após P15 e P16"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
@@ -846,7 +846,7 @@
       "id": "R21",
       "status": "blocked",
       "type": "real",
-      "reason": "P15 · Shared íntegro. Identidade do catálogo e projeção reparadas. Quatro catálogos válidos e nenhuma regra vencida. A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host. Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão. OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto.",
+      "reason": "P15 · KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável. OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema. R21 permanece bloqueado pela leitura operacional. R22 passou por conferência dos vínculos da execução original. A base histórica e a revisão assistida seguem parciais.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R21"
     },
     {
@@ -860,14 +860,14 @@
       "id": "R23",
       "status": "pass",
       "type": "real",
-      "reason": "P16 · R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false.",
+      "reason": "P16 · R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais. O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. A prova automática recalculada manteve o mesmo resumo no corte atualizado.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R23"
     },
     {
       "id": "R24",
       "status": "blocked",
       "type": "static",
-      "reason": "P16 · §56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06. §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais.",
+      "reason": "P16 · R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R24"
     },
     {
@@ -901,33 +901,34 @@
     "Data Doc/COVERAGE_REPORT.md",
     "Data Doc/PROGRESS.md",
     "docs/acceleration/control.md",
-    "scripts/regression_matrix.py"
+    "scripts/regression_matrix.py",
+    "scripts/test_regression_matrix.py"
   ],
   "blockers": [
     {
-      "cause": "A prova de origem está truncada, com hash histórico divergente. A conferência de oito arquivos não recupera a fonte perdida.",
+      "cause": "R10 permanece indeterminado em P06. Os oito arquivos reconstruídos continuam com as mesmas somas. A prova histórica exige origem íntegra e conferência por símbolo nos 29 agrupamentos e quatro candidatos.",
       "scope": "R10",
-      "resume_condition": "Conciliar o recorte original e o inventário de 29 grupos e quatro candidatos, separando mudanças posteriores.",
+      "resume_condition": "Obter a captura original ou equivalente verificável e o conjunto de analisadores coerente com ela. Vincular cada grupo aos símbolos e às decisões e testes no recibo de P06.",
       "kind": "external",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json"
     },
     {
-      "cause": "Catálogo e projeção recuperados. P15 mantém 27 recibos com revisão de conhecimento pendente e origem OAM do Workspace indisponível.",
-      "scope": "R21",
-      "resume_condition": "Revisar os grupos por owner e validar o corte local aprovado em P15.",
+      "cause": "O inventário de conhecimento ficou em 32 atuais, zero vencidos e zero grupos a revisar. A leitura local nesta rodada ainda registrou a origem do Workspace indisponível e zero conexões em nove instrumentadas. O preflight anterior mediu cinco migrações pendentes. A prova PostgreSQL 16 trata do efeito de 347 em DEV.",
+      "scope": "R21 · cobertura operacional, atribuição e retenção no domínio de P15.",
+      "resume_condition": "Conferir o histórico de migrações no ambiente autorizado. Após a regularização por operação própria do ambiente, consultar a saúde local e repetir a leitura assinada de OAM com cobertura por origem e conexão na janela aplicável. Trazer o recibo atualizado de P15 para conciliar R21 e registrar a origem da decisão.",
       "kind": "local",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
     },
     {
-      "cause": "Síntese de encerramento do GOAL 001 depende dos itens parciais da retomada.",
+      "cause": "P16/R24 continua bloqueado. Recontagem com 62 de 67 seções validadas, cinco parciais nos §§1, 32, 42, 56 e 57 e condição global falsa. O ramo determinístico vincula os 22 passos da mesma execução.",
       "scope": "R24",
-      "resume_condition": "Atualizar P16 após as provas aplicáveis e a decisão de P06.",
+      "resume_condition": "Conciliar R10 em P06 e R21 em P15. Solicitar a P16 a atualização da matriz no corte aplicável e conferir R24 nas provas de integração antes da próxima decisão.",
       "kind": "dependency",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"
     }
   ],
   "next": "G34",
-  "input_fingerprint": "2fd389375e3b3078001eb5b9d9459ad69064c4d6c4ce3443909575c7df8aa188",
+  "input_fingerprint": "bc66a9ec1140cd3e425fc965ad0e41ec7d97f81ac6d1343194a448515b390f62",
   "reused_from": [
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
@@ -1027,17 +1028,17 @@
     {
       "title": "Reconstituir a matriz de proprietários",
       "mode": "cli",
-      "location": "python3 -B scripts/regression_matrix.py",
+      "location": "python3 -B scripts/regression_matrix.py --check",
       "preconditions": [
         "Raiz do checkout de referência, com histórico e recibos locais preservados."
       ],
       "steps": [
-        "Conferir as 49 fontes e os 111 IDs contra o manifesto.",
-        "Comparar os hashes em sources com o checkpoint dono e conferir delta e evidence.",
-        "Separar provas de origem, repetições por alteração e resultados novos."
+        "Na raiz, localizar a publicação pelo histórico de Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json. Reproduzir no commit correspondente para conferir as entradas congeladas.",
+        "Rodar a checagem, depois inspecionar a matriz completa com python3 -B scripts/regression_matrix.py. Conferir SHA-256 dos responsáveis, critérios por titular e referências históricas.",
+        "Checar o estado de cada pendência na própria origem. Conferir a mudança esperada com python3 -B -m unittest discover -s scripts -p test_regression_matrix.py."
       ],
-      "expected": "Cada ID tem um responsável anterior ou uma prova do executor.",
-      "observed": "A matriz contém 111 critérios. T37 pertence ao executor. Os estados parciais de retomada seguem explícitos.",
+      "expected": "Coerência dos 49 responsáveis, 111 vínculos e assinatura da regressão. Entrada modificada ou aceite incompatível produz saída 1.",
+      "observed": "Os dois responsáveis com alteração foram detectados na prova antiga. Todos os 111 critérios têm vínculo direto ou prova de integração T37. A decisão permanece parcial em R10, R21 e R24. Sete testes do verificador passaram.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
       "criteria": [
@@ -1163,7 +1164,7 @@
         "Executar npm run build em cada app no clone, em sequência. Verificar os recibos em runtimes e focused."
       ],
       "expected": "Cada produto compila e as falhas iniciais recebem uma nova verificação focada com o mesmo contrato funcional.",
-      "observed": "Quatro builds passaram. O primeiro lote registrou 3.032 aprovações, 29 saltos e 10 falhas. Os deltas do contexto e Git passaram em DEV.",
+      "observed": "Quatro builds e oito migrações no laboratório DEV do corte anterior com deltas de contexto e Git aprovados. No recorte atual, binários nativos verificados e contratos dos quatro runtimes alinhados. O novo teste do Workspace passou em PostgreSQL 16. As contagens de T37 permanecem associadas à execução que as produziu.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
       "criteria": [
@@ -1185,10 +1186,11 @@
         "Materializar o candidato com Git limpo em packages e products. Rodar shared check e a faixa Core.",
         "Executar o comando tooling registrado em commands, a partir da raiz, com ORBIT_TEST_PG16_BIN e uma CPU. Manter o filtro das quatro jornadas visuais desautorizadas neste host.",
         "Verificar o Card revisado, Goal e candidatos de release pelos testes de autoria, feature-goal, feature-release, evolução e versionamento. Consultar os recibos do Gate e do OKE.",
-        "Ler os deltas de topologia e a série do Atlas e Portal em focused."
+        "Ler os deltas de topologia e a série do Atlas e Portal em focused.",
+        "Executar os comandos de deltaReview.serial listados no relatório. Usar o carregador TSX do Workspace para a seleção de quadro."
       ],
       "expected": "A regressão local preserva as dependências, o commit e as revisões. O Core valida as projeções e o conjunto isolado.",
-      "observed": "Core passou após tratar os imports gerados do Next. As negativas de topologia exigiram baseline limpa. Jornada por HTTP e fixtures no corte identificado.",
+      "observed": "Core revalidado após o ajuste dos imports gerados. Neste delta passaram as verificações de negócio por Git local, banco privado e projeção HTTP do Workspace. A primeira tentativa da seleção de quadro exigiu carregar TSX. N10 passou isoladamente com o loader oficial. A suíte de contratos de conhecimento e os seis casos de impacto passaram.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
       "criteria": [
@@ -1285,12 +1287,12 @@
         "Acesso de leitura ao consolidado."
       ],
       "steps": [
-        "Ler os hashes e a divergência de P06. Conferir R11 em P07.",
-        "Conferir o inventário por owner e a revalidação do catálogo e projeção no P15.",
-        "Confirmar a decisão R24 em P16 e preservar o limite da prova determinística."
+        "Conferir R10 em P06 e R11 em P07 com as escolhas de risco, invalidação e ocorrências históricas.",
+        "Conferir P15/R21 pelo recibo de saúde DEV e pelo plano vigente da CLI. Usar o teste isolado de identidade para situar o limite do diagnóstico.",
+        "Conferir a divergência restante em P16/R24, separando o fluxo determinístico da assistência histórica."
       ],
-      "expected": "Avançar apenas os deltas cobertos e manter as pendências identificadas.",
-      "observed": "A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.",
+      "expected": "Aplicar os critérios de retomada por decisão e por proprietário. No caso de mudança real nas fontes, conferir o critério outra vez.",
+      "observed": "Três critérios abertos. R10 depende da origem histórica. R21 exige telemetria nativa do Workspace e correlação operacional. R24 agrega as cinco seções parciais. O inventário de conhecimento passou a 32 chaves vigentes.",
       "status": "blocked",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
       "criteria": [
@@ -1312,7 +1314,7 @@
         "Em laboratório separado com autorização para navegador, verificar o console, planejamento, Portal e Atlas pelo percurso descrito nos roteiros de G27 a G29."
       ],
       "expected": "Distinguir aceites locais, provas de origem e decisões de promoção.",
-      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. Validação de navegador fora deste ensaio.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. As provas simuladas de seleção automática, composição de Goal e candidato Git e as projeções HTTP foram avaliadas no DEV. Sem promoção ou provas de navegador.",
       "status": "not_run",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
       "criteria": [
@@ -1432,17 +1434,17 @@
     {
       "title": "Confirmar o delta da retomada sem chamadas a fornecedor",
       "mode": "cli",
-      "location": "python3 -B scripts/regression_matrix.py",
+      "location": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
       "preconditions": [
         "Raiz do checkout de referência, com histórico e recibos locais preservados."
       ],
       "steps": [
-        "Comparar as fontes de P14, P15 e P16. Usar o recibo G33 na revisão em que o checkpoint foi fechado.",
-        "Revisar os passos de R20 e separar o aceite das fixtures da situação atual da conta.",
-        "Confirmar 107 IDs aceitos entre os demais proprietários e acrescentar T37 pelo executor."
+        "Rodar o plano e conferir 32 chaves atuais, zero pendentes e a distribuição pelos cinco escopos em deltaReview.",
+        "Conferir em knowledgeReview a cadeia de 27 chaves publicadas e as referências das fontes e contratos. Verificar as provas de P15 e de P16 separadamente.",
+        "Usar a consulta de OAM autorizada e a fonte nativa do Workspace para validar a janela de cobertura. Comparar o resumo registrado, os nove vínculos instrumentados e a condição de retomada do R21."
       ],
-      "expected": "Atualizar apenas a camada de retomada, mantendo em aberto os IDs sem prova integral.",
-      "observed": "P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.",
+      "expected": "Conferir quais pendências foram eliminadas no corte. R21 aberto deve conservar seu bloqueio específico apesar do KR atualizado.",
+      "observed": "P14/R20 mantém o recibo local e a dispensa de prova real. P15 obteve o plano atual e recuperou o recibo arquivado de P08. P16 manteve o controle de encerramento. R21 continua pendente pelo ramo operacional.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
       "criteria": [
@@ -1452,12 +1454,99 @@
         "R23",
         "R24"
       ]
+    },
+    {
+      "title": "Verificar o novo caso de tooling com origem PostgreSQL privada",
+      "mode": "cli",
+      "location": "node --test --test-concurrency=1 tools/orbit/workspace-oam-identity.postgres.test.mjs",
+      "criteria": [
+        "T37",
+        "R11",
+        "R21"
+      ],
+      "preconditions": [
+        "Checkout DEV isolado com o Node registrado e as dependências fixadas por produto. Uma CPU e um processo de cada vez."
+      ],
+      "steps": [
+        "Definir ORBIT_TEST_PG16_BIN para os binários físicos do PostgreSQL 16. Conferir initdb, postgres e pg_ctl com --version. Usar o diretório temporário privado de DEV.",
+        "Executar o comando na raiz com um trabalhador. Conferir isolamento por socket, migrações parciais e leitura após 347.",
+        "Confrontar o resumo do caso com o bloqueio de telemetria e com a prova operacional separada."
+      ],
+      "expected": "O adaptador detecta a falta da identidade nos dois esquemas antigos. A leitura posterior recupera a entidade e o escopo vazio continua isolado.",
+      "observed": "Um caso passou no PostgreSQL 16.2, sem saltos. A relação de identidades ausente causou o erro simulado antes da migração 347. A leitura operacional continua pendente.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · deltaReview.serial"
+    },
+    {
+      "title": "Percorrer Cards, autoria e release DEV com revisão concorrente",
+      "mode": "cli",
+      "location": "timeout 164s node --max-old-space-size=600 --test --test-concurrency=1 tools/orbit/feature-goal.test.mjs tools/orbit/feature-release.test.mjs tools/orbit/agent-library.test.mjs tools/orbit/agent-continuity.test.mjs tools/orbit/ucs.test.mjs tools/orbit/global-reconciliation.test.mjs",
+      "criteria": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "T18",
+        "T20",
+        "T21",
+        "T39",
+        "T44",
+        "T48"
+      ],
+      "preconditions": [
+        "Checkout DEV isolado com o Node registrado e as dependências fixadas por produto. Uma CPU e um processo de cada vez."
+      ],
+      "steps": [
+        "Executar o comando no escopo da fixture com ORBIT_TEST_PG16_BIN apontando para o diretório nativo e TMPDIR privado. Para reproduzir o corte integral de seleção, carregar TSX no comando separado da etapa 2.",
+        "Reexecutar somente a seleção de quadro por node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs. Conferir o Card nas duas revisões de esquema, recusa a visitante, autorização do Goal e resposta à revisão vencida.",
+        "Acompanhar as duas árvores de trabalho descartáveis, o candidato de feature, bloqueio por gate incompleto e recusa de aprovação repetida. Conferir tags locais, sugestão e fixação de papéis e trilha de decisão.",
+        "Conferir a continuidade de agente e colaborador, a compilação com OKE revisto, o grafo da promoção simulada e o tratamento de telemetria incompleta."
+      ],
+      "expected": "Recibos reproduzíveis da jornada local com bloqueio por política ou divergência. A referência de release fica dentro da fixture.",
+      "observed": "32 casos da primeira chamada passaram. Uma falha de resolução TypeScript na seleção do quadro foi repetida com TSX pelo comando serial.board e passou. A inspeção cobriu HTTP autenticado local, ACL, PostgreSQL privado, diff e Git temporário.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · deltaReview.serial"
+    },
+    {
+      "title": "Validar consumidores de impacto e o contrato da regressão",
+      "mode": "cli",
+      "location": "node --max-old-space-size=384 --test --test-concurrency=1 --test-name-pattern='impact through verification and gate|impact carries migration risks|impact requires review|verification import consumes|verification plans commands' tools/orbit/integration-gate.test.mjs tools/orbit/verify.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/catalog.test.mjs",
+      "criteria": [
+        "R11",
+        "R21",
+        "R22",
+        "R23",
+        "T37",
+        "T43",
+        "T44"
+      ],
+      "preconditions": [
+        "Checkout DEV isolado com o Node registrado e as dependências fixadas por produto. Uma CPU e um processo de cada vez."
+      ],
+      "steps": [
+        "Na raiz com Node e npm nativos, usar a seleção de cenários do consumidor. Conferir os casos seguro, migração e ambiguidade nas referências de P07.",
+        "Executar em sequência timeout 115s node --max-old-space-size=480 --test --test-concurrency=1 tools/orbit/knowledge.test.mjs tools/orbit/observability.test.mjs tools/orbit/regression.test.mjs tools/orbit/architecture/integrated-evidence.test.mjs. Revisar diferenças entre a disponibilidade do adaptador e o resultado da cobertura de telemetria.",
+        "Executar python3 -B -m unittest discover -s scripts -p 'test_*.py'. Conferir erros de propriedade, divergência do corte e integridade das referências por origem."
+      ],
+      "expected": "Aceites incompatíveis e recibos de fonte diferente são rejeitados. R10 exige comprovação específica e mantém o status parcial.",
+      "observed": "Seis testes focados do consumidor, 59 casos de contrato e 36 casos de automação Python passaram. A seleção de seis inclui um filtro que também aparece na suíte de conhecimento. As contagens são por invocação.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · deltaReview.serial"
     }
   ],
   "branch_release": {
-    "branch": "feature/G33",
-    "base": "172d1da1cbd2e0564386a92900e469e3711a3c89",
+    "branch": "feature/G33-regressao-kr",
+    "base": "1d9bf904704bee6e8e99c85a502db9e40c0ea91c",
     "release": null,
-    "note": "Delta de conciliação dos proprietários da matriz. Execução pesada preservada no próprio corte anterior."
+    "note": "Revisão de regressão em DEV. Localizar a publicação pelo histórico do checkpoint de G33."
   }
 }
