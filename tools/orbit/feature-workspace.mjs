@@ -14,14 +14,14 @@ const actions={approved:'Aprovação',dispatch:'Despacho',checkpoint:'Evidência
 const modes={human:'Revisão necessária',notice:'Informativo',refresh:'Atualizar referências',verify:'Verificação'};
 const field=(name,value)=>'<input type="hidden" name="'+name+'" value="'+escape(value)+'">';
 const choice=(name,id,caption)=>'<label><input required type="checkbox" name="'+name+'" value="'+escape(id)+'"> '+escape(caption)+'</label>';
-const layout=content=>`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Jornadas · Orbita</title><style>
+const layout=(content,title='Jornadas',style='')=>`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>${title} · Orbita</title><style>
 body{font:1rem/1.5 system-ui;color:#183440;margin:0 auto;padding:2rem;max-width:60rem;background:#f7faf9}
 h1,h2{line-height:1.2}label{display:block;margin:.6rem 0}button,input,select{font:inherit;padding:.45rem}
 button{background:#125b50;color:white;padding:.6rem 1.2rem;border:0;border-radius:.4rem;cursor:pointer}
 li{margin:.8rem 0}small,code{display:block;color:#43616b;overflow-wrap:anywhere}
 fieldset{border:1px solid #acc5c1;border-radius:.5rem;background:white;margin:1rem 0;padding:1rem}
-</style><main><small>Orbita · Workspace DEV · Dados de demonstração</small><h1>Jornadas do quadro</h1>${content}</main></html>`;
+${style}</style><main><small>Orbita · Workspace DEV · Dados de demonstração</small><h1>${title==='Jornadas'?'Jornadas do quadro':title}</h1>${content}</main></html>`;
 
 function selectionForm(cards,selected,token){
   const options=cards.map(card=>'<option value="'+card.id+'" '+(selected.primary===card.id?'selected':'')+'>'+escape(card.title)+'</option>');
@@ -88,15 +88,16 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
     const atlas=mountAtlas?await mountAtlas({after:fn=>cleanup.push(fn)},lab):null;
     const portal=mountPortal?await mountPortal({after:fn=>cleanup.push(fn)},lab,atlas):null;
     const monitor=mountMonitor?await mountMonitor({after:fn=>cleanup.push(fn)},lab,atlas):null;
-    const cardHost=mountCards?await mountCards(lab):null;
+    const cardHost=mountCards?await mountCards(lab,{agents}):null;
     const random=()=>randomBytes(32).toString('hex');
     const access=random(),token=random();
     let cookie;
     let origin;
     const server=createServer(async(req,res)=>{
+      const nonce=cardHost&&req.url===cardHost.path?random():null;
       const reply=(code,html='')=>{
         res.writeHead(code,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',
-          'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"});
+          'Content-Security-Policy':"default-src 'none'; "+(nonce?"script-src 'nonce-"+nonce+"'; ":"")+"style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"});
         res.end(html);
       };
       try{
@@ -108,7 +109,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
         if(post){
           if(req.headers.origin!==origin||req.headers['content-type']?.split(';')[0]!=='application/x-www-form-urlencoded')return reply(403);
           for await(const chunk of req){
-            if(body.length+chunk.length>16000)return reply(413);
+            if(body.length+chunk.length>(nonce?225000:16000))return reply(413);
             body+=chunk;
           }
         }
@@ -122,7 +123,10 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
           return;
         }
         if(!cookie||req.headers.cookie!==cookie||post&&form.get('token')!==token)return reply(403);
-        if(cardHost&&req.url===cardHost.path)return reply(200,layout(await cardHost.render({form,post,token})));
+        if(cardHost&&req.url===cardHost.path){
+          const page=await cardHost.render({form,post,token,nonce});
+          return reply(page.status??200,layout(page.content,'Cards',cardHost.style));
+        }
         if(monitor&&req.url===monitor.path){
           const result=await monitor.render({form,post,token});
           if(result.stream){
@@ -148,6 +152,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
           return reply(200,await atlas.render({form,post,token}));
         }
         if(agents&&req.url===agents.path){
+          if(!selection.members.every(card=>lab.host.authorize({operation:'read-card',context:{card}})))return reply(403);
           const page=await agents.render({form,post,token});
           return reply(200,layout(page));
         }

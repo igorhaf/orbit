@@ -47,7 +47,7 @@ export async function mountLibrary(lab,{seed=true}={}){
       WHERE id=ANY($1::uuid[]) AND archived_at IS NULL ORDER BY id FOR SHARE`,[selection.members]);
     check(rows.length===selection.members.length&&rows.every(card=>card.ai_project_id===scope.projectId&&
       authorize({action:'read-card',context:{card:card.id}})),'inaccessible-linked-card');
-    check(rows.every(card=>card.list_id===lab.listId),'inaccessible-linked-card');
+    check(rows.every(card=>state.lists.includes(card.list_id)),'inaccessible-linked-card');
     const primary=rows.find(card=>card.id===selection.primary);
     return {title:primary.title,context:digest([scope,rows]),revision:primary.card_revision,primary:primary.id,
       preferences:access.preferences,action:'implement-feature',permissions:capabilities,

@@ -88355,3 +88355,9 @@ T12 e T16 passaram em DEV isolado pela Orbit CLI. A fixture usou o PostgreSQL de
 T14 passou na retomada local. Foram exercitados o controle HTTP autenticado, o comparador React por renderização de servidor e o algoritmo compartilhado. A matriz serial executou 21 testes em 33,48 s. A verificação visual interativa segue dispensada e a promoção permanece sujeita aos gates existentes.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G14_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G14_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G14_EVIDENCE.json)
+
+## G31 · WCX · Kanban, lista e detalhe acessível
+
+Os sete critérios do G31 passaram em ensaios locais. Foram 29 testes da experiência e das dependências, mais três testes das projeções de quadro e numeração com o carregador TS. A autorização atual dispensa capturas e inspeção interativa no navegador. O roteiro documenta as conferências visuais opcionais.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G31_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G31_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G31_EVIDENCE.json)

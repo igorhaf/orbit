@@ -115,7 +115,7 @@ export async function agentPanel(lab){
     let html=style+'<nav aria-label="Quadro"><a href="'+featurePath+'">Voltar à jornada</a>'+
       '<a href="#team">Equipe da funcionalidade</a><a href="#library">Biblioteca</a><a href="#history">Histórico</a></nav>'+
       '<div role="status" aria-live="polite">'+escape(notice)+'</div><section id="team"><h2>Agentes da jornada</h2>'+
-      '<p>'+escape(lab.titles.A)+'</p>';
+      '<p>'+escape((await lab.listCards()).find(card=>card.id===lab.selection.primary)?.title??'Card indisponível')+'</p>';
     if(assigned)html+='<h3>Equipe confirmada · versão '+assigned.revision+'</h3>'+reasonList(assigned.team);
     if(writable){
       html+=submit+'<button name="op" value="automatic">Auto selecionar agentes</button></form>'+

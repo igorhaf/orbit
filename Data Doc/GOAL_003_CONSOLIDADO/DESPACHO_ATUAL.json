@@ -1,20 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G31",
-  "title": "WCX: redesign de thumbnails, Kanban, detalhe e acessibilidade",
-  "file": "goals/GOAL_003_31_wcx_redesign_de_thumbnails_kanban_detalhe_e_acessibilidade.md",
+  "goal": "G32",
+  "title": "WCX: BAA, TSA, QAA e autoria assistida",
+  "file": "goals/GOAL_003_32_wcx_baa_tsa_qaa_e_autoria_assistida.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "d76bc469ad2bffc83f8c6c5e37bc81a36ccba8424ebf8b6c7cd6305653e6bb31",
+  "contract_sha256": "2c8b7cd8cc264316147166aa0d35c4264fd536ec4625e5213fcdc71feef77cf8",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "eb6a951bffd02e4fb1163bd6986900ad2e3e63d75e545c62dbc493ab3092671e",
+  "checkpoint_set_sha256": "f546f72163711750d040e9bba6fc742dbd58b534cc13b71a17c9dcc83ef016ad",
   "checkpoint_before": null,
-  "completed_goal": "G14",
+  "completed_goal": "G31",
   "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
   "escalated": false,
   "continuous": true,
-  "ticket": "cdc3453e798c32da07edca4ae237b0cd9b5b4a8283de8acc35494848f57cc5b6"
+  "ticket": "3fa2e05251feb5d8a7df057699360a96a124164b827abdedf629396e0afb9a2e"
 }

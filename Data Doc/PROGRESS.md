@@ -2781,3 +2781,9 @@ T12 e T16 passaram em DEV isolado pela Orbit CLI. A fixture usou o PostgreSQL de
 O Histórico do host Workspace DEV permite comparar duas versões da demanda, da gestão ou do desenvolvimento e selecionar o par usado por uma tentativa. A projeção liga o diff ao Card, à revisão, ao contexto e ao recibo de execução. Um candidato selado exibe a tag e os commits dos repositórios correspondentes.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G14_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G14_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G14_EVIDENCE.json)
+
+## G31 · WCX · Kanban, lista e detalhe acessível
+
+No Workspace DEV, o quadro e a lista abrem a mesma demanda pelo número G04. A visão geral orienta o próximo passo e permite editar o contexto e mover o Card. O detalhe reúne refinamento, desenvolvimento, execução e histórico, com equipe e situação de entrega sob demanda.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G31_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G31_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G31_EVIDENCE.json)

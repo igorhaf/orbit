@@ -156,3 +156,7 @@ O host de ensaio usa os gatilhos de revisão Base e o store de facetas da proje�
 ## G14 · Comparação de versões e evidências do Card
 
 O G14 usa a árvore de packages/orbit-ui no laboratório DEV e valida a montagem junto com as perspectivas e a composição da jornada. Ao mudar a correlação com Tags, conferir o vínculo do recibo e o alvo Git registrado. Ver os comandos e entradas em Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json.
+
+## G31 · WCX · Kanban, lista e detalhe acessível
+
+Usar a matriz WCX do G31 para mudanças de ordem, miniaturas, permissões, aceite e release. Para dependências do quadro real, ativar o carregador TypeScript por comando e limitar PostgreSQL à instância privada. A matriz usa uma CPU e não aciona provedor. O roteiro local está em Data Doc/GOAL_003_CONSOLIDADO/G31_COMO_TESTAR.md.

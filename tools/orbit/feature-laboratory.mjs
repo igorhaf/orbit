@@ -29,7 +29,7 @@ export async function featureLaboratory(t,{actor='reviewer'}={}){
   writeFileSync(join(root,'flow.js'),'export const limit=1;\n');
   git('add','flow.js');git('commit','-qm','Feature baseline');
   const baseline=git('rev-parse','HEAD');
-  const state={reviews:new Map(),fail:new Set(),deny:new Set(),revoked:new Set(),sent:[],writable:true,checks:new Set(),
+  const state={lists:[listId],reviews:new Map(),fail:new Set(),deny:new Set(),revoked:new Set(),sent:[],writable:true,checks:new Set(),
     history:new Map(),metadata:new Map(),setup:new Map(),allAgents:[],
     before:null,allow:true,manifestBudget:30000};
   const keyAgents={agent:'lead',instance:'selected',definition:proof('definition'),policy:proof('policy'),
@@ -67,7 +67,7 @@ export async function featureLaboratory(t,{actor='reviewer'}={}){
     const {rows:[current]}=await db.query('SELECT title,description,list_id,ai_project_id FROM cards WHERE id=$1',[card.id]);
     const name=label(card.id);
     const meaning=digest([current.title,current.description]);
-    const value={board:current.list_id===listId?boardId:null,project:current.ai_project_id,repository:repositoryId,acl,area:roles[name],
+    const value={board:state.lists.includes(current.list_id)?boardId:null,project:current.ai_project_id,repository:repositoryId,acl,area:roles[name],
       feature:group[name],meaning,related:digest('rules'),validity:digest('evidence-policy'),decisions:[digest('decision')],
       paths:['src/'+roles[name]+'.mjs'],context:digest(['approved-context',meaning]),criteria:[{key:'c1',required:true,ref:digest([name,meaning])}]};
     const facts=state.cardFacts?await state.cardFacts(db,card.id):{};
@@ -126,7 +126,7 @@ export async function featureLaboratory(t,{actor='reviewer'}={}){
   const config={pool,actor,scope,
     ensureReady:(db,id)=>state.ensureReady?.(db,id),
     authorize:({operation,context})=>state.allow&&(!context.card||!state.deny.has(context.card))&&
-      (state.writable||['preview','history','read-card','list'].includes(operation)),
+      (state.writable||['preview','history','read-card','list','compare-card','read-card-release'].includes(operation)||operation.startsWith('read-version-')),
     loadCard:readCard,resolveScope:context=>state.agents?state.agents.scope(context,keyAgents):keyAgents,
     verify:async({kind,value})=>{
       if(kind==='drained')return value.receipt===digest(['drained',value.run.executionId])&&!state.history.has(value.run.executionId);
@@ -156,7 +156,7 @@ export async function featureLaboratory(t,{actor='reviewer'}={}){
     }};
   async function listCards(){
     if(!config.authorize({operation:'list',context:{board:boardId}}))throw Error('feature-forbidden');
-    const result=await pool.query('SELECT id,title,card_revision FROM cards WHERE list_id=$1 AND ai_project_id=$2 AND archived_at IS NULL ORDER BY title',[listId,projectId]);
+    const result=await pool.query('SELECT id,title,card_revision FROM cards WHERE list_id=ANY($1::uuid[]) AND ai_project_id=$2 AND archived_at IS NULL ORDER BY title',[state.lists,projectId]);
     return result.rows.filter(row=>config.authorize({operation:'read-card',context:{card:row.id}}));
   }
   const service=featureJourneys(config);

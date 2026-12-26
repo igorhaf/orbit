@@ -1,4 +1,5 @@
 // WCX is a Workspace adapter for the disposable DEV host. Base owns demand and facet revisions.
+import {boardColumns} from './card-board.mjs';
 import {randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
@@ -93,6 +94,7 @@ export async function installCardPerspectives(lab,policy={}){
   const userId=randomUUID();
   await pool.query(readFileSync(new URL('../../packages/orbit-core/sql/migrations/240_card_facets.sql',import.meta.url),'utf8'));
   await pool.query('INSERT INTO users(id) VALUES($1)',[userId]);
+  const board=await boardColumns(lab,userId);
   const permit=(card,operation='read-card')=>host.authorize({operation,context:{card,board:scope.boardId},actor});
   const facetState=(db,id)=>readCardFacets({query:async(...args)=>(await db.query(...args)).rows},id);
   // Facet changes must also invalidate an approved journey, even at the same Base revision.
@@ -120,19 +122,19 @@ export async function installCardPerspectives(lab,policy={}){
   }
   async function current(db,id,write=false){
     const {rows:[base]}=await db.query(`SELECT id,title,description,list_id,completed,card_revision FROM cards
-      WHERE id=$1 AND ai_project_id=$2 AND list_id=$3 AND kind='normal' AND archived_at IS NULL
-      ${write?'FOR UPDATE':''}`,[id,scope.projectId,listId]);
+      WHERE id=$1 AND ai_project_id=$2 AND list_id=ANY($3::uuid[]) AND kind='normal' AND archived_at IS NULL
+      ${write?'FOR UPDATE':''}`,[id,scope.projectId,board.allowed]);
     requireThat(base&&permit(id),'card-forbidden');
     const {management,development}=await facetState(db,id);
     const {rows:links}=await db.query(`SELECT d.kind,c.id,c.title,c.card_revision=d.captured_revision AS current
-      FROM card_dependencies d LEFT JOIN cards c ON c.id=d.depends_on_card_id AND c.list_id=$2
+      FROM card_dependencies d LEFT JOIN cards c ON c.id=d.depends_on_card_id AND c.list_id=ANY($2::uuid[])
       AND c.ai_project_id=$3 AND c.archived_at IS NULL WHERE d.card_id=$1 ORDER BY d.depends_on_card_id`,
-      [id,listId,scope.projectId]);
+      [id,board.allowed,scope.projectId]);
     const visible=links.filter(link=>link.id&&permit(link.id));
     const blocked=visible.length!==links.length||visible.some(link=>!link.current&&['execution','mandatory'].includes(link.kind));
     const {wcx_review,...authored}=management.content;
     const binding=digest([scope,base.id,base.card_revision,authored,development.revision,links,blocked,policy]);
-    const stamp=digest([binding,management.revision]);
+    const stamp=digest([binding,management.revision,base.list_id,base.completed]);
     const refinement=readiness(base,management.content,development.content,policy,blocked);
     if(refinement.stage==='acceptance'&&wcx_review===binding){
       refinement.ready=true;
@@ -161,7 +163,10 @@ export async function installCardPerspectives(lab,policy={}){
     return transaction(id,true,async db=>{
       const card=await current(db,id,true);
       requireThat(expected===card.stamp,'stale-card');
-      if(facet==='base'){
+      if(facet==='move'){
+        requireThat(board.columns.has(patch)&&permit(id,'move-card'),'invalid-list');
+        await db.query('UPDATE cards SET list_id=$2 WHERE id=$1',[id,patch]);
+      }else if(facet==='base'){
         requireThat(Object.keys(patch).every(k=>['title','description'].includes(k)),'invalid-field');
         const [title,description]=demand({...card.base,...patch});
         await db.query('UPDATE cards SET title=$2,description=$3 WHERE id=$1 AND card_revision=$4',
@@ -209,8 +214,8 @@ export async function installCardPerspectives(lab,policy={}){
       const last=attempts.length>0;
       let active=null,progress=null;
       if(lab.selection.members.includes(id)&&lab.selection.members.every(member=>permit(member))){
-        const plan=await lab.service.preview(lab.selection);
-        const run=plan.runs[id];
+        const plan=await board.preview();
+        const run=plan?.runs[id];
         if(run&&plan.stable)progress=run.state;
         if(run?.executionId&&plan.stable&&(plan.recovered.includes(id)||run.state==='failed'||run.state==='active')){
           active=attempts.find(item=>item.executionId===run.executionId&&item.revision===base.card_revision&&
@@ -225,7 +230,8 @@ export async function installCardPerspectives(lab,policy={}){
         'card-forbidden');
       const project=(facet,entry)=>Object.fromEntries(fields[facet].filter(key=>Object.hasOwn(entry.content,key))
         .map(key=>[key,entry.content[key]]));
-      return {id,revision:base.card_revision,stamp,kanban:{list:base.list_id,completed:base.completed},refinement,
+      const identity=await board.identity(db,id);
+      return {id,...identity,revision:base.card_revision,stamp,kanban:{list:base.list_id,completed:base.completed},refinement,
         business:{title:base.title,description:base.description,...project('management',management),
           links:visible.filter(item=>item.kind!=='execution')},
         development:{...project('development',development),links:visible.filter(item=>item.kind==='execution'),
@@ -277,5 +283,5 @@ export async function installCardPerspectives(lab,policy={}){
         choices:rows.map(({revision,at})=>({revision,at})),runs:attempts.map(({executionId,revision,attempt})=>({executionId,revision,attempt}))};
     });
   }
-  return {create,edit,read,compare,list:lab.listCards};
+  return {create,edit,read,compare,list:board.listing,columns:board.columns,journey:board.journey};
 }

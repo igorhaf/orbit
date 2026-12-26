@@ -72,6 +72,7 @@ export async function releaseLaboratory(t,lab,changed=['api','web']){
     }};
   const release=featureReleases(host);
   lab.host.receiptForAttempt=release.receiptForAttempt;
+  lab.host.statusForCards=release.status;
   const initial=await lab.approve();
   const work=id=>join(home,initial.goal,'v1',id);
   const repo=id=>inventory.find(row=>row.id===id);
