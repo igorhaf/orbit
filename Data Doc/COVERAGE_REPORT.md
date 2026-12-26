@@ -88442,3 +88442,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 N15 a N18 passaram em Git temporário e PostgreSQL privado. Foram 9 testes da jornada de release e 22 de regressão de contexto, IG, GRG e CONTROL. A prévia HTTP autenticada exibiu branch, duas bases, commits, tag, manifesto e simulação. O diagnóstico só registrou as versões existentes. A homologação operacional e a promoção continuam pendentes.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G25_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G25_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G25_EVIDENCE.json)
+
+## G26 · Biblioteca e administração de agentes de desenvolvimento
+
+N19 a N22 passaram no Workspace DEV isolado. A prova cobriu oito perfis existentes, registro, edição concorrente, ativação, pausa, autorização e versões por Card. A prévia manual e automática exigiu confirmação e preservou o modelo. A navegação em Chromium cobriu foco, teclado, links e histórico a 360 px. Foram 28 testes aprovados em quatro execuções sequenciais. O navegador registrou zero chamadas externas.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G26_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G26_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G26_EVIDENCE.json)

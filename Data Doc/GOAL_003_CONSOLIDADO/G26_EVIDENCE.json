@@ -1,0 +1,393 @@
+{
+  "goal": "G26",
+  "baseline": "037cafedc50088cc984778f7661eaca70cf406d6",
+  "branch": "feature/G26",
+  "inputs": {
+    ".orbit/agents/developer.md": "c83bc2a57cd65784ef46e523953ddc3ba839ef6d4b8b622b91b41b9ecbe8af79",
+    ".orbit/agents/forge-reconciler.md": "cda0987d8f3a1a1cd7521845b6d1f263ad84088bbb916bf1532901297cb30d04",
+    ".orbit/agents/forge-reviewer.md": "a42227d6dc12e2cb1d7629d97afc233a893ca9bc06116dc044a9422db1c0cf88",
+    ".orbit/agents/orbita-business.md": "4f750ad5dc40063b03c7459f926b7db0847bcac34f0a0217122e1abdcc4c2cd7",
+    ".orbit/agents/orbita-ux.md": "a445fc355557f14c77a86df02ba012c54d754dae6b023cfc1cb2313cb60022a7",
+    ".orbit/agents/orbita-validator.md": "b9db9540addd0aa93744e0e4e2fcdf98ae8f40b6d5c3a683cc3b7ba3062db7a2",
+    ".orbit/agents/qa.md": "32e0ea5ba40f0c9e41a64262694f9d53cf2323c4b417294d0215e282bc6db23e",
+    ".orbit/agents/workspace-orchestrator.md": "a8daca6848afefd7f5b1d6d37025492fc1a3887f51bd148110e240309c948ee3",
+    ".orbit/orbit.yaml": "d8f81e50c5c89fe4ac90340a9d89b2f29c6581b75724f5f4d23ada893b192e4d",
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json": "c26544e502cd923a97fef83aff7f8dade5886d1139c7281bcff3eb6627cb4c80",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json": "21753bdabe0a9accb31aa281fad957555503cc5fc8f8c136ad1c6ed398e242bb",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json": "e4552a737f4065fb217865c5787999147723ad176db1c3c51f6dbddc2d9b7c81",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json": "84c55a4326861bfa5e25e36d8d1f83ed35a1f4d358e8c7734201fcf81f64b005",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json": "2c3d06cac141360afc74b7dbb11a043677b93b88e34cd39f9d39e5bc7f589d94",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json": "1f5d096fc7998df6e2822668655b1bc5635cfb400f63e32200bc5a6dc7a2e910",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json": "99bb34032149bebc5ef1304465f20d9cb982912f2931e2782382bd956cc7883c",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json": "4467ec22b25463c790c1458c6bad6c067f2093cfb855c4b73d625931f36ceb95",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json": "327311a0c6625df848664e9c42ba63f4cf93a9e7991eb265f212e4d1a9086963",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+    "REGRAS_DO_PACOTE.md": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba",
+    "agents/engenharia.md": "c4875556189debfd101efd5ac2583b368d2b2787c96134d20e4c69ede0827b59",
+    "goals/GOAL_003_26_biblioteca_e_administracao_de_agentes_de_desenvolvimento.md": "87efb443b63c23f3754622fad71e09245f234a93b8c4acce253c793db6fdf90f",
+    "packages/orbit-core/src/execution/agent-resolution-policy.ts": "ac09a370173eb6a37df989769cbca436a4121a63a35dcd2a68bd9586a35ade7c",
+    "packages/orbit-core/src/execution/agent-resolution.spec.ts": "c7649ffa64f264ab97001dcd431422ea22ba9cde045afbafda15d691f8ef5011",
+    "packages/orbit-core/src/execution/agent-resolution.ts": "d6853a84c91b6d8b478a0ecbab435855c295470c2b104a3440f17ab14f2ea703",
+    "packages/orbit-core/src/execution/project-registry.ts": "6cade992d47529df423e8eafe9d8506031d4f90694b01cc8e0e0f14821237dbf",
+    "packages/orbit-prompts/sql/migrations/320_operational_agents.sql": "d3bbe6740b3ee1dc79354755a6c170ad4a5e03e1848dd01bd66483d9732d8f56",
+    "packages/orbit-prompts/sql/migrations/322_operational_agent_domain_events.sql": "26d8bbd32ed670d186c946f201e47834c14de4cd6c2c2700b5cc3202a2a0c6e4",
+    "packages/orbit-prompts/src/infrastructure/operational-agents.ts": "86844dbb3d145a3503bdb3f81097a6c7ba166853d503f428375ba697fcb0a29e",
+    "roadmap/CONCILIACAO.json": "a0778b3fad491825ffc66a47294ec6ddae8e67dca24f99248c3d21e02cb44779",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "skills/orbita-agents/SKILL.md": "cc64f90a99345945e9049ebd8622b376b7db27302dc694065a4d384bd324be90",
+    "skills/orbita-ux/SKILL.md": "f8931c09d1eea38a06ed53eb58dc9b54c3e401a37d3c3e193c722fc3a37ab021",
+    "tools/orbit/agent-continuity.mjs": "969490aa79c6ead4517979b95dc6fc385963958443c2c5a21e2d78b44d14753c",
+    "tools/orbit/agent-continuity.sql": "318f39ef0efdf44074795840776b11ff370704c72b7c7d3953635cf11536f365",
+    "tools/orbit/agent-continuity.test.mjs": "33d34923bb4867647028f98569f3bcc7538972ee52b357d92056bf8e1c992d71",
+    "tools/orbit/agent-library-host.mjs": "0040f615f4bba899d5393c9adb3613fa3a02b4f33947693748cfe53f8ab89056",
+    "tools/orbit/agent-library-laboratory.mjs": "c852e835bc7bc32ef3266c690c8947f833c6b341935e07345864fd0825012aef",
+    "tools/orbit/agent-library-ui.test.mjs": "666c0d6bfd90fd0770a32580454be14deb7645ac9cfa844fa6acbb13d6e9598e",
+    "tools/orbit/agent-library-workspace.mjs": "b521761ade4cb2a569ec3393830c7f8de9494f8b12e9ddd3a2ba5fed6e64dff7",
+    "tools/orbit/agent-library.mjs": "9b00df39af6f4a9b7255ce5d7102f8451230569bd640204a3f8128e8f168b641",
+    "tools/orbit/agent-library.sql": "fb8a6a1399361d9ce39e13280f05347254aba046bd87244895ed1826c583a269",
+    "tools/orbit/agent-library.test.mjs": "cefb38371aad3f5bff629d3748988ecca98969be8805430fa279d267e76565cc",
+    "tools/orbit/execution-checkpoint.mjs": "a336ebfad00ee4f8008ccf3c8facb2d8458f7b679ecc485ab85c2a556c53f055",
+    "tools/orbit/feature-goal.mjs": "e348b831e86ab39c8e95e41f0e9ff84dfb580d949e6d2f0e66915a0432f8fcca",
+    "tools/orbit/feature-goal.test.mjs": "5f0a89e2c5f0db215129aff2d7184327a989fbd5607aabdb733a2bd7d6248b49",
+    "tools/orbit/feature-laboratory.mjs": "47034a06f47db4d963bba3828f0e37ca82a9e3f99c6ddaaf4c26baaf407d4626",
+    "tools/orbit/feature-plan.mjs": "733c6784c4819b8f910ab1c80181fdfa2829346c24c3b2e4a24ab3aa93c52df1",
+    "tools/orbit/feature-release.test.mjs": "9d8ba11c02c530eeb38ea0344f5a1bbbaca0bc0056f25bc2a38da27a467508ef",
+    "tools/orbit/feature-workspace.mjs": "640900da02eed10c69c7bc9401bb9ae8bbea670ee3b5a707efeb78ba3dd55450",
+    "tools/orbit/ucs-contract.mjs": "da4c1125a78235e349af09de9fbd77e0abd5fd420725e4287d380d6b0960fd94"
+  },
+  "dependencies": {
+    "G17": {
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/agent-continuity.sql": "same",
+      "tools/orbit/agent-continuity.test.mjs": "same",
+      "tools/orbit/operational-memory-postgres.mjs": "same"
+    },
+    "G20": {
+      "tools/orbit/acm-adapters.mjs": "same",
+      "tools/orbit/acm.mjs": "same",
+      "tools/orbit/acm.test.mjs": "same",
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/dmr-economics.mjs": "same",
+      "tools/orbit/dmr.mjs": "updated",
+      "tools/orbit/dmr.test.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/mpr-checkpoint.mjs": "same",
+      "tools/orbit/mpr-console.mjs": "same",
+      "tools/orbit/mpr-continuity.test.mjs": "same",
+      "tools/orbit/mpr-laboratory.mjs": "same",
+      "tools/orbit/mpr-ledger.mjs": "same",
+      "tools/orbit/mpr-policy.mjs": "updated",
+      "tools/orbit/mpr.mjs": "updated",
+      "tools/orbit/mpr.test.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same"
+    },
+    "G23": {
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same",
+      "tools/orbit/epr-links.test.mjs": "same",
+      "tools/orbit/epr.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/historical-context.mjs": "same",
+      "tools/orbit/historical-context.sql": "same",
+      "tools/orbit/impact-evidence.mjs": "same",
+      "tools/orbit/knowledge-reconciliation.mjs": "same",
+      "tools/orbit/ocl.mjs": "same",
+      "tools/orbit/oke-laboratory.mjs": "same",
+      "tools/orbit/oke-sources.mjs": "same",
+      "tools/orbit/oke.mjs": "same",
+      "tools/orbit/oke.sql": "same",
+      "tools/orbit/oke.test.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same",
+      "tools/orbit/ucs-ledger.mjs": "same",
+      "tools/orbit/ucs-ledger.sql": "same",
+      "tools/orbit/ucs-projections.mjs": "same"
+    },
+    "G24": {
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/feature-board.test.mjs": "same",
+      "tools/orbit/feature-goal.mjs": "same",
+      "tools/orbit/feature-goal.sql": "same",
+      "tools/orbit/feature-goal.test.mjs": "same",
+      "tools/orbit/feature-laboratory.mjs": "updated",
+      "tools/orbit/feature-plan.mjs": "same",
+      "tools/orbit/feature-workspace.mjs": "updated",
+      "tools/orbit/historical-context.mjs": "same",
+      "tools/orbit/historical-context.sql": "same",
+      "tools/orbit/pg16-fixture.mjs": "same",
+      "tools/orbit/ucs-context.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same",
+      "tools/orbit/ucs-ledger.sql": "same",
+      "tools/orbit/ucs-projections.mjs": "same"
+    }
+  },
+  "authorization": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "provider_access": {
+    "remote": "not_run",
+    "manual": "not_run",
+    "limited_to": "fixture",
+    "reason": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção."
+  },
+  "runs": [
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/agent-library.test.mjs",
+      "pass": 3,
+      "durationMs": 6090.484308,
+      "summary": [
+        "✔ N19–N22 · library, proposal and Goal (1721.436646ms)",
+        "✔ N19/N20 · versioned administration, ACL, manual chips, pinned decisions and missing roles (1159.880244ms)",
+        "✔ N21 · eligibility gaps, stale confirmation, limited scope and role history (1224.083441ms)",
+        "ℹ tests 3",
+        "ℹ suites 0",
+        "ℹ pass 3",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 6079.702871"
+      ]
+    },
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/agent-library-ui.test.mjs",
+      "pass": 1,
+      "durationMs": 4428.588309000001,
+      "summary": [
+        "✔ N20 N22 · authenticated Workspace, role chips, focus, preview, acceptance and history (3006.396565ms)",
+        "ℹ Workspace DEV · 8 perfis, 1 principal + 2 revisores, busca por capacidade, teclado, DSA, aceite, 360 px · chamadas externas 0",
+        "ℹ tests 1",
+        "ℹ suites 0",
+        "ℹ pass 1",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 4446.866609"
+      ]
+    },
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec packages/orbit-core/src/execution/agent-resolution.spec.ts",
+      "pass": 6,
+      "durationMs": 1161.7868369999999,
+      "summary": [
+        "✔ manual selection is validated and short circuits all later strategies (8.281534ms)",
+        "✔ configured deterministic rules and board order override are checked before expensive calls (2.716082ms)",
+        "✔ reviewed knowledge can authorize a configured deterministic agent rule without semantic inference (3.394213ms)",
+        "✔ previous version preserves valid provenance and invalid candidate falls through to defaults (0.912144ms)",
+        "✔ semantic suggestions are optional, limited to authorized candidates, and cannot invent an agent (4.779265ms)",
+        "✔ current version remains pinned and deterministic operations require no automatic agent (1.1424ms)",
+        "ℹ tests 6",
+        "ℹ suites 0",
+        "ℹ pass 6",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1084.848879"
+      ]
+    },
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-goal.test.mjs tools/orbit/feature-release.test.mjs tools/orbit/agent-continuity.test.mjs",
+      "pass": 18,
+      "durationMs": 9852.993725,
+      "summary": [
+        "✔ T20/T21 resume the same agent instance and pin ARP and collaborator decisions to the Card revision (1039.23731ms)",
+        "ℹ {\"instances\":1,\"attempts\":2,\"principal\":\"builder\",\"collaborator\":\"reviewer\",\"initialStrategy\":\"deterministic\",\"recoveryStrategy\":\"pinned\",\"modelChanged\":true,\"priorConfigurationIntact\":true,\"knowledgePins\":1,\"foreignActorDenied\":true}",
+        "  ✔ N10 · authorized preview, primary, criteria and order (76.69106ms)",
+        "  ✔ N12 · cycle, duplicates, project boundaries, ACL and stale clients (278.313817ms)",
+        "  ✔ N14 · required criterion fails, resume at B, immutable receipt (748.832555ms)",
+        "  ✔ N13 · same scope, same manifest, no duplicate progress or execution (54.315643ms)",
+        "  ✔ N11 · review sources and diff, no stale dispatch, preserve C only (160.879085ms)",
+        "  ✔ N12 · recheck before effect and require drained runner before intervention (651.940029ms)",
+        "✔ N10–N14 • feature journey on PostgreSQL (2859.06588ms)",
+        "✔ N10–N14 · HTTP selection, review, stale form, execution and history (1874.033979ms)",
+        "  ✔ N15 · reuse by Goal and revision, ownership and busy worktree (183.841579ms)",
+        "  ✔ N16 · two worktrees, one reused component and unrelated changes (3601.593804ms)",
+        "  ✔ N18 · incomplete GRG and repeated signer cannot tag (688.983937ms)",
+        "  ✔ N17 · candidate, composition, local tags and replay (3924.098724ms)",
+        "  ✔ N15 · reopening requires approval of a new Goal revision and preserves prior refs (918.93334ms)",
+        "✔ N15–N18 · DEV feature candidate and exact evidence (10692.040455ms)",
+        "✔ N18 · diagnostic without a delta records versions only (1950.783638ms)",
+        "✔ N17 · branch and release projection in the authenticated Workspace DEV (5270.684305ms)",
+        "ℹ Workspace DEV HTTP · branch, duas bases, commits, versão candidata, hash e promoção simulada",
+        "✔ N15 N18 · concurrent writes and grant revocation, recovery without deleting other work (4288.799285ms)",
+        "ℹ tests 18",
+        "ℹ suites 0",
+        "ℹ pass 18",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 31017.469489"
+      ]
+    }
+  ],
+  "checks": {
+    "N19": "Acesso somente leitura, cadastro registrado com autorização, dois editores concorrentes, versões v1 a v3, desativação, proteção de campos e imutabilidade em PG.",
+    "N20": "Um principal e dois colaboradores por seleção manual, chips acessíveis e versões fixadas. Conflito, duplicata, escopo e indisponibilidade rejeitados. Contrato da equipe admitido pelo Goal.",
+    "N21": "ARP do Core escolheu developer por regra, encaminhou DSA e QAA em série e preservou a rota do EHP. A prévia repetida foi idêntica e intervenção de contexto ou revogação impediu confirmação obsoleta.",
+    "N22": "DSA, BAA, TSA e QAA foram resolvidos via definições existentes. O ensaio do Designer conferiu o antes, o depois, o aceite e o histórico. O Card conservou os campos e a revisão. Navegação de teclado e 360 px aprovados."
+  },
+  "verification": [
+    {
+      "title": "Administração do registro de engenharia",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/agent-library.test.mjs",
+      "preconditions": [
+        "Na raiz, Node 22, PostgreSQL 16 via ORBIT_TEST_PG16_BIN, Git e dependências locais dos hosts."
+      ],
+      "steps": [
+        "Executar a suíte e conferir N19. Bloquear cadastro por ACL, ensaiar dois editores da mesma versão e verificar a edição seguinte.",
+        "Consultar o filtro de tag, o histórico, a evidência de origem e o bloqueio de campo de autorização extra.",
+        "Desativar o principal em DEV. Verificar que a referência já aceita permanece e que o contexto anterior fica obsoleto."
+      ],
+      "expected": "Somente a decisão autorizada e atualizada cria uma versão. Preservar o histórico e o vínculo operacional.",
+      "observed": "Três testes aprovados. Um cadastro concorrente foi aceito, a edição gerou v2 e a pausa v3. Oito instâncias foram preservadas.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+      "criteria": [
+        "N19",
+        "N20"
+      ]
+    },
+    {
+      "title": "Proposta ARP, confirmação e continuidade por revisão",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/agent-library.test.mjs",
+      "preconditions": [
+        "Mesmo laboratório. A configuração contém o catálogo .orbit e as decisões do quadro sintético."
+      ],
+      "steps": [
+        "Executar os cenários N20 e N21. Comparar duas prévias e a equipe manual com os revisores em ordem distinta.",
+        "Remover acesso, capacidade ou disponibilidade. Examinar as lacunas. Confirmar a proposta autorizada e aprovar o agrupamento.",
+        "Executar a primeira etapa do Goal. Ler o recibo de continuidade e as evidências das revisões. Revogar a decisão e exigir nova revisão antes de trocar o principal."
+      ],
+      "expected": "Preservar o principal, duas revisões em sequência, orçamento e perfil do modelo. Bloquear evidência inventada.",
+      "observed": "O desenvolvedor liderou e as duas revisões foram encadeadas. O perfil contract-test permaneceu. Mudança de revisão invalidou a seleção e a decisão posterior apontou para a anterior.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+      "criteria": [
+        "N20",
+        "N21",
+        "N22"
+      ]
+    },
+    {
+      "title": "Navegação no Workspace e revisão do designer",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/agent-library-ui.test.mjs",
+      "preconditions": [
+        "Usar Chromium já instalado com Playwright do Workspace e o PostgreSQL descartável. Sem serviços do produto em uso."
+      ],
+      "steps": [
+        "Executar o comando. Observar bloqueio de acesso anônimo, login autenticado, busca de acessibilidade e controles com rótulo.",
+        "Conferir a proposta automática e a seleção manual com confirmação pelo teclado. Conferir os chips no acesso à jornada e os dois revisores.",
+        "Visualizar a comparação da revisão de design, aceitar a evidência e comparar o conteúdo e a versão dos Cards. Conferir a largura de 360 px."
+      ],
+      "expected": "Navegação pelo teclado com principal identificável, proposta reversível e gravação mediante aceite explícito.",
+      "observed": "Chromium verificou 8 perfis, 1 principal, 2 revisores, aceite, histórico e largura de 360 px. Zero chamadas externas e zero Cards editados.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+      "criteria": [
+        "N19",
+        "N20",
+        "N21",
+        "N22"
+      ]
+    },
+    {
+      "title": "Roteiro visual opcional da biblioteca",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node tools/orbit/agent-library-workspace.mjs",
+      "preconditions": [
+        "Raiz do checkout no DEV com banco PostgreSQL de ensaio e Git disponíveis. A sessão é local e descartável."
+      ],
+      "steps": [
+        "Executar o comando e acessar /workspace no endereço fornecido. Usar o código efêmero exibido apenas no terminal.",
+        "Em /workspace/quadros/jornadas clicar em Agentes de desenvolvimento e buscar acessibilidade. Abrir os detalhes do DSA. Conferir permissões, histórico e escopo.",
+        "Na biblioteca, abrir Administrar perfil, editar nome e tags com motivo e salvar uma versão. Pausar e reativar um perfil antes da confirmação. Conferir a indisponibilidade na prévia enquanto pausado.",
+        "Usar Auto selecionar agentes, revisar o principal e a ordem dos colaboradores, ajustar via chips e clicar em Conferir seleção manual. Aceitar a versão e confirmar.",
+        "Abrir Revisar fluxo com DSA. Conferir a prévia e aceitar a sugestão como evidência. Voltar à jornada e conferir os chips. Fechar a sessão com Ctrl+C."
+      ],
+      "expected": "Os papéis ficam vinculados por versão. O aceite do DSA conserva os requisitos do Card e grava uma evidência separada.",
+      "observed": "O percurso principal foi verificado por navegador automatizado. Conferência visual pessoal e leitor de tela ainda dispensados.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+      "criteria": [
+        "N19",
+        "N20",
+        "N21",
+        "N22"
+      ]
+    },
+    {
+      "title": "Regressão do resolvedor existente",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec packages/orbit-core/src/execution/agent-resolution.spec.ts",
+      "preconditions": [
+        "Checkout atual, Node e carregador TSX locais na árvore do Workspace."
+      ],
+      "steps": [
+        "Executar a suíte do Core. Conferir precedência por quadro, histórico, manual, rejeição de falta de acesso e fixação por revisão.",
+        "Verificar que o executor determinístico não atribui um agente por custo ou chamada automática."
+      ],
+      "expected": "O catálogo pode restringir elegibilidade e conserva a regra canônica de escolha.",
+      "observed": "Seis testes passaram no resolvedor do Core.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+      "criteria": [
+        "N20",
+        "N21"
+      ]
+    },
+    {
+      "title": "Regressão das jornadas e continuidade",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-goal.test.mjs tools/orbit/feature-release.test.mjs tools/orbit/agent-continuity.test.mjs",
+      "preconditions": [
+        "Banco PostgreSQL 16 privado, Git descartável e binários já instalados."
+      ],
+      "steps": [
+        "Executar as três suítes em série. Conferir a persistência de identidade e a retomada, as duas prévias e os casos de falha.",
+        "Verificar o quadro sem a extensão e a projeção de entregas, a autorização e as referências Git."
+      ],
+      "expected": "Preservar a jornada e a continuidade das instâncias existentes quando o módulo está desabilitado.",
+      "observed": "18 testes aprovados nas integrações G17, G24 e G25.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+      "criteria": [
+        "N19",
+        "N20",
+        "N21"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G26_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+      "criteria": [
+        "N19",
+        "N20",
+        "N21",
+        "N22"
+      ]
+    }
+  ],
+  "release": null
+}

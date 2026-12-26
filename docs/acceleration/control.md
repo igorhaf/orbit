@@ -132,3 +132,7 @@ Para rever uma jornada em DEV, defina ORBIT_TEST_PG16_BIN com os binários Postg
 ## G25 · Branch e release rastreável por jornada
 
 Para abrir a entrega de quatro Cards no Workspace DEV, defina ORBIT_TEST_PG16_BIN e execute `node tools/orbit/feature-release-laboratory.mjs` na raiz. Acesse /workspace pelo endereço local fornecido e use o código do terminal. Solicite a prévia da seleção inicial. Em Entrega da jornada confira branch, dois pares de commits, versão e promoção simulada. Ctrl+C encerra o host e descarta os repositórios de ensaio. Para operação por API em DEV use o supervisor de `tools/orbit/feature-release.mjs` com fontes autorizadas e a jornada de G24.
+
+## G26 · Biblioteca e administração de agentes de desenvolvimento
+
+Para testar a biblioteca em DEV, configure ORBIT_TEST_PG16_BIN e rode `node tools/orbit/agent-library-workspace.mjs`. Acesse /workspace pelo endereço de loopback e informe o código da sessão. Em Jornadas do quadro abra Agentes de desenvolvimento. Pesquise uma capacidade, use Auto selecionar agentes, confira a proposta e escolha os papéis. Confirme as versões. Quando o DSA estiver elegível, compare a prévia com o título original. A aceitação salva evidência. Volte à jornada para revisar o escopo e as etapas. Ctrl+C encerra e limpa o banco da demonstração.

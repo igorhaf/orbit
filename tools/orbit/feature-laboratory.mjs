@@ -13,9 +13,7 @@ import {git as gitAt} from './generation-baseline.mjs';
 
 const cardsDDL=readFileSync(new URL('../../workspace/app/apps/api/sql/migrations/314_card_dependencies.sql',import.meta.url),'utf8');
 const proof=label=>digest(['fixture-version-1',label]);
-const actor='reviewer';
-
-export async function featureLaboratory(t){
+export async function featureLaboratory(t,{actor='reviewer'}={}){
   const {pool}=await install(t);
   await pool.query("CREATE TABLE users(id uuid PRIMARY KEY)");
   for(const ddl of [cardsJsonDDL,executionCheckpointDDL,agentContinuityDDL,cardsDDL,featureGoalDDL])await pool.query(ddl);
@@ -30,7 +28,7 @@ export async function featureLaboratory(t){
   writeFileSync(join(root,'flow.js'),'export const limit=1;\n');
   git('add','flow.js');git('commit','-qm','Feature baseline');
   const baseline=git('rev-parse','HEAD');
-  const state={fail:new Set(),deny:new Set(),revoked:new Set(),sent:[],writable:true,checks:new Set(),
+  const state={reviews:new Map(),fail:new Set(),deny:new Set(),revoked:new Set(),sent:[],writable:true,checks:new Set(),
     history:new Map(),metadata:new Map(),setup:new Map(),allAgents:[],
     before:null,allow:true,manifestBudget:30000};
   const keyAgents={agent:'lead',instance:'selected',definition:proof('definition'),policy:proof('policy'),
@@ -41,9 +39,9 @@ export async function featureLaboratory(t){
   const allowed=()=>state.allow;
   const runner=executionCheckpoints({pool,scope:executionScope,authorize:allowed,verifyEvidence:entry=>state.checks.has(digest(entry))});
   const continuity=agentContinuity({pool,scope:executionScope,namespace:'engineering',enabled:true,authorize:allowed,
-    selectPrincipal:({identity})=>({agentId:identity.agent,documentHash:keyAgents.definition,policyHash:identity.policy,
+    selectPrincipal:({identity})=>state.agents?state.agents.principal(identity):({agentId:identity.agent,documentHash:keyAgents.definition,policyHash:identity.policy,
       strategy:'pinned',attempts:[{strategy:'pinned',outcome:'accepted'}]}),
-    readInstance:({key})=>({key,enabled:true,frozen:true}),
+    readInstance:({key})=>state.agents?state.agents.instance(key):({key,enabled:true,frozen:true}),
     selectCollaborator:({id})=>({id,hash:digest(id)})});
   const record=cardsJson({pool,scope:cardScope,root,enabled:true,authorize:allowed});
   const ids=Object.fromEntries(['A','B','C','D','E','N'].map(key=>[key,randomUUID()]));
@@ -77,14 +75,15 @@ export async function featureLaboratory(t){
     let snapshot=await runner.read(identity.executionId);
     const id=identity.executionId;
     const next=async(phase,options={})=>{
-      snapshot=await runner.transition(id,snapshot.sequence,'lead',phase,{receipt:digest([id,phase]),...options});
+      snapshot=await runner.transition(id,snapshot.sequence,identity.agent,phase,{receipt:digest([id,phase]),...options});
     };
     if(snapshot.phase==='registered'){
-      snapshot=await runner.lease(id,snapshot.sequence,'lead',60000);
+      snapshot=await runner.lease(id,snapshot.sequence,identity.agent,60000);
       for(const phase of ['preparing','context-resolved','routed','queued','running'])await next(phase);
-      const agent=await continuity.capture({executionId:id,sequence:snapshot.sequence,instanceKey:keyAgents.instance,
+      const agent=await continuity.capture({executionId:id,sequence:snapshot.sequence,instanceKey:state.agents?.instanceKey??keyAgents.instance,
         route:{provider:'deterministic',model:'contract-test',effort:'low'}});
       state.allAgents.push(agent.principal);
+      if(state.agents)await state.agents.verifyDecision({identity,agent});
     }
     await grant();
     const product=await dispatch({executionId:id,receipt:digest(snapshot)});
@@ -106,24 +105,26 @@ export async function featureLaboratory(t){
     if(state.before)await state.before(run);
     await beforeEffect();
     if(state.history.has(run.executionId))return state.history.get(run.executionId);
+    const teamProofs=state.agents?await state.agents.serialReviews({run,packet,manifest}):[];
+    if(teamProofs.length)state.reviews.set(run.executionId,teamProofs);
     const card=label(run.card);
     const checks=[packet.includes(titles[card]),packet.includes(manifest.contract)||packet.includes('c1'),
       manifest.feature!=null,manifest.card===run.card];
     state.sent.push({card,revision:run.revision,attempt:run.attempt,dispatch:run.executionId,
       dependencies:manifest.selector.map(parent=>parent.id),packet:digest(packet)});
     const changed='evidence-'+card+'.txt';
-    writeFileSync(join(root,changed),JSON.stringify({execution:run.executionId,checks,revision:run.revision})+'\n');
+    writeFileSync(join(root,changed),JSON.stringify({execution:run.executionId,checks,revision:run.revision,...(teamProofs.length?{teamProofs}:{})})+'\n');
     git('add',changed);
     git('commit','-qm','DEV evidence '+card);
     const result={tree:git('rev-parse','HEAD^{tree}'),commit:git('rev-parse','HEAD'),
-      passed:checks.every(Boolean)&&!state.fail.has(run.card),observation:digest(checks)};
+      passed:checks.every(Boolean)&&!state.fail.has(run.card),observation:digest([checks,teamProofs])};
     state.history.set(run.executionId,result);
     return result;
   }
   const config={pool,actor,scope,
     authorize:({operation,context})=>state.allow&&(!context.card||!state.deny.has(context.card))&&
       (state.writable||['preview','history','read-card','list'].includes(operation)),
-    loadCard:readCard,resolveScope:()=>keyAgents,
+    loadCard:readCard,resolveScope:context=>state.agents?state.agents.scope(context,keyAgents):keyAgents,
     verify:async({kind,value})=>{
       if(kind==='drained')return value.receipt===digest(['drained',value.run.executionId])&&!state.history.has(value.run.executionId);
       const item=value.result??value;
@@ -164,5 +165,5 @@ export async function featureLaboratory(t){
     const card=preview.order.find(id=>preview.runs[id]?.state!=='verified');
     return service.execute({feature:selection.feature,version:state.version,expected:state.rev,card});
   };
-  return {service,listCards,pool,scope,ids,selection,state,host:config,approval:request,approve,next,link,label,titles,runner,record};
+  return {service,listCards,listId,actor,pool,continuity,scope,ids,selection,state,host:config,approval:request,approve,next,link,label,titles,runner,record};
 }

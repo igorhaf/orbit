@@ -2868,3 +2868,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 A jornada de G24 recebeu uma branch DEV compartilhada entre repositórios com alteração de código. O manifesto identifica o Goal, as revisões dos Cards, a baseline, os EVRs e cada commit candidato. Em DEV, a API e a web usaram a mesma branch e o catálogo reaproveitou a versão. A simulação de promoção ficou vinculada ao hash aprovado e o rollback referenciou a composição anterior.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G25_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G25_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G25_EVIDENCE.json)
+
+## G26 · Biblioteca e administração de agentes de desenvolvimento
+
+A jornada de G24 passou a consultar o registro canônico e o ARP para propor, revisar e confirmar equipes. O PostgreSQL preservou definições projetadas, versões e histórico de decisões. O cenário de implantação DEV ligou o agente principal à tentativa de execução e guardou a evidência das duas revisões locais em sequência.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G26_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G26_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G26_EVIDENCE.json)

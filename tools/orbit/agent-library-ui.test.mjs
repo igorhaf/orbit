@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {test} from 'node:test';
+import {libraryPreview,libraryPath} from './agent-library-workspace.mjs';
+
+const require=createRequire(new URL('../../workspace/app/package.json',import.meta.url));
+const {chromium}=require('playwright');
+
+test('N20 N22 · authenticated Workspace, role chips, focus, preview, acceptance and history',{timeout:90000},async t=>{
+  const host=await libraryPreview();
+  t.after(host.close);
+  const {origin,lab}=host;
+  const route=origin+libraryPath;
+  assert.equal((await fetch(route)).status,403);
+  const browser=await chromium.launch({headless:true,args:['--disable-background-networking','--disable-dev-shm-usage',
+    '--disable-extensions','--renderer-process-limit=1','--disable-gpu']});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1100,height:814}});
+  page.setDefaultTimeout(3600);
+  const errors=[],external=[];
+  page.on('pageerror',err=>errors.push(err.name));
+  await page.route('**/*',request=>{
+    if(new URL(request.request().url()).origin===origin)return request.continue();
+    external.push(true);return request.abort();
+  });
+  const button=value=>page.locator('button[value="'+value+'"]');
+  const input=key=>page.locator('input[name="'+key+'"]');
+  const html=()=>page.locator('body').innerText();
+  async function submit(locator){
+    const waiting=page.waitForEvent('response',{predicate:result=>result.request().isNavigationRequest()});
+    await locator.click();
+    const response=await waiting;
+    await page.waitForLoadState('domcontentloaded');
+    assert.equal(response.status(),200,(await html()).slice(-179));
+  }
+  await page.goto(origin+'/workspace');
+  await input('code').fill(host.access);
+  await page.getByRole('button',{name:'Entrar'}).click();
+  const anchor=page.locator('a[href="'+libraryPath+'"]');
+  await anchor.focus();
+  await anchor.press('Enter');
+  await page.waitForURL(route);
+  await page.locator('#library').waitFor();
+  assert.equal(await page.locator('article').count(),8);
+  assert.ok(await page.locator('input[name="principal"]').count()>=1);
+  assert.ok(await page.locator('input[name="collaborators"]').count()>=2);
+  assert.equal(await page.locator('input:not([type="hidden"]):not([aria-label])').evaluateAll(inputs=>
+    inputs.filter(item=>!item.labels.length).length),0);
+  const agent=page.locator('article').filter({hasText:'developer.md'});
+  await agent.locator('summary').first().click();
+  assert.match(await agent.innerText(),/filesystem.read/);
+  await input('query').last().fill('acessibilidade');
+  await submit(button('browse'));
+  assert.ok(await page.locator('article').count()>=1);
+  const before=(await lab.pool.query('SELECT id,card_revision,description FROM cards ORDER BY id')).rows;
+  await submit(button('automatic'));
+  const entries=page.locator('section[aria-label="Proposta"] li');
+  assert.equal(await entries.count(),3);
+  assert.match(await entries.first().innerText(),/Principal/);
+  assert.ok(await page.locator('input[name="principal"]:checked').count()===1);
+  assert.equal(await page.locator('input[name="collaborators"]:checked').count(),2);
+  await submit(button('manual'));
+  assert.match(await html(),/Escolha manual/);
+  assert.equal(await input('confirm').evaluate(element=>element.required&&!element.checked),true);
+  await input('confirm').focus();
+  await page.keyboard.press('Space');
+  await submit(button('confirm'));
+  assert.match(await html(),/Equipe confirmada/);
+  await submit(button('design'));
+  assert.match(await html(),/primeira pendência/);
+  assert.match(await html(),/teclado/);
+  await input('confirm').check();
+  await submit(button('accept-design'));
+  assert.match(await html(),/Proposta aceita/);
+  const after=(await lab.pool.query('SELECT id,card_revision,description FROM cards ORDER BY id')).rows;
+  assert.deepEqual(after,before);
+  assert.equal(lab.state.sent.length,0);
+  const back=page.locator('a[href="'+libraryPath.slice(0,libraryPath.lastIndexOf('/'))+'"]');
+  await back.click();
+  assert.equal(await page.locator('section[aria-label="Agentes da jornada"] .chip').count(),3);
+  await submit(button('preview'));
+  assert.match(await html(),/Principal/);
+  assert.match(await html(),/Colaborador 1/);
+  await page.locator('a[href="'+libraryPath+'"]').click();
+  const serialized=await page.content();
+  assert.ok(!/agent_key|operand|credential|chatgpt|password_hash|api_key|bearer /i.test(serialized));
+  await page.setViewportSize({width:360,height:740});
+  const size=await page.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);
+  assert.ok(size[0]<=size[1],size.join('/'));
+  assert.deepEqual(errors,[]);
+  assert.deepEqual(external,[]);
+  t.diagnostic('Workspace DEV · 8 perfis, 1 principal + 2 revisores, busca por capacidade, teclado, DSA, aceite, 360 px · chamadas externas 0');
+});
