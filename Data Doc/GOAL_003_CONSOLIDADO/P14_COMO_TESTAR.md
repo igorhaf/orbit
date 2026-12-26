@@ -23,7 +23,7 @@ Passos:
 ## 2. Reproduzir o delta de expiração e escopo
 - Modo: fixture
 - Local/comando/rota: node --test --test-concurrency=1 tools/orbit/rumo-olx-oam.postgres.test.mjs
-- Critérios: R20, R20-fixture
+- Critérios: R20
 - Pré-condições:
   - PostgreSQL 16 nativo em ORBIT_TEST_PG16_BIN, dependências locais do Forge e Rumo e conta sem privilégio. Ambiente DEV isolado.
 

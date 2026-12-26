@@ -248,8 +248,7 @@
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
       "criteria": [
-        "R20",
-        "R20-fixture"
+        "R20"
       ]
     },
     {
