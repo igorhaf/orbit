@@ -2660,3 +2660,7 @@ R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos val
 ## 26/12/2026 — P06 e R10 conciliados
 
 O recibo GOAL_001_DIFF_MODULE_TARGET_EVIDENCE identifica o recorte de identidade visual. O limite histórico de 24 detalhes esconde cinco grupos. Use `node scripts/p06-replay.mjs` para verificar o hash antes de ampliar a saída. O serviço continua exigindo gestão do Grupo nas rotas administrativas. [Conciliação dos 29 grupos](GOAL_003_CONSOLIDADO/P06_CONCILIACAO.md) e [roteiro](GOAL_003_CONSOLIDADO/P06_COMO_TESTAR.md).
+
+## P15 em 26/12/2026 — revalidação após P06
+
+OAM distingue leitura disponível, relação instrumentada e evento observado. Uma janela curta vazia exige consultar as janelas permitidas separadamente. A prova local das nove relações usa o PostgreSQL descartável de tools/orbit/oam-connections.postgres.test.mjs. O caso híbrido exige compilação pronta. Ver [relatório](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) e [roteiro](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md).

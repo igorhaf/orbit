@@ -2854,3 +2854,7 @@ A revisão das 27 chaves foi concluída. As seis etapas parciais são P06, P15, 
 ## 26/12/2026 — P06 e R10 conciliados
 
 P06 validado sobre main 8b593577. O hash da observação histórica foi reproduzido, com quatro candidatos rastreados em Forge, Workspace, Rumo e Gastro Oceânica. Passaram 56 testes locais e 15 do despacho. P15 reavalia R21. R24 permanece pendente. [Conciliação dos 29 grupos](GOAL_003_CONSOLIDADO/P06_CONCILIACAO.md) e [roteiro](GOAL_003_CONSOLIDADO/P06_COMO_TESTAR.md).
+
+## P15 em 26/12/2026 — revalidação após P06
+
+P15 validou R21 e R22 no escopo local. Saúde do Workspace alinhada com 190/190 migrações. P16 reavalia R24. Sem alteração do produto ou promoção. Ver [relatório](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) e [roteiro](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md).

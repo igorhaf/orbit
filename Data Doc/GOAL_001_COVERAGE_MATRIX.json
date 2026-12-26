@@ -21,9 +21,10 @@
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_ACTIVATION.json",
-        "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
       ],
-      "remaining": "§1 · Os 22 passos determinísticos preservam o vínculo de uma execução. O aceite integral exige demonstrar os efeitos aplicáveis em §32 e a cobertura operacional de §42.",
+      "remaining": "P16 deve conciliar os limites dos efeitos dinâmicos em §32 e da retenção e atribuição em §42. R10 e a revalidação de R21 estão atendidos.",
       "components": []
     },
     {
@@ -1114,9 +1115,12 @@
         "Data Doc/GOAL_003_CONSOLIDADO/P07_RELATORIO.md",
         "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
         "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
-        "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+        "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P06_CONCILIACAO.md",
+        "Data Doc/GOAL_003_CONSOLIDADO/P06_REPRODUCAO.json"
       ],
-      "remaining": "§32 · P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado.",
+      "remaining": "P06/R10 reproduziu o hash histórico, os 29 grupos e quatro candidatos. P07/R11 preservou os vínculos dos consumidores. P16 deve distinguir a revisão de efeitos dinâmicos e resolução de dependências da identidade do recorte já comprovada.",
       "components": [
         "diff"
       ]
@@ -1457,9 +1461,11 @@
         "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json",
         "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_RESOURCE_EVIDENCE.json",
         "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
-        "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+        "tools/orbit/oam-connections.postgres.test.mjs"
       ],
-      "remaining": "§42 · O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347. P14/R20 preserva o aceite de sessão local no escopo permitido. Atribuição de operações assíncronas, retenção das demais fontes e correlação de eventos seguem parciais. Custo, atividade e consumo de hardware sem medição direta permanecem desconhecidos. O operador dispensou a prova com provedor e login externo.",
+      "remaining": "Workspace recuperado com 190/190 migrações. As quatro fontes de eventos, métricas e conexões estão disponíveis. Em 1 h e 24 h houve 3 e 32 eventos e nenhuma conexão observada. Em 168 h e 720 h houve 7 de 9 relações com recibos, incluindo o Workspace. As nove passaram em PostgreSQL isolado. As relações lexical>ce e hybrid>cc não tiveram tráfego observado. Permanecem sem comprovação integral a atribuição assíncrona e a retenção das demais fontes. PSR NOT_VERIFIED por 14 diferenças de responsabilidade entre produtos. Sem promoção.",
       "components": [
         "telemetry",
         "metrics",
@@ -1801,7 +1807,7 @@
       "id": "52",
       "title": "Fluxo integrado obrigatório",
       "status": "VALIDADO",
-      "scope": "Percurso end-to-end determinístico em demanda real: CVM, PSR, PCE, DSR, PCR/CE, RAG/OKE, compilação, ARP, executor LTE, validação, evidência Git, KR, OKE, Registry, OAM e console. MR/TBM com provedor, Codex Bridge, DA de escrita e IG de integração são condicionalmente não aplicáveis à leitura. Prova assistida anterior preservada. Verificação local dos eventos vinculados, revisões, identidade Git e histórico de conhecimento com conferência adicional dos dois vínculos no Forge.",
+      "scope": "Percurso end-to-end determinístico em demanda real: CVM, PSR, PCE, DSR, PCR/CE, RAG/OKE, compilação, ARP, executor LTE, validação, evidência Git, KR, OKE, Registry, OAM e console. MR/TBM com provedor, Codex Bridge, DA de escrita e IG de integração são condicionalmente não aplicáveis à leitura. Prova assistida anterior preservada. Verificação local dos eventos vinculados, revisões, identidade Git e histórico de conhecimento com conferência adicional dos dois vínculos no Forge. Em 26/12, a revalidação dos 22 passos preservou o ciclo determinístico original. O ramo assistido foi contabilizado separadamente.",
       "evidence": [
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
@@ -1815,7 +1821,8 @@
         "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_ACTIVATION.json",
         "Data Doc/GOAL_001_RUN_CORRELATION_EVIDENCE.json",
         "Data Doc/GOAL_001_RUN_CORRELATION_ACTIVATION.json",
-        "Data Doc/GOAL_001_RUN_CORRELATION_KR_RECEIPT.json"
+        "Data Doc/GOAL_001_RUN_CORRELATION_KR_RECEIPT.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -1896,7 +1903,7 @@
         "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json",
         "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
       ],
-      "remaining": "§56 · Oito dos 13 critérios do quadro de aceite permanecem validados. R24 parcial até comprovar os requisitos essenciais §§1, 32 e 42. P15 encerrou as revisões KR. O aceite de R21 depende da fonte do Workspace e da cobertura operacional aplicável.",
+      "remaining": "Oito dos 13 critérios no último corte de P16. Reavaliar R24 e §§1, 32 e 42 com R10 e R21 validados no novo corte. A leitura do Workspace voltou a responder.",
       "components": []
     },
     {
@@ -4133,6 +4140,24 @@
         ],
         "remaining": "R21 e R24 continuam pendentes. §32 depende da revisão de cobertura e dos demais efeitos dinâmicos.",
         "updatedAt": "2026-12-26T15:25:46.074344+00:00"
+      },
+      {
+        "goal": "P15",
+        "revision": "goal003-consolidado-1",
+        "status": "VALIDADO",
+        "criteria": [
+          "R21",
+          "R22"
+        ],
+        "scope": "As quatro fontes de eventos, métricas e conexões estão disponíveis. Em 1 h e 24 h houve 3 e 32 eventos e nenhuma conexão observada. Em 168 h e 720 h houve 7 de 9 relações com recibos, incluindo o Workspace. As nove passaram em PostgreSQL isolado. Os 22 passos mantêm vínculo com a mesma execução.",
+        "evidence": [
+          "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
+          "Data Doc/GOAL_003_CONSOLIDADO/P15_DSR.json",
+          "tools/orbit/oam-connections.postgres.test.mjs"
+        ],
+        "remaining": "As relações lexical>ce e hybrid>cc não tiveram tráfego observado. Permanecem sem comprovação integral a atribuição assíncrona e a retenção das demais fontes. PSR NOT_VERIFIED por 14 diferenças de responsabilidade entre produtos. Sem promoção. P16 é responsável por R24.",
+        "updatedAt": "2026-12-26T15:38:23.837549+00:00"
       }
     ]
   }

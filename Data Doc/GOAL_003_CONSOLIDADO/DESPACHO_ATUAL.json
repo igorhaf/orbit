@@ -1,20 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "P15",
-  "title": "Revalidar arquitetura e produtos",
-  "file": "goals/GOAL_001_P15_retomada.md",
+  "goal": "P16",
+  "title": "Consolidar e decidir o encerramento",
+  "file": "goals/GOAL_001_P16_retomada.md",
   "model": "GPT-6.3 Astra",
   "model_id": "gpt-6.3-astra",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "3ab28747d1774039b3e56e7ff67095e55ca34bd7006d8942dfbca5d2caa78dc9",
+  "contract_sha256": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "a17982c7d41f39a5a0bbd081d821f16a6b55e40ae05056bca19266a6fddfe7cb",
-  "checkpoint_before": "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c",
-  "completed_goal": "P06",
+  "checkpoint_set_sha256": "623b62a02b086c9828369d4642b6a8da8edfe2e7f6b21f77be9858d3d70d97c1",
+  "checkpoint_before": "c87e48e3ab1f2377c164239f8368ea7f5a14a7583c5b716ad1968bcd7edc5c81",
+  "completed_goal": "P15",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
   "astra_high": true,
-  "ticket": "b058c38d164ba6e761eb843e6850fe79b9120c25fc7c571ddd27599cf1a22a7b"
+  "ticket": "8df858d0e419efe08fba033ca3bdeff9f0c1e3b800bc5ec55118d31b4e7f5132"
 }

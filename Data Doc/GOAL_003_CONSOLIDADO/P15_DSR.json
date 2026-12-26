@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "authority": "proposal",
+  "source": "orbit.workspace.json",
+  "sharedPackages": [
+    {
+      "id": "@orbit/core-source",
+      "version": "1.19.344"
+    },
+    {
+      "id": "@orbit/ui-source",
+      "version": "1.5.8"
+    },
+    {
+      "id": "@orbit/cards-source",
+      "version": "1.2.28"
+    },
+    {
+      "id": "@orbit/observability-source",
+      "version": "1.0.73"
+    },
+    {
+      "id": "@orbit/prompts-source",
+      "version": "1.0.59"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "dev",
+      "webPort": 3001,
+      "apiPort": 4001
+    },
+    {
+      "id": "prod",
+      "webPort": 3000,
+      "apiPort": 4000
+    },
+    {
+      "id": "gastro-oceanica",
+      "webPort": 3011,
+      "apiPort": 4011
+    },
+    {
+      "id": "rumo",
+      "webPort": 3012,
+      "apiPort": 4012
+    }
+  ],
+  "knowledgeRecords": [
+    {
+      "runtime": "dev",
+      "key": "forge-codex-mcp-execution"
+    },
+    {
+      "runtime": "dev",
+      "key": "functional-catalog"
+    },
+    {
+      "runtime": "dev",
+      "key": "prompt-engine-reconciliation"
+    },
+    {
+      "runtime": "dev",
+      "key": "runtime-integration-gate"
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "key": "functional-catalog"
+    },
+    {
+      "runtime": "prod",
+      "key": "budget-window-observability"
+    },
+    {
+      "runtime": "prod",
+      "key": "functional-catalog"
+    },
+    {
+      "runtime": "prod",
+      "key": "workspace-deterministic-execution"
+    },
+    {
+      "runtime": "prod",
+      "key": "workspace-engineering-console"
+    },
+    {
+      "runtime": "rumo",
+      "key": "card-prompt-policy"
+    },
+    {
+      "runtime": "rumo",
+      "key": "functional-catalog"
+    },
+    {
+      "runtime": "rumo",
+      "key": "operational-agents"
+    },
+    {
+      "runtime": "shared",
+      "key": "architecture-operations"
+    },
+    {
+      "runtime": "shared",
+      "key": "architecture-registry-and-scaffold"
+    },
+    {
+      "runtime": "shared",
+      "key": "async-operation-correlation"
+    },
+    {
+      "runtime": "shared",
+      "key": "context-governance"
+    },
+    {
+      "runtime": "shared",
+      "key": "credential-migration-recovery"
+    },
+    {
+      "runtime": "shared",
+      "key": "deterministic-coverage-planning"
+    },
+    {
+      "runtime": "shared",
+      "key": "deterministic-efficiency"
+    },
+    {
+      "runtime": "shared",
+      "key": "integrated-execution-read"
+    },
+    {
+      "runtime": "shared",
+      "key": "integrated-run-result"
+    },
+    {
+      "runtime": "shared",
+      "key": "knowledge-reconciliation"
+    },
+    {
+      "runtime": "shared",
+      "key": "live-model-evals"
+    },
+    {
+      "runtime": "shared",
+      "key": "mcp-lexical-contract"
+    },
+    {
+      "runtime": "shared",
+      "key": "operational-memory"
+    },
+    {
+      "runtime": "shared",
+      "key": "plugin-generation-template"
+    },
+    {
+      "runtime": "shared",
+      "key": "plugin-lifecycle-discovery"
+    },
+    {
+      "runtime": "shared",
+      "key": "product-registry-health"
+    },
+    {
+      "runtime": "shared",
+      "key": "project-consistency"
+    },
+    {
+      "runtime": "shared",
+      "key": "scaffold-inventory"
+    },
+    {
+      "runtime": "shared",
+      "key": "semantic-retrieval-and-dsr-telemetry"
+    },
+    {
+      "runtime": "shared",
+      "key": "structural-diff"
+    }
+  ]
+}

@@ -88428,3 +88428,7 @@ G34 confirmou os 30 critérios próprios. R22 conserva 22 passos determinístico
 ## 26/12/2026 — P06 e R10 conciliados
 
 R10 foi atendido no recorte de identidade visual. Os testes cobrem rotas, injeção, isolamento por Grupo e validação de domínio com fixtures. A revisão integral de §32 e a atualização do agregado de G33 seguem separadas. [Conciliação dos 29 grupos](GOAL_003_CONSOLIDADO/P06_CONCILIACAO.md) e [roteiro](GOAL_003_CONSOLIDADO/P06_COMO_TESTAR.md).
+
+## P15 em 26/12/2026 — revalidação após P06
+
+As quatro fontes de eventos, métricas e conexões estão disponíveis. Em 1 h e 24 h houve 3 e 32 eventos e nenhuma conexão observada. Em 168 h e 720 h houve 7 de 9 relações com recibos, incluindo o Workspace. As nove passaram em PostgreSQL isolado. A matriz mantém 62/67 seções e 104/104 subrequisitos validados. Os 22 passos foram revalidados sem misturar execuções. As relações lexical>ce e hybrid>cc não tiveram tráfego observado. Permanecem sem comprovação integral a atribuição assíncrona e a retenção das demais fontes. PSR NOT_VERIFIED por 14 diferenças de responsabilidade entre produtos. Sem promoção. Ver [relatório](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) e [roteiro](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md).

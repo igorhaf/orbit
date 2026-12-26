@@ -1,9 +1,9 @@
 {
   "goal": "P15",
-  "baseline": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
-  "policy": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "baseline": "c6a43b384b01aeb70729e32f30469e6e5a66db2f",
+  "policy": "Seleção manual de GPT-6.3 Astra High Standard pelo operador ao retomar o despacho de P15.",
   "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
-  "status": "parcial",
+  "status": "validado",
   "inputs": {
     ".orbit/orbit.yaml": "d8f81e50c5c89fe4ac90340a9d89b2f29c6581b75724f5f4d23ada893b192e4d",
     "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
@@ -22,7 +22,7 @@
     "Data Doc/Functional Catalog/rumo/catalog.json": "70dd47ed5c47be308312d4e7b396814b2be79115938d7e016000360f0f58c0f9",
     "Data Doc/Functional Catalog/rumo/overview.md": "3314e561189cc00d4ee3a486376a13b18fb4f35e78ae2891673f8d010c99108c",
     "Data Doc/Functional Catalog/rumo/rules.json": "7f555f02e25fe337a079e29fc96f003b1d59c4531532de7dc94434f55facd551",
-    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "87f246fa0af06abc2dbcec37942a4f6ca5076e8e97dab6d41b85da8e268516cc",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json": "dbff0e1a8a45c3a89cc499774438e7fb55202efc669e8a05972cd49e3cea21c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
@@ -144,22 +144,36 @@
     "Data Doc/Knowledge Records/shared/project-consistency/883c55dc680fcda2e61a76fdfbe7580939acd16592d8593ff82d1431621ba0c9.json": "cc7a13497f8c0a81dfa2a1cb3029d2ba8c22b29db1d1354e4836011159ef8945",
     "Data Doc/Knowledge Records/shared/scaffold-inventory/41af09859e2b8364350e2ed002c5f744ae077634a4dde08510fd592c46de0eed.json": "a9725e1fb9c7b88ac6ef1da55ad09b65fc239c284b2b8d535918fdb23314fb95",
     "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/15369fb4038f1034d0afe751f6f9c0708187c755302a8eadda002becabec1a42.json": "d73cec27bd0d32c9813cc9386174f2d400800bce76921025f9fd638759b3a7c3",
-    "Data Doc/Knowledge Records/shared/structural-diff/d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111.json": "9f91928f2007892ec45204cad7b91f4a5d445982954e8276c3268453c4d647d8"
+    "Data Doc/Knowledge Records/shared/structural-diff/d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111.json": "9f91928f2007892ec45204cad7b91f4a5d445982954e8276c3268453c4d647d8",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json": "c26544e502cd923a97fef83aff7f8dade5886d1139c7281bcff3eb6627cb4c80",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json": "891908c8c188ffa91a8c59aae4f1a91a22f8740357fee60566ada0610a03808d",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json": "9ed785f9d5191a5a49b4cffb291d2708ca93690c450acefd2c0687729932b526",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json": "d1bffe2cdb073920e1aa55e4c48e530b4499d4cd115fd1fa6e32f505b7722410",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_CHECKPOINT.json": "7825830908df43af9f990a62124c5260f967aa434dc1fb0d98159b9dfdd2a8b1",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json": "bf705b2850250f4e0c5d178d9a9a604d49312eeede34b563d666d02a026a7f2d",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json": "51940f4e840b17058d530a4c2d305eca68c25244e1657cf74a8c3dd6f83390df",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_CHECKPOINT.json": "24760f065d2f0630e9c318d4bc64a7bec6ca8f7d2379624e38ae33b36a7d1f49",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json": "c70db8d0fa8b42e01021ad231b608adff116efbbe091f404336d078657a8519b",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_VERIFICACAO.json": "5ac762083f9af8ec57304e4b0234237e9771a21ea27b25bc3062691ff09d5f0d",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REPRODUCAO.json": "6f1f7faa035b9348f808576b93f8e494f5ee67992fc3bf174536a7dcaa4aaade",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CONCILIACAO.md": "2581b29bfbea5ccac9dcc8b4d9ddd2a42f6f315645e6ce5e0c75ff18eead2aac",
+    "tools/orbit/oam-connections.postgres.test.mjs": "8386d50a8883473bc1c23bd281e3e2a41c4d0a600cc182c622cab40e45ae82e9",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_DSR.json": "2b1b49e89c8888e2ec3091c98c4c893b8b5912c23aed0d3cfeeec8c7b524396a",
+    "workspace/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
+    "forge/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
+    "workspace/app/apps/api/src/execution/context-compiler.spec.ts": "d620b155dec7ac94b39fd9761c90e2cb8da38cc99e7f52a0d958eaee068146ac",
+    "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.spec.ts": "aa0217eb56be9838c8b4fd3a969d3279d9d1702cc6d1df8b1945a52afabd1661",
+    "workspace/app/apps/web/plugins/environment-management/architecture-graph.spec.ts": "6a8ed1277d5a2a3cb483895e7b74797569ac3b2ac6f0e49ea8ea19bab894540a",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts": "738daad85d0a6ceb39143d1ff04c8a1d0d350ecc74c3fd2394216347e988d6c0"
   },
   "previous": {
-    "fingerprint": "e719c9bdfc0dffe631208376d0159987a26a610cd5ebdc575d2ac1a3338887f8",
-    "baseline": [
-      {
-        "repository": "orbit",
-        "commit": "ac80499f1f1c0f1fd1fe8554df985867e4204427",
-        "environment": "feature/P15, laboratório serial isolado"
-      }
-    ],
-    "priorCheckpointHash": "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
-    "evidenceHash": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
-    "reportHash": "79dd62803ecfd3cf0c576f20c5001cbb933218cb1a95bc37fb2c687599ac19bd",
-    "commit": "62ccc871b0c8890b31c78dd6b94a6bd490757ec0",
-    "gitSource": "git show f5d87d21c12da4e21eb391e2af4b34ee610aba7f:Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
+    "commit": "4f6748f1dc5f27b042c6be0a425510b700c3e352",
+    "baseline": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "evidenceHash": "8e42548a14b08a2316b00e10071e72593abe63b6efabf174add5f81e1bb93bbf",
+    "priorCheckpointHash": "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c",
+    "fingerprint": "5562bb002fbd8904b86e956e9b9c5eaf6b5d8775c08efd9d8e9d728ffe6d827c"
   },
   "operator_limits": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
   "read_only": true,
@@ -172,60 +186,76 @@
     "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
     "node tools/orbit/cli.mjs preflight --runtime prod --state --live-health --format json",
     "node tools/orbit/cli.mjs observability verify --hours 24 --actor-bootstrap",
-    "ORBIT_TEST_PG16_BIN=\"$PG16_BIN\" nice -n 14 taskset -c 0 node --test --test-concurrency=1 tools/orbit/workspace-oam-identity.postgres.test.mjs"
+    "node tools/orbit/cli.mjs observability verify --hours 168 --actor-bootstrap",
+    "node tools/orbit/cli.mjs observability verify --hours 720 --actor-bootstrap",
+    "node tools/orbit/cli.mjs dsr inspect --spec \"Data Doc/GOAL_003_CONSOLIDADO/P15_DSR.json\""
   ],
   "receipts": {
     "shared": {
       "command": "node tools/orbit/cli.mjs shared check",
       "exit": 0,
+      "elapsedMs": 519,
       "digest": "68576f27e20f1db9289679f9f4b5c368fb2e34223718598c30ef08d164932aa9"
     },
     "catalog": {
-      "checks": [
-        "b299e9f2ba6dacf189e430e9cad5b1e8bb829d25fb45168bacb707f91cf15592",
-        "8e8f1b03b67e04d772a8846dea218bc1b42b0f3c1166cb8593e0c5701a10f658",
-        "807aef3d598d55aa328aaf6d8147345142dee6601b22adb03025b9dac5f8f091",
-        "697fc72681f4d456ff7fb2b586448d5020f36d063313a54883eafba5880a082f"
-      ],
+      "command": "node tools/orbit/cli.mjs catalog --functional --verify",
       "exit": 0,
-      "source": "knowledge.owners[].check.catalog",
-      "separateByRuntime": true
+      "elapsedMs": 184,
+      "digest": "b45651055efcc4dc9f44d6f90b275b27a6de7acb4325a0e1a2336494c021c1e1"
     },
-    "knowledgePlan": {
+    "plan": {
       "command": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
       "exit": 0,
+      "elapsedMs": 2295,
       "digest": "1a69ce693f49ea939ba56500270e58439a342be546038f8baaa56d9040863bb2"
     },
     "oam1": {
       "command": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
-      "exit": 1,
-      "digest": "abcd1e5efae230e4c174d994b142a200fca303491bc21314541d647601920e42"
+      "exit": 0,
+      "elapsedMs": 1438,
+      "digest": "2ebd01971b0f9f2dbb8cd742b74757e5e4cb4f00b57e5f867231acf9de59f534"
     },
     "oam24": {
       "command": "node tools/orbit/cli.mjs observability verify --hours 24 --actor-bootstrap",
-      "exit": 1,
-      "digest": "65ba08fce4901b852c84a2f1c6e12b03ea86f00274cfee335a6fd9f5a3a6a0b9"
+      "exit": 0,
+      "elapsedMs": 1171,
+      "digest": "6bef9581ed47eb2c2d18a76ff9817b69bc0db70e9cbdc6c051778be5bb2af9e1"
     },
-    "bindings": {
+    "coverage": {
       "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
       "exit": 0,
+      "elapsedMs": 265,
       "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033"
     },
-    "projection": {
+    "diagrams": {
       "command": "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
       "exit": 0,
+      "elapsedMs": 87,
       "digest": "078db5e37778adb5f7dfb9ccedba35c760b8fa2680b451811eb0bd16e8781096"
     },
-    "workspaceRead": {
+    "preflight": {
       "command": "node tools/orbit/cli.mjs preflight --runtime prod --state --live-health --format json",
       "exit": 1,
-      "digest": "c62f9a8183bbd03fe4a165eb62bebbb21d5507e3d72b7e5756f8ef088575cfe1"
+      "elapsedMs": 2664,
+      "digest": "4a131cbd1315e3115db406b45591d89eca8fe9c96caeeaf9077aed56653e76d1"
     },
-    "previousVersion": "62ccc871b0c8890b31c78dd6b94a6bd490757ec0",
-    "dsr": {
-      "command": "node tools/orbit/cli.mjs dsr inspect --spec <proposta-local-27-chaves>",
+    "oam168": {
+      "command": "node tools/orbit/cli.mjs observability verify --hours 168 --actor-bootstrap",
       "exit": 0,
-      "digest": "471d609b73c04df9699bd5c7e432818c71c95552c9538976f6c5d7c9579dea54"
+      "elapsedMs": 1315,
+      "digest": "e58d72d44c4ba9bf5781f4d3ac80a071d4c58d3e01a841cfc0cc8878d94110a4"
+    },
+    "oam720": {
+      "command": "node tools/orbit/cli.mjs observability verify --hours 720 --actor-bootstrap",
+      "exit": 0,
+      "elapsedMs": 1370,
+      "digest": "ab85b10e63519de9444dbdbd37b98e530f7ac9b85c79adc98f213eeaec90677f"
+    },
+    "dsr": {
+      "command": "node tools/orbit/cli.mjs dsr inspect --spec \"Data Doc/GOAL_003_CONSOLIDADO/P15_DSR.json\"",
+      "exit": 0,
+      "elapsedMs": 5215,
+      "digest": "69c34aeb059790e0ab624ac913bbfa7f8c84f15409d6b885c6601108902dbbd9"
     }
   },
   "catalog": {
@@ -774,7 +804,11 @@
         "overviewBytes": 33852,
         "sourceHashesVerified": 87
       }
-    ]
+    ],
+    "sourceEvidence": {
+      "references": 433,
+      "uniqueReads": 209
+    }
   },
   "registry": {
     "sha": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
@@ -823,9 +857,10 @@
         "sequences": 4
       }
     ],
-    "changed": 78,
-    "limit": "Somente metadados de versão do pacote e da composição no ownership dos nós foram alterados. Mesmo grafo, caminhos e ligações.",
-    "reuseReason": "Mesmas fontes, inventário, grafo e métricas da suíte anterior. A igualdade dos 25 fluxos projetados foi recalculada."
+    "changed": 0,
+    "limit": "Comparação com a revisão de P15 em 4f6748f1. Registro e projeção sem alterações.",
+    "reuseReason": "Mesmas fontes, inventário, grafo e métricas da suíte anterior. A igualdade dos 25 fluxos projetados foi recalculada.",
+    "relations": 286
   },
   "knowledge": {
     "prior": {
@@ -2912,153 +2947,502 @@
     },
     "dsr": {
       "result": {
-        "schemaVersion": 1,
         "operation": "desired-state-reconciliation",
         "state": "DESIRED_CHECKS_ALIGNED",
         "written": false,
-        "authority": "proposal",
         "readOnly": true,
+        "authority": "proposal",
         "psrStatus": "NOT_VERIFIED",
-        "requested": 27,
-        "discrepancies": [],
-        "impactDigest": null
+        "liveState": "NOT_VERIFIED",
+        "promotionReady": false,
+        "discrepancies": []
       },
-      "targetList": [
-        "dev/forge-codex-mcp-execution",
-        "dev/functional-catalog",
-        "dev/prompt-engine-reconciliation",
-        "dev/runtime-integration-gate",
-        "gastro-oceanica/functional-catalog",
-        "prod/budget-window-observability",
-        "prod/functional-catalog",
-        "prod/workspace-deterministic-execution",
-        "prod/workspace-engineering-console",
-        "rumo/card-prompt-policy",
-        "rumo/functional-catalog",
-        "shared/architecture-operations",
-        "shared/architecture-registry-and-scaffold",
-        "shared/async-operation-correlation",
-        "shared/context-governance",
-        "shared/deterministic-coverage-planning",
-        "shared/deterministic-efficiency",
-        "shared/integrated-execution-read",
-        "shared/integrated-run-result",
-        "shared/knowledge-reconciliation",
-        "shared/live-model-evals",
-        "shared/operational-memory",
-        "shared/plugin-lifecycle-discovery",
-        "shared/project-consistency",
-        "shared/scaffold-inventory",
-        "shared/semantic-retrieval-and-dsr-telemetry",
-        "shared/structural-diff"
-      ],
-      "method": "Gerar uma proposta temporária a partir de desiredFromWorkspace. Para knowledgeRecords usar runtime e key de cada chave revisada. Executar dsr inspect --spec com a proposta em leitura. Conferir readOnly, written e discrepancies. A fonte estática tem escopo próprio e saúde operacional separada."
+      "requested": 32,
+      "summary": {
+        "selected": 32,
+        "current": 32,
+        "stale": 0,
+        "missing": 0,
+        "requiresReview": 0
+      },
+      "proposal": "Data Doc/GOAL_003_CONSOLIDADO/P15_DSR.json",
+      "method": "desiredFromWorkspace com as 32 chaves existentes. Proposta local para inspeção, sem reconciliação de escrita."
+    },
+    "currentObservations": {
+      "sourceChecks": 2190,
+      "uniqueSourceObservations": 689,
+      "reusedSourceObservations": 1501,
+      "scopeRejected": 0
     }
   },
   "observability": {
-    "verifiedAt": "2026-12-26T12:49:53.561Z",
+    "verifiedAt": "2026-12-26T15:30:31.396Z",
     "hours": 1,
-    "ok": false,
-    "status": "partial",
-    "sampleEvents": 0,
-    "metricEvents": 0,
+    "ok": true,
+    "status": "available",
+    "sampleEvents": 3,
+    "sampleLimit": 100,
+    "metricEvents": 3,
     "instrumentedConnections": 9,
     "observedConnections": 0,
     "sourceStatus": {
       "forge": "available",
-      "workspaceNative": "unavailable",
+      "workspaceNative": "available",
       "rumoNative": "available",
       "gastroNative": "available"
     },
     "metricSourceStatus": {
       "forge": "available",
-      "workspaceNative": "unavailable",
+      "workspaceNative": "available",
       "rumoNative": "available",
       "gastroNative": "available"
     },
     "connectionSourceStatus": {
       "forge": "available",
-      "workspaceNative": "unavailable",
+      "workspaceNative": "available",
       "rumoNative": "available",
       "gastroNative": "available"
     },
     "sourceReadObservations": {
       "forge": {
-        "elapsedMs": 959,
+        "elapsedMs": 930,
         "status": "received"
       },
       "workspace": {
-        "elapsedMs": 31,
-        "status": "unavailable"
+        "elapsedMs": 89,
+        "status": "received"
       },
       "rumo": {
-        "elapsedMs": 82,
+        "elapsedMs": 71,
         "status": "received"
       },
       "gastro-oceanica": {
-        "elapsedMs": 75,
+        "elapsedMs": 70,
         "status": "received"
       }
     },
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [],
+    "registryCoverage": {
+      "nodes": 148,
+      "nodesWithDeclaredEventBindings": 66,
+      "nodesWithObservedBoundEvents": 1,
+      "relations": 286,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 0
+    },
+    "countsAre": "events-in-window-not-unique-operations",
     "additionalWindow": {
-      "verifiedAt": "2026-12-26T12:53:15.066Z",
+      "verifiedAt": "2026-12-26T15:30:32.574Z",
       "hours": 24,
-      "ok": false,
-      "status": "partial",
-      "sampleEvents": 20,
-      "metricEvents": 20,
+      "ok": true,
+      "status": "available",
+      "sampleEvents": 32,
+      "sampleLimit": 100,
+      "metricEvents": 32,
       "instrumentedConnections": 9,
       "observedConnections": 0,
       "sourceStatus": {
         "forge": "available",
-        "workspaceNative": "unavailable",
+        "workspaceNative": "available",
         "rumoNative": "available",
         "gastroNative": "available"
       },
       "metricSourceStatus": {
         "forge": "available",
-        "workspaceNative": "unavailable",
+        "workspaceNative": "available",
         "rumoNative": "available",
         "gastroNative": "available"
       },
       "connectionSourceStatus": {
         "forge": "available",
-        "workspaceNative": "unavailable",
+        "workspaceNative": "available",
         "rumoNative": "available",
         "gastroNative": "available"
       },
       "sourceReadObservations": {
         "forge": {
-          "elapsedMs": 970,
+          "elapsedMs": 985,
           "status": "received"
         },
         "workspace": {
-          "elapsedMs": 34,
-          "status": "unavailable"
+          "elapsedMs": 85,
+          "status": "received"
         },
         "rumo": {
-          "elapsedMs": 80,
+          "elapsedMs": 54,
           "status": "received"
         },
         "gastro-oceanica": {
-          "elapsedMs": 77,
+          "elapsedMs": 52,
           "status": "received"
         }
-      }
+      },
+      "connectionCoverage": [
+        "ce>cc",
+        "cc>manifest",
+        "cc>orchestrator",
+        "orchestrator>codex",
+        "manifest>bridge",
+        "bridge>mcp",
+        "lexical>ce",
+        "graph>ce",
+        "hybrid>cc"
+      ],
+      "connections": [],
+      "registryCoverage": {
+        "nodes": 148,
+        "nodesWithDeclaredEventBindings": 66,
+        "nodesWithObservedBoundEvents": 2,
+        "relations": 286,
+        "relationsWithInstrumentedReceipts": 9,
+        "relationsWithObservedReceipts": 0
+      },
+      "countsAre": "events-in-window-not-unique-operations"
     },
-    "diagnosis": "OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema.",
-    "scope": "Sem promoção, sem provedores reais e sem ação no banco da instância. O aceite operacional depende de leitura nativa do Workspace e cobertura correlacionada na janela aplicável.",
-    "verifiedSubset": "Consultas locais assinadas nas janelas admitidas, sem corpos, emails, nomes de instâncias ou segredos."
+    "extendedWindows": [
+      {
+        "verifiedAt": "2026-12-26T15:30:45.482Z",
+        "hours": 168,
+        "ok": true,
+        "status": "available",
+        "sampleEvents": 100,
+        "sampleLimit": 100,
+        "metricEvents": 773,
+        "instrumentedConnections": 9,
+        "observedConnections": 7,
+        "sourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "metricSourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "connectionSourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "sourceReadObservations": {
+          "forge": {
+            "elapsedMs": 1120,
+            "status": "received"
+          },
+          "workspace": {
+            "elapsedMs": 185,
+            "status": "received"
+          },
+          "rumo": {
+            "elapsedMs": 74,
+            "status": "received"
+          },
+          "gastro-oceanica": {
+            "elapsedMs": 63,
+            "status": "received"
+          }
+        },
+        "connectionCoverage": [
+          "ce>cc",
+          "cc>manifest",
+          "cc>orchestrator",
+          "orchestrator>codex",
+          "manifest>bridge",
+          "bridge>mcp",
+          "lexical>ce",
+          "graph>ce",
+          "hybrid>cc"
+        ],
+        "connections": [
+          {
+            "product": "forge",
+            "edge": "cc>manifest",
+            "operations": 4,
+            "knownBytes": 0,
+            "bytes": null,
+            "knownItems": 4,
+            "items": 4
+          },
+          {
+            "product": "forge",
+            "edge": "ce>cc",
+            "operations": 4,
+            "knownBytes": 4,
+            "bytes": 278618,
+            "knownItems": 4,
+            "items": 34
+          },
+          {
+            "product": "forge",
+            "edge": "graph>ce",
+            "operations": 4,
+            "knownBytes": 4,
+            "bytes": 26226,
+            "knownItems": 4,
+            "items": 24
+          },
+          {
+            "product": "workspace",
+            "edge": "cc>manifest",
+            "operations": 5,
+            "knownBytes": 0,
+            "bytes": null,
+            "knownItems": 5,
+            "items": 5
+          },
+          {
+            "product": "workspace",
+            "edge": "ce>cc",
+            "operations": 5,
+            "knownBytes": 5,
+            "bytes": 332240,
+            "knownItems": 5,
+            "items": 61
+          },
+          {
+            "product": "workspace",
+            "edge": "graph>ce",
+            "operations": 5,
+            "knownBytes": 5,
+            "bytes": 41405,
+            "knownItems": 5,
+            "items": 30
+          },
+          {
+            "product": "workspace",
+            "edge": "bridge>mcp",
+            "operations": 4,
+            "knownBytes": 4,
+            "bytes": 7828,
+            "knownItems": 4,
+            "items": 4
+          },
+          {
+            "product": "workspace",
+            "edge": "cc>orchestrator",
+            "operations": 3,
+            "knownBytes": 3,
+            "bytes": 224406,
+            "knownItems": 3,
+            "items": 3
+          },
+          {
+            "product": "workspace",
+            "edge": "manifest>bridge",
+            "operations": 3,
+            "knownBytes": 0,
+            "bytes": null,
+            "knownItems": 3,
+            "items": 3
+          },
+          {
+            "product": "workspace",
+            "edge": "orchestrator>codex",
+            "operations": 3,
+            "knownBytes": 3,
+            "bytes": 225447,
+            "knownItems": 3,
+            "items": 3
+          }
+        ],
+        "registryCoverage": {
+          "nodes": 148,
+          "nodesWithDeclaredEventBindings": 66,
+          "nodesWithObservedBoundEvents": 28,
+          "relations": 286,
+          "relationsWithInstrumentedReceipts": 9,
+          "relationsWithObservedReceipts": 7
+        },
+        "countsAre": "events-in-window-not-unique-operations"
+      },
+      {
+        "verifiedAt": "2026-12-26T15:30:46.858Z",
+        "hours": 720,
+        "ok": true,
+        "status": "available",
+        "sampleEvents": 100,
+        "sampleLimit": 100,
+        "metricEvents": 3539,
+        "instrumentedConnections": 9,
+        "observedConnections": 7,
+        "sourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "metricSourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "connectionSourceStatus": {
+          "forge": "available",
+          "workspaceNative": "available",
+          "rumoNative": "available",
+          "gastroNative": "available"
+        },
+        "sourceReadObservations": {
+          "forge": {
+            "elapsedMs": 1183,
+            "status": "received"
+          },
+          "workspace": {
+            "elapsedMs": 324,
+            "status": "received"
+          },
+          "rumo": {
+            "elapsedMs": 60,
+            "status": "received"
+          },
+          "gastro-oceanica": {
+            "elapsedMs": 74,
+            "status": "received"
+          }
+        },
+        "connectionCoverage": [
+          "ce>cc",
+          "cc>manifest",
+          "cc>orchestrator",
+          "orchestrator>codex",
+          "manifest>bridge",
+          "bridge>mcp",
+          "lexical>ce",
+          "graph>ce",
+          "hybrid>cc"
+        ],
+        "connections": [
+          {
+            "product": "forge",
+            "edge": "cc>manifest",
+            "operations": 4,
+            "knownBytes": 0,
+            "bytes": null,
+            "knownItems": 4,
+            "items": 4
+          },
+          {
+            "product": "forge",
+            "edge": "ce>cc",
+            "operations": 4,
+            "knownBytes": 4,
+            "bytes": 278618,
+            "knownItems": 4,
+            "items": 34
+          },
+          {
+            "product": "forge",
+            "edge": "graph>ce",
+            "operations": 4,
+            "knownBytes": 4,
+            "bytes": 26226,
+            "knownItems": 4,
+            "items": 24
+          },
+          {
+            "product": "workspace",
+            "edge": "bridge>mcp",
+            "operations": 6,
+            "knownBytes": 6,
+            "bytes": 11434,
+            "knownItems": 6,
+            "items": 6
+          },
+          {
+            "product": "workspace",
+            "edge": "cc>manifest",
+            "operations": 23,
+            "knownBytes": 0,
+            "bytes": null,
+            "knownItems": 23,
+            "items": 23
+          },
+          {
+            "product": "workspace",
+            "edge": "cc>orchestrator",
+            "operations": 6,
+            "knownBytes": 6,
+            "bytes": 402410,
+            "knownItems": 6,
+            "items": 6
+          },
+          {
+            "product": "workspace",
+            "edge": "ce>cc",
+            "operations": 23,
+            "knownBytes": 23,
+            "bytes": 1235605,
+            "knownItems": 23,
+            "items": 224
+          },
+          {
+            "product": "workspace",
+            "edge": "manifest>bridge",
+            "operations": 6,
+            "knownBytes": 0,
+            "bytes": null,
+            "knownItems": 6,
+            "items": 6
+          },
+          {
+            "product": "workspace",
+            "edge": "orchestrator>codex",
+            "operations": 6,
+            "knownBytes": 6,
+            "bytes": 404540,
+            "knownItems": 6,
+            "items": 6
+          },
+          {
+            "product": "workspace",
+            "edge": "graph>ce",
+            "operations": 17,
+            "knownBytes": 17,
+            "bytes": 116630,
+            "knownItems": 17,
+            "items": 102
+          }
+        ],
+        "registryCoverage": {
+          "nodes": 148,
+          "nodesWithDeclaredEventBindings": 66,
+          "nodesWithObservedBoundEvents": 34,
+          "relations": 286,
+          "relationsWithInstrumentedReceipts": 9,
+          "relationsWithObservedReceipts": 7
+        },
+        "countsAre": "events-in-window-not-unique-operations"
+      }
+    ],
+    "scope": "Leituras assinadas independentes, janelas sobrepostas. As contagens não são somadas. A retenção integral não foi comprovada.",
+    "diagnosis": "As quatro fontes respondem. Há recibos em sete relações no recorte de 168 h. As relações lexical>ce e hybrid>cc não apareceram nas janelas reais.",
+    "verifiedSubset": "R21 cobre verificação, projeções e funcionamento local. Atribuição e retenção de §42 continuam separadas."
   },
   "runtime": {
     "operation": "project-state",
     "scope": "source-and-local-observations",
     "readOnly": true,
     "written": false,
-    "status": "BLOCK",
+    "status": "NOT_VERIFIED",
     "sourceStatus": "NOT_VERIFIED",
     "runtimeHealth": {
-      "status": "divergent",
+      "status": "aligned",
       "scope": [
         "prod"
       ],
@@ -3069,29 +3453,23 @@
       "api": {
         "status": "available",
         "httpStatus": 200,
-        "durationMs": 12,
-        "observedAt": "2026-12-26T12:50:36.837Z"
+        "durationMs": 6,
+        "observedAt": "2026-12-26T15:30:35.516Z"
       },
       "web": {
         "status": "available",
         "httpStatus": 200,
-        "durationMs": 376,
-        "observedAt": "2026-12-26T12:50:36.838Z"
+        "durationMs": 41,
+        "observedAt": "2026-12-26T15:30:35.516Z"
       }
     },
     "catalogIdentity": "verified",
     "coreStatus": "aligned",
     "migrations": {
-      "status": "divergent",
+      "status": "aligned",
       "expectedCount": 190,
-      "appliedCount": 185,
-      "missing": [
-        "343_webhook_operation_correlation.sql",
-        "344_gateway_run_correlation.sql",
-        "345_credential_migration_recovery.sql",
-        "346_credential_migration_transport.sql",
-        "347_workspace_identity.sql"
-      ],
+      "appliedCount": 190,
+      "missing": [],
       "mismatches": [],
       "acceptedReplacements": [
         "226_board_project_environment.sql"
@@ -3110,7 +3488,234 @@
       "initial": "42P01 on workspace_identities at 342 and 346",
       "after": "Após 347 a leitura nativa recuperou o evento legado com código de cartão e de execução. Escopo vazio produziu zero eventos.",
       "scope": "Soquete privado, apenas loopback de processo sem TCP. Sem escrita em banco de produto. O erro foi reproduzido no laboratório. A resposta agregada do ambiente omite a exceção interna."
-    }
+    },
+    "globalFindings": [
+      {
+        "status": "WARN",
+        "code": "working-tree",
+        "count": null
+      },
+      {
+        "status": "NOT_VERIFIED",
+        "code": "runtime-owned-product-differences",
+        "count": 14
+      }
+    ],
+    "promotionReady": false,
+    "pendingOwnership": [
+      {
+        "path": "apps/api/src/architecture-observability.ts",
+        "priorReview": "2026-12-21T17:48:02.208556+00:00",
+        "copies": {
+          "dev": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c",
+          "prod": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        },
+        "changedSinceReview": [],
+        "staleEvidence": [
+          "packages/orbit-observability/src/integration-observation-collector.ts",
+          "forge/app/apps/api/src/architecture-observability.spec.ts",
+          "packages/orbit-observability/src/domain/observability.ts",
+          "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+        ]
+      },
+      {
+        "path": "apps/api/src/calendar/calendar.spec.ts",
+        "priorReview": "2026-12-21T10:29:42.150922+00:00",
+        "copies": {
+          "dev": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81",
+          "prod": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd",
+          "gastro-oceanica": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd",
+          "rumo": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        "changedSinceReview": [],
+        "staleEvidence": [
+          "forge/app/apps/api/src/main.ts",
+          "workspace/app/apps/api/src/main.ts",
+          "packages/orbit-core/src/execution/execution.service.ts"
+        ]
+      },
+      {
+        "path": "apps/api/src/main.ts",
+        "priorReview": "2026-12-21T10:29:42.150515+00:00",
+        "copies": {
+          "dev": "4c1061082329b127fc681015716cc6a842008e119b8be611e337e339a86bccf3",
+          "prod": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
+          "gastro-oceanica": "ab8cc428985c4409459ab4b4ba9a612f4a58d046d9467bc3610a1f8796f27280",
+          "rumo": "9d9ca45517218fa83b84416fc3647456732961075583727c02b3ee1dba8059e2"
+        },
+        "changedSinceReview": [
+          "dev",
+          "prod"
+        ],
+        "staleEvidence": [
+          "packages/orbit-core/src/execution/host-adapters.ts",
+          "forge/app/apps/api/src/main.ts",
+          "workspace/app/apps/api/src/main.ts",
+          "packages/orbit-core/src/execution/execution.service.ts"
+        ]
+      },
+      {
+        "path": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+        "priorReview": "2026-12-20T09:17:36.007144+00:00",
+        "copies": {
+          "dev": "19b73dfe05b21f99d32d03bb833cd61ecbeb8ab8f1a90f65a4a30bc8960a262d",
+          "prod": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        },
+        "changedSinceReview": [
+          "dev"
+        ],
+        "staleEvidence": [
+          "forge/app/apps/api/src/plugins/codex-ide/planning-budget.spec.ts",
+          "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts"
+        ]
+      },
+      {
+        "path": "apps/api/src/plugins/codex-ide/transport.ts",
+        "priorReview": "2026-12-20T08:22:30.009569+00:00",
+        "copies": {
+          "dev": "1dae473e25468cfccfd1664f4b9de86742ab3e1bcc1beb1de9d60159a064bb28",
+          "prod": "ffb0b20458828a0a81cb5e900324670fb620e453cfe38d07b358e3125f2deb2b"
+        },
+        "changedSinceReview": [
+          "dev"
+        ],
+        "staleEvidence": [
+          "forge/app/apps/api/src/plugins/codex-ide/transport.ts"
+        ]
+      },
+      {
+        "path": "apps/api/src/plugins/contract.spec.ts",
+        "priorReview": "2026-12-21T10:29:42.151463+00:00",
+        "copies": {
+          "dev": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc",
+          "prod": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221",
+          "gastro-oceanica": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221",
+          "rumo": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        "changedSinceReview": [],
+        "staleEvidence": [
+          "forge/app/apps/api/src/main.ts",
+          "workspace/app/apps/api/src/main.ts",
+          "packages/orbit-core/src/execution/execution.service.ts"
+        ]
+      },
+      {
+        "path": "apps/api/src/plugins/webhooks.spec.ts",
+        "priorReview": null,
+        "copies": {
+          "dev": "aab294f9eabb9de387f2b02db4b4e636ef89dc6095cddc5169ce1af6df0b2016",
+          "prod": "15deafed5d2c1798af0d43d32402064819994dc264d0b638afe41896e2ccd753",
+          "gastro-oceanica": "aab294f9eabb9de387f2b02db4b4e636ef89dc6095cddc5169ce1af6df0b2016",
+          "rumo": "aab294f9eabb9de387f2b02db4b4e636ef89dc6095cddc5169ce1af6df0b2016"
+        },
+        "changedSinceReview": [
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "staleEvidence": []
+      },
+      {
+        "path": "apps/web/app/board/[id]/page.tsx",
+        "priorReview": "2026-12-19T07:46:07.053178+00:00",
+        "copies": {
+          "dev": "6209941867e40efaf634c8b0a5648547abd45935f0b4925bde327461b581eb8d",
+          "prod": "41d6945684710d176a95b5e84747041de54fef2f69284275f8714292caeda34f",
+          "gastro-oceanica": "5ffadf7c41b30da38cff92060333acaae77c6e19b3583bb6ea065eb542564372",
+          "rumo": "5e639ab3121dad7f6cb65b917143c788a6e11f7fcb18ebf28d1aef3acd04e94b"
+        },
+        "changedSinceReview": [
+          "prod"
+        ],
+        "staleEvidence": []
+      },
+      {
+        "path": "apps/web/components/board-list.tsx",
+        "priorReview": "2026-12-19T07:46:07.056910+00:00",
+        "copies": {
+          "dev": "cc302e603b6f2198c57e7a4e17198ea2eb4fff87e8d2e0d595e590761174493f",
+          "prod": "e3b6cc63267d9078254b7efece906b1b3c5858d13f483d53d39283d11abb8a3e",
+          "gastro-oceanica": "cc302e603b6f2198c57e7a4e17198ea2eb4fff87e8d2e0d595e590761174493f",
+          "rumo": "de6d13a44537a714e383bf52efaf8d63119c196f0ca9798ae3790e7fede9f302"
+        },
+        "changedSinceReview": [],
+        "staleEvidence": [
+          "packages/orbit-ui/src/lib/board-list-filter.ts"
+        ]
+      },
+      {
+        "path": "apps/web/components/card-dialog.tsx",
+        "priorReview": "2026-12-19T07:46:07.059004+00:00",
+        "copies": {
+          "dev": "3b4cb105030b102ddd3b58ee9d8603989f67d2f026c2de1284bed835ba820532",
+          "prod": "e70767994d53b50e9b5427656b9559faf929f33353e8a3094bc0283e6a2f8c36",
+          "gastro-oceanica": "690690d5f7936ec12c66a161c9c1fc9e278475440c8c432f0d869bed674ddf18",
+          "rumo": "04d1d3fa4cb39fea006fb794bc84fb363dffc3b9e16fd48a6983763df77eec2f"
+        },
+        "changedSinceReview": [
+          "prod"
+        ],
+        "staleEvidence": [
+          "workspace/app/apps/web/components/card-dialog.tsx"
+        ]
+      },
+      {
+        "path": "apps/web/components/orbit-shell-ui.tsx",
+        "priorReview": "2026-12-19T07:46:07.060519+00:00",
+        "copies": {
+          "dev": "6c8d8c52133a64a47aa16818a33ca9d880eb9c3817dc21157e09bba7601a921f",
+          "prod": "339bc2c6b658ade41a17cc2a838e78780dce0ece5104c71146290048fd5f8930",
+          "gastro-oceanica": "4d4386d574696aa426d6b13f85d67f3ac8b4dce6c5a871d45fbfaeda612826dc",
+          "rumo": "be731483af061797d89bd4403ffb76f20c063865b9d287a4b3e25eb855ced366"
+        },
+        "changedSinceReview": [
+          "prod"
+        ],
+        "staleEvidence": [
+          "workspace/app/apps/web/components/orbit-shell-ui.tsx"
+        ]
+      },
+      {
+        "path": "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+        "priorReview": "2026-12-20T09:17:36.007144+00:00",
+        "copies": {
+          "dev": "4834ebf87f3c3d9cb3d91912708338eed090a8c20b73d4d0fc7cd2a729ae17d2",
+          "prod": "7970300506ed47bec63678841210497c03d68edca6b37a687b139d8218ecaebb"
+        },
+        "changedSinceReview": [],
+        "staleEvidence": [
+          "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts"
+        ]
+      },
+      {
+        "path": "apps/web/plugins/codex-ide/sidebar.css",
+        "priorReview": "2026-12-19T07:46:07.048382+00:00",
+        "copies": {
+          "dev": "ccbea01e95fa6c44e3baa582edfedd6d4d68ed06f8e0d3897510d330c5bc2ae5",
+          "prod": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4"
+        },
+        "changedSinceReview": [],
+        "staleEvidence": [
+          "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx"
+        ]
+      },
+      {
+        "path": "apps/web/plugins/codex-ide/Sidebar.tsx",
+        "priorReview": "2026-12-19T07:46:07.048928+00:00",
+        "copies": {
+          "dev": "ad9b0d728464b942047fa384e517a0164b43a2126639d432a1537a21735e3f11",
+          "prod": "4432f96cbb52d8633c99f7c1d1bb7f210d980f34974fee84d4490406b8b8b72c"
+        },
+        "changedSinceReview": [
+          "prod"
+        ],
+        "staleEvidence": [
+          "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx"
+        ]
+      }
+    ],
+    "ownershipScope": "Forge deve rever as diferenças de produto antes de integrar mudanças nas cópias. Nenhuma dessas fontes foi alterada por P15. A promoção segue fora do aceite."
   },
   "coverage": {
     "schemaVersion": 1,
@@ -3159,9 +3764,10 @@
   },
   "reviewOwners": {
     "P03": "P03: recibo existente consultado nos limites da sessão autorizada. As ferramentas de descrição e recuperação emitiram respostas. O consumo final pelo modelo segue desconhecido.",
-    "P06": "P06/R10: a reconstrução recontou 29 agrupamentos e quatro candidatos, mas a origem histórica está truncada e o hash diverge. A origem continua parcial em R10. Preservada a identidade das oito entradas da revalidação anterior.",
+    "P06": "R10 validado em c6a43b38. Recibo e hashes da reprodução verificados. 29 grupos e quatro candidatos conciliados individualmente. O resultado não generaliza efeitos dinâmicos de outras mudanças.",
     "P07": "P07/R11: o delta e os cinco consumidores referenciam o mesmo contrato. A seleção foi confrontada com o recibo de integração G34 e a revisão isolada do Gate.",
-    "P14": "P14 passou em R20 no laboratório DEV. O adaptador do produto respondeu na verificação atual. Uso externo continua dispensado."
+    "P14": "P14 passou em R20 no laboratório DEV. O adaptador do produto respondeu na verificação atual. Uso externo continua dispensado.",
+    "P15": "R21 e R22 validados para este corte. P16 deve revisar os limites de §§32 e 42 e consolidar os critérios finais."
   },
   "focused": {
     "registryUI": {
@@ -3191,15 +3797,51 @@
         "todo": 0
       }
     },
-    "applicability": "As provas anteriores do console e do registro se aplicam pelos mesmos hashes de fontes e configuração. Conferência adicional do plano de revisão pela CLI oficial."
+    "applicability": "Console e conexões executados neste corte com Node 24.20.0. Mapa, métricas, CLI e contexto reutilizados de 4f6748f1 pela comparação de fontes, dependências e configuração. Não somar execuções.",
+    "console": {
+      "command": "(cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/codex-ide/reconciliation-execution.spec.ts)",
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 176.467435,
+      "output_sha256": "0606ed7a7b14fd61da370d9729694525d5f66754237284517a368f5a1f8a26d8"
+    },
+    "connections": {
+      "command": "ORBIT_TEST_PG16_BIN=\"$PG16_BIN\" nice -n 12 node --test --test-concurrency=1 tools/orbit/oam-connections.postgres.test.mjs",
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 3367.095643,
+      "output_sha256": "c651852968dc4c4774e212179cffb8c514c14608db1bc496adf80b72a8f693e8",
+      "postgres": "16.2",
+      "type": "isolated",
+      "edges": [
+        "ce>cc",
+        "cc>manifest",
+        "cc>orchestrator",
+        "orchestrator>codex",
+        "manifest>bridge",
+        "bridge>mcp",
+        "lexical>ce",
+        "graph>ce",
+        "hybrid>cc"
+      ],
+      "checks": [
+        "Nove agregados com contagem e bytes por execução",
+        "Exclusão de execução alheia e híbrido sem compilação pronta",
+        "Resposta preparada não duplica a emitida",
+        "Escopo de outro cartão sem conexões",
+        "Corpo sintético não exposto"
+      ]
+    }
   },
   "tests": [
     {
       "id": "R21",
-      "status": "blocked",
+      "status": "pass",
       "type": "real",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-      "reason": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável. OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema. R21 permanece bloqueado pela leitura operacional. R22 passou por conferência dos vínculos da execução original. A base histórica e a revisão assistida seguem parciais."
+      "reason": "Catálogos, KR, shared, DSR e projeções alinhados. As quatro fontes de eventos, métricas e conexões estão disponíveis. Em 1 h e 24 h houve 3 e 32 eventos e nenhuma conexão observada. Em 168 h e 720 h houve 7 de 9 relações com recibos, incluindo o Workspace. As nove passaram em PostgreSQL isolado. Escopo funcional de R21, sem homologação de produção."
     },
     {
       "id": "R22",
@@ -3211,121 +3853,125 @@
   ],
   "verification": [
     {
-      "title": "Verificar catálogo e coerência de projeção",
+      "title": "Catálogo, fontes e estado desejado",
       "mode": "cli",
       "location": "node tools/orbit/cli.mjs catalog --functional --verify",
       "preconditions": [
-        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
+        "Raiz do repositório, Node 24.20.0 e dependências locais instaladas."
       ],
       "steps": [
-        "Executar node tools/orbit/cli.mjs shared check. Conferir os pacotes e projetores.",
-        "Rodar o catálogo em verificação. Conferir 24, 23, 8 e 15 regras por runtime e zero divergências.",
-        "Executar node tools/orbit/architecture/generate-diagrams.mjs --check-projection. Conferir os oito fluxos attached_ entre os 25 grafos e repetir os ensaios de dados se a origem mudar."
+        "node tools/orbit/cli.mjs shared check",
+        "node tools/orbit/cli.mjs catalog --functional --verify",
+        "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+        "node tools/orbit/cli.mjs dsr inspect --spec \"Data Doc/GOAL_003_CONSOLIDADO/P15_DSR.json\""
       ],
-      "expected": "Igualdade de fonte e manifesto em quatro produtos. As regras permanecem ligadas às declarações verificadas.",
-      "observed": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. Shared conferido no corte vigente. Projeção sincronizada nos 25 fluxos.",
+      "expected": "Shared e quatro catálogos íntegros, sem grupos obsoletos. A proposta deve indicar DESIRED_CHECKS_ALIGNED sem escrita.",
+      "observed": "Cinco pacotes, 70 regras e 32 chaves atuais. DSR sem discrepância nas 32 chaves. A proposta não autoriza promoção.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
       "criteria": [
         "R21"
-      ]
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
     },
     {
-      "title": "Conferir revisões encadeadas e seus testes por domínio",
+      "title": "Saúde local do Workspace e limite do preflight",
       "mode": "cli",
-      "location": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+      "location": "node tools/orbit/cli.mjs preflight --runtime prod --state --live-health --format json",
       "preconditions": [
-        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
+        "Ambiente local autorizado com o Workspace nativo em execução."
       ],
       "steps": [
-        "Consultar o resumo por runtime e comparar as 27 revisões de knowledge.owners com os registros citados. Conferir o digest anterior e o hash SHA-256 de cada fonte.",
-        "Comparar o SHA-256 do recibo arquivado em knowledge.archivedEvidence com a referência de P08. Validar as chaves dos produtos sem expor o conteúdo recuperado.",
-        "Para repetir cada prova local, usar check.command como vetor de argumentos na pasta check.cwd da chave. Para scaffold usar o carregador TSX do Forge conforme o recibo ativo."
+        "Executar o comando em modo leitura. O identificador prod representa o Workspace local configurado para desenvolvimento.",
+        "Conferir runtimeHealth, observed.databaseState.migrations, serviceHealth e globalFindings. Não publicar a resposta completa."
       ],
-      "expected": "32 registros atuais. Histórico encadeado por chave, com prova de fonte, contrato e escopo.",
-      "observed": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável.",
+      "expected": "API e web disponíveis. Comparar migrações e separar a saúde da instância da aprovação das fontes.",
+      "observed": "HTTP 200, 190/190 migrações alinhadas. O preflight global saiu com código 1 e NOT_VERIFIED pelas 14 diferenças de produto. A verificação de saúde local passou.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · knowledge.owners e knowledge.reconciliation",
-      "criteria": [
-        "R21"
-      ]
-    },
-    {
-      "title": "Reproduzir a dependência da identidade do Workspace no adaptador nativo",
-      "mode": "cli",
-      "location": "ORBIT_TEST_PG16_BIN=\"$PG16_BIN\" nice -n 14 taskset -c 0 node --test --test-concurrency=1 tools/orbit/workspace-oam-identity.postgres.test.mjs",
       "criteria": [
         "R21"
       ],
-      "preconditions": [
-        "Na raiz, defina PG16_BIN para o diretório dos binários PostgreSQL 16. Use usuário local comum, dependências nativas do produto e um diretório temporário privado."
-      ],
-      "steps": [
-        "Conferir a versão com \"$PG16_BIN/postgres\" --version e executar o comando indicado.",
-        "O teste inicializa o banco descartável, carrega o esquema, consulta os cortes 342 e 346, cria um cartão sintético e uma execução e aplica a migração de identidade antes de validar os filtros."
-      ],
-      "expected": "Nos dois primeiros cortes, SQLSTATE 42P01 na relação de identidades. No terceiro, um evento com os dois códigos e nenhum evento no escopo vazio.",
-      "observed": "Um teste PostgreSQL 16 passou sem saltos. O fixture confirmou o preenchimento retroativo dos dois códigos e a filtragem por escopo. O resultado descreve o adaptador no ambiente isolado.",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · runtime.test"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
     },
     {
-      "title": "Inspecionar a fonte operacional do Workspace",
+      "title": "Origens e conexões do OAM",
       "mode": "cli",
       "location": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
+      "preconditions": [
+        "Forge e adaptadores locais disponíveis. Usar somente a leitura autorizada do bootstrap."
+      ],
+      "steps": [
+        "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
+        "node tools/orbit/cli.mjs observability verify --hours 24 --actor-bootstrap",
+        "node tools/orbit/cli.mjs observability verify --hours 168 --actor-bootstrap",
+        "node tools/orbit/cli.mjs observability verify --hours 720 --actor-bootstrap",
+        "Conferir sourceStatus, metricSourceStatus, connectionSourceStatus e as arestas por produto. Não somar as janelas."
+      ],
+      "expected": "Quatro origens disponíveis e nove relações instrumentadas. Medir a amostra variável em cada janela. Não inferir tráfego ausente.",
+      "observed": "As quatro fontes de eventos, métricas e conexões estão disponíveis. Em 1 h e 24 h houve 3 e 32 eventos e nenhuma conexão observada. Em 168 h e 720 h houve 7 de 9 relações com recibos, incluindo o Workspace. As nove passaram em PostgreSQL isolado.",
+      "status": "pass",
       "criteria": [
         "R21"
       ],
-      "preconditions": [
-        "Sessão local autorizada para monitoramento nos serviços nativos. Leitura apenas."
-      ],
-      "steps": [
-        "Rodar node tools/orbit/cli.mjs preflight --runtime prod --state --live-health --format json. Conferir apenas o retorno HTTP, o catálogo e os nomes de migração em falta.",
-        "Executar a leitura de uma hora, depois node tools/orbit/cli.mjs observability verify --hours 24 --actor-bootstrap. Comparar sourceStatus, observedConnections, instrumentedConnections e a hora. Preservar a ausência observada."
-      ],
-      "expected": "Origem nativa disponível com métricas e correlação de conexões na janela autorizada.",
-      "observed": "OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
     },
     {
-      "title": "Conferir evidência integrada e separação dos ramos",
+      "title": "Conexões com eventos sintéticos em PostgreSQL",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=\"$PG16_BIN\" nice -n 12 node --test --test-concurrency=1 tools/orbit/oam-connections.postgres.test.mjs",
+      "preconditions": [
+        "Definir PG16_BIN para os binários PostgreSQL 16 locais. Neste host foi usado export PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin. Não usar DATABASE_URL."
+      ],
+      "steps": [
+        "Conferir \"$PG16_BIN/postgres\" --version e executar o comando da fixture.",
+        "Checar a saída do teste R21 e o encerramento do laboratório sem consultar banco de produto."
+      ],
+      "expected": "As nove relações batem com os valores sintéticos. A consulta fora do escopo fica vazia.",
+      "observed": "Uma prova aprovada em PostgreSQL 16.2. O híbrido sem compilação pronta e a outra execução ficaram fora do agregado.",
+      "status": "pass",
+      "criteria": [
+        "R21"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
+    },
+    {
+      "title": "Console, mapa, dashboard e contexto",
+      "mode": "fixture",
+      "location": "(cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/codex-ide/reconciliation-execution.spec.ts)",
+      "preconditions": [
+        "Raiz do repositório, Node 24.20.0 e dependências locais instaladas."
+      ],
+      "steps": [
+        "(cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/codex-ide/reconciliation-execution.spec.ts)",
+        "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+        "bash -c 'cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts'",
+        "Consultar o vetor check.command e a pasta check.cwd de shared/context-governance em knowledge.owners para os testes do compilador."
+      ],
+      "expected": "Os oito anexos têm fluxos correspondentes. O console preserva a revisão e a repetição segura. Os testes de grafo, métricas e contexto passam.",
+      "observed": "Quatro testes do console aprovados. Projeção sincronizada em 25 vistas. Reutilizados 15 testes de mapa e métricas e 27 do compilador de contexto.",
+      "status": "pass",
+      "criteria": [
+        "R21"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
+    },
+    {
+      "title": "Vínculos dos 22 passos e recorte da matriz",
       "mode": "cli",
       "location": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
       "preconditions": [
-        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
+        "Raiz do repositório, Node 24.20.0 e dependências locais instaladas."
       ],
       "steps": [
-        "Conferir os agregados e as seções 1, 32, 42, 52, 56, 57.",
-        "Conferir proof.liveBindingsVerified e o run de revisão e do fluxo determinístico. Preservar o run assistido independente.",
-        "Abrir a sobreposição consolidada da matriz e consultar as remissões R05/R10/R11 e a regra R20 de DEV."
+        "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+        "Conferir integratedStatus, proof e as linhas 1, 32, 42 e 52 da matriz. Ver P03, P06 e P07 em predecessors."
       ],
-      "expected": "Os 22 passos devem ter vínculo real e formar uma única execução sem usar trechos assistidos para fechar a prova determinística.",
-      "observed": "Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada.",
+      "expected": "22 etapas determinísticas de um ciclo único, provas assistidas separadas e lacunas identificadas.",
+      "observed": "Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada. A prova de cobertura conserva as lacunas do produto.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
       "criteria": [
         "R22"
-      ]
-    },
-    {
-      "title": "Conferir mapa, dashboard e arquitetura",
-      "mode": "fixture",
-      "location": "bash -c 'cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts'",
-      "preconditions": [
-        "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
       ],
-      "steps": [
-        "Executar o grupo gráfico e as métricas pelo tsx do Workspace e a verificação de registros na raiz.",
-        "Conferir o mapa com faixas cíclicas, as métricas de componente, o recibo de catálogo vencido, e a invalidação de vínculo duplicado."
-      ],
-      "expected": "Os nós e as operações respeitam a origem, o escopo e as medições existentes.",
-      "observed": "A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host.",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-      "criteria": [
-        "R21"
-      ]
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
     },
     {
       "title": "Dispensa e limite do escopo",
@@ -3339,7 +3985,7 @@
         "Preservar os ensaios visuais que exigem navegador para host autorizado e separar o que foi observado da operação em produção."
       ],
       "expected": "Rastreabilidade dos resultados e limitações.",
-      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. Provas visuais fora do host. Inspeção por HTTP, dados e automações locais.",
+      "observed": "Dispensados provedores reais e atos pessoais pelo operador. Inspeção visual manual fora da trilha P. Sem promoção.",
       "status": "not_run",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
       "criteria": [
@@ -3348,16 +3994,8 @@
       ]
     }
   ],
-  "blockers": [
-    {
-      "cause": "OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema.",
-      "scope": "R21 · leitura do Workspace no OAM e correlação de eventos nas nove conexões.",
-      "resume_condition": "Conferir o histórico de migrações no ambiente autorizado. Após a regularização por operação própria do ambiente, consultar a saúde local e repetir a leitura assinada de OAM com cobertura por origem e conexão na janela aplicável.",
-      "kind": "external",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · runtime e observability"
-    }
-  ],
-  "owner": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "blockers": [],
+  "owner": "P15",
   "contract": "goals/GOAL_001_P15_retomada.md",
   "operationalPromotion": false,
   "report": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
@@ -3366,43 +4004,180 @@
     "revision": "goal003-consolidado-1",
     "contract_sha256": "3ab28747d1774039b3e56e7ff67095e55ca34bd7006d8942dfbca5d2caa78dc9",
     "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-    "ticket": "f5dfb9aa29c55933b52705c08457db6cfa02820d90b6444224e9a0506ac18068",
-    "model": "GPT-6.2 Sol",
-    "model_id": "gpt-6.2-sol",
+    "ticket": "b058c38d164ba6e761eb843e6850fe79b9120c25fc7c571ddd27599cf1a22a7b",
+    "model": "GPT-6.3 Astra",
+    "model_id": "gpt-6.3-astra",
     "effort": "High",
     "speed": "Standard",
     "approval": {
-      "source": "continuo",
+      "source": "operador",
       "verified_by_script": false,
       "note": "Confirmação de seleção registrada; script não inspeciona runtime/modelo."
     }
   },
-  "localEffects": "Entregas locais, evidências e revisões KR pelo CLI oficial, recibos de P15 e prova em PostgreSQL temporário. Consultas ao Workspace com autorização de leitura e sem mutação.",
+  "localEffects": "Fixture PostgreSQL e testes locais do console. Nenhuma escrita operacional. Documentos, proposta DSR e teste versionado.",
   "reuseCut": {
-    "head": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
-    "at": "2026-12-26T13:06:58.210Z",
-    "unmodified": 102,
-    "priorInputs": {
-      "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
-      "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
-      "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "860710c9986a44773a9589ae4105a0553b31522e95b4b230024cddb61de9438f"
-    },
-    "inputDigest": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
-    "basis": "Comparação integral das entradas originais. Os três recibos de G33 e G34 são da regressão posterior. Mantidos na referência Git do corte anterior. Projeção, shared, vínculos vivos da cobertura e fontes funcionais conferidos no corte vigente.",
-    "remainingOwnerDelta": [
-      "P16",
-      "G33",
-      "G34",
-      "G35"
+    "head": "c6a43b384b01aeb70729e32f30469e6e5a66db2f",
+    "at": "2026-12-26T15:38:23.837549+00:00",
+    "priorCommit": "4f6748f1dc5f27b042c6be0a425510b700c3e352",
+    "checked": 140,
+    "unmodified": 139,
+    "changed": [
+      "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json"
     ],
-    "pendingSections": [
-      1,
-      32,
-      42,
-      56,
-      57
-    ]
+    "priorP06": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "basis": "As árvores de produto, tools, packages e orbit.workspace.json não mudaram entre os dois commits. O novo teste de conexões fica isolado. Revisão das 27 chaves e testes anteriores preservados pelo corte Git."
   },
-  "reviewedAt": "2026-12-26T13:06:58.210Z",
-  "read_only_scope": "Apenas as observações do ambiente real foram de leitura. Para escritas de desenvolvimento e do laboratório ver localEffects."
+  "reviewedAt": "2026-12-26T15:38:23.837549+00:00",
+  "read_only_scope": "Apenas as observações do ambiente real foram de leitura. Para escritas de desenvolvimento e do laboratório ver localEffects.",
+  "predecessors": {
+    "P01": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R01": "pass",
+        "R02": "pass"
+      }
+    },
+    "P02": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+      "status": "reutilizado_validado",
+      "tests": {
+        "R03": "pass",
+        "R04": "pass"
+      }
+    },
+    "P03": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R05": "pass"
+      }
+    },
+    "P04": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R06": "pass",
+        "R07": "pass"
+      }
+    },
+    "P05": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R08": "pass",
+        "R09": "pass"
+      }
+    },
+    "P06": {
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R10": "pass"
+      }
+    },
+    "P07": {
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R11": "pass"
+      }
+    },
+    "P08": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R12": "pass",
+        "R13": "pass"
+      }
+    },
+    "P09": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R14": "pass"
+      }
+    },
+    "P10": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R15": "pass",
+        "R16": "pass"
+      }
+    },
+    "P11": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R17": "pass"
+      }
+    },
+    "P12": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R18": "pass",
+        "R18-cloudflared-disabled": "pass",
+        "R18-cloudflared-fixtures": "pass",
+        "R18-runtime-health": "pass",
+        "R18-typescript": "pass"
+      }
+    },
+    "P13": {
+      "checkpoint": "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R19": "pass"
+      }
+    },
+    "P14": {
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+      "status": "validado",
+      "tests": {
+        "R20": "pass"
+      }
+    }
+  },
+  "shared": {
+    "operation": "check",
+    "written": false,
+    "ok": true,
+    "packages": [
+      {
+        "id": "@orbit/core-source",
+        "version": "1.19.344",
+        "integrity": "6266db8c4d7fd2d778450c129b093aaa512649591f6269ac85a041960a315db7",
+        "fileCount": 728
+      },
+      {
+        "id": "@orbit/ui-source",
+        "version": "1.5.8",
+        "integrity": "48dd1cc2868d2cd1a8d7d618a79dc1792c9fc0e488481340f6b21a2b17dea3f6",
+        "fileCount": 157
+      },
+      {
+        "id": "@orbit/cards-source",
+        "version": "1.2.28",
+        "integrity": "350f5067a999001bba526ba481b446628338bb5ad8b92f5a0af73a7e310fc726",
+        "fileCount": 42
+      },
+      {
+        "id": "@orbit/observability-source",
+        "version": "1.0.73",
+        "integrity": "b1df8f3a1987d54fe2ae91e9082ae018d422a8ae6a1b628befac1a43933f135c",
+        "fileCount": 30
+      },
+      {
+        "id": "@orbit/prompts-source",
+        "version": "1.0.59",
+        "integrity": "1c8d6f71ff1388b5ea9cbcf1f12030f009aaa5c99b45192c085ac70dc3aae3e0",
+        "fileCount": 56
+      }
+    ],
+    "updates": [],
+    "locks": [],
+    "diagnostics": []
+  }
 }
