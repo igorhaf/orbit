@@ -739,8 +739,8 @@
     },
     {
       "id": "@orbit/ui-source",
-      "version": "1.5.4",
-      "integrity": "4776581c7bb2a59566b8e4852b250cd57efc24c80765d6d66233495d1863a78d",
+      "version": "1.5.8",
+      "integrity": "48dd1cc2868d2cd1a8d7d618a79dc1792c9fc0e488481340f6b21a2b17dea3f6",
       "files": {
         "apps/web/app/board/[id]/print/page.tsx": "47c930acd72bcf7e807fac56fabd2df97f37a3242a3280e1ac1cf0b9c5e7f4d6",
         "apps/web/app/card-types/page.tsx": "2bd0a6ceed95c93152723f2fe80c8f144e599bc4be4cb5c6952553bca5c127f7",
@@ -774,7 +774,7 @@
         "apps/web/components/card-extras.tsx": "3c945a1e2e3f49e5de4dcfcbffb95f45655a4c27ce623bb7f4e7d6fbc069c902",
         "apps/web/components/card-labels.tsx": "152f2847cd2d4e75cca96aeeddf74a9bbe8961c7df2ed3b8c76ca3dbd133a342",
         "apps/web/components/card-operations.tsx": "1409c0b42c8fdae4408d1354c6fa1d8e9da498bc2afd927ea6158eadba2fcd5e",
-        "apps/web/components/card-revision-history.tsx": "d8a7ddf737a1011416483b8a020abfa265ac9166b883a8cef8a89341125bceab",
+        "apps/web/components/card-revision-history.tsx": "32ef6d98b9912e9b3c2cea6e797c24c332a893287ffce6c568040c401958946f",
         "apps/web/components/card-sections.tsx": "07bc8aa698c0ad3bd171abee6f57c6f6daee8952555b39cacb7b4217d3a884d7",
         "apps/web/components/credential-constant-select.tsx": "d645a12cec88e1f96f6b59f362ab1db610fc299f57d32a717a24b26094b474c8",
         "apps/web/components/email-change-form.tsx": "5f84bc7060c8c1fb66730e92b4d50249cbfc31763bfa3c4db604651e64e28e01",
@@ -895,7 +895,10 @@
         "apps/web/app/auth/[mode]/page.tsx": "83a095eece9bccacf10790eca071b3b4ff7048e2e62239252ce005f2a0e25250",
         "apps/web/app/auth/social/callback/page.tsx": "eba4d23964f9568d9d52c31b377fcf06f1fc1c4938872befb26fe15628d05574",
         "apps/web/components/calendar-integrations.tsx": "e2db624e497f8cad82c753b0932e50b8d6156650f1179a9958d73120f27633f9",
-        "apps/web/app/calendar/page.tsx": "2c6eee16fa2f435773832d1f356531b12384c9d5e7168cdefff8a30c869ff37b"
+        "apps/web/app/calendar/page.tsx": "2c6eee16fa2f435773832d1f356531b12384c9d5e7168cdefff8a30c869ff37b",
+        "apps/web/components/json-tree-comparison.tsx": "a937fe20c5fe7fb6e460c8ff7104297c04345d25d2eee4c22a5ae987ddb0ab7a",
+        "apps/web/lib/json-tree-diff.ts": "c4ecd4a76dab364a19d65653650ca3da7e75eb698d4a10b6a4fcdeb1d8de6623",
+        "apps/web/lib/json-tree-diff.spec.ts": "edfe7e9656a2b9b251f1211cc2cfe46e1f1472ef4272d17e10b28bc2e15e1831"
       }
     },
     {

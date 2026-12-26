@@ -88349,3 +88349,8 @@ O ensaio isolado de G12 promoveu o mesmo artefato de HOMOLOG para uma réplica d
 ## G13 · Cards JSON e registro de execuções
 
 T12 e T16 passaram em DEV isolado pela Orbit CLI. A fixture usou o PostgreSQL de Cards e UCS, dois Git temporários e um processo local com eventos sintéticos no formato Codex CLI. O histórico reconstruiu duas revisões, sete tentativas e um vínculo de código. O conteúdo permaneceu no registro privado e o índice recebeu metadados autorizados. G14 cobre a interface. G16 e G18 cobrem as integrações de execução e provedores. P06/R10 segue parcial. [Relatório](GOAL_003_CONSOLIDADO/G13_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G13_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G13_EVIDENCE.json)
+
+
+## G14 · Comparador de JSON parcial
+
+O histórico autenticado de cartões tem comparação lado a lado de revisões. Passaram os testes locais de árvore e renderização React. A validação visual interativa segue pendente por restrição de navegador no host. A conexão com EVR e demais fontes depende da integração do host. P06/R10 segue parcial. [Relatório](GOAL_003_CONSOLIDADO/G14_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G14_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G14_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G14_EVIDENCE.json)

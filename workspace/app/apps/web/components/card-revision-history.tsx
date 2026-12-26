@@ -5,6 +5,8 @@ import { ChevronDown, ChevronUp, History, RefreshCw } from 'lucide-react';
 import { api } from '@/lib/api-client';
 import { compareCardRevisionSnapshots, type CardRevisionSnapshot } from '@/lib/card-revision-history';
 import { Modal } from './modal';
+import { JsonTreeComparison } from './json-tree-comparison';
+import type { JsonValue } from '@/lib/json-tree-diff';
 
 type CardRevision = { revision: number; snapshot: CardRevisionSnapshot; created_at: string };
 
@@ -12,6 +14,8 @@ export function CardRevisionHistory({ cardId, currentRevision }: { cardId: strin
   const [open, setOpen] = useState(false);
   const [selectedDiff, setSelectedDiff] = useState<{ current: CardRevision; previous: CardRevision } | null>(null);
   const [requestRevision, setRequestRevision] = useState(0);
+  const [beforeRevision, setBeforeRevision] = useState<number | null>(null);
+  const [afterRevision, setAfterRevision] = useState<number | null>(null);
   const [result, setResult] = useState<{ key: string; items?: CardRevision[]; error?: string } | null>(null);
   const requestKey = `${cardId}:${requestRevision}`;
   const isCurrentResult = result?.key === requestKey;
@@ -42,6 +46,17 @@ export function CardRevisionHistory({ cardId, currentRevision }: { cardId: strin
       {loading && <p role="status" className="text-sm">Carregando histórico…</p>}
       {error && <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-[#ae2a19]"><span>{error}</span><button type="button" onClick={reload} className="inline-flex min-h-11 items-center gap-1 underline"><RefreshCw size={14}/> Tentar novamente</button></div>}
       {!loading && !error && items?.length === 0 && <p className="text-sm text-[#626f86]">Nenhuma revisão disponível.</p>}
+      {!loading && !error && items && items.length > 1 && <div className="mb-4 flex flex-wrap gap-2">
+        <label className="text-sm">Anterior <select value={beforeRevision ?? items[1].revision} onChange={event => setBeforeRevision(Number(event.target.value))} className="ml-1 rounded border p-1">{items.map(item => <option key={item.revision} value={item.revision}>r{item.revision}</option>)}</select></label>
+        <label className="text-sm">Atual <select value={afterRevision ?? items[0].revision} onChange={event => setAfterRevision(Number(event.target.value))} className="ml-1 rounded border p-1">{items.map(item => <option key={item.revision} value={item.revision}>r{item.revision}</option>)}</select></label>
+        <button type="button" className="rounded border px-2 text-sm" onClick={() => {
+          const before = beforeRevision ?? items[1].revision;
+          const after = afterRevision ?? items[0].revision;
+          const previous = items.find(item => item.revision === before);
+          const current = items.find(item => item.revision === after);
+          if (previous && current) setSelectedDiff({ previous, current });
+        }}>Comparar versões</button>
+      </div>}
       {!loading && !error && items && items.length > 0 && <ol className="space-y-3">
         {items.map((item, index) => {
           const previous = items[index + 1]?.snapshot;
@@ -54,6 +69,12 @@ export function CardRevisionHistory({ cardId, currentRevision }: { cardId: strin
         })}
       </ol>}
     </div>}
-    {selectedDiff && <Modal wide title={`Diff · r${selectedDiff.previous.revision} → r${selectedDiff.current.revision}`} onClose={() => setSelectedDiff(null)}><div className="max-h-[75vh] overflow-y-auto p-4 sm:p-6"><p className="mb-4 text-sm text-[#626f86] dark:text-[#b6c2cf]">Comparação dos campos-base registrados para estas revisões.</p><div className="space-y-4">{compareCardRevisionSnapshots(selectedDiff.current.snapshot, selectedDiff.previous.snapshot).map(change => <section key={change.key} className="overflow-hidden rounded-lg border border-[#dfe1e6] dark:border-[#46515c]"><h3 className="bg-[#f1f2f4] px-3 py-2 text-sm font-semibold dark:bg-[#2c333a]">{change.label}</h3><div className="grid gap-px bg-[#dfe1e6] dark:bg-[#46515c] sm:grid-cols-2"><div className="min-w-0 bg-white p-3 dark:bg-[#1d2125]"><strong className="text-xs text-[#626f86] dark:text-[#b6c2cf]">Anterior · r{selectedDiff.previous.revision}</strong><p className="mt-2 whitespace-pre-wrap break-words text-sm">{change.before}</p></div><div className="min-w-0 bg-white p-3 dark:bg-[#1d2125]"><strong className="text-xs text-[#626f86] dark:text-[#b6c2cf]">Atual · r{selectedDiff.current.revision}</strong><p className="mt-2 whitespace-pre-wrap break-words text-sm">{change.after}</p></div></div></section>)}</div></div></Modal>}
+    {selectedDiff && <Modal wide title={`Diff · r${selectedDiff.previous.revision} → r${selectedDiff.current.revision}`} onClose={() => setSelectedDiff(null)}>
+      <div className="max-h-[75vh] overflow-y-auto p-4 sm:p-6">
+        <JsonTreeComparison before={selectedDiff.previous.snapshot as JsonValue} after={selectedDiff.current.snapshot as JsonValue}
+          beforeLabel={`r${selectedDiff.previous.revision} · ${new Date(selectedDiff.previous.created_at).toLocaleString('pt-BR')}`}
+          afterLabel={`r${selectedDiff.current.revision} · ${new Date(selectedDiff.current.created_at).toLocaleString('pt-BR')}`} />
+      </div>
+    </Modal>}
   </section>;
 }

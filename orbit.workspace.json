@@ -3151,7 +3151,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.5.4",
+      "version": "1.5.8",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -3867,6 +3867,18 @@
             "prod",
             "rumo"
           ]
+        },
+        {
+          "source": "src/components/json-tree-comparison.tsx",
+          "target": "apps/web/components/json-tree-comparison.tsx"
+        },
+        {
+          "source": "src/lib/json-tree-diff.ts",
+          "target": "apps/web/lib/json-tree-diff.ts"
+        },
+        {
+          "source": "src/lib/json-tree-diff.spec.ts",
+          "target": "apps/web/lib/json-tree-diff.spec.ts"
         }
       ]
     },

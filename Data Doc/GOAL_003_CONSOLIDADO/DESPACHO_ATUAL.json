@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G14",
-  "title": "Comparador de JSON em árvore e histórico visual",
-  "file": "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md",
-  "model": "GPT-6.1 Terra",
-  "model_id": "gpt-6.1-terra",
+  "goal": "G15",
+  "title": "Contexto opcional, HCE e ciclo de autoridade do conhecimento",
+  "file": "goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
   "effort": "Medium",
   "speed": "Standard",
-  "contract_sha256": "92a68498611a2d820e302de9fc059218770cd9bd9a3df9fbb8c39be011051912",
+  "contract_sha256": "1783281abaf70a45cacb986ad2e611b8a031432a83ec1126ed97930b0691280d",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "ad6f177831e3e3c1ebf4455bbd4a601afb7f721630ec7e2fc87f8468763c0691",
+  "checkpoint_set_sha256": "37d6f7a30be7e2e864f559a221afc6a8d7f475953630db566d3200f8a4562e48",
   "checkpoint_before": null,
-  "completed_goal": "G13",
+  "completed_goal": "G14",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "e60bec27af0ba7d25ecd7f1ba067ec40f057dbdc42583e854d2c574fde557391"
+  "ticket": "2325dae1ec61ae5ef4c2060ac5fb777820865ad22e563ac520d6d69f1e309f5b"
 }

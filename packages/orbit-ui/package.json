@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.5.4",
+  "version": "1.5.8",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -724,6 +724,18 @@
           "prod",
           "rumo"
         ]
+      },
+      {
+        "source": "src/components/json-tree-comparison.tsx",
+        "target": "apps/web/components/json-tree-comparison.tsx"
+      },
+      {
+        "source": "src/lib/json-tree-diff.ts",
+        "target": "apps/web/lib/json-tree-diff.ts"
+      },
+      {
+        "source": "src/lib/json-tree-diff.spec.ts",
+        "target": "apps/web/lib/json-tree-diff.spec.ts"
       }
     ]
   }

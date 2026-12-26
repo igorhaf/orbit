@@ -1,0 +1,78 @@
+{
+  "goal": "G14",
+  "timestamp": "2026-12-26T00:22:05.011478+00:00",
+  "baseline": "e777f67d5bd05379c98defd70bbbd54a68221e0d",
+  "inputs": {
+    "packages/orbit-ui/src/components/card-revision-history.tsx": "32ef6d98b9912e9b3c2cea6e797c24c332a893287ffce6c568040c401958946f",
+    "packages/orbit-ui/src/components/json-tree-comparison.tsx": "a937fe20c5fe7fb6e460c8ff7104297c04345d25d2eee4c22a5ae987ddb0ab7a",
+    "packages/orbit-ui/src/lib/json-tree-diff.ts": "c4ecd4a76dab364a19d65653650ca3da7e75eb698d4a10b6a4fcdeb1d8de6623",
+    "packages/orbit-ui/src/lib/json-tree-diff.spec.ts": "edfe7e9656a2b9b251f1211cc2cfe46e1f1472ef4272d17e10b28bc2e15e1831",
+    "tools/orbit/json-tree-comparison.test.mjs": "4b2352ba446544ac3e04a46e418c2e11846d3167312f13ad0df7bd708a991145",
+    "orbit.workspace.json": "303b53b6366eb23896e883f2f9b3d094be7a7c5c16ea8f53fd564be0cd661083",
+    "packages/orbit-ui/package.json": "50c2b96f339997c8d5ac963239edc55442b6a6a3d453a03e253ed0ff372c3882",
+    "docs/acceleration/ucs.md": "043eda76c6fcde465c4584733662903e718c220305d677ac8994c119cb9b6edf",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json": "6cf70f90f8d65250431d327c5e99c581e4ba16413a1c7d2552f325f9d3399ba0",
+    "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md": "92a68498611a2d820e302de9fc059218770cd9bd9a3df9fbb8c39be011051912",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "AGENTS.md": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7"
+  },
+  "input_fingerprint": "acdd0132bdb2f9cd33dde1e12db7ff82783fad92f1e977e362384d81c3f31722",
+  "impact_digest": "f92eed6b27ff7953aa7486bb5756b003514a64ca90b4a5d80c738f05ef19020c",
+  "checks": [
+    {
+      "command": "node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test packages/orbit-ui/src/lib/json-tree-diff.spec.ts",
+      "result": "pass",
+      "log_sha256": "dfc4ddeff331b4ac97d2f2aeb7c49f3b9daebe21e5b43cfdd3ffff45e9ea38c8"
+    },
+    {
+      "command": "node --test tools/orbit/json-tree-comparison.test.mjs",
+      "result": "pass",
+      "log_sha256": "ee1e53dae03db30d976ace82bccd8e3bb9c4cb136c5a8299df9d9dd62ae7937b"
+    },
+    {
+      "command": "eslint focalizado e tsc --noEmit --incremental false em workspace/app/apps/web",
+      "result": "pass",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node tools/orbit/cli.mjs shared check",
+      "result": "pass",
+      "log_sha256": "42441a771b0bc1e6a3f929c4b9b0bc810b0885dd92934647096275c472de80df"
+    },
+    {
+      "command": "npm run build em cópia DEV isolada, um núcleo",
+      "result": "pass",
+      "log_sha256": "79e04469ec769fba1dd4f713b475c5c605dec55814a681d97c16d6fbec106671",
+      "measurement": "wall=177.46 rss_kb=1127432 exit=0"
+    }
+  ],
+  "verification": [
+    {
+      "mode": "cli",
+      "title": "T14 · Exercitar o algoritmo e a renderização do comparador",
+      "location": "node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test packages/orbit-ui/src/lib/json-tree-diff.spec.ts",
+      "preconditions": [
+        "Na raiz do monorepo DEV, usar Node e dependências locais instaladas. Rodar os comandos em série."
+      ],
+      "steps": [
+        "Executar o comando para conferir inclusão, remoção, null, tipos, listas, reordenação, chaves distintas e texto.",
+        "Executar node --test tools/orbit/json-tree-comparison.test.mjs e conferir a renderização React dos controles e do ancestral recolhido.",
+        "Para inspeção visual futura em navegador autorizado, abrir um cartão em Workspace, expandir Histórico de alterações, escolher duas revisões e usar Comparar versões. Conferir expansão sincronizada, filtros, pesquisa, anterior/próxima e JSON bruto em larguras móvel e desktop."
+      ],
+      "expected": "Controles sincronizados e diferenças acessíveis, com ancestral alterado identificado mesmo recolhido.",
+      "observed": "Quatro casos do algoritmo e um teste de renderização passaram. Interação e contraste no navegador aguardam ambiente autorizado.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+      "criteria": [
+        "T14"
+      ]
+    }
+  ],
+  "limits": [
+    "Navegador interativo desautorizado neste host após travamento. A renderização SSR não prova interação, sincronização de rolagem, responsividade ou contraste. Executar T14 em ambiente autorizado.",
+    "A API de revisões consulta CVM com autorização do quadro e nega cartões do cofre. G13 fornece adaptador experimental fora do host, ainda sem integração operacional com Workspace. As ligações de EVR, commit, tag, repositório, HCE e PCE dependem da montagem e das integrações previstas em G16/G18. Não declarar integrações operacionais.",
+    "Pesquisa considera o resumo dos primeiros 500 caracteres de valores longos. O comparador limita a árvore a 20.000 nós e 100 níveis. O modo bruto e dados já retornados pelo host devem permanecer sujeitos à autorização do backend.",
+    "P06/R10 segue parcial. A matriz transversal indicada pelo impact aguarda validação do marco."
+  ]
+}

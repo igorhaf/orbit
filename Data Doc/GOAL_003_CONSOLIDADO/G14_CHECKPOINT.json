@@ -1,0 +1,121 @@
+{
+  "goal": "G14",
+  "model": "GPT-6.1 Terra",
+  "model_id": "gpt-6.1-terra",
+  "effort": "Medium",
+  "speed": "Standard",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "92a68498611a2d820e302de9fc059218770cd9bd9a3df9fbb8c39be011051912",
+  "status": "parcial",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "e777f67d5bd05379c98defd70bbbd54a68221e0d",
+      "environment": "main e origin/main em DEV"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G14_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T14",
+      "status": "blocked",
+      "type": "not_run",
+      "reason": "Quatro casos do algoritmo e um teste de renderização passaram. Interação e contraste no navegador aguardam ambiente autorizado.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/ucs.md",
+    "forge/app/apps/web/components/card-revision-history.tsx",
+    "forge/app/apps/web/components/json-tree-comparison.tsx",
+    "forge/app/apps/web/lib/json-tree-diff.spec.ts",
+    "forge/app/apps/web/lib/json-tree-diff.ts",
+    "forge/app/orbit.shared-lock.json",
+    "orbit.workspace.json",
+    "packages/orbit-ui/package.json",
+    "packages/orbit-ui/src/components/card-revision-history.tsx",
+    "packages/orbit-ui/src/components/json-tree-comparison.tsx",
+    "packages/orbit-ui/src/lib/json-tree-diff.spec.ts",
+    "packages/orbit-ui/src/lib/json-tree-diff.ts",
+    "products/gastro-oceanica/app/apps/web/components/card-revision-history.tsx",
+    "products/gastro-oceanica/app/apps/web/components/json-tree-comparison.tsx",
+    "products/gastro-oceanica/app/apps/web/lib/json-tree-diff.spec.ts",
+    "products/gastro-oceanica/app/apps/web/lib/json-tree-diff.ts",
+    "products/gastro-oceanica/app/orbit.shared-lock.json",
+    "products/rumo/app/apps/web/components/card-revision-history.tsx",
+    "products/rumo/app/apps/web/components/json-tree-comparison.tsx",
+    "products/rumo/app/apps/web/lib/json-tree-diff.spec.ts",
+    "products/rumo/app/apps/web/lib/json-tree-diff.ts",
+    "products/rumo/app/orbit.shared-lock.json",
+    "tools/orbit/json-tree-comparison.test.mjs",
+    "workspace/app/apps/web/components/card-revision-history.tsx",
+    "workspace/app/apps/web/components/json-tree-comparison.tsx",
+    "workspace/app/apps/web/lib/json-tree-diff.spec.ts",
+    "workspace/app/apps/web/lib/json-tree-diff.ts",
+    "workspace/app/orbit.shared-lock.json"
+  ],
+  "blockers": [
+    {
+      "cause": "Navegador interativo desautorizado neste host após travamento. A renderização SSR não prova interação, sincronização de rolagem, responsividade ou contraste. Executar T14 em ambiente autorizado.",
+      "scope": "T14 interativo",
+      "resume_condition": "Ambiente de navegador autorizado e execução visual registrada",
+      "kind": "authorization",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json"
+    },
+    {
+      "cause": "A API de revisões consulta CVM com autorização do quadro e nega cartões do cofre. G13 fornece adaptador experimental fora do host, ainda sem integração operacional com Workspace. As ligações de EVR, commit, tag, repositório, HCE e PCE dependem da montagem e das integrações previstas em G16/G18. Não declarar integrações operacionais.",
+      "scope": "Integração de histórico de execução",
+      "resume_condition": "Host e integrações G16/G18 disponíveis e autorizados",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json"
+    }
+  ],
+  "next": "G15",
+  "input_fingerprint": "acdd0132bdb2f9cd33dde1e12db7ff82783fad92f1e977e362384d81c3f31722",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "mode": "cli",
+      "title": "T14 · Exercitar o algoritmo e a renderização do comparador",
+      "location": "node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test packages/orbit-ui/src/lib/json-tree-diff.spec.ts",
+      "preconditions": [
+        "Na raiz do monorepo DEV, usar Node e dependências locais instaladas. Rodar os comandos em série."
+      ],
+      "steps": [
+        "Executar o comando para conferir inclusão, remoção, null, tipos, listas, reordenação, chaves distintas e texto.",
+        "Executar node --test tools/orbit/json-tree-comparison.test.mjs e conferir a renderização React dos controles e do ancestral recolhido.",
+        "Para inspeção visual futura em navegador autorizado, abrir um cartão em Workspace, expandir Histórico de alterações, escolher duas revisões e usar Comparar versões. Conferir expansão sincronizada, filtros, pesquisa, anterior/próxima e JSON bruto em larguras móvel e desktop."
+      ],
+      "expected": "Controles sincronizados e diferenças acessíveis, com ancestral alterado identificado mesmo recolhido.",
+      "observed": "Quatro casos do algoritmo e um teste de renderização passaram. Interação e contraste no navegador aguardam ambiente autorizado.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+      "criteria": [
+        "T14"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "main",
+    "base": "e777f67d5bd05379c98defd70bbbd54a68221e0d",
+    "release": null,
+    "note": "Commit do checkpoint registra candidato, sem implantação."
+  },
+  "usage": {
+    "type": "unavailable",
+    "source": "Consumo de provedor não informado."
+  }
+}
