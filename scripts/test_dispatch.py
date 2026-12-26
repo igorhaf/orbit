@@ -12,6 +12,27 @@ def resume(path,**overrides):
     d=pending(path);args={'ticket':d['ticket'],'confirmation':'operador'}|overrides
     return run('resume',path,*[x for k,v in args.items() for x in ('--'+k,str(v))])
 class Dispatch(unittest.TestCase):
+    def test_astra_high_is_manual_and_limited_to_one_ticket(self):
+        import dispatch
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)
+            original=dispatch.choose(path)
+            gid=original['goal']
+            for args in ({}, {'retry':gid,'escalated':True}, {'retry':'P06'}):
+                with self.assertRaises(ValueError):
+                    dispatch.choose(path,astra_high=True,**args)
+            selected=dispatch.choose(path,retry=gid,astra_high=True)
+            self.assertEqual(selected['model_id'],'gpt-6.3-astra')
+            self.assertNotEqual(original['ticket'],selected['ticket'])
+            for tid,source in [(original['ticket'],'operador'),(selected['ticket'],'continuo')]:
+                with self.assertRaises(ValueError):
+                    dispatch.resume(path,tid,source)
+            dispatch.resume(path,selected['ticket'],'operador')
+            put(path,gid,**dispatch.ASTRA_HIGH,escalation_approved=True,escalation_reason='fixture')
+            dispatch.finish(path,gid)
+            self.assertNotIn('astra_high',pending(path))
+            self.assertEqual(pending(path)['model_id'],G[pending(path)['goal']]['model_id'])
+
     def test_sol_high_is_local_reversible_and_preserves_an_active_ticket(self):
         import dispatch
         with tempfile.TemporaryDirectory() as folder, patch.object(R,'consolidated',return_value=True):

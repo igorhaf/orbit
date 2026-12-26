@@ -1,14 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
-  "status": "bloqueado_sem_elegivel",
-  "goal": null,
-  "completed_goal": "G35",
-  "pending": {
-    "P06": "parcial",
-    "P15": "parcial",
-    "P16": "parcial",
-    "G33": "parcial",
-    "G34": "parcial",
-    "G35": "parcial"
-  }
+  "status": "aguardando_autorizacao",
+  "goal": "P15",
+  "title": "Revalidar arquitetura e produtos",
+  "file": "goals/GOAL_001_P15_retomada.md",
+  "model": "GPT-6.3 Astra",
+  "model_id": "gpt-6.3-astra",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "3ab28747d1774039b3e56e7ff67095e55ca34bd7006d8942dfbca5d2caa78dc9",
+  "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+  "checkpoint_set_sha256": "a17982c7d41f39a5a0bbd081d821f16a6b55e40ae05056bca19266a6fddfe7cb",
+  "checkpoint_before": "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c",
+  "completed_goal": "P06",
+  "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
+  "escalated": false,
+  "astra_high": true,
+  "ticket": "b058c38d164ba6e761eb843e6850fe79b9120c25fc7c571ddd27599cf1a22a7b"
 }

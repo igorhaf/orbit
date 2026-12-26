@@ -36,6 +36,7 @@ def ticket(d):
 # Removing the file immediately withdraws pre-approval for pending tickets.
 CONTINUOUS=R.ROOT/'.orbit/local/goal003-sol-high.json'
 SOL={'model':'GPT-6.2 Sol','model_id':'gpt-6.2-sol','effort':'High','speed':'Standard'}
+ASTRA_HIGH={'model':R.M['rates']['Astra']['model'],'model_id':R.M['rates']['Astra']['cli'],'effort':'High','speed':'Standard'}
 def continuous(path):
     if not R.consolidated(path) or not CONTINUOUS.is_file():return False
     if CONTINUOUS.is_symlink() or json.loads(CONTINUOUS.read_text())!={**SOL,'manifest':manifest_hash()}:
@@ -59,7 +60,9 @@ def configuration(g,escalated=False):
     rate=next((r for r in R.M['rates'].values() if r['model']==model),None)
     if not rate:raise ValueError('fallback não encontrado no catálogo autorizado')
     return {'model':model,'model_id':rate['cli'],'effort':effort,'speed':g['speed']}
-def choose(path,retry=None,completed=None,escalated=False):
+def choose(path,retry=None,completed=None,escalated=False,astra_high=False):
+    if astra_high and (not retry or escalated or continuous(path)):
+        raise ValueError('Astra High requer modo manual e --retry ID sem --escalate')
     st=states(path)
     if retry:
         if R.consolidated(path) and retry in R.M['carry_forward']:
@@ -72,7 +75,9 @@ def choose(path,retry=None,completed=None,escalated=False):
         g=R.G[gid]
         d={'revision':R.M['revision'],'status':'aguardando_autorizacao','goal':gid,'title':g['title'],'file':g['file'],'model':g['model'],'model_id':g['model_id'],'effort':g['effort'],'speed':g['speed'],'contract_sha256':R.digest(g),'manifest_sha256':manifest_hash(),'checkpoint_set_sha256':snapshot(path),'checkpoint_before':sha(path/f'{gid}_CHECKPOINT.json'),'completed_goal':completed,'resume_instruction':'Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.'}
         d.update(configuration(g,escalated));d['escalated']=escalated
-        if not escalated and continuous(path):
+        if astra_high:
+            d.update(ASTRA_HIGH,astra_high=True)
+        elif not escalated and continuous(path):
             d.update(SOL,continuous=True,resume_instruction='Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.')
         d['ticket']=ticket(d)
     else:
@@ -98,15 +103,19 @@ def validate_pending(path,d):
     if d.get('revision')!=R.M['revision'] or d.get('manifest_sha256')!=manifest_hash() or d.get('contract_sha256')!=R.digest(g) or d.get('checkpoint_set_sha256')!=snapshot(path) or d.get('ticket')!=ticket(d):raise ValueError('despacho obsoleto; consultar status e solicitar refresh explícito')
     fixed=continuous(path) and not d.get('escalated')
     if bool(d.get('continuous'))!=fixed:raise ValueError('modo alterado; atualizar despacho')
-    expected=SOL if fixed else configuration(g,d.get('escalated',False))
+    if d.get('astra_high'):
+        if fixed or d.get('escalated'):raise ValueError('seleções incompatíveis')
+        expected=ASTRA_HIGH
+    else:
+        expected=SOL if fixed else configuration(g,d.get('escalated',False))
     if d.get('file')!=g['file'] or any(d.get(k)!=v for k,v in expected.items()):raise ValueError('despacho adulterado ou divergente')
     if not R.ready(g,states(path)):raise ValueError('dependências inválidas')
-def pause(path,retry=None,refresh=False,escalated=False):
+def pause(path,retry=None,refresh=False,escalated=False,astra_high=False):
     if escalated and not retry:raise ValueError('escalonamento requer --retry ID autorizado')
     d=get(path)
     if d and d.get('status')=='em_execucao':raise ValueError('Goal ativo; concluir checkpoint/finish ou registrar bloqueio antes de novo despacho')
-    if d and d.get('status')=='aguardando_autorizacao' and not (retry or refresh):validate_pending(path,d);display(path,d);return
-    display(path,choose(path,retry,d.get('completed_goal') if d else None,escalated))
+    if d and d.get('status')=='aguardando_autorizacao' and not (retry or refresh or astra_high):validate_pending(path,d);display(path,d);return
+    display(path,choose(path,retry,d.get('completed_goal') if d else None,escalated,astra_high))
 def resume(path,tid,confirmation,model_id=None,effort=None,speed=None):
     d=get(path);validate_pending(path,d)
     if confirmation=='continuo' and not d.get('continuous'):raise ValueError('continuidade sem autorização local')
@@ -153,7 +162,7 @@ def main():
     mode.add_argument('--checkpoints',type=Path,required=True)
     for cmd in ('pause','resume','finish','show'):
         a=sub.add_parser(cmd);a.add_argument('--checkpoints',type=Path,required=True)
-        if cmd=='pause':a.add_argument('--retry',choices=R.G);a.add_argument('--refresh',action='store_true');a.add_argument('--escalate',action='store_true')
+        if cmd=='pause':a.add_argument('--retry',choices=R.G);a.add_argument('--refresh',action='store_true');a.add_argument('--escalate',action='store_true');a.add_argument('--astra-high',action='store_true',help='Seleção manual de Astra High somente para o ID de --retry')
         if cmd=='resume':
             a.add_argument('--ticket',required=True);a.add_argument('--confirmation',choices=('operador','metadados','continuo'),required=True)
             a.add_argument('--model-id');a.add_argument('--effort');a.add_argument('--speed')
@@ -161,7 +170,7 @@ def main():
     a=p.parse_args()
     try:
         if a.cmd=='mode':preference(a.checkpoints,a.setting)
-        elif a.cmd=='pause':pause(a.checkpoints,a.retry,a.refresh,a.escalate)
+        elif a.cmd=='pause':pause(a.checkpoints,a.retry,a.refresh,a.escalate,a.astra_high)
         elif a.cmd=='resume':resume(a.checkpoints,a.ticket,a.confirmation,a.model_id,a.effort,a.speed)
         elif a.cmd=='finish':finish(a.checkpoints,a.goal)
         else:

@@ -4116,6 +4116,23 @@
         ],
         "remaining": "R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis.",
         "updatedAt": "2026-12-26T13:23:10.936Z"
+      },
+      {
+        "goal": "P06",
+        "revision": "goal003-consolidado-1",
+        "status": "VALIDADO",
+        "criteria": [
+          "R10"
+        ],
+        "scope": "Identidade visual reconciliada por hash histórico, 29 grupos, quatro candidatos, vínculos em quatro ambientes e 56 testes locais.",
+        "evidence": [
+          "Data Doc/GOAL_003_CONSOLIDADO/P06_REPRODUCAO.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P06_CONCILIACAO.md",
+          "Data Doc/GOAL_003_CONSOLIDADO/P06_VERIFICACAO.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P06_RELATORIO.md"
+        ],
+        "remaining": "R21 e R24 continuam pendentes. §32 depende da revisão de cobertura e dos demais efeitos dinâmicos.",
+        "updatedAt": "2026-12-26T15:25:46.074344+00:00"
       }
     ]
   }

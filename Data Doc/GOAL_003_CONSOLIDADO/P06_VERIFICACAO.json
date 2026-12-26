@@ -1,0 +1,146 @@
+{
+  "goal": "P06",
+  "criterion": "R10",
+  "at": "2026-12-26T15:25:46.074344+00:00",
+  "base": "8b59357713f82d4355abb4410fb7407356e9ca56",
+  "ticket": "4badc9c64d5722cfdf33716479bd2e32edeb17b83e222837c22984679a3bf314",
+  "previousCheckpoint": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+  "inputs": {
+    "scripts/p06-replay.mjs": "233c1d22d4987b7e0281e3d663047a657f470e1b2f57485a0c80d49a5df3bde0",
+    "scripts/p06-bindings.cjs": "a7ae50816d1ca5bd5a5084c41cdea4ad38080143f1a12a991cef11b0f5ba7f65",
+    "scripts/dispatch.py": "09d3f4c406c9bbe2c29a88143dd89dfdb4a7bc3b4e53172609d8edd8d49aaaad",
+    "scripts/test_dispatch.py": "f127b50797fcbdc25b0a5c658edd5b1e101304a028748b341f91b7ba7457a12b",
+    "GOAL_003_PRINCIPAL.md": "b5eb9da9f660f92dac34a54bc92ccbc93435f193486c5b35e7fbd04b49bd82d4",
+    "roadmap/PACKAGE_FILES.json": "d4e337797b8536e8f9ddb45a8c566e4ed3622d197f6158e17810134e5409c27e",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_FONTES/architecture-observation.mjs.txt": "09dbd8ccd6b6de91c3a3c080bbeb59fd290b5c8134c7a7ab863754a54149df7a",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_FONTES/diff-analysis.mjs.txt": "61ba01ed2976afc5cc36c707fac407981355072b98f61cd787f3ded706735d4a",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_FONTES/diff-module-targets.mjs.txt": "e8283798d8ea52c3d5a7b6485b07f0a1dc7d4bd141699731d8388b18b3c95585",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_GRUPOS_RASTREIO.json": "21f1846918b1640dc608753564003afd4983eaf95fe272d66c706a07ad6337a7",
+    "Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json": "e641cd297d6562003738dfe03bfd85b6d9f202564dc8c7edfe449831c3b02af9",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_RECONSTRUCAO.json": "67000a0fc45da38a5563bcc4e42723234e55ebe314a16d311dc79101ca77aadf",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REPRODUCAO.json": "6f1f7faa035b9348f808576b93f8e494f5ee67992fc3bf174536a7dcaa4aaade",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CONCILIACAO.md": "2581b29bfbea5ccac9dcc8b4d9ddd2a42f6f315645e6ce5e0c75ff18eead2aac"
+  },
+  "node": "v24.20.0",
+  "typescript": "5.9.3",
+  "replay": "node scripts/p06-replay.mjs",
+  "referenceHash": "249af1f24ad9136e29bfe63a998937b369888cf0892ae633fc04c86d9f05e90b",
+  "observed": "29/29 grupos, 4/4 candidatos, 24 entradas originais preservadas, 5 expandidas. 36 fontes de identidade visual nos quatro runtimes iguais a ded17d51.",
+  "tests": [
+    {
+      "runtime": "forge",
+      "spec": "workspace-branding.spec.ts",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "duration_ms": 2506.444197
+    },
+    {
+      "runtime": "forge",
+      "spec": "p06-bindings.cjs",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "duration_ms": 384.769632
+    },
+    {
+      "runtime": "workspace",
+      "spec": "workspace-branding.spec.ts",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "duration_ms": 1790.961869
+    },
+    {
+      "runtime": "workspace",
+      "spec": "p06-bindings.cjs",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "duration_ms": 346.487563
+    },
+    {
+      "runtime": "rumo",
+      "spec": "workspace-branding.spec.ts",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "duration_ms": 1625.421958
+    },
+    {
+      "runtime": "rumo",
+      "spec": "p06-bindings.cjs",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "duration_ms": 383.291324
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "spec": "workspace-branding.spec.ts",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "duration_ms": 1109.448447
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "spec": "p06-bindings.cjs",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "duration_ms": 338.594977
+    }
+  ],
+  "execution": "Duas rodadas seriais via node_modules/.bin/tsx --tsconfig apps/api/tsconfig.json --test a partir de cada app, uma por especificação.",
+  "recheck": "fixture=\"$PWD/scripts/p06-bindings.cjs\"; for d in forge workspace products/rumo products/gastro-oceanica; do (cd \"$d/app\" && node_modules/.bin/tsx --tsconfig apps/api/tsconfig.json --test --test-concurrency=1 apps/api/src/workspaces/workspace-branding.spec.ts \"$fixture\") || break; done",
+  "dispatcher": {
+    "command": "python3 -B scripts/test_dispatch.py",
+    "passed": 15,
+    "duration_s": 2.234
+  },
+  "limits": [
+    "Sem UI, provedores reais, publicação de evento, banco ou DNS externo. Express usa loopback.",
+    "O hash reproduz o recorte estrutural e as contagens. Não reproduz tempo, consumo ou estado integral da máquina histórica."
+  ]
+}

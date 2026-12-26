@@ -2850,3 +2850,7 @@ A revisão das 27 chaves foi concluída. As seis etapas parciais são P06, P15, 
 ## GOAL 003 · G34 sobre b18e1ca5
 
 30 critérios conciliados com os responsáveis de G33. Dos 101 arquivos anteriores, 93 preservaram os hashes e oito mudaram. G33 segue parcial em R10, R21 e R24. Ver Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md e reviewUpdate em G34_EVIDENCE.json.
+
+## 26/12/2026 — P06 e R10 conciliados
+
+P06 validado sobre main 8b593577. O hash da observação histórica foi reproduzido, com quatro candidatos rastreados em Forge, Workspace, Rumo e Gastro Oceânica. Passaram 56 testes locais e 15 do despacho. P15 reavalia R21. R24 permanece pendente. [Conciliação dos 29 grupos](GOAL_003_CONSOLIDADO/P06_CONCILIACAO.md) e [roteiro](GOAL_003_CONSOLIDADO/P06_COMO_TESTAR.md).

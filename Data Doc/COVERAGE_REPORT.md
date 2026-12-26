@@ -88424,3 +88424,7 @@ A matriz preserva os 22 passos determinísticos correlacionados e mantém cinco 
 ## GOAL 003 · G34 sobre b18e1ca5
 
 G34 confirmou os 30 critérios próprios. R22 conserva 22 passos determinísticos e a avaliação assistida segue parcial. R10, R21 e R24 permanecem em aberto. Ver Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md e reviewUpdate em G34_EVIDENCE.json.
+
+## 26/12/2026 — P06 e R10 conciliados
+
+R10 foi atendido no recorte de identidade visual. Os testes cobrem rotas, injeção, isolamento por Grupo e validação de domínio com fixtures. A revisão integral de §32 e a atualização do agregado de G33 seguem separadas. [Conciliação dos 29 grupos](GOAL_003_CONSOLIDADO/P06_CONCILIACAO.md) e [roteiro](GOAL_003_CONSOLIDADO/P06_COMO_TESTAR.md).

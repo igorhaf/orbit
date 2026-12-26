@@ -1,0 +1,490 @@
+{
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "candidate": "ded17d517cd657ca6363ebf0a7b045757d89a8fc",
+  "referenceHash": "249af1f24ad9136e29bfe63a998937b369888cf0892ae633fc04c86d9f05e90b",
+  "files": [
+    "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+    "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+    "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+    "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+  ],
+  "impactedFiles": [
+    "forge/app/apps/api/src/main.ts",
+    "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "forge/app/apps/api/src/workspaces/workspace-branding.spec.ts",
+    "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+    "products/gastro-oceanica/app/apps/api/src/main.ts",
+    "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+    "products/rumo/app/apps/api/src/main.ts",
+    "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "products/rumo/app/apps/api/src/workspaces/workspace-branding.spec.ts",
+    "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+    "workspace/app/apps/api/src/main.ts",
+    "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "workspace/app/apps/api/src/workspaces/workspace-branding.spec.ts",
+    "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+  ],
+  "bindings": {
+    "forge/app/apps/api/src/main.ts": {
+      "candidate": {
+        "import": 64,
+        "WorkspaceBrandingService": 1058,
+        "WorkspaceBrandingController": 1071,
+        "PublicWorkspaceBrandingController": 1071,
+        "plugin": 1067
+      },
+      "current": {
+        "import": 64,
+        "WorkspaceBrandingService": 1058,
+        "WorkspaceBrandingController": 1071,
+        "PublicWorkspaceBrandingController": 1071,
+        "plugin": 1067
+      },
+      "changed": true
+    },
+    "products/gastro-oceanica/app/apps/api/src/main.ts": {
+      "candidate": {
+        "import": 69,
+        "WorkspaceBrandingService": 1026,
+        "WorkspaceBrandingController": 1039,
+        "PublicWorkspaceBrandingController": 1039,
+        "plugin": 1035
+      },
+      "current": {
+        "import": 69,
+        "WorkspaceBrandingService": 1026,
+        "WorkspaceBrandingController": 1039,
+        "PublicWorkspaceBrandingController": 1039,
+        "plugin": 1035
+      },
+      "changed": false
+    },
+    "products/rumo/app/apps/api/src/main.ts": {
+      "candidate": {
+        "import": 60,
+        "WorkspaceBrandingService": 1058,
+        "WorkspaceBrandingController": 1071,
+        "PublicWorkspaceBrandingController": 1071,
+        "plugin": 1067
+      },
+      "current": {
+        "import": 60,
+        "WorkspaceBrandingService": 1058,
+        "WorkspaceBrandingController": 1071,
+        "PublicWorkspaceBrandingController": 1071,
+        "plugin": 1067
+      },
+      "changed": false
+    },
+    "workspace/app/apps/api/src/main.ts": {
+      "candidate": {
+        "import": 68,
+        "WorkspaceBrandingService": 1292,
+        "WorkspaceBrandingController": 1302,
+        "PublicWorkspaceBrandingController": 1302,
+        "plugin": 1302
+      },
+      "current": {
+        "import": 68,
+        "WorkspaceBrandingService": 1292,
+        "WorkspaceBrandingController": 1302,
+        "PublicWorkspaceBrandingController": 1302,
+        "plugin": 1302
+      },
+      "changed": true
+    }
+  },
+  "structuralSha256": "65e116d749ce17ded5b8a2f9253f881a533c76e37c02df89926be48894272074",
+  "groups": 29,
+  "candidates": 4,
+  "review": [
+    {
+      "id": 1,
+      "symbol": "PublicWorkspaceBrandingController.current",
+      "kind": "MethodDeclaration",
+      "before": [
+        155
+      ],
+      "after": [
+        18
+      ],
+      "behavior": [
+        "conditions",
+        "returns",
+        "calls"
+      ],
+      "relocation": "13bd3774eb0c0a342f81935425071f1fb890e55cbd4706a54fa0a6091c6cea7b"
+    },
+    {
+      "id": 2,
+      "symbol": "PublicWorkspaceBrandingController.constructor",
+      "kind": "Constructor",
+      "before": [],
+      "after": [
+        17
+      ],
+      "behavior": []
+    },
+    {
+      "id": 3,
+      "symbol": "WorkspaceBrandingController.read",
+      "kind": "MethodDeclaration",
+      "before": [
+        147
+      ],
+      "after": [
+        10
+      ],
+      "behavior": [
+        "returns",
+        "calls"
+      ],
+      "relocation": "58287ba3d4b7fd7634c281b13db28e8daaa8b5b0f36f80321e129470e04c132c"
+    },
+    {
+      "id": 4,
+      "symbol": "WorkspaceBrandingController.constructor",
+      "kind": "Constructor",
+      "before": [],
+      "after": [
+        9
+      ],
+      "behavior": []
+    },
+    {
+      "id": 5,
+      "symbol": "WorkspaceBrandingController.update",
+      "kind": "MethodDeclaration",
+      "before": [
+        148
+      ],
+      "after": [
+        11
+      ],
+      "behavior": [
+        "returns",
+        "calls"
+      ],
+      "relocation": "3a08137d0c548a9ed7cd0ed8a847f48cbc689d11d003cdec3accb052fdb49e9d"
+    },
+    {
+      "id": 6,
+      "symbol": "PublicWorkspaceBrandingController",
+      "kind": "class",
+      "before": [],
+      "after": [
+        15
+      ],
+      "behavior": []
+    },
+    {
+      "id": 7,
+      "symbol": "WorkspaceBrandingController.verify",
+      "kind": "MethodDeclaration",
+      "before": [
+        149
+      ],
+      "after": [
+        12
+      ],
+      "behavior": [
+        "returns",
+        "calls"
+      ],
+      "relocation": "9b62defbf3b6ee648665f3e89930f8ed7ad0bb0dda76a8a05e0d28524f11b08b"
+    },
+    {
+      "id": 8,
+      "symbol": "WorkspaceBrandingController",
+      "kind": "class",
+      "before": [],
+      "after": [
+        7
+      ],
+      "behavior": []
+    },
+    {
+      "id": 9,
+      "symbol": "module.imports",
+      "kind": "module",
+      "before": [],
+      "after": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "behavior": []
+    },
+    {
+      "id": 10,
+      "symbol": "PublicWorkspaceBrandingController.constructor",
+      "kind": "Constructor",
+      "before": [
+        154
+      ],
+      "after": [],
+      "behavior": []
+    },
+    {
+      "id": 11,
+      "symbol": "WorkspaceBrandingController.constructor",
+      "kind": "Constructor",
+      "before": [
+        146
+      ],
+      "after": [],
+      "behavior": []
+    },
+    {
+      "id": 12,
+      "symbol": "WorkspaceBrandingService.constructor",
+      "kind": "Constructor",
+      "before": [
+        64
+      ],
+      "after": [],
+      "behavior": []
+    },
+    {
+      "id": 13,
+      "symbol": "WorkspaceBrandingService.adminView",
+      "kind": "MethodDeclaration",
+      "before": [
+        72
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "calls"
+      ]
+    },
+    {
+      "id": 14,
+      "symbol": "WorkspaceBrandingService.publicForHost",
+      "kind": "MethodDeclaration",
+      "before": [
+        132
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "calls",
+        "assignments",
+        "asyncControl"
+      ]
+    },
+    {
+      "id": 15,
+      "symbol": "WorkspaceBrandingService.read",
+      "kind": "MethodDeclaration",
+      "before": [
+        66
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "calls",
+        "assignments",
+        "asyncControl"
+      ]
+    },
+    {
+      "id": 16,
+      "symbol": "WorkspaceBrandingService.update",
+      "kind": "MethodDeclaration",
+      "before": [
+        79
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments",
+        "asyncControl"
+      ]
+    },
+    {
+      "id": 17,
+      "symbol": "WorkspaceBrandingService.verify",
+      "kind": "MethodDeclaration",
+      "before": [
+        112
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments",
+        "asyncControl"
+      ]
+    },
+    {
+      "id": 18,
+      "symbol": "BrandingInput",
+      "kind": "TypeAliasDeclaration",
+      "before": [
+        23
+      ],
+      "after": [],
+      "behavior": []
+    },
+    {
+      "id": 19,
+      "symbol": "BrandingRow",
+      "kind": "TypeAliasDeclaration",
+      "before": [
+        18
+      ],
+      "after": [],
+      "behavior": []
+    },
+    {
+      "id": 20,
+      "symbol": "PublicWorkspaceBrandingController",
+      "kind": "class",
+      "before": [
+        152
+      ],
+      "after": [],
+      "behavior": []
+    },
+    {
+      "id": 21,
+      "symbol": "WorkspaceBrandingController",
+      "kind": "class",
+      "before": [
+        144
+      ],
+      "after": [],
+      "behavior": []
+    },
+    {
+      "id": 22,
+      "symbol": "WorkspaceBrandingService",
+      "kind": "class",
+      "before": [
+        62
+      ],
+      "after": [],
+      "behavior": []
+    },
+    {
+      "id": 23,
+      "symbol": "color",
+      "kind": "function",
+      "before": [
+        31
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments"
+      ]
+    },
+    {
+      "id": 24,
+      "symbol": "hostname",
+      "kind": "function",
+      "before": [
+        40
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments"
+      ]
+    },
+    {
+      "id": 25,
+      "symbol": "relativeLuminance",
+      "kind": "function",
+      "before": [
+        25
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "calls",
+        "assignments"
+      ]
+    },
+    {
+      "id": 26,
+      "symbol": "safeLogo",
+      "kind": "function",
+      "before": [
+        50
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments"
+      ]
+    },
+    {
+      "id": 27,
+      "symbol": "module.exports",
+      "kind": "module",
+      "before": [],
+      "after": [
+        1,
+        2,
+        3
+      ],
+      "behavior": []
+    },
+    {
+      "id": 28,
+      "symbol": "module.imports",
+      "kind": "module",
+      "before": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "after": [],
+      "behavior": []
+    },
+    {
+      "id": 29,
+      "symbol": "workspaceBrandingPlugin",
+      "kind": "variable",
+      "before": [
+        12
+      ],
+      "after": [],
+      "behavior": [
+        "conditions",
+        "returns",
+        "assignments"
+      ]
+    }
+  ]
+}
