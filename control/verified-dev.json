@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "2e1823dd3d9714747879eb952e2f355475e512ea",
+  "supervisor": "492eddf9e3efdfd337ad8c91be3ec48df6135e92",
   "verification": "disposable-postgresql-signed-dev-gateways-workspace-cards-and-pinned-checkouts",
   "components": [
     {
@@ -16,8 +16,8 @@
     {
       "id": "forge",
       "branch": "forge-dev",
-      "commit": "15d303c110306c6b1ae135c7a86b692eb846dfda",
-      "tree": "a63faf265f18634842177631cdf7b745b8520aa2",
+      "commit": "9c8d23c880596c2ac2ecc31cd68b93222e4345c6",
+      "tree": "6b99fe106e341d4db2e16adb888c66f5530fb20b",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
       "contextResources": 27
@@ -51,9 +51,9 @@
     }
   ],
   "compatibility": {
-    "tree": "f2d0a5cca1a3e4e86937543e71958090e35c7b48",
+    "tree": "f04b0dfd00c881c7a7522fb7aa6204c99ddc3dcd",
     "status": "passed",
-    "logSha256": "c452b5cf72b5b1429cdb782aa3bc231e28d1157b782043f3c0341c36f3e639a7",
+    "logSha256": "ae2c07924737fd24d83bf402b8edbb1bdd72c3124312eece7d87a4f1bc698999",
     "productionApproval": false
   },
   "evidence": {
@@ -62,9 +62,9 @@
     "gastro-unit.log": "e43b221d634dfa2fd6c64a9cb0ab7da402bd3c811ceab990c651dbb05e9f7111",
     "gastro-recheck.log": "cc811ff573c6f773f09dfe928e59e3870950de8aed9719f7527c99e7d1177d9e",
     "gastro-isolation-policy.log": "f3dca57b798881d0c2ca5c0f60deab02c54cac07d65897c7e1e706d63afdef8b",
-    "sync-composition.log": "c452b5cf72b5b1429cdb782aa3bc231e28d1157b782043f3c0341c36f3e639a7",
+    "sync-composition.log": "ae2c07924737fd24d83bf402b8edbb1bdd72c3124312eece7d87a4f1bc698999",
     "sync-dispatch.json": "e8282daec6a317d13eb766067381c86f1c1828964c7d2809ff82d1d4345e7eeb",
-    "sync-contexts.json": "56609b782f7e12dc838e2c32813cc527a8fd906dc9a939cf79e110fe615117c0",
+    "sync-contexts.json": "f465cd29db7408d45117c0cd49b2619b37e463ee4c551e810cfe7dd773935df1",
     "sync-cards.json": "1e3e11cc366d6cfe1ec1a1a10cd9c7478356e46d482d8fe7c3e728eadf22db55",
     "sync-evidence.log": "5b385501040163889bf640621964723b3d0498edecdf0421af6e8ade55bc2ae4",
     "sync-control.log": "b2f84a6a4e3311aa560f39971f6f36709e64e255bb88eaaacb8eb4e951b7d036",
@@ -125,6 +125,11 @@
     "title-units.log": "a40c115a61c1e4ad1a7bd9b9f4e2495c1d6454fe3174c01c06e69b15aaf24303",
     "build.log": "ad045a878ee917384ec7bb9e888cc821581137619c34bd603684395c026cdb6a",
     "title-post.log": "e628a5a2953d80e4089b10b063faf460db67643dbadf9a3fa00d76b20251a783",
-    "title-api.json": "8514c34fbcad8b490cc9cc88df0bc30016099a65a886beb283c164979af84b37"
+    "title-api.json": "8514c34fbcad8b490cc9cc88df0bc30016099a65a886beb283c164979af84b37",
+    "isolated-queue.json": "435ee2354f2ae869591fda7fa8d5308ae1db1a0962fa2e3560536fe9dcc9e8a5",
+    "forge-goal.log": "0c48d1885cbe8833d1e67b074f20ab3d9025ca26b9ce1c4ea971ac06ccd8f13d",
+    "forge-units.log": "d4dbc57bb6ba4dd2140714fb9f8098f8ca0a0adf5b7a0a6594ea5808b085be64",
+    "forge-build.log": "0d8fd205b8e04c56915566642311940f1f77557b5c26d0b0dc56f8b660626308",
+    "forge-post.log": "2841f3b11cb02cd85ad0399c05c9474401c8bc26731225e9db17419885d1b7bb"
   }
 }
