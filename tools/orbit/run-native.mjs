@@ -57,6 +57,45 @@ async function verifyHost(workspace, alias, appRoot) {
       branch !== 'refs/heads/' + component.branches.prod) throw new Error('Checkout estável divergente.');
 }
 
+// Repository dispatch is a private API setting. A parent shell may be running
+// an isolated rehearsal with entirely different paths and project bindings.
+async function repositoryEnvironment(component, kind, settings, env, mutablePath) {
+  const mode = 'ORBIT_PRODUCT_REPOSITORY_DISPATCH';
+  const context = 'ORBIT_REPOSITORY_CONTEXT_ROOT';
+  const source = 'ORBIT_REPOSITORY_ROOT';
+  const map = 'ORBIT_FORGE_CODEX_PROJECT_MAP';
+  for (const key of [mode, context, source, map]) delete env[key];
+  if (kind !== 'api') {
+    delete env.ORBIT_API_ENV_FILE;
+    return;
+  }
+  if (!component) return;
+  if (settings.ORBIT_API_ENV_FILE !== undefined && settings.ORBIT_API_ENV_FILE !== mutablePath)
+    throw new Error('Configuração da API de outro ambiente.');
+  env.ORBIT_API_ENV_FILE = mutablePath;
+  const enabled = settings[mode] === 'enabled';
+  if (settings[mode] !== undefined && settings[mode] !== 'disabled' && !enabled)
+    throw new Error('Modo de despacho inválido.');
+  if (enabled) {
+    const { layout } = await import('../../control/inventory.mjs');
+    layout(root); // Require the main supervisor and its canonical repository storage.
+  }
+  env[mode] = enabled ? 'enabled' : 'disabled';
+  const workspace = component === 'workspace';
+  const key = workspace ? context : source;
+  if (settings[workspace ? source : context] !== undefined || (workspace && settings[map] !== undefined))
+    throw new Error('Configuração de despacho de outro produto.');
+  if (!workspace && settings[map] !== undefined) env[map] = settings[map];
+  if (!enabled && settings[key] === undefined) return;
+  const expected = workspace ? join(root, 'workspace/data/repository-context') : root;
+  if ((settings[key] !== undefined && settings[key] !== expected) || await realpath(expected) !== expected)
+    throw new Error('Raiz de despacho divergente.');
+  const info = await lstat(expected);
+  if (!info.isDirectory() || (workspace && (info.uid !== process.getuid() || (info.mode & 0o077))))
+    throw new Error('Diretório de despacho inválido.');
+  env[key] = expected;
+}
+
 async function prepare(id, kind) {
   const alias = runtimes[id];
   if (!alias || !['api', 'web'].includes(kind)) throw new Error('Informe um runtime e componente autorizados.');
@@ -78,8 +117,10 @@ async function prepare(id, kind) {
       await realpath(mutablePath) !== mutablePath || mutablePath !== join(envDir, kind + '.env'))
     throw new Error('Arquivo de ambiente fora do runtime.');
   const mutable = parseEnv(await regularFile(mutablePath));
-  const env = { ...process.env, ...settings.environment, ...mutable, ...settings.overrides };
+  const configured = { ...settings.environment, ...mutable, ...settings.overrides };
+  const env = { ...process.env, ...configured };
   for (const value of Object.values(env)) if (typeof value !== 'string') throw new Error('Configuração inválida.');
+  await repositoryEnvironment(alias.component, kind, configured, env, mutablePath);
 
   env.NODE_ENV = 'development';
   env.PATH = `${dirname(process.execPath)}:/home/meada/.local/bin:/usr/local/bin:/usr/bin:/bin`;

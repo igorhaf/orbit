@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
+import { chmod, mkdtemp, mkdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
@@ -125,4 +125,80 @@ test('the launcher starts in the stable product from the supervisor directory an
     assert.equal(switched.status,1);
     assert.doesNotMatch(switched.stderr,/DATABASE_URL|postgresql:|orbit-repositories/);
   }
+});
+
+test('native APIs isolate dispatch inputs and web receives neither repository paths nor the project map', async t => {
+  const { root, env } = await fixture(t);
+  const context = join(root, 'workspace/data/repository-context');
+  await mkdir(context, {recursive: true, mode: 0o700});
+  await mkdir(resolve(root, '../orbit-repositories'), {mode: 0o700});
+  await writeFile(join(root, 'orbit.composition.json'), JSON.stringify(composition));
+  const git = (...args) => execFileSync('/usr/bin/git', args, {cwd: root, stdio: 'pipe'});
+  git('init', '-q', '-b', 'main');
+  const mode = 'ORBIT_PRODUCT_REPOSITORY_DISPATCH';
+  const source = 'ORBIT_REPOSITORY_ROOT';
+  const publication = 'ORBIT_REPOSITORY_CONTEXT_ROOT';
+  const map = 'ORBIT_FORGE_CODEX_PROJECT_MAP';
+  const file = 'ORBIT_API_ENV_FILE';
+  const keys = [mode, source, publication, map, file];
+  const probe = 'console.log(JSON.stringify(' + JSON.stringify(keys) + '.map(k=>process.env[k])))';
+  Object.assign(env, {[mode]: 'enabled', [source]: '/elsewhere', [publication]: '/other/context',
+    [map]: 'inherited-map', [file]: '/other/api.env'});
+  const launch = (id, kind) => spawnSync(process.execPath, [runner, id, kind], {env, cwd: root, encoding: 'utf8'});
+  function expect(id, kind, values) {
+    const result = launch(id, kind);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), values);
+  }
+  for (const [id, app] of [['orbit', 'workspace/app'], ['orbit-dev', 'forge/app']]) {
+    const config = join(root, 'private/environments', id);
+    const api = join(config, 'api.env');
+    await mkdir(config, {recursive: true});
+    await mkdir(join(root, app, 'apps/api'), {recursive: true});
+    await mkdir(join(root, app, 'apps/web'), {recursive: true});
+    await mkdir(join(root, app, 'node_modules/next/dist/bin'), {recursive: true});
+    await writeFile(join(root, app, 'apps/api/dev-watch.mjs'), probe);
+    await writeFile(join(root, app, 'node_modules/next/dist/bin/next'), probe);
+    for (const kind of ['api','web']) {
+      const path = join(config, kind+'.env');
+      await writeFile(join(config, kind+'.json'), JSON.stringify({mutableEnvFile: path}));
+      await writeFile(path, kind === 'api' ? '' : mode+'=enabled\n'+map+'=private-map\n'+file+'='+api+'\n');
+    }
+    expect(id, 'web', [null, null, null, null, null]);
+    expect(id, 'api', ['disabled', null, null, null, api]);
+    if (id === 'orbit') {
+      await writeFile(api, publication+'='+context+'\n');
+      expect(id, 'api', ['disabled', null, context, null, api]);
+      await writeFile(api, mode+'=enabled\n');
+      expect(id, 'api', ['enabled', null, context, null, api]);
+    } else {
+      await writeFile(api, mode+'=enabled\n'+map+'={}\n');
+      expect(id, 'api', ['enabled', root, null, '{}', api]);
+    }
+    for (const bad of [mode+'=unknown', file+'=/other/api.env', source+'=/other', publication+'=/other']) {
+      await writeFile(api, bad+'\n');
+      const result = launch(id, 'api');
+      assert.equal(result.status, 1);
+      assert.doesNotMatch(result.stderr, /inherited-map|\/other|private-map/);
+    }
+  }
+  git('symbolic-ref', 'HEAD', 'refs/heads/preview');
+  await writeFile(join(root, 'private/environments/orbit/api.env'), mode+'=enabled\n');
+  assert.equal(launch('orbit', 'api').status, 1);
+});
+
+test('Workspace context cannot be redirected by a link or a public directory', async t => {
+  const {root, config, env} = await fixture(t);
+  const context = join(root, 'workspace/data/repository-context');
+  await mkdir(join(root, 'workspace/data'), {recursive: true});
+  await writeFile(join(config, 'api.env'), 'ORBIT_REPOSITORY_CONTEXT_ROOT='+context+'\n');
+  const check = () => spawnSync(process.execPath, [runner, 'orbit', 'api', '--check'], {env, encoding: 'utf8'});
+  await symlink(config, context);
+  assert.equal(check().status, 1);
+  await rm(context);
+  await mkdir(context, {mode: 0o700});
+  await chmod(context, 0o755);
+  assert.equal(check().status, 1);
+  await chmod(context, 0o700);
+  assert.equal(check().status, 0);
 });
