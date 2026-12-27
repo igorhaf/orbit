@@ -23,6 +23,11 @@ type ReconciliationTarget={id:string;name:string;boardId:string;boardTitle:strin
 type PlanningSession={id:string;projectId:string;title:string;createdAt:string;environmentId:string;boardId:string};
 type PlanningRead={thread:{id:string;turns:Array<{id:string;status:string;items:Array<{id:string;type:string;text?:string;content?:Array<{text?:string}>}>}>};activeTurnId:string|null;partials:Array<{id:string;text:string}>};
 type ReconciliationResult={environment:{id:string;name:string};boardId:string;boardTitle:string;summary:string;truncated:boolean;reconciliationStatus?:'applying'|'completed'|'partial'|'failed';reconciliationId?:string;context?:{algorithm:string;candidateCount:number;indexedCount:number;expanded:boolean;reviewed:boolean;manifestHash:string};cards:Array<{id:string;title:string;state:'changed'|'created'|'reconciled'|'archived'|'kept'|'failed';reason:string;href:string;version?:{from:number|null;to:number|null};facetVersion?:{facet:string;from:number|null;to:number|null};excerpt?:{before:string|null;after:string|null}}>};
+type ReconciliationHistoryItem = (ReconciliationResult | {state:'complete';impact:'no-impact';boardId:string;cards:[]}) & {
+  id:string;requestKey:string;prompt:string|null;executeRequested:boolean;
+  status:'applying'|'completed'|'partial'|'failed';updatedAt:string;
+  runs?:Array<{runId:string;cardId:string;status:string;stage:string}>;
+};
 type ReconciliationMemory=Array<{role:'user';text:string}|{role:'assistant';summary:string;cards:Array<{id:string;title:string;state:string;version?:{from:number|null;to:number|null}}>} >;
 type EvidenceFile={path:string;status:string;before:{sha256?:string;binary?:boolean}|null;after:{sha256?:string;binary?:boolean}|null;content_status?:string;content?:{before:string|null;after:string|null;redacted:boolean}};
 type FileScopeEvidence={version:number;status:string;reason?:string;observation?:string;truncated?:boolean;files?:EvidenceFile[]};
@@ -271,13 +276,24 @@ export function CodexIdeSidebar(){
   useEffect(()=>{
     if(existingRunId||!open||!allowed||view!=='codex'||!environment)return;
     let mounted=true;
-    void api<{reconciliations:Array<ReconciliationResult&{id:string;requestKey:string;prompt:string|null;executeRequested:boolean;status:'applying'|'completed'|'partial'|'failed';updatedAt:string;runs?:Array<{runId:string;cardId:string;status:string;stage:string}>}>}>(`/codex-ide/reconciliations?environmentId=${encodeURIComponent(environment)}`)
+    void api<{reconciliations:ReconciliationHistoryItem[]}>(`/codex-ide/reconciliations?environmentId=${encodeURIComponent(environment)}`)
       .then(({reconciliations})=>{if(!mounted)return;setMessages(current=>{
         const live=current.filter(message=>message.environmentId===environment);
-        const restored:Message[]=reconciliations.flatMap(item=>[
-          ...(item.prompt?[{id:item.requestKey,role:'user' as const,text:item.prompt,environmentId:environment,execute:item.executeRequested}]:[]),
-          {id:item.id,role:'assistant' as const,text:item.summary,environmentId:environment,execute:item.executeRequested,result:{...item,reconciliationStatus:item.status,reconciliationId:item.id},...(item.runs?.length?{execution:{status:runStatus(item.runs[0]!.status),cardId:item.runs[0]!.cardId,runId:item.runs[0]!.runId}}:{})},
-        ]);
+        const restored:Message[]=reconciliations.flatMap<Message>(item=>{
+          if('impact' in item && item.impact==='no-impact'){
+            return [{id:item.id,role:'assistant',text:'Execução concluída sem alterações nos arquivos.',environmentId:environment}];
+          }
+          if(!('environment' in item)||!item.environment?.name||typeof item.summary!=='string'||!Array.isArray(item.cards)){
+            return [{id:item.id,role:'assistant',text:'Registro de reconciliação incompleto. Revise o quadro antes de executar.',environmentId:environment}];
+          }
+          const run=item.runs?.[0];
+          return [
+            ...(item.prompt?[{id:item.requestKey,role:'user' as const,text:item.prompt,environmentId:environment,execute:item.executeRequested}]:[]),
+            {id:item.id,role:'assistant',text:item.summary,environmentId:environment,execute:item.executeRequested,
+              result:{...item,reconciliationStatus:item.status,reconciliationId:item.id},
+              ...(run?{execution:{status:runStatus(run.status),cardId:run.cardId,runId:run.runId}}:{})},
+          ];
+        });
         const restoredIds=new Set(restored.map(item=>item.id));
         return [...restored.map(item=>live.find(message=>message.id===item.id&&message.execution)||item),...live.filter(message=>!restoredIds.has(message.id))].slice(-80);
       });

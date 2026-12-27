@@ -67,7 +67,10 @@ test('Sidebar uses Forge reconciliation options while keeping direct execution o
       if (path === '/api/auth/me') return route.fulfill({ json: { id: actor, permissions: ['codex.ide.read', 'codex.ide.write','environments.read','monitoring.read'] } });
       if (path === '/api/codex-ide/activity') return route.fulfill({ json: [] });
       if (path === '/api/codex-ide/catalog') return route.fulfill({ json: { environments: ['forge', 'workspace'].map(id => ({ id, name: id, boardId: id, boardTitle: id, planningAvailable: false })) } });
-      if (path === '/api/codex-ide/reconciliations') return route.fulfill({ json: { reconciliations: [] } });
+      if (path === '/api/codex-ide/reconciliations') return route.fulfill({ json: { reconciliations: environment === 'forge' ? [{
+        id: 'no-change', requestKey: 'previous-run', prompt: 'Reconciliação pós-execução sem alterações.',
+        executeRequested: false, status: 'completed', state: 'complete', impact: 'no-impact', boardId: 'forge', cards: [], runs: [],
+      }] : [] } });
       if (path === '/api/codex-ide/reconciliation-models') {
         if (request.method() === 'PUT') {
           const selection = request.postDataJSON() as Partial<Selection>;
@@ -119,6 +122,8 @@ test('Sidebar uses Forge reconciliation options while keeping direct execution o
   const effort = (page: Page) => page.getByRole('combobox', { name: 'Esforço', exact: true });
   const direct = (page: Page) => page.getByRole('checkbox', { name: /executar a demanda no Forge/ });
   const page = await openSidebar('actor-a');
+  await page.getByText('Execução concluída sem alterações nos arquivos.', { exact: true }).waitFor();
+  assert.equal(await page.locator('.ci-card-balloons').count(), 0);
   await model(page).getByRole('option', { name: models[0].label }).waitFor({ state: 'attached' });
   assert.deepEqual(await model(page).locator('option').allTextContents(), ['Padrão do Forge', models[0].label]);
 

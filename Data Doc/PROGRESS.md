@@ -1,5 +1,7 @@
 # Progresso — Goal 01
 
+> **Workspace · 26/12/2026.** A barra lateral exibe execuções sem alterações como mensagem simples ao restaurar o histórico. [Causa e verificação](WORKSPACE_HISTORICO_SEM_IMPACTO.md)
+
 > **26/12/2026 · G35.** As 52 etapas foram aceitas em DEV. O despacho encerra a fila. Uma nova promoção depende de autorização específica e dos quatro impedimentos do inventário. Os registros abaixo mantêm as decisões da época. [Resumo](GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md) · [Relatório técnico](GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md) · [Evidências](GOAL_003_CONSOLIDADO/G35_EVIDENCE.json)
 
 > **G34 validado em DEV.** Os 30 critérios críticos conferem com os responsáveis e a matriz de G33. O único bloqueio formal de G34 era a pendência de R10, R21 e R24 na regressão. Os três têm aceite no corte de 96b28297. [Revisão](<GOAL_003_CONSOLIDADO/G34_RELATORIO.md>) · [Recibo](<GOAL_003_CONSOLIDADO/G34_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/G34_COMO_TESTAR.md>)
