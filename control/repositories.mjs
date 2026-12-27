@@ -1,11 +1,13 @@
 // The native supervisor supplies trusted public keys, live observations and the
 // physical write coordinator. HTTP inputs can never select a filesystem path.
 import {join,resolve} from 'node:path';
-import {realpathSync,readFileSync,writeFileSync,existsSync} from 'node:fs';
-import {git,head,dirty,requireState,fingerprint,verifyProof} from '../tools/orbit/generation-baseline.mjs';
+import {isDeepStrictEqual} from 'node:util';
+import {realpathSync,readFileSync,writeFileSync,existsSync,lstatSync,unlinkSync} from 'node:fs';
+import {git,head,dirty,requireState,fingerprint,verifyProof,verifyVersionManifest} from '../tools/orbit/generation-baseline.mjs';
 import {verifyTransition} from '../tools/orbit/global-reconciliation.mjs';
 
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+import {withPromotionLease} from './promotion-lease.mjs';
 export {repositoryMatrix};
 const supervisorRoot=resolve(import.meta.dirname,'..');
 const ref=branch=>'refs/heads/'+branch;
@@ -31,64 +33,110 @@ function assertBoundCheckout(root,component,stage,row,repo){
   return path;
 }
 
-export function productPromotions({root=supervisorRoot,keys,observe,withRepositoryLease}){
+export function productPromotions({root=supervisorRoot,keys,observe,coordinationPool}){
   const {storage,composition}=layout(root);
   const operational=root===supervisorRoot;
   requireState(operational?keys?.stage==='prod':
     keys?.stage==='laboratory'&&storage!==resolve(supervisorRoot,'../orbit-repositories'),'unauthorized-supervisor');
+  requireState(typeof coordinationPool?.connect==='function'&&typeof observe==='function','missing-control-dependencies');
   const plan=(id,to)=>promotionPlan(root,id,to);
-  async function apply(request){
-    const {intent,manifest,approval,control}=structuredClone(request);
+  function authorized(request){
+    const {intent,manifest,approval,control}=request;
     const {component:id,to}=intent.plan;
     const component=composition.components.find(c=>c.id===id);
     requireState(component&&['hom','prod'].includes(to)&&intent.stage===keys.stage&&
-      intent.release===manifest.manifestSha256&&verifyProof(approval,keys.approver,intent)&&
+      verifyVersionManifest(manifest)&&intent.release===manifest.manifestSha256&&verifyProof(approval,keys.approver,intent)&&
       verifyProof(control,keys.supervisor,intent)&&!keys.approver.equals(keys.supervisor),'unapproved-promotion');
-    const repo=join(storage,id+'.git'),operation=fingerprint(intent);
-    const receipt=join(storage,operation+'.json');
-    return withRepositoryLease(repo,async lease=>{
+    return {component,id,to,operation:fingerprint(intent)};
+  }
+  async function validateCandidate({intent,manifest},{component:id,to,source},operation){
+    const live=structuredClone(await observe(id,to,manifest.manifestSha256,operation));
+    if(operational)requireState(live.observed?.control?.stage==='prod'&&live.observed.control.authority===true&&
+      live.observed.control.commit===head(root)&&live.observed.acm?.healthy===true,'missing-operational-authority');
+    const matrix=manifest.payload.reconciliation.body.payload.matrix;
+    const destinationSet=repositoryMatrix(root).filter(row=>row.stage===to);
+    requireState(matrix.length===destinationSet.length&&destinationSet.every(peer=>matrix.some(row=>
+      row.id===peer.component&&row.release.commit===(peer.component===id?source.commit:peer.commit)))&&
+      live.integrationGate===manifest.payload.gate&&manifest.payload.commit===source.commit&&
+      manifest.payload.composition.tree===source.tree&&manifest.payload.repositoryId===id&&
+      matrix.some(row=>row.id===id&&row.release.commit===source.commit&&
+        row.release.artifact===manifest.payload.artifact),'unbound-candidate');
+    if(to==='prod')requireState(live.homolog&&intent.homolog===fingerprint(live.homolog),'homolog-required');
+    const homolog=to==='prod'?live.homolog:null;
+    verifyTransition(manifest,keys,live.observed,homolog);
+    return {live,homolog};
+  }
+  async function review(request){
+    const {component,id,to,operation}=authorized(request);
+    const {intent}=request;
+    const current=plan(id,to);
+    requireState(current.changed&&fingerprint(current)===fingerprint(intent.plan)&&
+      Number.isSafeInteger(intent.expires)&&Date.now()<intent.expires&&intent.expires<=Date.now()+300000,'plan-expired');
+    requireState(!existsSync(join(storage,id+'.git','orbit-promotion.pending')),'promotion-review-required');
+    await validateCandidate(request,current,operation);
+    return {operation,component:component.id,from:current.from,to,source:current.source.commit,
+      previous:current.destination.commit,release:intent.release,expires:intent.expires};
+  }
+  async function apply(input,{signal}={}){
+    const request=structuredClone(input);
+    const {component,id,to,operation}=authorized(request);
+    const {intent,manifest}=request;
+    const repo=join(storage,id+'.git');
+    const receipt=join(repo,'orbit-promotion-'+operation+'.json');
+    const pending=join(repo,'orbit-promotion.pending');
+    const deadline=AbortSignal.timeout(60000);
+    return withPromotionLease({root,component,repo,operation,pool:coordinationPool,
+      signal:signal?AbortSignal.any([signal,deadline]):deadline},async lease=>{
       await lease.assertActive();
       if(operational)verifyInitialComposition(root);
+      requireState(!existsSync(pending),'promotion-review-required');
       if(existsSync(receipt)){
+        const info=lstatSync(receipt);
+        requireState(info.isFile()&&info.nlink===1&&info.uid===process.getuid()&&!(info.mode&0o077)&&info.size<4096,'invalid-receipt');
         const result=JSON.parse(readFileSync(receipt,'utf8'));
-        requireState(result.operation===operation&&result.commit===intent.plan.source.commit&&
+        requireState(result.operation===operation&&result.component===id&&result.to===to&&result.from===intent.plan.from&&
+          result.release===intent.release&&result.published===false&&result.previous===intent.plan.destination.commit&&
+          result.tree===intent.plan.source.tree&&result.commit===intent.plan.source.commit&&
           git(repo,'rev-parse',ref(component.branches[to]))===result.commit,'receipt-drift');
+        if(to==='hom')assertBoundCheckout(root,component,to,{...intent.plan.destination,commit:result.commit},repo);
         return result;
       }
       const current=plan(id,to);
       requireState(current.composition===fingerprint(composition)&&fingerprint(current)===fingerprint(intent.plan)&&current.changed,'plan-expired');
       const {source,destination,from}=current;
-      const live=await observe(id,to,manifest.manifestSha256);
-      const matrix=manifest.payload.reconciliation.body.payload.matrix;
-      const destinationSet=repositoryMatrix(root).filter(row=>row.stage===to);
-      requireState(matrix.length===destinationSet.length&&destinationSet.every(peer=>matrix.some(row=>
-        row.id===peer.component&&row.release.commit===(peer.component===id?source.commit:peer.commit)))&&
-        live.integrationGate===manifest.payload.gate&&manifest.payload.commit===source.commit&&
-        manifest.payload.composition.tree===source.tree&&manifest.payload.repositoryId===id&&
-        matrix.some(row=>row.id===id&&row.release.commit===source.commit&&
-          row.release.artifact===manifest.payload.artifact),'unbound-candidate');
-      if(to==='prod')requireState(live.homolog&&intent.homolog===fingerprint(live.homolog),'homolog-required');
-      verifyTransition(manifest,keys,live.observed,to==='prod'?live.homolog:null);
+      const {live,homolog}=await validateCandidate(request,current,operation);
       await lease.assertActive();
       requireState(fingerprint(plan(id,to))===fingerprint(current)&&Number.isSafeInteger(intent.expires)&&Date.now()<intent.expires&&
         intent.expires<=Date.now()+300000,'plan-expired');
       assertBoundCheckout(root,component,from,source,repo);
-      if(to==='hom'){
-        const path=assertBoundCheckout(root,component,to,destination,repo);
-        git(path,'merge','--ff-only','--no-edit',source.commit);
-        requireState(head(path)===source.commit&&!dirty(path),'homolog-checkout-drift');
-      }else{
+      const path=to==='hom'?assertBoundCheckout(root,component,to,destination,repo):repo;
+      if(to==='prod'){
         requireState(!git(repo,'worktree','list','--porcelain').split('\n').includes('branch '+ref(destination.branch)),'production-mounted');
-        git(repo,'update-ref',ref(destination.branch),source.commit,destination.commit);
       }
+      await lease.assertActive();
+      requireState(isDeepStrictEqual(await observe(id,to,manifest.manifestSha256,operation),live),'observation-changed');
+      verifyTransition(manifest,keys,live.observed,homolog);
+      requireState(Date.now()<intent.expires,'plan-expired');
+      // If ownership or the process is lost after this point, leave the
+      // attempt visible for reconciliation. Never retry or roll back blindly.
+      const attempt={operation,component:id,from,to,previous:destination.commit,commit:source.commit,release:intent.release};
+      writeFileSync(pending,JSON.stringify(attempt)+'\n',{flag:'wx',mode:0o600,flush:true});
+      await lease.mutate(path,to==='hom'?['merge','--ff-only','--no-edit','--no-overwrite-ignore',source.commit]:
+        ['update-ref',ref(destination.branch),source.commit,destination.commit]);
+      if(to==='hom')assertBoundCheckout(root,component,to,{...destination,commit:source.commit},repo);
+      const expected=repositoryMatrix(root).map(row=>row.component===id&&row.stage===to?destination:row);
+      requireState(git(repo,'rev-parse',ref(destination.branch))===source.commit&&fingerprint(expected)===current.matrix,
+        'post-promotion-drift');
       await lease.assertActive();
       const result={operation,component:id,from,to,previous:destination.commit,commit:source.commit,
         tree:source.tree,release:intent.release,recordedAt:new Date().toISOString(),published:false};
       writeFileSync(receipt,JSON.stringify(result)+'\n',{flag:'wx',mode:0o600,flush:true});
+      requireState(fingerprint(JSON.parse(readFileSync(pending,'utf8')))===fingerprint(attempt),'promotion-review-required');
+      unlinkSync(pending);
       return result;
     });
   }
-  return {plan,apply};
+  return {plan,review,apply};
 }
 
 if(process.argv[1]===import.meta.filename){

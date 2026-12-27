@@ -96,3 +96,24 @@ O supervisor produz um diretório de contexto privado de cada componente em `wor
 6. Execute `nice -n 15 node control/verify-composition.mjs dev` para compor os cinco commits em um diretório temporário e aplicar os verificadores de Forge e Core em sequência. Cada árvore deve corresponder ao seu commit. A composição usa dependências locais quando os manifestos e arquivos de lock coincidem. O comando não emite aprovação de produção.
 
 O avanço de um projeto técnico não reescreve o histórico dos Cards. Demandas que cruzam repositórios exigem escopos coordenados por componente na mesma Feature Goal. Arquivos comuns do supervisor não são transferidos para branches de produto. Antes de ativar a fila operacional, revalidar a identidade dos projetos, o commit publicado, a equivalência do contexto e as verificações e permissões de cada execução.
+
+## BIOS e promoções locais no Control
+
+A BIOS estática continua sendo um relatório de leitura. A versão servida pelo supervisor em `main` oferece um formulário somente ao operador e somente para uma proposta válida do diretório privado. A origem é local, em `127.0.0.1`. A interface não recebe URLs, caminhos, comandos Git ou chaves de assinatura. O Forge e o Control compartilham o coordenador físico do Core. Os processos supervisionados de promoção têm acesso restrito à atualização Git prevista no plano.
+
+Para reproduzir o ensaio, use as dependências já instaladas do Forge, sua API compilada, Git, PostgreSQL nativo e Python. Execute na raiz como usuário sem privilégios.
+
+```sh
+env -i PATH=/usr/bin:/bin HOME=/nonexistent node --test --test-concurrency=1 control/*.test.mjs
+```
+
+O ensaio cria repositórios e bancos efêmeros, abre uma porta local temporária e envia uma confirmação de formulário por HTTP. Confira os casos de concorrência, assinatura, observação vencida, proposta alterada, origem indevida, confirmação única e recusa de produção sem prova de HOM. O teste não usa as credenciais operacionais.
+
+### Contrato do host
+
+- A instalação autorizada fornece `~/.config/orbit/control-git/` em modo 0700 e dois arquivos JSON em modo 0600, pertencentes ao usuário do serviço e sem links. O supervisor não cria credenciais nem assina propostas.
+- Em `settings.json`, configure `port` local acima de 1023, `approver` e `supervisor` como chaves públicas Ed25519 distintas em PEM SPKI, `credentials.operator` e `credentials.observer` como segredos aleatórios independentes de 32 bytes em hexadecimal minúsculo. A seção `coordination` declara `host` igual a `/var/run/postgresql`, `port`, `database` e `user` para coordenação por socket local. Use um papel restrito à coordenação. A consulta de disponibilidade e as travas não exigem acesso a tabelas de produto.
+- O emissor autorizado publica atomicamente em `pending.json` um vetor com até dez objetos. Cada objeto traz `intent`, `approval`, `control`, `manifest` e `witness`. O intent vincula plano, estágio da autoridade, hash do manifesto, hash da prova de homologação quando aplicável e validade. As duas assinaturas cobrem o mesmo intent. O manifesto inclui a conciliação global assinada. O campo `witness` leva uma segunda dupla de assinaturas sobre `body` no formato `orbit.control-observation/1`, vinculando operação, componente, destino, release, revisão do supervisor, composição e observação de saúde de até 60 segundos. Veja a montagem de laboratório em `control/repositories.test.mjs`. Na instalação real o estágio da autoridade é `prod`, inclusive para promover a HOM.
+- `node control/native-promotions.mjs --check` verifica a configuração, a composição inicial, a árvore do supervisor e o formato geral da fila sem abrir porta. A falta de provisionamento resulta em saída 1. A validação de cada proposta ocorre na consulta e na aplicação. Somente após homologação e autorização específica do Control, `node control/native-promotions.mjs --serve` inicia o processo em primeiro plano. Uma alteração de configuração, revisão ou composição exige recarregamento.
+- No endereço local informado pelo processo, autentique-se como `observer` para consultar as quinze referências ou como `operator` para conferir a origem, o destino e a validade. Confira os commits, marque a confirmação e aplique a promoção local. A confirmação do formulário vale por até um minuto. Recarregue a página se vencer. A API oferece `GET /v1/repositories` e `POST /v1/promotions`. A escrita exige Bearer do operador, cabeçalho `X-Orbit-Control: 1`, JSON com apenas `operation` e `confirm` igual a `true`, sem origem de navegador.
+- O recibo privado `orbit-promotion-<operação>.json` pertence ao repositório bare do produto. Repetir a mesma aplicação com recibo íntegro e destino inalterado devolve o recibo. Se houver `orbit-promotion.pending`, suspenda a promoção desse componente e confira propriedade, branches e árvore com o responsável antes de reconciliar. Não remova marcadores automaticamente. A operação não dispara push, implantação ou reinício.

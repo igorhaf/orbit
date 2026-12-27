@@ -1,0 +1,136 @@
+// The host supplies independently signed candidates and fresh observations.
+// Transport credentials grant access to the UI, never release approval.
+import {createServer} from 'node:http';
+import {randomBytes,timingSafeEqual} from 'node:crypto';
+import {resolve} from 'node:path';
+import {bios} from './bios.mjs';
+import {productPromotions,repositoryMatrix} from './repositories.mjs';
+import {fingerprint} from '../tools/orbit/generation-baseline.mjs';
+
+const hex=/^[a-f0-9]{64}$/;
+function check(ok,status){if(!ok)throw Object.assign(new Error('request-refused'),{status});}
+function same(a,b){
+  return typeof a==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
+}
+function authenticate(header,credentials){
+  for(const role of ['operator','observer']){
+    const secret=credentials[role];
+    if(same(header,'Bearer '+secret)||same(header,'Basic '+Buffer.from(role+':'+secret).toString('base64')))return role;
+  }
+  return null;
+}
+async function readBody(req){
+  let bytes=0;
+  const parts=[];
+  for await(const chunk of req){
+    bytes+=chunk.length;
+    check(bytes<=1024,413);
+    parts.push(chunk);
+  }
+  return Buffer.concat(parts).toString('utf8');
+}
+export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,...dependencies}){
+  check(['operator','observer'].every(role=>typeof credentials?.[role]==='string'&&hex.test(credentials[role]))&&
+    credentials.operator!==credentials.observer&&typeof pending==='function',403);
+  const manager=productPromotions({root,...dependencies});
+  const proofs=new Map();
+  async function inbox(){
+    const rows=structuredClone(await pending());
+    check(Array.isArray(rows)&&rows.length<=10,503);
+    const requests=new Map();
+    for(const row of rows){
+      const key=fingerprint(row.intent);
+      check(!requests.has(key),409);
+      requests.set(key,row);
+    }
+    return requests;
+  }
+  async function proposals(html){
+    const queue=await inbox();
+    const result=[];
+    for(const [token,item] of proofs)if(item.expires<=Date.now())proofs.delete(token);
+    for(const request of queue.values()){
+      let entry;
+      try{entry=await manager.review(request);}catch{continue;}
+      if(html){
+        check(proofs.size<256,429);
+        const token=randomBytes(32).toString('hex');
+        proofs.set(token,{operation:entry.operation,expires:Math.min(Date.now()+60000,entry.expires)});
+        entry.proof=token;
+      }
+      result.push(entry);
+    }
+    return result;
+  }
+  let busy=false;
+  const server=createServer({maxHeaderSize:8192,requestTimeout:10000,headersTimeout:5000,keepAliveTimeout:1000},async(req,res)=>{
+    const reply=(status,data,html=false)=>{
+      res.writeHead(status,{'Content-Type':html?'text/html; charset=utf-8':'application/json; charset=utf-8',
+        'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+        'Referrer-Policy':'same-origin','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin',
+        ...(status===401?{'WWW-Authenticate':'Basic realm="Orbita Control"'}:{})});
+      res.end(html?data:JSON.stringify(data));
+    };
+    try{
+      const endpoint='127.0.0.1:'+server.address().port;
+      check(req.headers.host===endpoint&&(!req.headers.origin||req.headers.origin==='http://'+endpoint),403);
+      for(const name of ['host','authorization','x-orbit-control','origin','content-type'])
+        check((req.headersDistinct[name]?.length??0)<=1,400);
+      const actor=authenticate(req.headers.authorization,credentials);
+      check(actor,401);
+      if(req.method==='GET'&&req.url==='/'){
+        return reply(200,bios(root,actor==='operator'?await proposals(true):[]),true);
+      }
+      if(req.method==='GET'&&req.url==='/v1/repositories'){
+        return reply(200,{matrix:repositoryMatrix(root),pending:actor==='operator'?await proposals(false):[]});
+      }
+      check(req.method==='POST'&&['/promote','/v1/promotions'].includes(req.url),404);
+      check(actor==='operator',403);
+      let operation;
+      const raw=await readBody(req);
+      if(req.url==='/promote'){
+        check(req.headers.origin==='http://'+endpoint&&
+          /^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(req.headers['content-type']),403);
+        const form=new URLSearchParams(raw);
+        check([...form.keys()].sort().join(',')==='confirm,operation,proof'&&form.get('confirm')==='yes',400);
+        operation=form.get('operation');
+        const proof=proofs.get(form.get('proof'));
+        check(proof&&proof.operation===operation&&proof.expires>Date.now(),403);
+        proofs.delete(form.get('proof'));
+      }else{
+        check(req.headers['x-orbit-control']==='1'&&req.headers['content-type']==='application/json'&&
+          !req.headers.origin&&req.headers.authorization.startsWith('Bearer '),403);
+        let body;
+        try{body=JSON.parse(raw);}catch{check(false,400);}
+        check(body&&Object.keys(body).sort().join(',')==='confirm,operation'&&body.confirm===true,400);
+        operation=body.operation;
+      }
+      check(typeof operation==='string'&&hex.test(operation),400);
+      check(!busy,423);
+      busy=true;
+      try{
+        const request=(await inbox()).get(operation);
+        check(request,404);
+        let receipt;
+        try{receipt=await manager.apply(request);}catch{check(false,409);}
+        if(req.url==='/promote'){res.writeHead(303,{Location:'/','Cache-Control':'no-store'});return res.end();}
+        return reply(200,receipt);
+      }finally{busy=false;}
+    }catch(error){
+      const status=[400,401,403,404,409,413,423,429].includes(error?.status)?error.status:503;
+      return reply(status,{ok:false,status});
+    }
+  });
+  server.maxConnections=16;
+  return {
+    async open(port=0){
+      check(Number.isInteger(port)&&(port===0||port>=1024&&port<=65535),400);
+      await new Promise((done,fail)=>{server.once('error',fail);server.listen(port,'127.0.0.1',done);});
+      return 'http://127.0.0.1:'+server.address().port;
+    },
+    async close(){
+      if(server.listening)await new Promise((done,fail)=>server.close(error=>error?fail(error):done()));
+      proofs.clear();
+    }
+  };
+}

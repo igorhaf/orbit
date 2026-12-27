@@ -1,0 +1,37 @@
+import {createRequire} from 'node:module';
+import {resolve,join} from 'node:path';
+import {realpathSync} from 'node:fs';
+import {cleanEnv,requireState} from '../tools/orbit/generation-baseline.mjs';
+
+// Load the same canonical coordinator and guardian used by the Forge queues.
+// No runtime or product database is started by Control.
+const {require:load}=createRequire(new URL('../forge/app/package.json',import.meta.url))('tsx/cjs/api');
+const core=name=>load(resolve(import.meta.dirname,'../packages/orbit-core/src/execution',name+'.ts'),import.meta.url);
+const {withWorkspaceWriteLease,assertWorkspaceWriteCoverage}=core('workspace-coordinator');
+const {runManagedProcess}=core('managed-process');
+
+export function withPromotionLease({root,component,repo,operation,pool,signal},callback){
+  const hom=join(root,component.homCheckout);
+  requireState(realpathSync(hom)===hom&&realpathSync(repo)===repo,'invalid-promotion-root');
+  // The global matrix must stay stable during the transition. Protect the
+  // supervisor tree (including all DEV/HOM mounts) and this external common-dir.
+  const request={queue:'control_promotions',runId:operation,cardId:null,projectId:component.id,
+    projectRoot:root,workingDirectory:hom,signal};
+  return withWorkspaceWriteLease({pool},request,async lease=>{
+    const active=async()=>{
+      await lease.assertActive();
+      for(const path of [root,hom,repo])await assertWorkspaceWriteCoverage(path);
+    };
+    await active();
+    async function mutate(cwd,args){
+      requireState(cwd===repo||cwd===hom,'unbound-mutation');
+      await active();
+      const result=await runManagedProcess('/usr/bin/git',['-c','core.hooksPath=/dev/null','-c','core.fsmonitor=false',
+        '-c','core.untrackedCache=false','-c','gc.auto=0','-c','maintenance.auto=false','-c','submodule.recurse=false',...args],
+        {cwd,env:cleanEnv,signal:lease.signal,timeoutMs:30000,maxOutputBytes:4096});
+      await active();
+      requireState(result.code===0&&!result.signal,'promotion-mutation-failed');
+    }
+    return callback({assertActive:active,mutate});
+  });
+}

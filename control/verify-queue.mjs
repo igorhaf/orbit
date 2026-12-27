@@ -1,18 +1,17 @@
 // Local rehearsal only. Separate disposable databases, synthetic identities,
 // actual Forge queue/worker/coordinator, no real card, network gateway or AI.
 import assert from 'node:assert/strict';
-import {createHash,randomUUID,randomInt} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
-import {mkdtempSync,readFileSync,realpathSync,rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {readFileSync,realpathSync} from 'node:fs';
+import {withFixtureDatabases} from './fixture-postgres.mjs';
 import {resolve,join} from 'node:path';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const forge=join(root,'forge/app/apps/api'),workspace=join(root,'workspace/app/apps/api');
 const require=createRequire(join(forge,'package.json'));
-const {Pool}=require('pg');
 const {repositoryTarget}=require(join(workspace,'dist/plugins/environment-management/runtime/product-repository-settings.js'));
 const {forgeRunDispatchDigest}=require(join(workspace,'dist/execution/forge-run-contract.js'));
 const {mapForgePlanningProject}=require(join(forge,'dist/plugins/codex-ide/project-map.js'));
@@ -135,30 +134,14 @@ async function verifyQueue(){
   const before=repositoryMatrix(root);
   const {composition}=layout(root);
   assertClean(composition.components);
-  const bin=execFileSync('pg_config',['--bindir'],{encoding:'utf8'}).trim();
-  const home=mkdtempSync(join(tmpdir(),'orbit-queue-')),port=randomInt(20000,60000);
-  const pg=(name,...args)=>execFileSync(join(bin,name),args,{cwd:home,env:{PATH:'/usr/bin:/bin',LC_ALL:'C'},timeout:30000,stdio:'pipe'});
-  let started=false;
-  const pools=[];
-  try{
-    pg('initdb','-D','db','--no-sync','-A','trust','-U','fixture','--locale=C','--encoding=UTF8');
-    pg('pg_ctl','-D','db','-l','server.log','-w','-o',`-k ${home} -p ${port} -c listen_addresses='' -c shared_buffers=12MB -c unix_socket_permissions=0700`,'start');
-    started=true;
-    for(const database of ['workspace_fixture','forge_fixture']){
-      pg('createdb','-h',home,'-p',String(port),'-U','fixture',database);
-      pools.push(new Pool({host:home,port,user:'fixture',database,max:3,connectionTimeoutMillis:3000,statement_timeout:5000,ssl:false}));
-    }
-    const rows=await rehearse(...pools,composition.components);
+  await withFixtureDatabases(async (source,forge)=>{
+    const rows=await rehearse(source,forge,composition.components);
     assert.deepEqual(repositoryMatrix(root),before);
     assertClean(composition.components);
     if(rows.every(row=>row.status==='verified'))assert.equal(new Set(rows.map(row=>row.fileHash)).size,composition.components.length);
     console.log(JSON.stringify(rows,null,2));
     if(rows.some(row=>row.status!=='verified'))process.exitCode=1;
-  }finally{
-    await Promise.all(pools.map(pool=>pool.end()));
-    if(started)pg('pg_ctl','-D','db','-m','fast','-w','stop');
-    rmSync(home,{recursive:true,force:true});
-  }
+  });
 }
 if(process.argv[1]===import.meta.filename){
   if(process.argv.length>3||process.argv[2]&&process.argv[2]!=='--projects')throw Error('Use --projects or no argument');

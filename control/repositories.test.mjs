@@ -8,6 +8,10 @@ import {laboratoryAuthority} from '../tools/orbit/evolution-laboratory.mjs';
 import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
 import {bios} from './bios.mjs';
 import {repositoryMatrix,productPromotions} from './repositories.mjs';
+import {withFixtureDatabases} from './fixture-postgres.mjs';
+import {nativeSettings} from './native-promotions.mjs';
+import {createRequire} from 'node:module';
+const {withWorkspaceWriteLease}=createRequire(new URL('../forge/app/apps/api/package.json',import.meta.url))('./dist/execution/workspace-coordinator.js');
 
 function laboratory(t){
   const base=mkdtempSync(join(tmpdir(),'orbit-repository-control-'));
@@ -59,18 +63,18 @@ function candidate(root,dev,keys){
   return {manifest,observed};
 }
 
-test('Control restricts both Git hops to approved commits with current GRG, integration and HOM evidence',async t=>{
+test('Control restricts both Git hops to approved commits with current GRG, integration and HOM evidence',async t=>withFixtureDatabases(async (coordinationPool,forgePool)=>{
   const {root,dev}=laboratory(t),keys={...laboratoryAuthority(),stage:'laboratory'};
   const {manifest,observed}=candidate(root,dev,keys);
   let homolog;
-  const manager=productPromotions({root,keys,observe:()=>({observed,integrationGate:manifest.payload.gate,homolog}),
-    withRepositoryLease:(_repo,run)=>run({assertActive:()=>true})});
+  const manager=productPromotions({root,keys,coordinationPool,observe:()=>({observed,integrationGate:manifest.payload.gate,homolog})});
   const request=to=>{
     const intent={plan:manager.plan('rumo',to),stage:keys.stage,release:manifest.manifestSha256,
       homolog:homolog?fingerprint(homolog):null,expires:Date.now()+30000};
     return {intent,manifest,...keys.approve(intent)};
   };
   const original=head(root);
+  assert.throws(()=>productPromotions({root,keys,observe:()=>({})}),/missing-control-dependencies/);
   assert.throws(()=>productPromotions({root,keys:{...keys,stage:'prod'}}),/unauthorized-supervisor/);
   const rows=repositoryMatrix(root);
   assert.equal(rows.length,16);
@@ -95,7 +99,15 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   await assert.rejects(manager.apply(request('hom')),/observation/);
   observed.healthy=true;
   const updated=request('hom');
-  const receipt=await manager.apply(updated);
+  const before=head(join(root,'products/hom/rumo'));
+  await withWorkspaceWriteLease({pool:forgePool},{queue:'workspace_remote_runs',runId:'fixture',cardId:null,
+    projectId:'rumo',projectRoot:dev},async lease=>{
+    await lease.assertActive();
+    await assert.rejects(manager.apply(updated,{signal:AbortSignal.timeout(450)}),/cancelada|autorização/);
+    assert.equal(head(join(root,'products/hom/rumo')),before);
+  });
+  const [receipt,duplicate]=await Promise.all([manager.apply(updated),manager.apply(updated)]);
+  assert.deepEqual(duplicate,receipt);
   assert.deepEqual(await manager.apply(updated),receipt);
   assert.equal(receipt.commit,head(dev));
   await assert.rejects(manager.apply(request('prod')),/homolog-required/);
@@ -107,4 +119,83 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   assert.equal(git(dev,'rev-parse','refs/heads/rumo'),head(dev));
   assert.equal(manager.plan('rumo','prod').changed,false);
   assert.equal(head(root),original);
-});
+  const repo=join(root,'../orbit-repositories/rumo.git');
+  writeFileSync(join(repo,'orbit-promotion.pending'),'interrupted');
+  await assert.rejects(manager.apply(prod),/promotion-review-required/);
+}));
+
+test('native BIOS displays only signed proposals, applies by ID and rejects replays, cross-origin and injected input',async t=>
+  withFixtureDatabases(async coordinationPool=>{
+    const {promotionApi}=await import('./promotion-api.mjs');
+    const {root,dev,composition}=laboratory(t);
+    const keys={...laboratoryAuthority(),stage:'laboratory'};
+    const {manifest,observed}=candidate(root,dev,keys);
+    const trust={root,keys,coordinationPool,observe:()=>({observed,integrationGate:manifest.payload.gate})};
+    const manager=productPromotions(trust);
+    const intent={plan:manager.plan('rumo','hom'),stage:keys.stage,release:manifest.manifestSha256,homolog:null,expires:Date.now()+30000};
+    const request={intent,manifest,...keys.approve(intent)};
+    const operation=fingerprint(intent);
+    const credentials={operator:'a'.repeat(64),observer:'b'.repeat(64)};
+    const directory=join(root,'../private');
+    mkdirSync(directory,{mode:0o700});
+    const pem=key=>key.export({type:'spki',format:'pem'});
+    const settings={credentials,port:19035,approver:pem(keys.approver),supervisor:pem(keys.supervisor),
+      coordination:{host:'/var/run/postgresql',database:'fixture',user:'fixture',port:5432}};
+    const write=(name,data)=>writeFileSync(join(directory,name+'.json'),JSON.stringify(data),{mode:0o600});
+    write('settings',{...settings,supervisor:settings.approver});
+    assert.throws(()=>nativeSettings(root,directory),/invalid-control-settings/);
+    write('settings',settings);
+    const body={schema:'orbit.control-observation/1',stage:keys.stage,revision:head(root),composition:fingerprint(composition),
+      operation,component:'rumo',to:'hom',release:intent.release,live:{integrationGate:manifest.payload.gate,observed:{
+        ...observed,control:{stage:keys.stage,authority:true,commit:head(root)},acm:{healthy:true}}}};
+    const witness={body,...keys.approve(body)};
+    const {options}=nativeSettings(root,directory);
+    write('pending',[{...request,approval:request.control,witness}]);
+    const server=promotionApi({...options,coordinationPool});
+    const url=await server.open();
+    const viewer={authorization:'Bearer '+credentials.observer};
+    const admin={authorization:'Bearer '+credentials.operator};
+    const basic={authorization:'Basic '+Buffer.from('operator:'+credentials.operator).toString('base64')};
+    const api=(body,headers=admin)=>fetch(url+'/v1/promotions',{method:'POST',headers:{...headers,'x-orbit-control':'1',
+      'content-type':'application/json'},body:JSON.stringify(body)});
+    const form=(proof,origin=url)=>fetch(url+'/promote',{method:'POST',redirect:'manual',headers:{...basic,origin},
+      body:new URLSearchParams({proof,operation,confirm:'yes'})});
+    try{
+      assert.equal((await fetch(url+'/')).status,401);
+      assert.equal((await fetch(url+'/',{headers:{...admin,origin:'http://another.invalid'}})).status,403);
+      assert.equal((await fetch(url+'/v1/repositories',{headers:admin})).status,200);
+      assert.doesNotMatch(await (await fetch(url+'/',{headers:basic})).text(),/<form/);
+      assert.equal((await api({operation,confirm:true})).status,409);
+      write('pending',[{...request,manifest:{...manifest,payload:{...manifest.payload,version:'3.0.0'}},witness}]);
+      assert.doesNotMatch(await (await fetch(url+'/',{headers:basic})).text(),/<form/);
+      write('pending',[{...request,witness:{...witness,approval:witness.control}}]);
+      assert.equal((await api({operation,confirm:true})).status,409);
+      const expired={...body,live:{...body.live,observed:{...body.live.observed,checkedAt:Date.now()-61000}}};
+      write('pending',[{...request,witness:{body:expired,...keys.approve(expired)}}]);
+      assert.equal((await api({operation,confirm:true})).status,409);
+      assert.doesNotMatch(await (await fetch(url+'/',{headers:basic})).text(),/<form/);
+      write('pending',[{...request,witness}]);
+      const view=await (await fetch(url+'/v1/repositories',{headers:viewer})).json();
+      assert.equal(view.matrix.length,16);
+      assert.deepEqual(view.pending,[]);
+      assert.equal((await api({operation,confirm:true},viewer)).status,403);
+      assert.equal((await api({operation,confirm:true,root})).status,400);
+      assert.equal((await api({operation,confirm:false})).status,400);
+      assert.equal((await api({operation:'0'.repeat(64),confirm:true})).status,404);
+      const html=await (await fetch(url+'/',{headers:basic})).text();
+      assert.match(html,/DEV → Homologação/);
+      assert.ok(html.includes(operation));
+      assert.ok(!html.includes(root)&&!html.includes(request.approval.signature));
+      const proof=html.match(/name="proof" value="([a-f0-9]{64})"/)[1];
+      assert.equal((await form(proof,'http://another.invalid')).status,403);
+      assert.equal((await form('c'.repeat(64))).status,403);
+      assert.notEqual(head(join(root,'products/hom/rumo')),head(dev));
+      assert.equal((await form(proof)).status,303);
+      assert.equal(head(join(root,'products/hom/rumo')),head(dev));
+      assert.equal((await form(proof)).status,403);
+      const receipt=await (await api({operation,confirm:true})).json();
+      assert.equal(receipt.commit,head(dev));
+      assert.equal(receipt.published,false);
+      assert.doesNotMatch(await (await fetch(url+'/',{headers:basic})).text(),/<form/);
+    }finally{await server.close();}
+  }));
