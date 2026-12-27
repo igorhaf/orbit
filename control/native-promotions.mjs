@@ -1,8 +1,7 @@
 import {forgeApi} from '../tools/orbit/host-sources.mjs';
 // Native Control entry point. Read operator-provisioned public keys and
 // signed observations outside all Git trees. This process cannot sign.
-import {createPublicKey} from 'node:crypto';
-import {openSync,closeSync,constants,fstatSync,lstatSync,realpathSync,readFileSync} from 'node:fs';
+import {readSettings,readPrivateJson} from './native-settings.mjs';
 import {createRequire} from 'node:module';
 import {join,resolve} from 'node:path';
 import {userInfo} from 'node:os';
@@ -12,38 +11,16 @@ import {promotionApi} from './promotion-api.mjs';
 import {setSchema} from './promotion-set.mjs';
 
 const supervisorRoot=resolve(import.meta.dirname,'..');
-const privateEntry=info=>info.uid===process.getuid()&&!(info.mode&0o077);
-function read(directory,name,maxSize){
-  requireState(realpathSync(directory)===directory&&privateEntry(lstatSync(directory)),'invalid-control-directory');
-  const fd=openSync(join(directory,name),constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
-  try{
-    const stat=fstatSync(fd);
-    requireState(privateEntry(stat)&&stat.isFile()&&stat.nlink===1&&stat.size<=maxSize,'invalid-control-file');
-    return JSON.parse(readFileSync(fd,'utf8'));
-  }finally{closeSync(fd);}
-}
-function publicKey(pem){
-  requireState(typeof pem==='string'&&pem.startsWith('-----BEGIN PUBLIC KEY-----'),'public-key-required');
-  const key=createPublicKey(pem);
-  requireState(key.asymmetricKeyType==='ed25519'&&key.export({format:'pem',type:'spki'}).trim()===pem.trim(),'invalid-public-key');
-  return key;
-}
 export function nativeSettings(root,directory){
   const stage=root===supervisorRoot?'prod':'laboratory';
-  const config=read(directory,'settings.json',8192);
-  const keys={stage,approver:publicKey(config.approver),supervisor:publicKey(config.supervisor)};
+  const {config,keys:authorities}=readSettings(directory);
+  const keys={stage,...authorities};
   const {credentials,coordination,port}=config;
-  requireState(!keys.approver.equals(keys.supervisor)&&Number.isInteger(port)&&port>=1024&&port<=65535&&
-    ['operator','observer'].every(role=>typeof credentials?.[role]==='string'&&/^[a-f0-9]{64}$/.test(credentials[role]))&&
-    credentials.operator!==credentials.observer,'invalid-control-settings');
-  requireState(coordination?.host==='/var/run/postgresql'&&Number.isInteger(coordination.port)&&
-    coordination.port>0&&coordination.port<=65535&&[coordination.user,coordination.database].every(
-      name=>typeof name==='string'&&/^[a-z_][a-z0-9_]{0,62}$/.test(name)),'invalid-coordination-pool');
   const revision=head(root),composition=fingerprint(layout(root).composition);
   const pending=()=>{
-    requireState(fingerprint(config)===fingerprint(read(directory,'settings.json',8192))&&
+    requireState(fingerprint(config)===fingerprint(readPrivateJson(directory,'settings.json',8192))&&
       head(root)===revision&&fingerprint(layout(root).composition)===composition,'control-reload-required');
-    const entries=read(directory,'pending.json',2097152);
+    const entries=readPrivateJson(directory,'pending.json',2097152);
     requireState(Array.isArray(entries)&&entries.length<=10,'invalid-inbox');
     return entries;
   };
@@ -69,7 +46,15 @@ export function nativeSettings(root,directory){
 async function start(mode){
   requireState(['--check','--serve'].includes(mode)&&process.argv.length===3,'invalid-command');
   const directory=join(userInfo().homedir,'.config/orbit/control-git');
-  const {port,coordination,options}=nativeSettings(supervisorRoot,directory);
+  let settings;
+  try{settings=nativeSettings(supervisorRoot,directory);}
+  catch(error){
+    if(error.code!=='ENOENT'||![directory,join(directory,'settings.json')].includes(error.path))throw error;
+    console.error('Configuração ausente. Confira ~/.config/orbit/control-git/ ou prepare a instalação com node scripts/provision-control-git.mjs --prepare.');
+    process.exitCode=1;
+    return;
+  }
+  const {port,coordination,options}=settings;
   verifyInitialComposition(supervisorRoot);
   const pending=options.pending();
   requireState(!dirty(supervisorRoot),'dirty-supervisor');

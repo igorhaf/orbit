@@ -122,6 +122,17 @@ O ensaio cria repositórios e bancos efêmeros, abre uma porta local temporária
 - No endereço local informado pelo processo, autentique-se como `observer` para consultar as quinze referências ou como `operator` para conferir a origem, o destino e a validade. Confira os commits, marque a confirmação e aplique a promoção local. A confirmação do formulário vale por até um minuto. Recarregue a página se vencer. A API oferece `GET /v1/repositories` e `POST /v1/promotions`. A escrita exige Bearer do operador, cabeçalho `X-Orbit-Control: 1`, JSON com apenas `operation` e `confirm` igual a `true`, sem origem de navegador.
 - O recibo privado `orbit-promotion-<operação>.json` pertence ao repositório bare do produto. Repetir a mesma aplicação com recibo íntegro e destino inalterado devolve o recibo. Se houver `orbit-promotion.pending`, suspenda a promoção desse componente e confira propriedade, branches e árvore com o responsável antes de reconciliar. Não remova marcadores automaticamente. A operação não dispara push, implantação ou reinício.
 
+### Preparação local da primeira instalação
+
+O usuário do serviço executa o instalador fora do processo do supervisor. O diretório `~/.config/orbit` deve ser privado (0700), sem links e fora de árvores Git. O instalador usa GNU `mv` com `--no-copy` e `--update=none-fail` para publicar a pasta inteira sem substituir um destino existente.
+
+1. Execute `node scripts/provision-control-git.mjs --prepare`. A pasta `~/.config/orbit/control-git-setup/` recebe uma fila `pending.json` vazia. Repetir a preparação preserva os arquivos. Se já existir `control-git/`, confira a instalação existente com `node control/native-promotions.mjs --check`.
+2. O responsável pela instalação deposita um único `settings.json` (0600) nessa pasta de preparação, com os campos do contrato acima. Mantenha as chaves privadas de assinatura com os respectivos emissores. Não passe credenciais por argumentos, mensagens ou arquivos do projeto.
+3. Execute `node scripts/provision-control-git.mjs --inspect`. Confira separadamente com cada autoridade o SHA-256 hexadecimal da sua chave pública SPKI em DER. Para obter esse valor a partir do PEM público original, use `openssl pkey -pubin -in publica.pem -outform DER | sha256sum`. A ordem é aprovador e depois supervisor.
+4. Após a conferência independente, execute `node scripts/provision-control-git.mjs --install <sha256-aprovador> <sha256-supervisor>`, substituindo os dois parâmetros pelas impressões confirmadas. A publicação exige somente os dois arquivos esperados e a fila vazia. Confira o resultado com `node control/native-promotions.mjs --check`. A instalação não abre porta, testa o banco ou aprova promoções.
+
+Para testar com chaves temporárias e diretórios descartáveis, use `node --test scripts/provision-control-git.test.mjs`.
+
 ### Promoção coordenada de componentes
 
 Quando várias branches precisam avançar juntas para manter as versões compartilhadas compatíveis, execute `node control/repositories.mjs --set hom` para obter o plano DEV → HOM. Para HOM → produção use `--set prod`. A consulta só lê as referências. A promoção individual continua disponível para mudanças independentes.
