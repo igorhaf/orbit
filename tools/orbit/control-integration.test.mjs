@@ -62,7 +62,8 @@ test('T09 | authenticated Workspace controller and stable BIOS share one restart
   const view=await controlStatus();
   assert.equal(view.available,true);
   assert.equal(view.mode,'laboratory');
-  assert.equal(controlSummary(view).refs.length,3);
+  assert.deepEqual(controlSummary(view).stages,['main']);
+  assert.equal(controlSummary(view).refs.length,0);
   assert.equal(view.status.operationalAuthority,false);
   assert.equal(view.status.environments.find(item=>item.target==='acm'),undefined);
   assert.ok((await host.overview()).applications.find(row=>row.id==='orbit-dev').controlsAvailable);

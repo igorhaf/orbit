@@ -120,11 +120,10 @@ export async function controlAction(actor:string,id:string,action:Action){
 }
 
 export function controlSummary(view:Awaited<ReturnType<typeof controlStatus>>){
-  if(!view)return {state:'legacy',stages:['control-dev','control-homolog','control'],active:false};
-  if(!view.available)return {state:'offline',stages:['control-dev','control-homolog','control'],active:false};
-  const refs=view.status.matrix.filter(item=>item.repository==='orbit-control' &&
-    ['control-dev','control-homolog','control'].includes(item.branch));
-  return {state:view.mode,active:true,url:view.url,stages:refs.map(item=>item.branch),
+  if(!view)return {state:'legacy',stages:['main'],active:false};
+  if(!view.available)return {state:'offline',stages:['main'],active:false};
+  const refs=view.status.matrix.filter(item=>item.repository==='orbit' && item.branch==='main');
+  return {state:view.mode,active:true,url:view.url,stages:refs.length?refs.map(item=>item.branch):['main'],
     refs:refs.map(({branch,status,commit})=>({branch,status,commit})),
     recent:view.status.events.slice(0,6).map(({id,target,type,action,at})=>({id,target,type,action,at}))};
 }

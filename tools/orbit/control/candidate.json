@@ -1,9 +1,7 @@
 {
-  "repository": "orbit-control",
-  "branch": "control-dev",
-  "stage": "dev",
-  "preview": "control-homolog",
-  "stable": "control",
+  "repository": "orbit",
+  "branch": "main",
+  "stage": "main",
   "authority": false,
   "owner": "G12",
   "sha256": "fcd0908351596e96bf11f93b3b098159c5bfeaf434c96039e72729be3885fec4",
