@@ -2,7 +2,7 @@ import {originalRoots,stableRoots} from '../tools/orbit/stable-sources.mjs';
 // Materialize the five pinned trees privately for the existing two-stage gate.
 // Never install a candidate into a running product or issue a release receipt.
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync,readFileSync,realpathSync,rmSync,statfsSync} from 'node:fs';
+import {lstatSync,mkdtempSync,readFileSync,realpathSync,rmSync,statfsSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 
@@ -50,20 +50,30 @@ export function assemble(dir,root,storage,composition,matrix,stage){
   return {stage,supervisor:supervisor.commit,tree,selected};
 }
 
-function provisionTools(dir){
+export function runCompatibilityGate(dir,{output='inherit'}={}){
+  requireState(dir!==root&&realpathSync(dir)===dir&&
+    (dirname(dir)===dirname(root)&&dir.startsWith(join(dirname(root),'orbit-verification-'))||
+      dirname(dirname(dir))===dirname(root)&&dirname(dir).startsWith(join(dirname(root),'.orbit-split-'))&&
+        join(dirname(dir),'orbit')===dir),'disposable-gate-required');
   // Only these runtimes run scripts in the Forge -> Core gate. The source
   // packages and locks must match the already installed native toolchain.
   const roots=stableRoots(JSON.parse(readFileSync(join(dir,'orbit.workspace.json'))));
-  for(const app of [roots.forge,roots['gastro-oceanica']+'/app']){
+  const installed=stableRoots(JSON.parse(readFileSync(join(root,'orbit.workspace.json'))));
+  for(const id of ['forge','gastro-oceanica']){
+    const suffix=id==='forge'?'':'/app';
+    const app=roots[id]+suffix,source=installed[id]+suffix;
     for(const name of ['package-lock.json','package.json','apps/api/package.json','apps/web/package.json']){
-      requireState(readFileSync(join(root,app,name)).equals(readFileSync(join(dir,app,name))),'dependency-drift-'+app);
+      requireState(readFileSync(join(root,source,name)).equals(readFileSync(join(dir,app,name))),'dependency-drift-'+app);
     }
     for(const name of ['node_modules','apps/api/node_modules']){
-      const src=join(root,app,name),dst=join(dir,app,name);
-      requireState(realpathSync(src)===src,'invalid-dependency-source');
+      const src=join(root,source,name),dst=join(dir,app,name);
+      requireState(realpathSync(src)===src&&realpathSync(dirname(dst))===dirname(dst)&&
+        !lstatSync(dst,{throwIfNoEntry:false}),'invalid-dependency-source');
       execFileSync('/usr/bin/cp',['-a','--reflink=auto','-T',src,dst],{timeout:180000,env,stdio:'pipe'});
     }
   }
+  execFileSync(process.execPath,['tools/orbit/cli.mjs','core','verify','--run','--no-receipt'],
+    {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:['ignore',output,'inherit'],timeout:1800000});
 }
 
 export function verifyComposition(stage,{registry=false}={}){
@@ -79,9 +89,7 @@ export function verifyComposition(stage,{registry=false}={}){
     console.log(JSON.stringify(receipt));
     if(registry)execFileSync(process.execPath,['tools/orbit/architecture/generate-diagrams.mjs','--check-projection'],
       {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:'inherit',timeout:30000});
-    provisionTools(dir);
-    execFileSync(process.execPath,['tools/orbit/cli.mjs','core','verify','--run','--no-receipt'],
-      {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:'inherit',timeout:1800000});
+    runCompatibilityGate(dir);
     requireState(!git(dir,'status','--porcelain','--untracked-files=no'),'modified-validation-source');
     requireState(JSON.stringify(before)===JSON.stringify(repositoryMatrix(root)),'changed-references');
     return {...receipt,verification:'passed',activated:false};

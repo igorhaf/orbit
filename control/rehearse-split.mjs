@@ -1,13 +1,15 @@
-import {originalRoots as roots,readStableRoots} from '../tools/orbit/stable-sources.mjs';
+import {currentSource,originalRoots as roots,readStableRoots} from '../tools/orbit/stable-sources.mjs';
 // Rehearse the production layout using private Git indexes and read-only
 // access to existing object stores. There is deliberately no live apply mode.
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {cpSync,lstatSync,appendFileSync,readFileSync,writeFileSync,mkdtempSync,mkdirSync,realpathSync,rmSync,statfsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {layout,repositoryMatrix,verifyDispatchInputs,verifyInitialComposition} from './inventory.mjs';
 import {loadWorkspaceConfig} from '../tools/orbit/workspace-config.mjs';
 import {inspectShared} from '../tools/orbit/shared.mjs';
+import {runCompatibilityGate} from './verify-composition.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const env={PATH:'/usr/bin:/bin',HOME:'/nonexistent',LC_ALL:'C',GIT_ALLOW_PROTOCOL:'file',
@@ -16,6 +18,31 @@ const git=(cwd,...args)=>execFileSync('/usr/bin/git',['-c','core.hooksPath=/dev/
   '-c','gc.auto=0',...args],{cwd,env,stdio:'pipe',timeout:30000,maxBuffer:8388608,encoding:'utf8'}).trimEnd();
 function check(value,reason){if(!value)throw Error(reason);}
 
+// Verify both renderings without changing a single byte in the pinned product.
+// Historical observations, source fingerprints and citations cannot be rebased.
+export function compareProjection(previous,next,shipped,stable){
+  const draft=JSON.parse(previous);
+  let relocated=0;
+  function move(path){
+    const result=currentSource(path,stable);
+    if(result!==path)relocated++;
+    return result;
+  }
+  for(const node of draft.nodes){
+    node.evidence=move(node.evidence);
+    node.ownership.source=move(node.ownership.source);
+    node.contracts=node.contracts.map(move);
+  }
+  check(JSON.stringify(draft,null,2)+'\n'===next,'unexpected-registry-change');
+  check(shipped===previous||shipped===next,'unrecognized-workspace-projection');
+  const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+  return {relocated,views:draft.views.length,shipped:hash(shipped),required:hash(next),updateRequired:shipped!==next};
+}
+
+function renderProjection(cwd){
+  return execFileSync(process.execPath,['tools/orbit/architecture/generate-diagrams.mjs','--json'],
+    {cwd,env,stdio:'pipe',encoding:'utf8',maxBuffer:8*1024*1024,timeout:30000});
+}
 
 export function splitWorkspace(config,components){
   const moves=new Map();
@@ -116,7 +143,9 @@ export function rehearsalRevision(component,matrix,sourceStage,legacyTree){
   return revision;
 }
 
-export function rehearseSplit({hosts=false,sourceStage='prod'}={}){
+export function rehearseSplit({hosts=false,sourceStage='prod',gate=false,registryJson=false}={}){
+  check(!gate||sourceStage==='dev'&&hosts,'gate-requires-dev-hosts');
+  check(!registryJson||sourceStage==='dev'&&hosts&&!gate,'registry-requires-dev-hosts');
   verifyInitialComposition(root);
   const {composition,storage}=layout(root);
   const matrix=repositoryMatrix(root);
@@ -128,7 +157,7 @@ export function rehearseSplit({hosts=false,sourceStage='prod'}={}){
   check(clean(),'supervisor-dirty');
   const {projected,changed}=splitWorkspace(JSON.parse(git(root,'show',head+':orbit.workspace.json')),composition.components);
   const parent=resolve(root,'..'),disk=statfsSync(parent);
-  check(disk.bavail*disk.bsize>2*1024**3,'insufficient-rehearsal-space');
+  check(disk.bavail*disk.bsize>(gate?5:2)*1024**3,'insufficient-rehearsal-space');
   const base=mkdtempSync(join(parent,'.orbit-split-'));
   try{
     const candidate=join(base,'orbit');
@@ -167,14 +196,36 @@ export function rehearseSplit({hosts=false,sourceStage='prod'}={}){
     const local=dev?Object.fromEntries(composition.components.map(c=>[c.id,c.devCheckout])):readStableRoots(root);
     const before=hosts&&dev?devBaseline(base,head,storage,rows):root;
     const hostComparison=hosts?compareHosts(candidate,stable,base,local,before):undefined;
+    const rendering=hosts?renderProjection(candidate):undefined;
+    const projection=hosts?compareProjection(renderProjection(before),rendering,
+      readFileSync(join(candidate,stable.workspace,'apps/web/public/architecture-registry.json'),'utf8'),stable):undefined;
+    if(gate){
+      verifyDispatchInputs(root,matrix);
+      const index=git(candidate,'write-tree');
+      // Keep the receipt on stdout and send the gate's progress to stderr.
+      runCompatibilityGate(candidate,{output:2});
+      for(const row of rows){
+        const path=join(candidate,row.checkout);
+        check(git(path,'rev-parse','HEAD')===row.commit&&git(path,'branch','--show-current')===row.branch&&
+          !git(path,'status','--porcelain','--untracked-files=no'),'modified-rehearsal-product-'+row.component);
+      }
+      check(git(candidate,'rev-parse','HEAD')===head&&git(candidate,'write-tree')===index&&
+        !git(candidate,'diff','--name-only'),'modified-rehearsal-supervisor');
+    }
     if(dev)verifyDispatchInputs(root,matrix);
     check(isDeepStrictEqual(matrix,repositoryMatrix(root))&&clean(),'rehearsal-drift');
-    return {supervisor:head,mode:'disposable',sourceStage,activated:false,hostComparison,components:rows,relocated:changed,
+    if(registryJson)return rendering;
+    return {supervisor:head,mode:'disposable',sourceStage,activated:false,hostComparison,projection,components:rows,relocated:changed,
+      compatibility:gate?'forge-core-passed':undefined,
       packages:audit.packages.length,projections:audit.projectionStates.length,runtimes:config.runtimes.map(r=>r.id)};
   }finally{rmSync(base,{recursive:true,force:true});}
 }
 if(process.argv[1]===import.meta.filename){
   const args=process.argv.slice(2);
-  check(args.length===new Set(args).size&&args.every(a=>a==='--hosts'||a==='--dev'),'rehearsal-only');
-  console.log(JSON.stringify(rehearseSplit({hosts:args.includes('--hosts'),sourceStage:args.includes('--dev')?'dev':'prod'}),null,2));
+  check(args.length===new Set(args).size&&args.every(a=>['--hosts','--dev','--gate','--registry-json'].includes(a)),'rehearsal-only');
+  const registryJson=args.includes('--registry-json');
+  const result=rehearseSplit({hosts:args.includes('--hosts'),gate:args.includes('--gate'),registryJson,
+    sourceStage:args.includes('--dev')?'dev':'prod'});
+  if(registryJson)process.stdout.write(result);
+  else console.log(JSON.stringify(result,null,2));
 }
