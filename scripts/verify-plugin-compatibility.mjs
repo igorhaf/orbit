@@ -1,5 +1,6 @@
 import {readStableRoots} from '../tools/orbit/stable-sources.mjs';
 import {architectureReviews} from '../tools/orbit/architecture/runtime-ownership.mjs';
+import {createHash} from 'node:crypto';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {buildCatalog} from '../tools/orbit/catalog.mjs';
@@ -395,10 +396,20 @@ try {
       if (registered.get(runtimeId)?.has('trello')) errors.push(`${runtimeId}: o plugin Trello está registrado fora do Rumo`);
     }
     const gastroExcludedPlugins = new Set([
-      ...rumoOnlyPlugins, 'ai', 'prompts', 'settings', 'vault',
+      ...rumoOnlyPlugins, 'ai', 'alexa-orbit', 'prompts', 'settings', 'vault',
       'workspace-cards', 'workspace-prompt', 'workspace-settings', 'workspace-vault',
     ]);
     const gastroPlugins = new Set([...rumoPlugins].filter(plugin => !gastroExcludedPlugins.has(plugin)));
+    // Only the unchanged pre-split host still registers Alexa disabled.
+    // New compositions must omit it entirely because it depends on AI.
+    if (registered.has('gastro-oceanica')) {
+      const bootstrap = readFileSync(resolve(runtimeApp('gastro-oceanica'), 'apps/api/src/main.ts'));
+      const legacy = createHash('sha256').update(bootstrap).digest('hex') === 'ab8cc428985c4409459ab4b4ba9a612f4a58d046d9467bc3610a1f8796f27280';
+      if (legacy && workspacePlugins.has('alexa-orbit')) gastroPlugins.add('alexa-orbit');
+      else if (/alexa-orbit|AlexaOrbit|ORBIT_VOICE_OPERATIONS/i.test(bootstrap.toString())) {
+        errors.push('Gastro Oceânica: integração Alexa montada em produto sem IA');
+      }
+    }
     for (const plugin of ['annotations', 'gastro-clinic', 'gastro-finance', 'gastro-inventory', 'gastro-reports', 'gastro-recent-records', 'gastro-units', 'gastro-upcoming-appointments']) gastroPlugins.add(plugin);
     if (registered.has('rumo')) comparePluginSet('rumo', rumoPlugins, 'plugins comuns do Workspace sem wrappers próprios e capacidades de engenharia');
     if (registered.has('gastro-oceanica')) comparePluginSet('gastro-oceanica', gastroPlugins, 'Workspace menos capacidades de engenharia e plugins de domínio Gastro');
