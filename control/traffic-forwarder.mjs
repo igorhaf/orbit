@@ -45,8 +45,14 @@ async function listen({memory,ports}){
       if(!ready)return client.destroy();
       forward(memory,i,client);
     });
-    server.listen({host,port:ports[i],exclusive:true});
-    await once(server,'listening');
+    try{
+      server.listen({host,port:ports[i],exclusive:true});
+      await once(server,'listening');
+    }catch(error){
+      // A failed second bind must release the first listener before retry.
+      await Promise.all(servers.map(open=>new Promise(done=>open.close(done))));
+      throw error;
+    }
     servers.push(server);
     front[channel]=server.address().port;
   }
@@ -77,8 +83,15 @@ export async function openForwarder(initial,ports){
     worker.once('error',()=>{failed=true;});
     worker.once('exit',code=>{failed ||= !closed||code!==0;closed=true;resolve();});
   });
-  const front=await Promise.race([once(worker,'message').then(([value])=>Object.freeze(value)),
-    exited.then(()=>{throw Error('traffic-worker-unavailable');})]);
+  let front;
+  try{
+    front=await Promise.race([once(worker,'message').then(([value])=>Object.freeze(value)),
+      exited.then(()=>{throw Error('traffic-worker-unavailable');})]);
+  }catch(error){
+    // 'error' can precede native handle cleanup. Preserve the bind error.
+    await exited;
+    throw error;
+  }
   function status(){
     const state=Atomics.load(memory,0),i=index(state),remaining=count(state,1-i);
     return {connections:count(state,i),remaining,draining:remaining?slots[1-i].commit:null,closed,failed};

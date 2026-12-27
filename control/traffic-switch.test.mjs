@@ -194,6 +194,12 @@ test('a busy web port does not leave the API listening after a failed startup',a
   t.after(()=>{api.close();web.close();});
   const listen={api:await bind(api),web:await bind(web)};
   await new Promise(done=>api.close(done));
-  await assert.rejects(start({listen}),{code:'EADDRINUSE'});
-  assert.equal(await bind(api,listen.api),listen.api);
+  for(let attempt=0;attempt<3;attempt++){
+    await assert.rejects(start({listen}),{code:'EADDRINUSE',port:listen.web});
+    assert.equal(await bind(api,listen.api),listen.api);
+    await new Promise(done=>api.close(done));
+  }
+  await new Promise(done=>web.close(done));
+  const router=await start({listen});
+  assert.deepEqual(router.front,listen);
 });
