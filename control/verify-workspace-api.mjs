@@ -8,6 +8,8 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,readlinkSync,rmSyn
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {setTimeout as sleep} from 'node:timers/promises';
+import {ensureStageCatalog} from './stage-catalog.mjs';
+import {createSampleBoards} from './refresh-stage.mjs';
 import {withFixtureDatabases} from './fixture-postgres.mjs';
 import {layout,repositoryMatrix,verifyDispatchInputs} from './inventory.mjs';
 import {exportContexts} from './context-export.mjs';
@@ -155,6 +157,12 @@ async function checkApi(request,account,pool,components,matrix){
   assert.equal(after.length,components.length);
   assert.ok(components.every(c=>workspaceState(c,after)===Boolean(c.remote)));
   assert.equal((await pool.query('SELECT count(*)::int AS count FROM ai_projects')).rows[0].count,components.length);
+  // Test the same authenticated preparation used by Control on a blank stage.
+  const group=(await pool.query("INSERT INTO workspaces(owner_id,name) VALUES($1,'Fixture') RETURNING id",[admin.id])).rows[0].id;
+  const missing=components.map(c=>({project:c.projectEnvironmentId,title:'Base de teste · '+c.id}));
+  await createSampleBoards(pool,{owner:admin.id,group,missing},
+    (path,body,token)=>request('POST',path,body,token,201),{email:account.email,password:account.password});
+  assert.equal((await pool.query('SELECT count(*)::int AS n FROM boards WHERE workspace_id=$1',[group])).rows[0].n,5);
   return results;
 }
 
@@ -167,6 +175,7 @@ async function verify(){
   try{
     const home=join(base,plan.slot),stage=stageEnvironment(plan,'api',base);
     for(const part of ['','data','home','tmp','backups'])mkdirSync(join(home,part),{mode:0o700});
+    ensureStageCatalog(stage.ORBIT_ROOT_DIR,plan.stage,plans(matrix));
     const versions=stageVersions(root,layout(root).storage,composition,matrix);
     const boards=composition.components.map(c=>({environment:c.projectEnvironmentId,
       stages:['hom','prod'].map(to=>promotionStatus(matrix,c.id,to))}));
@@ -198,7 +207,7 @@ async function verify(){
     });
     verifyDispatchInputs(root,matrix);
     assert.deepEqual(repositoryMatrix(),matrix);
-    return {supervisor:matrix[0].commit,results,registrationChecked:true,isolatedReport:true,maintenanceVerified:true,activated:false};
+    return {supervisor:matrix[0].commit,results,registrationChecked:true,sampleBoards:5,isolatedReport:true,maintenanceVerified:true,activated:false};
   }finally{rmSync(base,{recursive:true,force:true})}
 }
 if(process.argv[1]===import.meta.filename){

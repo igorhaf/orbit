@@ -164,13 +164,25 @@ export function verifyOffline(plan){
 }
 
 export function checkLiveIdentity(plan,state){
-  check(plan.stage==='dev'&&plan.namespace==='DEV'&&state.db===plan.database&&state.role===plan.role&&
+  check(plan.stage==='dev'&&plan.namespace==='DEV','wrong-live-dev-identity');
+  checkStageIdentity(plan,state);
+}
+export function checkStageIdentity(plan,state){
+  check(((plan.stage==='dev'&&plan.namespace==='DEV')||(plan.stage==='hom'&&plan.namespace==='HOMOLOG'))&&
+    state.db===plan.database&&state.role===plan.role&&
     state.port===plan.pgPort&&state.network===''&&state.local===true&&state.restricted===true&&
     state.namespace===plan.namespace&&state.readonly==='on'&&!state.recovery,'wrong-live-dev-identity');
 }
 
 async function verifyDev(plan){
   check(plan.stage==='dev'&&plan.namespace==='DEV','expected-dev-profile');
+  return inspectRunningStage(plan);
+}
+export async function verifyStage(plan){
+  check(plans().some(p=>isDeepStrictEqual(p,plan)),'unknown-stage');
+  return inspectRunningStage(plan);
+}
+async function inspectRunningStage(plan){
   const home=join(stageBase,plan.slot);
   if(!lstatSync(join(home,'pgdata','postmaster.pid'),{throwIfNoEntry:false}))
     return {record:verifyOffline(plan),online:false};
@@ -198,7 +210,7 @@ async function verifyDev(plan){
       current_setting('transaction_read_only') AS readonly,pg_is_in_recovery() AS recovery,
       session_user=current_user AND NOT (rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
         AS restricted FROM pg_roles WHERE rolname=current_user`)).rows[0];
-    checkLiveIdentity(plan,state);
+    checkStageIdentity(plan,state);
     check(realpathSync('/proc/'+db.processID+'/cwd')===join(home,'pgdata'),'wrong-dev-cluster');
     const ledger=compareMigrationLedger(expected,(await db.query('SELECT version,checksum FROM public.schema_migrations')).rows);
     check(expected.size===record.migrations&&ledger.status==='aligned'&&!ledger.extraApplied.length,'stage-ledger-drift');

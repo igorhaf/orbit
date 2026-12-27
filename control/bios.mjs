@@ -102,6 +102,14 @@ export function bios(root,proposals=[],readOnly=false){
       <thead><tr><th scope="col">Produto</th><th scope="col">DEV → HOM</th><th scope="col">HOM → PROD</th></tr></thead>
       <tbody>${rows}</tbody></table></section>
     <p class="note">A promoção atualiza o Git local. A publicação e a troca da versão em execução são etapas separadas.</p>
+    <details class="technical"><summary>Dados de teste · Produção → DEV ou HOM</summary>
+      <p>O Control reproduz quadros, listas e cartões com textos mascarados. Mantém os códigos locais e preserva alterações feitas no destino. Não copia contas, credenciais ou prontuários.</p>
+      <p>Para visualizar a carga, execute na raiz do supervisor o comando do destino. A prévia não grava dados.</p>
+      ${Object.entries(names).filter(([id])=>id!=='core').map(([id,name])=>`<details><summary>${name}</summary>
+        <p>DEV<br><code>node control/refresh-stage.mjs --plan ${id}-dev</code></p>
+        <p>Homologação<br><code>node control/refresh-stage.mjs --plan ${id}-hom</code></p></details>`).join('')}
+      <p>O banco de destino precisa estar ativo. A preparação de quadros e a aplicação são operações manuais do Control.</p>
+    </details>
     ${technicalDetails(supervisor,matrix,statuses)}`);
 }
 
