@@ -90,3 +90,28 @@ test('rejects links, permissive modes, Git trees and a preexisting destination s
   writeFileSync(join(base,'.git','HEAD'),'ref: refs/heads/main\n');
   assert.throws(()=>run('--prepare'),/git-tree/);
 });
+
+test('operator setup imports only distinct public authorities and issues independent transport secrets once',t=>{
+  const {base,setup,run,config,file,pins}=fixture(t);
+  run('--prepare');
+  const first=join(base,'approver.pem'),second=join(base,'supervisor.pem');
+  writeFileSync(first,config.approver);
+  writeFileSync(second,generateKeyPairSync('ed25519').privateKey.export({type:'pkcs8',format:'pem'}));
+  assert.throws(()=>run('--configure',first,second),/public-key-required/);
+  assert.throws(()=>run('--configure',first,first),/invalid-control-settings/);
+  assert.throws(()=>statSync(file),{code:'ENOENT'});
+  writeFileSync(second,config.supervisor);
+  const response=run('--configure',first,second);
+  assert.deepEqual(response,{approver:pins[0],supervisor:pins[1],installed:false});
+  const {config:prepared}=readSettings(setup);
+  assert.equal(statSync(file).mode&0o777,0o600);
+  assert.equal(prepared.coordination.user,'orbit_control_git');
+  assert.equal(prepared.coordination.port,5433);
+  assert.notEqual(prepared.credentials.operator,prepared.credentials.observer);
+  assert.throws(()=>run('--configure',first,second));
+  assert.deepEqual(readSettings(setup).config,prepared);
+  for(const change of [{host:'/tmp'},{port:5432},{database:'postgres'},{user:'postgres'}]){
+    writeFileSync(file,JSON.stringify({...prepared,coordination:{...prepared.coordination,...change}}));
+    assert.throws(()=>run('--inspect'),/invalid-coordination-pool/);
+  }
+});

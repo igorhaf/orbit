@@ -1,7 +1,8 @@
 import {forgeApi} from '../tools/orbit/host-sources.mjs';
 // Native Control entry point. Read operator-provisioned public keys and
 // signed observations outside all Git trees. This process cannot sign.
-import {readSettings,readPrivateJson} from './native-settings.mjs';
+import {checkPrivateDirectory,forgePeer,readSettings,readPrivateJson} from './native-settings.mjs';
+import {lstatSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {join,resolve} from 'node:path';
 import {userInfo} from 'node:os';
@@ -43,8 +44,43 @@ export function nativeSettings(root,directory){
   return {port,coordination,options:{root,credentials,keys,pending,observe}};
 }
 
+function localPool(coordination){
+  if(coordination.host===forgePeer.host){
+    checkPrivateDirectory(coordination.host);
+    const socket=lstatSync(join(coordination.host,'.s.PGSQL.'+coordination.port));
+    requireState(socket.isSocket()&&socket.uid===process.getuid(),'invalid-coordination-socket');
+  }
+  const {Pool}=createRequire(forgeApi)('pg');
+  return new Pool({...coordination,ssl:false,connectionTimeoutMillis:3000,statement_timeout:5000,max:1,
+    options:'-c search_path=pg_catalog -c default_transaction_read_only=on'});
+}
+
+export async function verifyCoordination(pool,coordination){
+  const result=await pool.query(`SELECT current_user AS role,current_database() AS db,
+    inet_server_addr() IS NULL AS local, current_setting('port')::int AS port,
+    session_user=current_user AND NOT (rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
+      AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_auth_members WHERE member=pg_roles.oid) AS restricted,
+    NOT EXISTS (SELECT 1 FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON c.relnamespace=n.oid
+      WHERE n.nspname !~ '^pg_' AND n.nspname<>'information_schema' AND c.relkind IN ('r','p','v','m','f')
+      AND (has_table_privilege(c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
+        OR has_any_column_privilege(c.oid,'SELECT,INSERT,UPDATE,REFERENCES'))) AS isolated,
+    pg_try_advisory_xact_lock(721819,pg_backend_pid()) AS locked
+    FROM pg_catalog.pg_roles WHERE rolname=current_user`);
+  const row=result.rows[0];
+  requireState(row?.role===coordination.user&&row.db===coordination.database&&row.port===coordination.port&&
+    row.local&&row.restricted&&row.isolated&&row.locked,'unsafe-coordination-pool');
+}
+
 async function start(mode){
-  requireState(['--check','--serve'].includes(mode)&&process.argv.length===3,'invalid-command');
+  requireState(['--check','--check-peer','--serve'].includes(mode)&&process.argv.length===3,'invalid-command');
+  if(mode==='--check-peer'){
+    const pool=localPool(forgePeer);
+    try{
+      await verifyCoordination(pool,forgePeer);
+      console.log(JSON.stringify({coordination:'verified',productTableAccess:false,listening:false}));
+    }finally{await pool.end();}
+    return;
+  }
   const directory=join(userInfo().homedir,'.config/orbit/control-git');
   let settings;
   try{settings=nativeSettings(supervisorRoot,directory);}
@@ -62,12 +98,10 @@ async function start(mode){
     console.log(JSON.stringify({settings:'valid',pending:pending.length,listening:false}));
     return;
   }
-  const {Pool}=createRequire(forgeApi)('pg');
-  const coordinationPool=new Pool({host:coordination.host,user:coordination.user,port:coordination.port,
-    database:coordination.database,ssl:false,connectionTimeoutMillis:3000,statement_timeout:5000,max:1});
+  const coordinationPool=localPool(coordination);
   const server=promotionApi({...options,coordinationPool});
   try{
-    await coordinationPool.query('SELECT 1');
+    await verifyCoordination(coordinationPool,coordination);
     const url=await server.open(port);
     console.log(url);
     await new Promise(done=>{

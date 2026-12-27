@@ -2,8 +2,13 @@
 import {createPublicKey} from 'node:crypto';
 import {openSync,closeSync,constants,fstatSync,lstatSync,realpathSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {userInfo} from 'node:os';
 
 const requireState=(ok,code)=>{if(!ok)throw new Error(code);};
+export const forgePeer=Object.freeze({
+  host:join(userInfo().homedir,'.local/share/orbit-dev-postgres/socket'),
+  port:5433,database:'orbit_native_dev',user:'orbit_control_git'
+});
 const privateEntry=info=>info.uid===process.getuid()&&!(info.mode&0o077);
 export function checkPrivateDirectory(directory){
   const stat=lstatSync(directory);
@@ -29,7 +34,9 @@ const fields=(object,names)=>object&&typeof object==='object'&&!Array.isArray(ob
   Object.keys(object).length===names.length&&names.every(name=>Object.hasOwn(object,name));
 
 export function readSettings(directory){
-  const config=readPrivateJson(directory,'settings.json',8192);
+  return validateSettings(readPrivateJson(directory,'settings.json',8192));
+}
+export function validateSettings(config){
   requireState(fields(config,['port','approver','supervisor','coordination','credentials'])&&
     fields(config.credentials,['operator','observer'])&&fields(config.coordination,['host','port','user','database']),
     'invalid-control-settings');
@@ -38,7 +45,8 @@ export function readSettings(directory){
   requireState(!keys.approver.equals(keys.supervisor)&&Number.isInteger(port)&&port>=1024&&port<=65535&&
     ['operator','observer'].every(role=>typeof credentials?.[role]==='string'&&/^[a-f0-9]{64}$/.test(credentials[role]))&&
     credentials.operator!==credentials.observer,'invalid-control-settings');
-  requireState(coordination?.host==='/var/run/postgresql'&&Number.isInteger(coordination.port)&&
+  const peer=Object.entries(forgePeer).every(([key,value])=>coordination[key]===value);
+  requireState((peer||coordination.host==='/var/run/postgresql')&&Number.isInteger(coordination.port)&&
     coordination.port>0&&coordination.port<=65535&&[coordination.user,coordination.database].every(
       name=>typeof name==='string'&&/^[a-z_][a-z0-9_]{0,62}$/.test(name)),'invalid-coordination-pool');
   return {config,keys};

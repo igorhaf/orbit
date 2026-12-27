@@ -407,3 +407,14 @@ test('native Control binds each coordinated witness to the signed operation and 
       assert.equal((await submit('operator')).status,409);
     }finally{await server.close();}
   }));
+
+test('native coordination refuses other identities, network sessions, product privileges or unavailable locks',async()=>{
+  const {verifyCoordination}=await import('./native-promotions.mjs');
+  const {forgePeer}=await import('./native-settings.mjs');
+  const row={role:forgePeer.user,db:forgePeer.database,port:forgePeer.port,local:true,restricted:true,isolated:true,locked:true};
+  const probe=changes=>verifyCoordination({query:async()=>({rows:[{...row,...changes}]})},forgePeer);
+  await probe({});
+  for(const change of [{role:'other'},{db:'other'},{port:5432},{local:false},{restricted:false},{isolated:false},{locked:false}]){
+    await assert.rejects(probe(change),/unsafe-coordination-pool/);
+  }
+});
