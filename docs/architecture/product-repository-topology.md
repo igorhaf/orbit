@@ -36,6 +36,16 @@ Antes de extrair os repositórios, preservar uma cópia completa verificável da
 
 Não migrar dados operacionais entre ambientes. Cada produto mantém banco, portas, credenciais e processos próprios. Uma pasta de produto não implica permissão para acessar recursos de outro ambiente.
 
+## Estado materializado e manifesto
+
+`orbit.composition.json` é o manifesto inicial da composição desejada. Ele declara o repositório principal `orbit` em `main`, os cinco repositórios de componente, caminhos de checkout sob `products/`, branches DEV/HOM/produção e remotes vazios. `tools/orbit/composition-manifest.mjs` valida esse contrato. O manifesto não prova que os repositórios ou branches já foram extraídos.
+
+No estado observado em 26/12/2026, somente Rumo e Gastro Oceânica têm diretórios de produto em `products/`; Workspace continua em `workspace/app`, Forge em `forge/app`, e Core em `packages/orbit-core`. Os diretórios `products/workspace`, `products/forge` e `products/core` ainda não são checkouts Git. A ferramenta `tools/orbit/topology.mjs` ainda prepara apenas Orbit, Rumo e Gastro Oceânica e não executa a extração completa de cinco repositórios. Portanto, a migração está iniciada no contrato, mas os checkouts e a configuração autenticada no Workspace ainda estão pendentes.
+
+Ordem incremental: (1) manter e verificar o backup; (2) validar e publicar o manifesto sem mover os runtimes ativos; (3) implementar configuração autenticada no Workspace com remotes nulos por padrão e validação dos nomes/branches; (4) extrair e preservar histórico para cada checkout, com verificação de árvores, refs e owners; (5) executar compatibilidade Forge → Core e confirmar isolamento de processos/dados; (6) habilitar despacho para DEV e promoções aprovadas por Control somente após recibos por repositório. Cada etapa registra o estado observado, hashes e evidências, sem converter plano em estado implantado.
+
 ## Corte preservado
 
 O backup pré-extração em `../backups-orbit/releases/orbita-monorepo-pre-split-2026-12-26` contém `orbit-history.bundle`, patch binário das alterações versionadas locais e arquivo compactado dos documentos não rastreados. O bundle foi validado por `git bundle verify`. A cópia externa não é um remote nem uma publicação GitHub.
+
+SHA-256 observados: `orbit-history.bundle` `55f89d975613b43ddf8b2cb5392d2f5763c0fc1e087e7e2408a9124bc1e00495`; `local-changes.patch` `efa19b113f4289b28877d4b0f21173a6c8987bcf26db95789d04ab090f76bb97`; `untracked-documents.tar.gz` `1515d0bfc62aa29081f61b1e9fab46db96db84755a432cf878ed59f45fd71f2d`.

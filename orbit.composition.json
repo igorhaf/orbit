@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "repository": {
+    "id": "orbit",
+    "path": ".",
+    "branch": "main",
+    "role": "supervisor-and-bios",
+    "remote": null
+  },
+  "components": [
+    {
+      "id": "workspace",
+      "repository": "workspace",
+      "checkout": "products/workspace",
+      "sourceRoots": ["workspace/app"],
+      "branches": {"dev": "workspace-dev", "hom": "workspace-hom", "prod": "workspace"},
+      "remote": null,
+      "runtime": "prod",
+      "state": "planned"
+    },
+    {
+      "id": "forge",
+      "repository": "forge",
+      "checkout": "products/forge",
+      "sourceRoots": ["forge/app"],
+      "branches": {"dev": "forge-dev", "hom": "forge-hom", "prod": "forge"},
+      "remote": null,
+      "runtime": "dev",
+      "state": "planned"
+    },
+    {
+      "id": "core",
+      "repository": "core",
+      "checkout": "products/core",
+      "sourceRoots": ["packages/orbit-core"],
+      "branches": {"dev": "core-dev", "hom": "core-hom", "prod": "core"},
+      "remote": null,
+      "runtime": null,
+      "state": "planned",
+      "kind": "validation-source"
+    },
+    {
+      "id": "gastro-oceanica",
+      "repository": "gastro-oceanica",
+      "checkout": "products/gastro-oceanica",
+      "sourceRoots": ["products/gastro-oceanica"],
+      "branches": {"dev": "gastro-oceanica-dev", "hom": "gastro-oceanica-hom", "prod": "gastro-oceanica"},
+      "remote": null,
+      "runtime": "gastro-oceanica",
+      "state": "planned"
+    },
+    {
+      "id": "rumo",
+      "repository": "rumo",
+      "checkout": "products/rumo",
+      "sourceRoots": ["products/rumo"],
+      "branches": {"dev": "rumo-dev", "hom": "rumo-hom", "prod": "rumo"},
+      "remote": null,
+      "runtime": "rumo",
+      "state": "planned"
+    }
+  ],
+  "dispatch": {"surface": "workspace", "executor": "forge", "targetStage": "dev"},
+  "promotion": {"authority": "control", "path": ["dev", "hom", "prod"], "approvalRequired": true}
+}
