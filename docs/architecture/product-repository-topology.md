@@ -60,6 +60,14 @@ O release externo r6, registrado antes do despacho DEV, está em `../backups-orb
 
 Verificação do candidato r3: Workspace 101 commits; Forge 88; Core 78; Gastro Oceânica 70; Rumo 70. O verificador conferiu a árvore extraída contra cada diretório-fonte, comparou metadados da linha histórica, confirmou os três refs, ausência de remotes e worktree DEV limpo. Os repositórios registram explicitamente o vínculo do projeto de ambiente: `orbit` → Workspace, `orbit-dev` → Forge, `core` → Core, e IDs próprios para Gastro Oceânica/Rumo. DEV/HOM/produção apontam ao mesmo commit-base por produto e somente DEV tem worktree montado. Isso valida a extração local, sem representar cutover dos runtimes ou execução das matrizes de produto. Os checkouts atuais em `workspace/app`, `forge/app` e `products/*` permanecem em uso e rastreados pelo monorepo.
 
+### Recuperação isolada antes de homologar
+
+O pacote de recuperação externo reúne o bundle r8 do monorepo, o incremento de `main`, os cinco bundles de produto, o recibo original da extração, os registros de teste citados em `control/verified-dev.json` e o plano DEV → HOM sem assinaturas. Guarde o SHA-256 de `recovery.json` separado do pacote.
+
+Use `node control/rehearse-recovery.mjs <pasta-do-pacote> <sha256-do-índice>` com o código confiável do supervisor. O comando usa Git e Node locais, exige 2 GiB livres e restaura os objetos em repositórios temporários sem buscar dados na rede. Ele confere a ancestralidade de `main`, as árvores de origem, o histórico dos produtos, as 16 referências, as dez worktrees DEV/HOM e os hashes das evidências. As worktrees de produção permanecem desmontadas. Com as dependências do supervisor instaladas, acrescente `--compare-plan` para recalcular o plano de homologação a partir das referências restauradas e exigir igualdade com o plano arquivado.
+
+O resultado esperado inclui `branches: 16`, `activated: false` e `approved: false`. O ensaio remove apenas sua própria pasta temporária. Não restaura bancos, credenciais, processos ou configurações privadas. Uma mudança de referência exige um novo plano antes da assinatura.
+
 ## Transição local em 27/12/2026
 
 O Workspace de desenvolvimento recebeu as migrações 348 e 349 em uma só transação após backup local criptografado e verificado. Foram conferidos os cinco projetos com quadros e os remotes nulos. A página salva somente a configuração do catálogo. A correspondência com o Git é verificada no Forge. Renomear a branch no formulário por si só não move uma referência Git.
