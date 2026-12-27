@@ -1,13 +1,15 @@
 import { isProjectInput } from '../domain/environment-operations';
-import { Body, Controller, Get, HttpException, Inject, Param, Post, Query, Req } from '@nestjs/common';
+import { Body, Controller, Get, HttpException, Inject, Param, Post, Put, Query, Req } from '@nestjs/common';
 import { AccessService, type AccessRequest } from '../access/access';
 import { EnvironmentOperations, CoreCompatibilityReport } from '../adapters/environment-operations';
+import {ProductRepositorySettingsService} from '../plugins/environment-management/runtime/product-repository-settings';
 @Controller('environment-management')
 export class EnvironmentManagementController {
   constructor(
     @Inject(EnvironmentOperations) private operations: EnvironmentOperations,
     @Inject(CoreCompatibilityReport) private report: CoreCompatibilityReport,
     @Inject(AccessService) private access: AccessService,
+    @Inject(ProductRepositorySettingsService) private repositories: ProductRepositorySettingsService,
   ) {}
   private user(req: AccessRequest) {
     if (!req.orbitActor) throw new HttpException('Autenticação necessária.', 401);
@@ -33,6 +35,15 @@ export class EnvironmentManagementController {
   @Get('runtime') async runtime(@Req() req: AccessRequest) {
     await this.access.require(this.user(req), 'environments.read');
     return this.report.report();
+  }
+  @Get('repositories') async repositoriesList(@Req() req:AccessRequest){
+    await this.access.require(this.user(req),'environments.read');
+    return {supervisor:{repository:'orbit',branch:'main',remote:null},repositories:await this.repositories.list()};
+  }
+  @Put('repositories/:id') async updateRepository(@Req() req:AccessRequest,@Param('id') id:string,@Body() body:unknown){
+    const actor=this.user(req);
+    await this.access.require(actor,'environments.manage');
+    return this.repositories.update(id,body,actor);
   }
   @Post('provision/environments') async createEnvironment(
     @Req() req: AccessRequest,
