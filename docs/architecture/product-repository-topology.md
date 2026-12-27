@@ -207,6 +207,14 @@ O manifesto do supervisor registra a URL aprovada de cada componente. O recibo d
 3. Revise o diff de `orbit.composition.json` e versione a configuração aprovada em main. Use `node control/product-remotes.mjs --apply CONTA ssh` para adicionar cada origin e registrar a URL via API do Workspace. Confira `--inspect` e a página `/repositories`. Repetir o comando preserva as entradas coincidentes. A configuração não transfere histórico, ativa automações nem promove branches.
 4. Para validar sem contato externo, execute `node --test --test-concurrency=1 tools/orbit/composition-manifest.test.mjs tools/orbit/repository-extraction.test.mjs control/product-remotes.test.mjs`. Os testes usam repositórios temporários, respostas simuladas e as cinco identidades do catálogo.
 
+## Cadastro pela API do Workspace DEV
+
+Na raiz do supervisor, execute `nice -n 17 node control/verify-workspace-api.mjs` com Linux, Node 24, PostgreSQL local e as dependências do Workspace DEV instaladas. Os cinco commits precisam coincidir com o recibo DEV e seus contextos já publicados. A verificação compila a API em diretório temporário e usa um banco descartável, duas contas de teste e uma porta de loopback escolhida pelo sistema. Não usa o login do operador. O despacho fica desativado durante o ensaio.
+
+Confira as cinco branches DEV no resultado. O membro comum deve receber 403. O administrador deve conseguir gravar os remotes e as branches do manifesto, vincular cada contexto e repetir o cadastro sem duplicar o projeto. A API deve recusar credenciais na URL, destino DEV igual à produção, caminho fornecido pelo cliente e commit desatualizado. A verificação também confere o ator da atualização no banco.
+
+O Workspace usa `workspace/data/config/` dentro do diretório de dados privado de cada etapa para o relatório de compatibilidade e o marcador de manutenção. Confira `isolatedReport` e `maintenanceVerified` verdadeiros. O segundo resultado exige 503 durante a manutenção e login bem-sucedido depois de remover o marcador temporário. O resultado `activated: false` identifica o ensaio. Para conferir o cadastro no ambiente em uso, prossiga com a verificação dos vínculos.
+
 ## Vínculo da publicação DEV
 
 Execute `node control/project-bindings.mjs --preflight` antes do cadastro. Esse modo consulta os dois bancos de desenvolvimento em leitura, exige os cinco destinos do Forge, confere os contextos publicados e mostra quais origens, pares e commits ainda faltam. Uma linha com `workspace: false` significa que o cadastro da origem continua pendente. O cadastro pelo supervisor e o vínculo exigem os cinco DEV limpos, na composição validada em `control/verified-dev.json`, e ambos os arquivos de configuração e evidência iguais aos de main.

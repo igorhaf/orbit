@@ -23,6 +23,14 @@ test('eight independent hosts keep the stable ports, configuration and data out 
     assert.notEqual(stage.component,'core');
     const api=stageEnvironment(stage,'api'),web=stageEnvironment(stage,'web');
     assert.equal('DATABASE_URL' in web,false);
+    for(const [key,file] of [['ORBIT_COMPATIBILITY_REPORT','runtime-compatibility.json'],
+      ['ORBIT_PLATFORM_MAINTENANCE_FILE','.platform-maintenance.json']]){
+      assert.equal(key in web,false);
+      if(stage.component==='workspace'){
+        assert.equal(api[key],join(api.ORBIT_ROOT_DIR,'workspace/data/config',file));
+        assert.ok(api[key].endsWith('/'+stage.slot+'/data/workspace/data/config/'+file));
+      }else assert.equal(key in api,false);
+    }
     assert.equal(web.ORBIT_API_PROXY_URL,'http://127.0.0.1:'+stage.apiPort);
     const parsed=new Client({connectionString:api.DATABASE_URL});
     assert.ok(parsed.host.endsWith('/'+stage.slot+'/socket'));

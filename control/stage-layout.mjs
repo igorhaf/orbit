@@ -95,6 +95,10 @@ export function stageEnvironment(plan,kind,base=stageBase){
   const socket=encodeURIComponent(join(home,'socket'));
   return {...shared,API_HOST:'127.0.0.1',API_PORT:String(plan.apiPort),WEB_ORIGIN:'http://localhost:'+plan.webPort,
     WEB_LOCAL_ORIGIN:'http://127.0.0.1:'+plan.webPort,ORBIT_BACKUP_DIR:join(home,'backups'),
+    ...(plan.component==='workspace'?{
+      ORBIT_COMPATIBILITY_REPORT:join(shared.ORBIT_ROOT_DIR,'workspace/data/config/runtime-compatibility.json'),
+      ORBIT_PLATFORM_MAINTENANCE_FILE:join(shared.ORBIT_ROOT_DIR,'workspace/data/config/.platform-maintenance.json')
+    }:{}),
     DATABASE_URL:'postgresql://'+plan.role+'@localhost:'+plan.pgPort+'/'+plan.database+'?host='+socket,
     ...(['rumo','gastro-oceanica'].includes(plan.component)?{ORBIT_PRODUCT:plan.component}:{})};
 }
