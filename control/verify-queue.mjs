@@ -4,20 +4,24 @@ import assert from 'node:assert/strict';
 import {createHash,randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
-import {readFileSync,realpathSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {publishBindings} from './dispatch-bindings.mjs';
+import {readFileSync,realpathSync,mkdtempSync,mkdirSync,rmSync,writeFileSync} from 'node:fs';
 import {withFixtureDatabases} from './fixture-postgres.mjs';
 import {resolve,join} from 'node:path';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 
 const root=resolve(import.meta.dirname,'..');
-const forge=join(root,'forge/app/apps/api'),workspace=join(root,'workspace/app/apps/api');
+const pinned=process.argv[2]==='--pinned';
+const forge=join(root,pinned?'products/dev/forge/apps/api':'forge/app/apps/api');
+const workspace=join(root,pinned?'products/dev/workspace/apps/api':'workspace/app/apps/api');
 const require=createRequire(join(forge,'package.json'));
 const {repositoryTarget}=require(join(workspace,'dist/plugins/environment-management/runtime/product-repository-settings.js'));
 const {forgeRunDispatchDigest}=require(join(workspace,'dist/execution/forge-run-contract.js'));
 const {mapForgePlanningProject}=require(join(forge,'dist/plugins/codex-ide/project-map.js'));
 const execution=name=>require(join(forge,'dist/execution',name+'.js'));
 const {composeExecutionHostOperations}=execution('host-adapters');
-const {verifiedRepositoryCheckout}=execution('repository-checkout');
+const {verifiedRepositoryCheckout,repositoryDispatchHost}=execution('repository-checkout');
 const {PluginRegistry}=execution('registries');
 const {ProjectRegistry}=execution('project-registry');
 const {knowledgeRecordAccess}=execution('knowledge-record-host');
@@ -36,7 +40,25 @@ function assertClean(components){
   }
 }
 
-async function rehearse(source,pool,components){
+// The real supervisor input must never be replaced with fixture identities.
+function fixtureMount(base,composition,matrix){
+  const mount=join(base,'orbit'),storage=join(base,'orbit-repositories');
+  mkdirSync(mount);
+  mkdirSync(storage,{mode:0o700});
+  writeFileSync(join(mount,'orbit.composition.json'),JSON.stringify(composition));
+  for(const c of composition.components){
+    const repo=join(storage,c.id+'.git'),branch=c.branches.dev;
+    const git=(...args)=>execFileSync('/usr/bin/git',['-c','core.hooksPath=/dev/null',...args],
+      {cwd:mount,stdio:'pipe',timeout:30000,env:{PATH:'/usr/bin:/bin',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1',GIT_ALLOW_PROTOCOL:'file'}});
+    git('init','--bare','-b',branch,repo);
+    const commit=matrix.find(row=>row.component===c.id&&row.stage==='dev').commit;
+    git('-C',repo,'fetch','--no-tags','--depth=1',resolve(root,'../orbit-repositories',c.id+'.git'),commit+':refs/heads/'+branch);
+    git('-C',repo,'worktree','add',join(mount,c.devCheckout),branch);
+  }
+  return {mount,storage,plans:[],map:{}};
+}
+
+async function rehearse(source,pool,components,fixture,matrix){
   await source.query('CREATE TABLE project_environments(id text PRIMARY KEY);CREATE TABLE boards(id text PRIMARY KEY,project_environment_id text)');
   for(const c of components){
     await source.query('INSERT INTO project_environments VALUES ($1)',[c.projectEnvironmentId]);
@@ -47,7 +69,7 @@ async function rehearse(source,pool,components){
   await pool.query(migration(forge,'228_workspace_codex_runs'));
   await pool.query('CREATE TABLE users(id uuid PRIMARY KEY,email text,email_verified boolean,disabled boolean);CREATE TABLE ai_projects(id uuid PRIMARY KEY,name text,owner_id uuid,local_path text)');
   const actor=randomUUID(),owner=randomUUID(),email='fixture@example.test';
-  const prepare=process.argv[2]==='--projects';
+  const prepare=pinned||process.argv[2]==='--projects';
   let controller;
   if(prepare){
     const api=join(root,'products/dev/workspace/apps/api/dist');
@@ -63,16 +85,19 @@ async function rehearse(source,pool,components){
   }
   await pool.query('INSERT INTO users VALUES ($1,$2,true,false)',[owner,email]);
   const db={pool,one:async(...args)=>(await pool.query(...args)).rows[0],query:async(...args)=>(await pool.query(...args)).rows};
+  const mount=fixture?.mount??root;
   const host=composeExecutionHostOperations(db);
   host.verifyRepository=(target,path)=>verifiedRepositoryCheckout(target,path,root);
   const projects=new ProjectRegistry(db,undefined,knowledgeRecordAccess,host.resourceSecurity);
-  const worker=new CardExecutionService(db,{},projects,{},new PluginRegistry('dev'),host);
-  const results=[];
+  const runtime=pinned?repositoryDispatchHost(host,db,{ORBIT_PRODUCT_REPOSITORY_DISPATCH:'enabled',ORBIT_REPOSITORY_ROOT:mount}):host;
+  const worker=new CardExecutionService(db,{},projects,{},new PluginRegistry('dev'),runtime);
+  const results=[],pending=[];
   for(const c of components){
     let sourceId=randomUUID();
-    const targetId=randomUUID(),path=join(root,c.devCheckout);
+    const targetId=randomUUID(),path=join(mount,c.devCheckout);
+    const dev=matrix.find(row=>row.stage==='dev'&&row.component===c.id);
     if(prepare){
-      const {commit}=repositoryMatrix(root).find(row=>row.stage==='dev'&&row.component===c.id);
+      const {commit}=dev;
       const register=()=>controller.prepareRepositoryProject({orbitActor:actor},c.id,{commit});
       const [first,replay]=await Promise.all([register(),register()]);
       assert.deepEqual(first,replay);
@@ -86,6 +111,18 @@ async function rehearse(source,pool,components){
     await pool.query('INSERT INTO ai_projects VALUES ($1,$2,$3,$4)',[targetId,c.id,owner,path]);
     const mapping={ORBIT_FORGE_CODEX_PROJECT_MAP:JSON.stringify({[sourceId]:targetId})};
     const target=mapForgePlanningProject(sourceId,mapping);
+    if(fixture){
+      fixture.plans.push({id:c.id,dev,sourceId,targetId});
+      fixture.map[sourceId]=targetId;
+    }
+    pending.push({c,path,sourceId,target});
+  }
+  if(fixture){
+    const current=fixture.plans.map(p=>({...p,targetId:randomUUID()}));
+    const map=Object.fromEntries(current.map(p=>[p.sourceId,p.targetId]));
+    publishBindings(fixture.storage,current,map,()=>true);
+  }
+  for(const {c,path,sourceId,target} of pending){
     const file=c.id==='core'?'core-version.json':
       (['forge','workspace'].includes(c.id)?'':'app/')+'apps/api/src/runtime-identity.ts';
     const prompt='Leitura da identidade do componente';
@@ -102,13 +139,22 @@ async function rehearse(source,pool,components){
       assert.equal(request.sourceProjectId,sourceId);
       assert.deepEqual(await repositoryTarget(source,c.id),input.repositoryTarget);
       authorizations++;
-      return {actorEmail:email};
+      return {authorized:true,actorEmail:email,dispatchDigest:input.dispatchDigest};
     };
-    await assert.rejects(host.verifyRepository(input.repositoryTarget,join(root,c.homCheckout)));
-    await assert.rejects(host.verifyRepository(input.repositoryTarget,join(root,components.find(peer=>peer!==c).devCheckout)));
+    await assert.rejects(runtime.verifyRepository(input.repositoryTarget,join(mount,c.homCheckout)));
+    await assert.rejects(runtime.verifyRepository(input.repositoryTarget,join(mount,components.find(peer=>peer!==c).devCheckout)));
     await worker.acceptWorkspaceRun(input,target);
     const run=await worker.workspaceRuns.claim();
     assert.equal(run.source_run_id,input.sourceRunId);
+    if(fixture&&c===components[0]){
+      const auth={sourceRunId:input.sourceRunId,sourceProjectId:sourceId,dispatchDigest:input.dispatchDigest,actorId:actor};
+      await assert.rejects(runtime.authorizeWorkspaceRun(auth,input.sourceRunId),/Vínculo DEV/);
+      const invalid=join(fixture.storage,'dispatch.json');
+      rmSync(invalid);
+      publishBindings(fixture.storage,fixture.plans,fixture.map,()=>true);
+      assert.equal(authorizations,1);
+      authorizations=0;
+    }
     await worker.processWorkspaceRun(run);
     assert.equal(await worker.workspaceRunDetail(randomUUID(),input.sourceRunId,target),null);
     const detail=await worker.workspaceRunDetail(actor,input.sourceRunId,target);
@@ -135,7 +181,12 @@ async function verifyQueue(){
   const {composition}=layout(root);
   assertClean(composition.components);
   await withFixtureDatabases(async (source,forge)=>{
-    const rows=await rehearse(source,forge,composition.components);
+    const base=pinned?mkdtempSync(join(tmpdir(),'orbit-pinned-queue-')):null;
+    let rows;
+    try{
+      const fixture=base?fixtureMount(base,composition,before):null;
+      rows=await rehearse(source,forge,composition.components,fixture,before);
+    }finally{if(base)rmSync(base,{recursive:true,force:true});}
     assert.deepEqual(repositoryMatrix(root),before);
     assertClean(composition.components);
     if(rows.every(row=>row.status==='verified'))assert.equal(new Set(rows.map(row=>row.fileHash)).size,composition.components.length);
@@ -144,6 +195,6 @@ async function verifyQueue(){
   });
 }
 if(process.argv[1]===import.meta.filename){
-  if(process.argv.length>3||process.argv[2]&&process.argv[2]!=='--projects')throw Error('Use --projects or no argument');
+  if(process.argv.length>3||process.argv[2]&&!['--projects','--pinned'].includes(process.argv[2]))throw Error('Use --projects, --pinned or no argument');
   await verifyQueue();
 }

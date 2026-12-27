@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "e900b0999b78ee2dc85218c70ae6571157d2bdf5",
-  "verification": "disposable-postgresql-and-fixture-actors",
+  "supervisor": "64d0f7c794524057965b11613cb00f1bf6274f73",
+  "verification": "disposable-postgresql-pinned-dev-checkouts-and-fixture-actors",
   "components": [
     {
       "id": "workspace",
@@ -16,8 +16,8 @@
     {
       "id": "forge",
       "branch": "forge-dev",
-      "commit": "4327b37d9770f4fa13c237d35c7e787706a43a1c",
-      "tree": "443bdb8f8f20777b655a9006490d1aa3cccb20cb",
+      "commit": "ce8c7338479ab1499af9fc858d0c96217327bf81",
+      "tree": "f4052b8783c506fb64ebe1e99bab6b5e10e2028c",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
       "contextResources": 27
@@ -51,9 +51,15 @@
     }
   ],
   "compatibility": {
-    "tree": "00d2c632eaf20ac6657fd5341fa34e3c3951c4df",
+    "tree": "45a60a237aee56a3034bc67eb74c9ef9629c0f1c",
     "status": "passed",
-    "logSha256": "6c65431e45770ac4ef9d5ab7d907894f7381ced6ac5cc77530b22ac9c685b0b7",
+    "logSha256": "085eda01342696e77813df463e16da5dfd57943d24e24e36d72895a21771345d",
     "productionApproval": false
+  },
+  "evidence": {
+    "verify-composition-pin.log": "085eda01342696e77813df463e16da5dfd57943d24e24e36d72895a21771345d",
+    "forge-pin-pg-tests.log": "0fab4d8019284d943754f46fb0f1026b4b754f808c1ff682ee3eb53c8c86d647",
+    "forge-dev-pin-resume.log": "1e0bd6dba158cdc3caa3b44b19ef66732e95ec1e709d85d7d31700ed5866a72d",
+    "pinned-queue.json": "2c86e5fe725193af6d61791a4c33447eb89749583cf3eeca114b45143ac2e75e"
   }
 }

@@ -136,3 +136,9 @@ O manifesto do supervisor registra a URL aprovada de cada componente. O recibo d
 ## Vínculo da publicação DEV
 
 O modo `--link` de `control/project-bindings.mjs` publica também `../orbit-repositories/dispatch.json`. O arquivo é privado, somente leitura, e vincula cada projeto de origem a um único projeto do Forge, componente, branch e commit. O mapa antigo permanece disponível para consultar execuções históricas. Depois que DEV avançar, publique o contexto do novo commit e cadastre o novo projeto de origem antes de atualizar os vínculos. Não atribua outro commit ao identificador antigo. Revalide os escopos e as verificações de cada Card antes de trocar o projeto.
+
+### Verificação do commit pelo Forge
+
+Na branch Forge DEV a validação das projeções usa o Core do mesmo estágio. No host do Forge, quando o despacho está habilitado, cada autorização do Workspace é conferida com a execução na fila, o par de projetos, o caminho, a composição, a branch e o commit da publicação privada. A conferência se repete sob a coordenação de escrita. Uma referência DEV que avançou antes da primeira autorização também impede o uso do contexto anterior.
+
+Com as APIs de Workspace DEV e Forge DEV compiladas e os contextos publicados, execute `env -i PATH=/usr/bin:/bin HOME=/nonexistent node control/verify-queue.mjs --pinned`. O ensaio cria checkouts descartáveis dos cinco commits e bancos temporários. Primeiro tenta uma autorização com projeto de destino incorreto. Depois aplica os vínculos de teste e confere três autorizações por execução e os hashes dos cinco arquivos. Compare com o resultado de `--projects` para verificar as leituras nas montagens originais. Identidades e transporte de autorização são simulados. O arquivo operacional de vínculos não é usado nem substituído pelo teste.
