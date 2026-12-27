@@ -54,12 +54,12 @@ function prepareBare(path,component,split){
 }
 
 export function extractRepositories({directory,baseline='HEAD',apply=false,reuse}={}){
-  if(!directory){if(apply)throw new Error('Diretório externo obrigatório.');return {mode:'plan',manifest:'orbit.composition.json',components:loadComposition(root).components.map(({id,checkout,sourceRoots,branches,remote})=>({id,checkout,sourceRoots,branches,remote}))};}
+  if(!directory){if(apply)throw new Error('Diretório externo obrigatório.');return {mode:'plan',manifest:'orbit.composition.json',components:loadComposition(root).components.map(({id,checkout,sourceRoots,projectEnvironmentId,branches,remote})=>({id,checkout,sourceRoots,projectEnvironmentId,branches,remote}))};}
   const base=directoryFor(directory),composition=loadComposition(root),previous=reuse?verifyExtraction(reuse):null;
   const commit=git(root,'rev-parse','--verify','--end-of-options',baseline+'^{commit}');
   if(git(root,'rev-parse','--is-shallow-repository')!=='false')throw new Error('Histórico principal incompleto.');
   for(const component of composition.components)assertSource(commit,component);
-  if(!apply)return {mode:'preflight',baseline:commit,directory:base,components:composition.components.map(({id,sourceRoots,branches})=>({id,sourceRoots,branches}))};
+  if(!apply)return {mode:'preflight',baseline:commit,directory:base,components:composition.components.map(({id,sourceRoots,projectEnvironmentId,branches})=>({id,sourceRoots,projectEnvironmentId,branches}))};
   mkdirSync(base,{mode:0o700});
   if((statSync(base).mode&0o077)||statSync(base).uid!==process.getuid())throw new Error('Candidato deve ser privado do operador.');
   const result={schemaVersion:1,mode:'verified-local',baseline:commit,directory:base,supervisor:composition.repository,components:[]};
@@ -87,7 +87,7 @@ export function extractRepositories({directory,baseline='HEAD',apply=false,reuse
     if(git(checkout,'branch','--show-current')!==component.branches.dev||git(checkout,'rev-parse','HEAD')!==split.commit||
       git(checkout,'status','--porcelain')||realpathSync(git(checkout,'rev-parse','--git-common-dir'))!==realpathSync(repository))
       throw new Error(`Checkout DEV divergente em ${component.id}`);
-    result.components.push({id:component.id,repository,checkout,sourceRoots:component.sourceRoots,branches:component.branches,
+    result.components.push({id:component.id,projectEnvironmentId:component.projectEnvironmentId,repository,checkout,sourceRoots:component.sourceRoots,branches:component.branches,
       remote:null,sourceTree:split.sourceTree,commit:split.commit,historyCommits:Number(git(repository,'rev-list','--count',split.commit))});
   }
   writeFileSync(join(base,'CHECKPOINT.json'),JSON.stringify(result,null,2)+'\n',{mode:0o600,flag:'wx'});
@@ -102,7 +102,8 @@ export function verifyExtraction(directory){
     checkpoint.components.length!==composition.components.length)throw new Error('Checkpoint incompleto ou baseline indisponível.');
   for(const component of composition.components){
     const row=checkpoint.components.find(item=>item.id===component.id);
-    if(!row||JSON.stringify(row.branches)!==JSON.stringify(component.branches)||row.remote!==null||
+    if(!row||(row.projectEnvironmentId!==undefined&&row.projectEnvironmentId!==component.projectEnvironmentId)||
+      JSON.stringify(row.branches)!==JSON.stringify(component.branches)||row.remote!==null||
       row.repository!==join(base,'repositories',component.repository+'.git')||row.checkout!==join(base,'checkouts',component.id))
       throw new Error(`Checkpoint de composição divergente em ${component.id}.`);
     for(const source of component.sourceRoots)
