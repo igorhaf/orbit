@@ -48,6 +48,20 @@ async function rehearse(source,pool,components){
   await pool.query(migration(forge,'228_workspace_codex_runs'));
   await pool.query('CREATE TABLE users(id uuid PRIMARY KEY,email text,email_verified boolean,disabled boolean);CREATE TABLE ai_projects(id uuid PRIMARY KEY,name text,owner_id uuid,local_path text)');
   const actor=randomUUID(),owner=randomUUID(),email='fixture@example.test';
+  const prepare=process.argv[2]==='--projects';
+  let controller;
+  if(prepare){
+    const api=join(root,'products/dev/workspace/apps/api/dist');
+    const {EnvironmentManagementController}=require(join(api,'api/environment-management.controller.js'));
+    const {ProductRepositorySettingsService}=require(join(api,'plugins/environment-management/runtime/product-repository-settings.js'));
+    process.env.ORBIT_REPOSITORY_CONTEXT_ROOT=join(root,'workspace/data/repository-context');
+    await source.query(`CREATE TABLE ai_projects(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),owner_id uuid NOT NULL,
+      name text,local_path text,is_internal_orbit boolean,ai_default_model text,ai_default_effort text,
+      created_at timestamptz DEFAULT now(),updated_at timestamptz DEFAULT now(),UNIQUE(owner_id,local_path))`);
+    const adapter={pool:source,one:async(...args)=>(await source.query(...args)).rows[0],query:async(...args)=>(await source.query(...args)).rows};
+    const access={require:async user=>assert.equal(user,actor),isRootForAuthorization:async user=>user===actor};
+    controller=new EnvironmentManagementController(null,null,access,new ProductRepositorySettingsService(adapter));
+  }
   await pool.query('INSERT INTO users VALUES ($1,$2,true,false)',[owner,email]);
   const db={pool,one:async(...args)=>(await pool.query(...args)).rows[0],query:async(...args)=>(await pool.query(...args)).rows};
   const host=composeExecutionHostOperations(db);
@@ -56,7 +70,20 @@ async function rehearse(source,pool,components){
   const worker=new CardExecutionService(db,{},projects,{},new PluginRegistry('dev'),host);
   const results=[];
   for(const c of components){
-    const sourceId=randomUUID(),targetId=randomUUID(),path=join(root,c.devCheckout);
+    let sourceId=randomUUID();
+    const targetId=randomUUID(),path=join(root,c.devCheckout);
+    if(prepare){
+      const {commit}=repositoryMatrix(root).find(row=>row.stage==='dev'&&row.component===c.id);
+      const register=()=>controller.prepareRepositoryProject({orbitActor:actor},c.id,{commit});
+      const [first,replay]=await Promise.all([register(),register()]);
+      assert.deepEqual(first,replay);
+      assert.equal(first.branch,c.branches.dev);
+      assert.equal(first.component,c.id);
+      sourceId=first.projectId;
+      const row=(await source.query('SELECT local_path FROM ai_projects WHERE id=$1 AND owner_id=$2',[sourceId,actor])).rows[0];
+      assert.equal(row.local_path,join(process.env.ORBIT_REPOSITORY_CONTEXT_ROOT,c.id,commit));
+      assert.notEqual(row.local_path,path);
+    }
     await pool.query('INSERT INTO ai_projects VALUES ($1,$2,$3,$4)',[targetId,c.id,owner,path]);
     const mapping={ORBIT_FORGE_CODEX_PROJECT_MAP:JSON.stringify({[sourceId]:targetId})};
     const target=mapForgePlanningProject(sourceId,mapping);
@@ -92,9 +119,14 @@ async function rehearse(source,pool,components){
     }
     assert.equal(authorizations,3);
     const fileHash=hash(readFileSync(join(path,file)));
+    if(prepare){
+      const {local_path:context}=(await source.query('SELECT local_path FROM ai_projects WHERE id=$1',[sourceId])).rows[0];
+      assert.equal(hash(readFileSync(join(context,file))),fileHash);
+    }
     assert.equal(detail.output.outputs[1].value.reads[0].sha256,fileHash);
     results.push({id:c.id,status:'verified',authorizations,file,fileHash});
   }
+  if(prepare)assert.equal((await source.query('SELECT count(*) FROM ai_projects')).rows[0].count,String(components.length));
   return results;
 }
 
@@ -128,4 +160,7 @@ async function verifyQueue(){
     rmSync(home,{recursive:true,force:true});
   }
 }
-if(process.argv[1]===import.meta.filename)await verifyQueue();
+if(process.argv[1]===import.meta.filename){
+  if(process.argv.length>3||process.argv[2]&&process.argv[2]!=='--projects')throw Error('Use --projects or no argument');
+  await verifyQueue();
+}

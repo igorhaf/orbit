@@ -1,0 +1,78 @@
+// Materialize the five pinned trees privately for the existing two-stage gate.
+// Never install a candidate into a running product or issue a release receipt.
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,readFileSync,realpathSync,rmSync,statfsSync} from 'node:fs';
+import {join,resolve,dirname} from 'node:path';
+import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+
+const root=resolve(import.meta.dirname,'..');
+const env={PATH:'/usr/bin:/bin',LANG:'C.UTF-8',TZ:'UTC',NEXT_TELEMETRY_DISABLED:'1',GIT_CONFIG_NOSYSTEM:'1',
+  GIT_CONFIG_GLOBAL:'/dev/null',GIT_NO_REPLACE_OBJECTS:'1',GIT_TERMINAL_PROMPT:'0',GIT_ALLOW_PROTOCOL:'file'};
+const git=(cwd,...args)=>execFileSync('/usr/bin/git',['-c','core.hooksPath=/dev/null',...args],
+  {cwd,env,stdio:'pipe',timeout:120000,maxBuffer:8388608,encoding:'utf8'}).trim();
+const requireState=(ok,message)=>{if(!ok)throw Error(message)};
+
+export function assemble(dir,root,storage,composition,matrix,stage){
+  const local=(...args)=>git(dir,...args);
+  const fetch=(repo,commit)=>local('fetch','-q','--no-tags','--depth=1',repo,commit);
+  local('init','-q','-b','main');
+  const supervisor=matrix.find(row=>row.component==='supervisor');
+  fetch(root,supervisor.commit);
+  local('update-ref','refs/heads/main',supervisor.commit);
+  local('read-tree',supervisor.commit);
+  const selected=[];
+  for(const c of composition.components){
+    const row=matrix.find(r=>r.component===c.id&&r.stage===stage);
+    const path=c.sourceRoots[0];
+    requireState(row&&c.sourceRoots.length===1&&/^(workspace\/app|forge\/app|packages\/orbit-core|products\/(rumo|gastro-oceanica))$/.test(path),'invalid-source-root');
+    fetch(join(storage,c.repository+'.git'),row.commit);
+    requireState(local('rev-parse',row.commit+'^{tree}')===row.tree,'changed-component-tree');
+    local('rm','-q','-r','--cached','--',path);
+    local('read-tree','--prefix='+path+'/',row.commit);
+    selected.push({id:c.id,path,commit:row.commit,tree:row.tree});
+  }
+  const tree=local('write-tree');
+  for(const c of selected)requireState(local('rev-parse',tree+':'+c.path)===c.tree,'incomplete-composition');
+  requireState(!/^(120000|160000) /m.test(local('ls-tree','-r',tree)),'nonphysical-source');
+  local('checkout-index','--all');
+  const revision=local('-c','user.name=Orbit validation','-c','user.email=validation@orbit.invalid','commit-tree',tree,
+    '-p',supervisor.commit,'-m','Isolated composition verification');
+  local('update-ref','refs/heads/main',revision,supervisor.commit);
+  return {stage,supervisor:supervisor.commit,tree,selected};
+}
+
+function provisionTools(dir){
+  // Only these runtimes run scripts in the Forge -> Core gate. The source
+  // packages and locks must match the already installed native toolchain.
+  for(const app of ['forge/app','products/gastro-oceanica/app']){
+    for(const name of ['package-lock.json','package.json','apps/api/package.json','apps/web/package.json']){
+      requireState(readFileSync(join(root,app,name)).equals(readFileSync(join(dir,app,name))),'dependency-drift-'+app);
+    }
+    for(const name of ['node_modules','apps/api/node_modules']){
+      const src=join(root,app,name),dst=join(dir,app,name);
+      requireState(realpathSync(src)===src,'invalid-dependency-source');
+      execFileSync('/usr/bin/cp',['-a','--reflink=auto','-T',src,dst],{timeout:180000,env,stdio:'pipe'});
+    }
+  }
+}
+
+export function verifyComposition(stage){
+  requireState(['dev','hom','prod'].includes(stage),'select-dev-hom-or-prod');
+  verifyInitialComposition(root);
+  const {storage,composition}=layout(root);
+  const before=repositoryMatrix(root);
+  const disk=statfsSync(dirname(root));
+  requireState(disk.bavail*disk.bsize>4*1024**3,'insufficient-validation-space');
+  const dir=mkdtempSync(join(dirname(root),'orbit-verification-'));
+  try{
+    const receipt=assemble(dir,root,storage,composition,before,stage);
+    console.log(JSON.stringify(receipt));
+    provisionTools(dir);
+    execFileSync(process.execPath,['tools/orbit/cli.mjs','core','verify','--run','--no-receipt'],
+      {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:'inherit',timeout:1800000});
+    requireState(!git(dir,'status','--porcelain','--untracked-files=no'),'modified-validation-source');
+    requireState(JSON.stringify(before)===JSON.stringify(repositoryMatrix(root)),'changed-references');
+    return {...receipt,verification:'passed',activated:false};
+  }finally{rmSync(dir,{recursive:true,force:true});}
+}
+if(process.argv[1]===import.meta.filename)console.log(JSON.stringify(verifyComposition(process.argv[2])));

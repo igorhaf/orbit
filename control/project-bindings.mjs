@@ -1,0 +1,134 @@
+// Add technical projects without editing existing boards, cards or runs.
+// Authentication and mutations belong to each application's own API.
+import {createRequire} from 'node:module';
+import {readFileSync,realpathSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {runtimeEnvironment,runtimeEnvironmentPath} from '../tools/orbit/plugin-state.mjs';
+import {parsePlanningMap,publishPlanningMap} from '../tools/orbit/planning-map.mjs';
+import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+
+const root=resolve(import.meta.dirname,'..');
+const config=JSON.parse(readFileSync(join(root,'orbit.workspace.json')));
+const idPattern=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+function ensure(test,code){if(!test)throw Error(code);}
+function host(id,port){
+  const runtime=config.runtimes.find(r=>r.id===id);
+  ensure(runtime.apiPort===port&&runtime.app===(id==='dev'?'forge/app':'workspace/app'),'unexpected-native-host');
+  const env=runtimeEnvironment(root,runtime),url=new URL(env.DATABASE_URL);
+  ensure(env.NODE_ENV==='development'&&env.ORBIT_ENV==='development'&&
+    ['localhost','127.0.0.1','[::1]'].includes(url.hostname)&&!url.searchParams.has('host'),'local-development-only');
+  const {Client}=createRequire(join(root,runtime.app,'apps/api/package.json'))('pg');
+  const email=env.ORBIT_BOOTSTRAP_ROOT_EMAIL?.trim().toLowerCase();
+  ensure(email,'missing-owner');
+  async function inspect(){
+    const db=new Client({connectionString:env.DATABASE_URL,connectionTimeoutMillis:4000,statement_timeout:5000});
+    try{
+      await db.connect();
+      await db.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+      const identity=(await db.query('SELECT current_database() AS db,inet_server_addr() AS addr,inet_server_port() AS port,current_schema() AS schema')).rows[0];
+      ensure(identity.schema==='public','invalid-schema');
+      const owners=await db.query('SELECT id FROM users WHERE lower(email)=$1 AND email_verified AND NOT disabled AND is_root',[email]);
+      ensure(owners.rows.length===1,'missing-verified-owner-'+id);
+      const owner=owners.rows[0].id;
+      const projects=(await db.query('SELECT id,name,local_path,is_internal_orbit FROM ai_projects WHERE owner_id=$1',[owner])).rows;
+      await db.query('ROLLBACK');
+      return {owner,identity:JSON.stringify(identity),projects};
+    }finally{await db.end();}
+  }
+  async function authorize(owner){
+    const post=async(path,body,token)=>{
+      const response=await fetch('http://127.0.0.1:'+port+path,{method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),
+        headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+      if(!response.ok){await response.body?.cancel();throw Error(id+' '+path+' HTTP '+response.status);}
+      return response.json();
+    };
+    ensure(env.ORBIT_BOOTSTRAP_ROOT_PASSWORD,'missing-local-login');
+    const {token,user}=await post('/auth/login',{email,password:env.ORBIT_BOOTSTRAP_ROOT_PASSWORD});
+    ensure(user?.is_root&&user.id===owner&&typeof token==='string'&&token,'unexpected-actor');
+    return (path,body)=>post(path,body,token);
+  }
+  return {inspect,authorize,email,runtime,map:parsePlanningMap(env.ORBIT_FORGE_CODEX_PROJECT_MAP)};
+}
+
+export function matchBinding(projects,path,name,internal){
+  const existing=projects.filter(row=>row.local_path===path||row.name===name);
+  if(!existing.length)return null;
+  const [row]=existing;
+  ensure(existing.length===1&&row.local_path===path&&row.name===name&&row.is_internal_orbit===internal&&idPattern.test(row.id),'existing-project-conflict');
+  return row.id;
+}
+
+export function extendMap(current,plans){
+  const next={...current};
+  ensure(new Set(plans.map(p=>p.sourceId)).size===plans.length&&new Set(plans.map(p=>p.targetId)).size===plans.length,'ambiguous-binding');
+  for(const {sourceId,targetId} of plans){
+    ensure(idPattern.test(sourceId)&&idPattern.test(targetId),'incomplete-binding');
+    ensure(!Object.hasOwn(next,sourceId)||next[sourceId]===targetId,'mapping-conflict');
+    next[sourceId]=targetId;
+  }
+  return next;
+}
+
+export async function bindings(operation='--inspect'){
+  ensure(['--forge','--workspace','--inspect','--link'].includes(operation),'invalid-operation');
+  verifyInitialComposition(root);
+  const {composition}=layout(root),before=repositoryMatrix(root);
+  const forge=host('dev',4001),workspace=host('prod',4000);
+  const target=await forge.inspect(),source=await workspace.inspect();
+  ensure(forge.email===workspace.email&&source.identity!==target.identity,'runtime-or-owner-conflict');
+  const plans=composition.components.map(c=>{
+    const dev=before.find(row=>row.component===c.id&&row.stage==='dev');
+    const internal=['workspace','forge','core'].includes(c.id);
+    const path=join(root,c.devCheckout),context=join(root,'workspace/data/repository-context',c.id,dev.commit);
+    ensure(realpathSync(path)===path,'noncanonical-dev-root');
+    const name=c.id+' DEV',sourceName=name+' · '+dev.commit.slice(0,12);
+    const targetId=matchBinding(target.projects,path,name,internal),sourceId=matchBinding(source.projects,context,sourceName,internal);
+    if(sourceId&&forge.map[sourceId])ensure(forge.map[sourceId]===targetId,'mapping-conflict');
+    return {id:c.id,dev,internal,path,context,name,sourceName,sourceId,targetId};
+  });
+  let authorize;
+  if(operation==='--workspace'||operation==='--link'){
+    ensure(plans.every(p=>p.targetId),'missing-forge-project');
+    const index=JSON.parse(readFileSync(join(root,'workspace/data/repository-context/current.json')));
+    ensure(plans.every(p=>index.some(row=>row.id===p.id&&row.commit===p.dev.commit)),'unpublished-context');
+  }
+  for(const plan of plans){
+    if(operation==='--forge'&&!plan.targetId){
+      authorize??=await forge.authorize(target.owner);
+      const created=await authorize('/ai/projects',{name:plan.name,local_path:plan.path,is_internal_orbit:plan.internal});
+      ensure(created.local_path===plan.path&&idPattern.test(created.id),'invalid-forge-response');
+      plan.targetId=created.id;
+    }
+    if(operation==='--workspace'&&!plan.sourceId){
+      authorize??=await workspace.authorize(source.owner);
+      const created=await authorize('/environment-management/repositories/'+plan.id+'/project',{commit:plan.dev.commit});
+      ensure(created.component===plan.id&&created.branch===plan.dev.branch&&created.commit===plan.dev.commit&&idPattern.test(created.projectId),'invalid-workspace-response');
+      plan.sourceId=created.projectId;
+    }
+  }
+  if(operation!=='--inspect'){
+    for(const [current,prior] of [[forge,target],[workspace,source]]){
+      const fresh=await current.inspect();
+      ensure(fresh.identity===prior.identity&&fresh.owner===prior.owner,'binding-drift');
+      for(const p of plans)ensure(current===forge?matchBinding(fresh.projects,p.path,p.name,p.internal)===p.targetId:
+        matchBinding(fresh.projects,p.context,p.sourceName,p.internal)===p.sourceId,'project-drift');
+    }
+    ensure(JSON.stringify(before)===JSON.stringify(repositoryMatrix(root)),'ref-drift');
+  }
+  if(operation==='--link'){
+    const path=runtimeEnvironmentPath(root,forge.runtime),original=readFileSync(path,'utf8');
+    const cfg=createRequire(join(root,forge.runtime.app,'package.json'))('dotenv').parse(original);
+    ensure(JSON.stringify(parsePlanningMap(cfg.ORBIT_FORGE_CODEX_PROJECT_MAP))===JSON.stringify(forge.map),'host-map-changed');
+    const next=extendMap(forge.map,plans);
+    if(JSON.stringify(next)!==JSON.stringify(forge.map))publishPlanningMap(path,original,next);
+    forge.map=parsePlanningMap(runtimeEnvironment(root,forge.runtime).ORBIT_FORGE_CODEX_PROJECT_MAP);
+    ensure(JSON.stringify(next)===JSON.stringify(forge.map),'mapping-publication-failed');
+  }
+  return plans.map(p=>({component:p.id,forge:Boolean(p.targetId),workspace:Boolean(p.sourceId),
+    linked:Boolean(p.sourceId&&p.targetId&&forge.map[p.sourceId]===p.targetId)}));
+}
+
+if(process.argv[1]===import.meta.filename){
+  if(process.argv.length>3)throw Error('Use --inspect, --forge, --workspace or --link');
+  console.log(JSON.stringify(await bindings(process.argv[2]),null,2));
+}

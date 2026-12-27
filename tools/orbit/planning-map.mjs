@@ -3,6 +3,7 @@ import {readFileSync,realpathSync,statSync,writeFileSync,renameSync,rmSync} from
 import {resolve,sep} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {runtimeEnvironment,runtimeEnvironmentPath} from './plugin-state.mjs';
+import {loadComposition} from './composition-manifest.mjs';
 
 const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -12,7 +13,7 @@ export function parsePlanningMap(raw){
   return map;
 }
 
-export function planningMapPlan(source,target,map,root){
+export function planningMapPlan(source,target,map,root,components=[]){
   const byTarget=new Map(target.map(row=>[row.id,row]));
   const bySource=new Map(source.map(row=>[row.id,row]));
   const changes=[],blocked=[],kept=[];
@@ -26,6 +27,16 @@ export function planningMapPlan(source,target,map,root){
       continue;
     }
     const identityMatches=mapped&&mapped.email===row.email;
+    const contexts=resolve(root,'workspace/data/repository-context');
+    if(row.path===contexts||row.path?.startsWith(contexts+sep)){
+      const [id,commit,...rest]=row.path.slice(contexts.length+1).split(sep);
+      const c=components.find(component=>component.id===id);
+      if(c&&identityMatches&&/^[a-f0-9]{40}$/.test(commit)&&!rest.length&&
+        row.environments.every(environment=>environment===c.projectEnvironmentId)&&mapped.path===resolve(root,c.devCheckout)){
+        kept.push({sourceId:row.id,targetId:mapped.id,active:true});
+      }else blocked.push({sourceId:row.id,name:row.name,reason:'explicit-dev-binding-required'});
+      continue;
+    }
     if(identityMatches&&mapped.path&&row.path&&mapped.path===row.path){kept.push({sourceId:row.id,targetId:mapped.id,active:true});continue;}
     if(!row.path||!inside(row.path)){blocked.push({sourceId:row.id,name:row.name,reason:'active-project-outside-checkout-or-missing'});continue;}
     if(mapped){blocked.push({sourceId:row.id,name:row.name,reason:'existing-explicit-map-identity-or-path-conflict'});continue;}
@@ -75,7 +86,8 @@ export async function execute(_command,args,{root,config}){
   const dotenv=createRequire(resolve(root,forge.app,'package.json'))('dotenv');const map=parsePlanningMap(dotenv.parse(original).ORBIT_FORGE_CODEX_PROJECT_MAP);
   const [source,target]=await Promise.all([readProjects(root,workspace,true),readProjects(root,forge,false)]);
   if(source.identity===target.identity)throw new Error('Forge and Workspace database identities must be distinct.');
-  const plan=planningMapPlan(source.projects,target.projects,map,realpathSync(root));
+  const components=loadComposition(root).components;
+  const plan=planningMapPlan(source.projects,target.projects,map,realpathSync(root),components);
   const result={operation:'planning-map',written:false,ok:plan.blocked.length===0,activeProjects:plan.activeProjects,changes:plan.changes,blocked:plan.blocked,kept:plan.kept,priorMapHash:digest(JSON.stringify(map)),sourceProjects:source.projects.length,targetProjects:target.projects.length};
   if(!args.includes('--write')||!plan.changes.length)return result;
   const next={...map};let creator;
@@ -89,8 +101,14 @@ export async function execute(_command,args,{root,config}){
   }
   const [freshSource,freshTarget]=await Promise.all([readProjects(root,workspace,true),readProjects(root,forge,false)]);
   if(freshSource.identity!==source.identity||freshTarget.identity!==target.identity)throw new Error('Project database identity changed during reconciliation.');
-  const verification=planningMapPlan(freshSource.projects,freshTarget.projects,next,realpathSync(root));
+  const verification=planningMapPlan(freshSource.projects,freshTarget.projects,next,realpathSync(root),components);
   if(verification.changes.length||verification.blocked.length>plan.blocked.length)throw new Error('Project map changed during reconciliation; rerun after inspection.');
+  publishPlanningMap(envPath,original,next);
+  return {...result,written:true,mapHash:digest(JSON.stringify(next)),verification:{activeProjects:verification.activeProjects,kept:verification.kept,blocked:verification.blocked}};
+}
+
+export function publishPlanningMap(envPath,original,next){
+  parsePlanningMap(JSON.stringify(next));
   if(readFileSync(envPath,'utf8')!==original)throw new Error('Forge environment changed during reconciliation; rerun without overwriting concurrent edits.');
   const line=`ORBIT_FORGE_CODEX_PROJECT_MAP=${JSON.stringify(next)}`;
   const matches=original.match(/^[ \t]*(?:export[ \t]+)?ORBIT_FORGE_CODEX_PROJECT_MAP[ \t]*=[^\r\n]*$/gm)||[];
@@ -98,7 +116,6 @@ export async function execute(_command,args,{root,config}){
   const content=matches.length?original.replace(/^[ \t]*(?:export[ \t]+)?ORBIT_FORGE_CODEX_PROJECT_MAP[ \t]*=[^\r\n]*$/m,()=>line):`${original.trimEnd()}\n${line}\n`;
   const temporary=`${envPath}.${randomUUID()}.tmp`;
   try{writeFileSync(temporary,content,{mode:0o600,flag:'wx'});if(readFileSync(envPath,'utf8')!==original)throw new Error('Forge environment changed before publication.');renameSync(temporary,envPath);}finally{rmSync(temporary,{force:true})}
-  return {...result,written:true,mapHash:digest(JSON.stringify(next)),verification:{activeProjects:verification.activeProjects,kept:verification.kept,blocked:verification.blocked}};
 }
 
 
