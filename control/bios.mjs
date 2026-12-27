@@ -1,10 +1,64 @@
+import {readFileSync} from 'node:fs';
 import {plans,inspectStage,root as supervisorRoot} from './stage-layout.mjs';
 import {promotionStatus} from './board-promotions.mjs';
 import {repositoryMatrix,pendingSet} from './inventory.mjs';
 
-const names={workspace:'Workspace',forge:'Forge',core:'Core',rumo:'Rumo','gastro-oceanica':'Gastro Oceânica'};
+const styles=readFileSync(new URL('./bios.css',import.meta.url),'utf8');
+const names={core:'Core',forge:'Forge',workspace:'Workspace','gastro-oceanica':'Gastro Oceânica',rumo:'Rumo'};
+const routes={hom:'DEV → HOM',prod:'HOM → PROD'};
+const destinations={hom:'homologação',prod:'produção'};
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const revision=row=>`<code>${escape(row.branch)}</code><small title="${escape(row.commit)}">${escape(row.commit.slice(0,12))}</small>`;
+const time=value=>new Date(value).toLocaleTimeString('pt-BR',{timeZone:'America/Recife'});
+
+function page(title,content){
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'">
+  <title>${title} · Orbita Control</title><style>${styles}</style></head>
+  <body><main><header><div><b>Orbita / Control</b><h1>${title}</h1></div></header>${content}</main></body></html>`;
+}
+
+function review({operation,component,source,previous,from,to,proof,expires,mountedProduction,changes},index){
+  const items=changes??[{component,source,previous}];
+  const name=changes?'Promoção coordenada':names[component];
+  const destination=destinations[to];
+  const scope=changes?'todos os componentes listados':names[component];
+  return `<details class="review ${to}" id="proposal-${index}">
+    <summary>${changes?'Revisar conjunto · '+routes[to]:'Revisar '+escape(name)+' → '+to.toUpperCase()}</summary>
+    <form method="post" action="/promote">
+      <strong>${escape(name)} · ${from==='dev'?'DEV → Homologação':'Homologação → Produção'}</strong>
+      <p>Versão atual do destino → nova versão</p>
+      <ol>${items.map(item=>`<li>${escape(names[item.component])} · <code>${escape(item.previous.slice(0,12))}</code> → <code>${escape(item.source.slice(0,12))}</code></li>`).join('')}</ol>
+      ${changes?'<p>O Control segue a ordem acima. Em caso de interrupção, revise as versões já aplicadas.</p>':''}
+      ${mountedProduction?'<p class="warning">Esta ação altera os arquivos locais de produção durante a manutenção aprovada.</p>':''}
+      <p>Confirme até ${escape(time(expires))} (Recife). Depois, atualize o painel.</p>
+      <input type="hidden" name="operation" value="${escape(operation)}">
+      <input type="hidden" name="proof" value="${escape(proof)}">
+      <label><input type="checkbox" required name="confirm" value="yes"> Confirmo a atualização local de ${escape(scope)} em ${destination}.</label>
+      <button type="submit">Promover para ${destination}</button>
+    </form></details>`;
+}
+
+function technicalDetails(supervisor,matrix,statuses){
+  const rows=Object.entries(names).map(([id,name])=>{
+    const stages=matrix.filter(row=>row.component===id);
+    const same=new Set(stages.map(row=>row.commit)).size===1;
+    const cells=['dev','hom','prod'].map(stage=>{
+      const row=stages.find(item=>item.stage===stage);
+      const db=statuses.get(row.branch);
+      return `<td>${revision(row)}${db?'<small>'+escape(db)+'</small>':''}</td>`;
+    });
+    return `<tr><th scope="row">${name}${id==='core'?'<small>Validação sem runtime</small>':''}</th>
+      ${cells.join('')}<td>${same?'Mesmo commit':'Há diferenças'}</td></tr>`;
+  }).join('');
+  return `<details class="technical"><summary>Referências Git e bancos</summary>
+    <p>Supervisor · ${revision(supervisor)}</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparação de versões">
+      <table aria-label="Branches por produto"><thead><tr><th>Produto</th><th>DEV</th><th>Homologação</th><th>Produção</th><th>Comparação</th></tr></thead><tbody>${rows}</tbody></table>
+    </div><p>A comparação usa os commits locais. Confirme a versão em execução no recibo de implantação.</p>
+  </details>`;
+}
+
 export function bios(root,proposals=[],readOnly=false){
   const [supervisor,...matrix]=repositoryMatrix(root);
   const databaseLabels={prepared:'Banco preparado',absent:'Banco pendente',stale:'Revisão diferente',
@@ -13,51 +67,53 @@ export function bios(root,proposals=[],readOnly=false){
   if(root===undefined||root===supervisorRoot){
     for(const plan of plans(matrix))statuses.set(plan.branch,databaseLabels[inspectStage(plan)]);
   }
-  const cell=row=>revision(row)+(statuses.has(row.branch)?'<small>'+escape(statuses.get(row.branch))+'</small>':'');
-  const rows=Object.entries(names).map(([id,name])=>{
-    const stages=matrix.filter(item=>item.component===id);
-    const same=new Set(stages.map(row=>row.commit)).size===1;
-    const waits=['hom','prod'].map(to=>promotionStatus(matrix,id,to)).filter(s=>s.changed&&s.waiting.length)
-      .map(s=>`<small>Promoção para ${s.to==='hom'?'homologação':'produção'} travada. Aguarda ${s.waiting.map(key=>names[key]).join(', ')}.</small>`).join('');
-    return `<tr><th scope="row">${name}${id==='core'?'<small>Validação sem runtime</small>':''}</th>
-      ${['dev','hom','prod'].map(stage=>`<td>${cell(stages.find(row=>row.stage===stage))}</td>`).join('')}
-      <td><span class="${same?'equal':'different'}">${same?'Mesmo commit':'Há diferenças'}</span>${waits}</td></tr>`;
-  }).join('');
   const interrupted=pendingSet(root??supervisorRoot);
-  const forms=(interrupted||readOnly?[]:proposals).map(({operation,component,source,previous,from,to,proof,expires,mountedProduction,changes})=>`
-    <form method="post" action="/promote">
-      <strong>${changes?'Promoção coordenada':escape(names[component])} · ${from==='dev'?'DEV → Homologação':'Homologação → Produção'}</strong>
-      <ol>${(changes??[{component,source,previous}]).map(item=>`<li>${escape(names[item.component])} · <code>${escape(item.previous.slice(0,12))}</code> → <code>${escape(item.source.slice(0,12))}</code></li>`).join('')}</ol>
-      <p>Confirme até ${escape(new Date(expires).toLocaleTimeString('pt-BR',{timeZone:'America/Recife'}))} (Recife).</p>
-      ${changes?'<p>As branches avançam na ordem indicada. Se houver interrupção, revise os commits já aplicados antes de prosseguir.</p>':''}
-      ${mountedProduction?'<p>A operação atualizará os arquivos locais de produção durante a manutenção aprovada.</p>':''}
-      <input type="hidden" name="operation" value="${escape(operation)}">
-      <input type="hidden" name="proof" value="${escape(proof)}">
-      <label><input type="checkbox" required name="confirm" value="yes"> Confirmo a atualização local ${changes?'de todos os componentes listados':'de '+escape(names[component])}</label>
-      <button>Aplicar promoção para ${to==='hom'?'homologação':'produção'}</button>
-    </form>`).join('');
-  return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'">
-  <title>Orbita · BIOS · Referências Git</title>
-  <style>
-  *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#142a42;font:16px system-ui}
-  main{max-width:1160px;margin:5vh auto;padding:0 22px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-  h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.04em;margin:12px 0}b{color:#2553b8}
-  aside{border-left:3px solid #2553b8;padding:4px 16px}aside code{margin-left:1em}
-  p,small{color:#526580}small{display:block;font-size:13px;margin-top:5px}
-  section{overflow:auto;background:white;border:1px solid #dbe2ed;border-radius:14px;margin:28px 0}
-  table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{padding:20px 18px}
-  thead{background:#17304c;color:white;font-size:14px}tbody tr+tr{border-top:1px solid #e5e9ef}
-  span{font-size:13px;padding:6px 10px;border-radius:20px}.equal{color:#145c49;background:#e3f5ed}.different{color:#75400c;background:#ffefce}
-  form{background:white;border:1px solid #dbe2ed;border-radius:12px;padding:20px;margin-bottom:16px}
-  button{display:block;background:#2553b8;color:white;border:0;border-radius:8px;padding:12px 18px;margin-top:14px;cursor:pointer}
-  </style><main><header><div><b>Orbita / BIOS</b><h1>Referências Git locais</h1></div>
-  <aside>Supervisor ${revision(supervisor)}</aside></header>
-  ${readOnly?'<p role="status">Somente leitura. As promoções estão desativadas neste processo.</p>':''}
-  ${interrupted?'<p role="alert">Promoção coordenada em andamento ou interrompida. Confira as branches e os recibos antes de qualquer outra promoção.</p>':''}
-  <p>Leitura de ${escape(new Date().toLocaleString('pt-BR',{timeZone:'America/Recife'}))} · Recife</p>
-  <section><table aria-label="Branches por produto"><thead><tr><th>Produto</th><th>DEV</th><th>Homologação</th><th>Produção</th><th>Comparação</th></tr></thead><tbody>${rows}</tbody></table></section>
-  <p>As referências mostram o estado local do Git. Os bancos preparados têm recibo local. A versão em execução depende do recibo de implantação.</p>
-  ${forms?'<h2>Promoções com duas assinaturas</h2><p>O Control confere a compatibilidade novamente antes de atualizar a branch. A operação não publica nem reinicia o produto.</p>'+forms:''}</main></html>`;
+  const available=interrupted||readOnly?[]:proposals;
+  // One signed set always has one confirmation, never one form per member.
+  const groups=available.map((entry,index)=>entry.changes?review(entry,index):'').join('');
+  function transition(id,to){
+    const {changed,waiting}=promotionStatus(matrix,id,to);
+    if(!changed)return '<span class="status ok">Em dia</span>';
+    if(interrupted)return '<span class="status hold">Em revisão</span>';
+    const actions=available.map((entry,index)=>{
+      if(entry.to!==to)return '';
+      if(entry.changes?.some(item=>item.component===id))
+        return `<a href="#proposal-${index}">Ver conjunto ${routes[to]}</a>`;
+      return entry.component===id&&!waiting.length?review(entry,index):'';
+    }).join('');
+    if(actions)return actions;
+    if(waiting.length){
+      const dependencies=waiting.map(key=>names[key]).join(', ');
+      return `<details class="wait"><summary>Aguarda Orbita</summary><small>Promoção para ${destinations[to]} travada. Aguarda ${dependencies}.</small></details>`;
+    }
+    return `<span class="status pending">${readOnly?'Há alterações':'Aguarda proposta'}</span>`;
+  }
+  const rows=Object.entries(names).map(([id,name])=>`<tr><th scope="row">${name}</th>
+    ${Object.entries(routes).map(([to,route])=>`<td><span class="mobile">${route}</span><div>${transition(id,to)}</div></td>`).join('')}
+  </tr>`).join('');
+  const guidance=interrupted?'<p role="alert" class="warning">Promoção coordenada em andamento ou interrompida. Confira as branches e os recibos antes de qualquer outra promoção.</p>'
+    :readOnly?'<p role="status">Somente leitura. Use o painel de operação do Control com perfil de operador para promover.</p>'
+    :available.length?'<p>Revise a proposta e confirme o destino. O Control verifica novamente as duas assinaturas e a compatibilidade.</p>'
+    :'<p role="status">Nenhuma proposta válida para confirmar. Quando houver mudanças, envie a proposta com as duas assinaturas e atualize o painel.</p>';
+  return page('Promoções',`<div class="bar"><span>Leitura às ${time(Date.now())} · Recife</span>
+    ${root===undefined&&!available.length?'':'<a href="/">Atualizar painel</a>'}</div>
+    ${guidance}${groups}
+    <section><table class="overview" aria-label="Promoções por produto">
+      <thead><tr><th scope="col">Produto</th><th scope="col">DEV → HOM</th><th scope="col">HOM → PROD</th></tr></thead>
+      <tbody>${rows}</tbody></table></section>
+    <p class="note">A promoção atualiza o Git local. A publicação e a troca da versão em execução são etapas separadas.</p>
+    ${technicalDetails(supervisor,matrix,statuses)}`);
 }
-if(process.argv[1]===import.meta.filename)process.stdout.write(bios());
+
+export function promotionError(status){
+  const reason={
+    400:'Confira a confirmação e o destino da promoção.',
+    403:'A confirmação pode ter expirado. Atualize o painel e confira se você tem acesso de operador.',
+    404:'A proposta saiu da fila. Atualize o painel para conferir as opções atuais.',
+    409:'Confira as versões, as aprovações e os recibos antes de tentar novamente.',
+    423:'Há outra promoção em andamento. Aguarde a conclusão antes de atualizar o painel.'
+  }[status]??'Verifique o estado do Control e as versões atuais antes de tentar novamente.';
+  return page('Promoção sem confirmação',`<p role="alert">${reason}</p><a href="/">Voltar às promoções</a>`);
+}
+
+if(process.argv[1]===import.meta.filename)process.stdout.write(bios(undefined,[],true));

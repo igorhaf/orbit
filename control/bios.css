@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#172d45;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1050px;margin:5vh auto;padding:0 24px 32px}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.035em;line-height:1.2;margin:4px 0}
+b,a,summary{color:#1d51ae}
+a,summary,button{font-weight:600;cursor:pointer}
+a{text-underline-offset:3px}
+:focus-visible{outline:3px solid #1861cf;outline-offset:3px}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;color:#506178}
+.bar a,summary{padding:10px 0}
+p,small{color:#475c73}
+p{margin:12px 0 18px}
+small{display:block;font-size:13px;margin-top:5px}
+section,.review[open],.technical[open],main>.review{background:#fff;border-radius:14px;border:1px solid #d8e1ea}
+section{margin:16px 0;box-shadow:0 2px 4px #243b5310}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+.overview{table-layout:fixed}
+.overview th:first-child{width:23%}
+th,td{padding:17px 20px}
+thead{color:#54667c;font-size:13px}
+tbody tr{border-top:1px solid #e3e9ef}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.status:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%}
+.ok{color:#166548}
+.hold,.wait summary{color:#854808}
+.pending{color:#334f72}
+.wait,.review,.note,.technical{font-size:14px}
+.wait summary,.review summary{padding:10px 0}
+.review{scroll-margin:20px}
+.review[open],main>.review{padding:4px 16px;margin-bottom:8px}
+.review:target{box-shadow:0 0 0 3px #3575cf}
+.review form{padding:12px 0;border-top:1px solid #e0e7ef;overflow-wrap:anywhere}
+ol{padding-left:24px}
+li{margin:7px 0}
+form p{margin:9px 0}
+.warning{background:#fff0d9;color:#7d3709;padding:12px;border-radius:8px}
+label{display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:10px 0}
+input{flex:none;width:18px;height:18px;margin:2px 0}
+button{background:#2056b1;color:white;border:0;border-radius:8px;font-size:14px;min-height:44px;padding:10px 14px;margin-top:4px}
+.prod button{background:#923a12}
+.technical{padding:5px 0}
+.technical[open]{padding:5px 16px}
+.technical summary{color:#344d6b}
+.technical table{white-space:nowrap}
+.scroll{overflow:auto}
+.mobile{display:none}
+@media(max-width:760px){
+  main{padding:0 12px 24px;margin-top:20px}
+  .overview,.overview tbody,.overview tr,.overview th,.overview td{display:block}
+  .overview thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .overview tr{padding:12px 16px}
+  .overview tr:first-child{border:0}
+  .overview th:first-child{width:auto;padding:4px 0}
+  .overview td{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:baseline;padding:4px 0}
+  .mobile{display:block;font-size:12px;font-weight:600;color:#54667c}
+  .overview td:has(.review[open]){display:block}
+  .review[open]{margin-top:8px}
+}

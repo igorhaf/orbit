@@ -90,6 +90,10 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
     assert.ok(html.includes(row.commit));
   }
   assert.ok(html.includes('Há diferenças'));
+  assert.ok(html.indexOf('Promoções por produto')<html.indexOf('Referências Git e bancos'));
+  assert.equal(html.match(/class="status ok"/g)?.length,9);
+  assert.equal(html.match(/Aguarda proposta/g)?.length,1);
+  assert.doesNotMatch(html,/<form|<script/);
   assert.ok(!html.includes(root));
 
   assert.throws(()=>manager.plan('rumo','dev'),/transition/);
@@ -320,17 +324,30 @@ test('native BIOS displays only signed proposals, applies by ID and rejects repl
       const view=await (await fetch(url+'/v1/repositories',{headers:viewer})).json();
       assert.equal(view.matrix.length,16);
       assert.deepEqual(view.pending,[]);
+      const observerPage=await (await fetch(url+'/',{headers:viewer})).text();
+      assert.match(observerPage,/Somente leitura/);
+      assert.doesNotMatch(observerPage,/<form|Aguarda proposta|name="proof"/);
+      assert.ok(!observerPage.includes(operation));
       assert.equal((await api({operation,confirm:true},viewer)).status,403);
       assert.equal((await api({operation,confirm:true,root})).status,400);
       assert.equal((await api({operation,confirm:false})).status,400);
       assert.equal((await api({operation:'0'.repeat(64),confirm:true})).status,404);
       const html=await (await fetch(url+'/',{headers:basic})).text();
       assert.match(html,/DEV → Homologação/);
+      assert.match(html,/Revisar Rumo → HOM/);
+      assert.match(html,/Promover para homologação/);
+      assert.doesNotMatch(html,/Promover para produção/);
+      assert.equal(html.match(/<form /g)?.length,1);
       assert.ok(html.includes(operation));
       assert.ok(!html.includes(root)&&!html.includes(request.approval.signature));
       const proof=html.match(/name="proof" value="([a-f0-9]{64})"/)[1];
       assert.equal((await form(proof,'http://another.invalid')).status,403);
-      assert.equal((await form('c'.repeat(64))).status,403);
+      const refused=await form('c'.repeat(64));
+      assert.equal(refused.status,403);
+      assert.match(refused.headers.get('content-type'),/^text\/html/);
+      const explanation=await refused.text();
+      assert.match(explanation,/Voltar às promoções/);
+      assert.ok(!explanation.includes(proof)&&!explanation.includes(operation));
       assert.notEqual(head(join(root,'products/hom/rumo')),head(dev));
       assert.equal((await form(proof)).status,303);
       assert.equal(head(join(root,'products/hom/rumo')),head(dev));
@@ -446,6 +463,12 @@ test('coordinated changes require the complete signed matrix before the first wr
     assert.deepEqual(review.changes.map(change=>change.component),order);
     const html=bios(root,[{...review,proof:'fixture'}]);
     assert.match(html,/Promoção coordenada/);
+    assert.equal(html.match(/<form /g)?.length,1);
+    assert.equal(html.match(/href="#proposal-0"/g)?.length,5);
+    assert.doesNotMatch(html,/Aguarda Orbita/);
+    const snapshot=bios(root,[{...review,proof:'private-proof'}],true);
+    assert.doesNotMatch(snapshot,/<form|private-proof|Revisar conjunto/);
+    assert.equal(snapshot.match(/Aguarda Orbita/g)?.length,2);
     for(const row of review.changes)assert.ok(html.includes(row.source.slice(0,12)));
     await assert.rejects(manager.apply({...request,control:request.approval}),/unapproved-set/);
     const expired={...request.intent,expires:Date.now()-1};
@@ -486,6 +509,7 @@ test('a lost observation after a coordinated write leaves the set blocked for ma
   withFixtureDatabases(async pool=>{
     const {root,manager,propose,live,keys}=setFixture(t,pool);
     const request=propose('hom');
+    const review=await manager.review(request);
     const aborting=productPromotions({root,keys,coordinationPool:pool,observe:id=>{
       if(id==='forge'&&!manager.plan('core','hom').changed)throw Error('observation-lost');
       return live.get(id);
@@ -494,6 +518,7 @@ test('a lost observation after a coordinated write leaves the set blocked for ma
     assert.equal(manager.plan('core','hom').changed,false);
     assert.equal(manager.plan('forge','hom').changed,true);
     assert.match(bios(root),/em andamento ou interrompida/);
+    assert.doesNotMatch(bios(root,[{...review,proof:'private-proof'}]),/<form|private-proof/);
     await assert.rejects(manager.review(propose('hom')),/invalid-promotion-set/);
     const plan=manager.plan('forge','hom');
     const manifest=request.manifests[1];

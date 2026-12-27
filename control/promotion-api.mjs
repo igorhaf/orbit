@@ -3,7 +3,7 @@
 import {createServer} from 'node:http';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {resolve} from 'node:path';
-import {bios} from './bios.mjs';
+import {bios,promotionError} from './bios.mjs';
 import {repositoryMatrix} from './inventory.mjs';
 
 const hex=/^[a-f0-9]{64}$/;
@@ -56,7 +56,8 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
       if(html){
         check(proofs.size<256,429);
         const token=randomBytes(32).toString('hex');
-        proofs.set(token,{operation:entry.operation,expires:Math.min(Date.now()+60000,entry.expires)});
+        entry.expires=Math.min(Date.now()+60000,entry.expires);
+        proofs.set(token,{operation:entry.operation,expires:entry.expires});
         entry.proof=token;
       }
       result.push(entry);
@@ -72,6 +73,7 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
         ...(status===401?{'WWW-Authenticate':'Basic realm="Orbita Control"'}:{})});
       res.end(html?data:JSON.stringify(data));
     };
+    let browserForm=false;
     try{
       const endpoint='127.0.0.1:'+server.address().port;
       check(req.headers.host===endpoint&&(!req.headers.origin||req.headers.origin==='http://'+endpoint),403);
@@ -82,7 +84,7 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
       checkCurrent?.();
       const canPromote=!readOnly&&actor==='operator';
       if(req.method==='GET'&&req.url==='/'){
-        return reply(200,bios(root,canPromote?await proposals(true):[],readOnly),true);
+        return reply(200,bios(root,canPromote?await proposals(true):[],!canPromote),true);
       }
       if(req.method==='GET'&&req.url==='/v1/repositories'){
         return reply(200,{matrix:repositoryMatrix(root),pending:canPromote?await proposals(false):[],readOnly});
@@ -94,6 +96,7 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
       if(req.url==='/promote'){
         check(req.headers.origin==='http://'+endpoint&&
           /^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(req.headers['content-type']),403);
+        browserForm=true;
         const form=new URLSearchParams(raw);
         check([...form.keys()].sort().join(',')==='confirm,operation,proof'&&form.get('confirm')==='yes',400);
         operation=form.get('operation');
@@ -121,6 +124,7 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
       }finally{busy=false;}
     }catch(error){
       const status=[400,401,403,404,409,413,423,429].includes(error?.status)?error.status:503;
+      if(browserForm)return reply(status,promotionError(status),true);
       return reply(status,{ok:false,status});
     }
   });
