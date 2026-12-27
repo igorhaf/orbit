@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.352",
-      "integrity": "c7416e60f8c52cc02ec1bd2a878cd7159ec51dbaa1f45b40a09cdd21487a74c5",
+      "version": "1.19.353",
+      "integrity": "0c58b94bdb7a2c63a1cef8b3d823c5162b823e265dedad15b42f86068b7db636",
       "files": {
         "apps/api/dev-watch-core.mjs": "a008ece5c68b377c3beac5f044a2141d9d558f088725e24df1ec56f2638529e1",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -317,7 +317,7 @@
         "apps/api/src/planner/planner.plugin.ts": "5530155c47d981fb5156ab12288e106fe67e01fc960e5785ac1c7e9b46eb0550",
         "apps/api/src/plugins/ai-port.ts": "1676d0fd4ca0cfee4297a34051756e1f8e51b0771c4340e691b579a38b864da8",
         "apps/api/src/plugins/ai/card-service.ts": "4e856ae696167cb58844f3edbe0499c3a310f7a4e3969eb514fc5a5b85bf955d",
-        "apps/api/src/plugins/ai/codex-provider.policy.spec.ts": "8cb9d21ddadc97566ed9860735d78097605784a858c26556b42c91eff66b15a4",
+        "apps/api/src/plugins/ai/codex-provider.policy.spec.ts": "6f4094c6b0fbcac29b14285152fb71e71a41baa93b41ca6364de7a89ab9347d6",
         "apps/api/src/plugins/ai/codex-provider.ts": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9",
         "apps/api/src/plugins/ai/embeddings.ts": "8978d797eb313dd6b7a77a34243deb548686c3c730df11f5a3f169d1baf08aa8",
         "apps/api/src/plugins/ai/routes.ts": "073b9f183b020da6cd3f2dc4121f1b18ff64255127e686932edba5ca92ec7e11",
