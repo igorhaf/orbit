@@ -61,3 +61,9 @@ A montagem r4 foi aplicada e verificada. Os históricos locais preservam 103 com
 Verificação do supervisor com node control/inventory.mjs e node --test control/repositories.test.mjs. O teste usa Git temporário, recusa assinatura duplicada, plano alterado, composição incompatível, observação inválida e falta de homologação. Exercita as duas transições, repetição do recibo e preservação de main. Roteiro de consulta na seção de montagem de docs/architecture/product-repository-topology.md.
 
 Pendências operacionais incluem habilitar projetos técnicos e despacho, validar o isolamento dos ambientes extraídos, conectar o supervisor à autoridade real e substituir as origens anteriores apenas depois de validar os consumidores. Não houve mudança de serviços nem promoção real.
+
+## Fila isolada após fa7c2f0f
+
+A primeira execução da fila real do Forge em PostgreSQL descartável recusou três raízes sem perfil de leitura. As referências DEV locais avançaram em Core (5bd267d), Gastro Oceânica (9a17079) e Rumo (333eb17) somente para declarar a leitura pelo Forge. HOM e produção conservam as árvores r4. Registro em control/verified-dev.json. O teste de fila com fontes limpas repetiu cinco resultados idênticos. A autorização remota, as contas e os vínculos foram simulados. O cadastro operacional continua com os caminhos antigos. Não declarar ativação ou aprovação de produção.
+
+O release local ../backups-orbit/releases/orbita-products-dev-2026-12-27-r1 contém os cinco bundles independentes, manifesto, recibos e SHA256SUMS. git bundle verify confirmou todos, com as três referências permanentes de cada componente. O backup do monorepo permanece separado.
