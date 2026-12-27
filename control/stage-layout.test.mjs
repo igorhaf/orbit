@@ -88,7 +88,7 @@ test('a changed HOM needs the matching local Control receipt and no pending tran
 });
 
 test('DEV preparation requires every verified branch, commit and tree, including Core',async()=>{
-  const {verifiedDev}=await import('./prepare-stages.mjs');
+  const {verifiedDev}=await import('./inventory.mjs');
   const approved={schemaVersion:1,stage:'dev',compatibility:{status:'passed'},
     components:matrix.filter(r=>r.stage==='dev').map(({component,branch,commit,tree})=>({id:component,branch,commit,tree}))};
   assert.ok(verifiedDev(approved,matrix));

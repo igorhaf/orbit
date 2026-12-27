@@ -135,7 +135,11 @@ O manifesto do supervisor registra a URL aprovada de cada componente. O recibo d
 
 ## Vínculo da publicação DEV
 
+Execute `node control/project-bindings.mjs --preflight` antes do cadastro. Esse modo consulta os dois bancos de desenvolvimento em leitura, exige os cinco destinos do Forge, confere os contextos publicados e mostra quais origens, pares e commits ainda faltam. Uma linha com `workspace: false` significa que o cadastro da origem continua pendente. O cadastro pelo supervisor e o vínculo exigem os cinco DEV limpos, na composição validada em `control/verified-dev.json`, e ambos os arquivos de configuração e evidência iguais aos de main.
+
 O modo `--link` de `control/project-bindings.mjs` publica também `../orbit-repositories/dispatch.json`. O arquivo é privado, somente leitura, e vincula cada projeto de origem a um único projeto do Forge, componente, branch e commit. O mapa antigo permanece disponível para consultar execuções históricas. Depois que DEV avançar, publique o contexto do novo commit e cadastre o novo projeto de origem antes de atualizar os vínculos. Não atribua outro commit ao identificador antigo. Revalide os escopos e as verificações de cada Card antes de trocar o projeto.
+
+O supervisor grava primeiro os vínculos privados e só acrescenta os projetos ao mapa após nova conferência. As gravações são separadas. Se o mapa mudar durante a operação, preserve a edição concorrente e confira `--preflight`. É possível encontrar `pinned: true` com `linked: false`. Revise os conflitos e repita `--link` com os mesmos pares antes de ativar o despacho. O comando não reinicia o Forge.
 
 ### Verificação do commit pelo Forge
 
@@ -146,6 +150,12 @@ Com as APIs de Workspace DEV e Forge DEV compiladas e os contextos publicados, e
 ### Teste dos gateways assinados
 
 Com as mesmas pré-condições de `--pinned`, execute `env -i PATH=/usr/bin:/bin HOME=/nonexistent nice -n 16 node control/verify-queue.mjs --signed`. Os clientes e manipuladores HTTP das duas APIs DEV usam duas portas efêmeras em 127.0.0.1, uma chave descartável e tabelas de nonces em bancos temporários. O teste exige HTTP 401 nos dois caminhos sem assinatura, 403 no envio de projeto não mapeado e recusa de um vínculo com projeto de destino incorreto. Cada linha deve indicar `verified`, `signedEnqueue` e `signedRead` verdadeiros e três autorizações do worker, além da autorização no envio. O hash da leitura deve coincidir com o da publicação de contexto. Os serviços de gateway, mapeamento de projetos, fila, coordenador e executor de leitura são reais. O teste fornece as permissões, a disponibilidade de IA e o snapshot autorizado do cartão por fixtures. Nenhum serviço instalado recebe requisições neste ensaio.
+
+### Teste com cartões e revisões do Workspace
+
+Com as mesmas APIs DEV compiladas e contextos de `--signed`, execute `env -i PATH=/usr/bin:/bin HOME=/nonexistent nice -n 17 node control/verify-queue.mjs --cards`. O teste aplica o schema e as migrações do Workspace em PostgreSQL descartável. Cadastra os cinco pares em arquivos temporários e cria um quadro, uma lista e um cartão por componente. A fila usa o serviço de execução e o manifesto do Workspace para autorizar cada leitura assinada no Forge. Repetir a mesma chave deve retornar a mesma execução. O arquivo lido no checkout descartável deve ter o mesmo hash do contexto publicado.
+
+Confira cinco linhas com `status` igual a `verified`, quatro autorizações por leitura, `workspaceCard` e `staleFacetRejected` verdadeiros. Na segunda execução de cada cartão, a revisão de Desenvolvimento muda após o envio. O Workspace deve recusar a autorização com HTTP 409 e a fila deve encerrar a tentativa sem resultados. As identidades, as permissões de entrada nos gateways e a disponibilidade de IA são simuladas. Não há escrita de código, chamada de provedor ou alteração de quadro existente.
 
 ## Dados dos estágios DEV e HOM
 

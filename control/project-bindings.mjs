@@ -6,7 +6,7 @@ import {readFileSync,realpathSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {runtimeEnvironment,runtimeEnvironmentPath} from '../tools/orbit/plugin-state.mjs';
 import {parsePlanningMap,publishPlanningMap} from '../tools/orbit/planning-map.mjs';
-import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+import {layout,repositoryMatrix,verifyDispatchInputs,verifyInitialComposition} from './inventory.mjs';
 import {currentBindings,publishBindings} from './dispatch-bindings.mjs';
 import {exportContexts} from './context-export.mjs';
 
@@ -81,8 +81,20 @@ export function extendMap(current,plans){
   return next;
 }
 
+// The map is also consumed outside the queue. Install the restrictive pins
+// first. If publishing the map fails the unmatched pins are inert, and a
+// retry can complete the pair without reverting a concurrent edit.
+export function linkProjects(storage,plans,map,path,original,recheck){
+  const next=extendMap(map,plans);
+  const unchanged=()=>readFileSync(path,'utf8')===original&&recheck()===true;
+  publishBindings(storage,plans,next,unchanged);
+  ensure(unchanged()&&currentBindings(storage,plans).every(Boolean),'binding-drift');
+  if(JSON.stringify(next)!==JSON.stringify(map))publishPlanningMap(path,original,next);
+  return next;
+}
+
 export async function bindings(operation='--inspect'){
-  ensure(['--forge','--workspace','--inspect','--link'].includes(operation),'invalid-operation');
+  ensure(['--forge','--workspace','--inspect','--preflight','--link'].includes(operation),'invalid-operation');
   verifyInitialComposition(root);
   const {composition,storage}=layout(root),before=repositoryMatrix(root);
   const forge=host('dev',4001),workspace=host('prod',4000);
@@ -99,7 +111,8 @@ export async function bindings(operation='--inspect'){
     return {id:c.id,dev,internal,path,context,name,sourceName,sourceId,targetId};
   });
   let authorize;
-  if(operation==='--workspace'||operation==='--link'){
+  if(['--workspace','--link','--preflight'].includes(operation)){
+    verifyDispatchInputs(root,before);
     ensure(plans.every(p=>p.targetId),'missing-forge-project');
     const index=exportContexts(false,true);
     ensure(plans.every(p=>index.some(row=>row.component===p.id&&row.commit===p.dev.commit)),'unpublished-context');
@@ -118,7 +131,7 @@ export async function bindings(operation='--inspect'){
       plan.sourceId=created.projectId;
     }
   }
-  if(operation!=='--inspect'){
+  if(!['--inspect','--preflight'].includes(operation)){
     for(const [current,prior] of [[forge,target],[workspace,source]]){
       const fresh=await current.inspect();
       ensure(fresh.identity===prior.identity&&fresh.owner===prior.owner,'binding-drift');
@@ -131,12 +144,10 @@ export async function bindings(operation='--inspect'){
     const path=runtimeEnvironmentPath(root,forge.runtime),original=readFileSync(path,'utf8');
     const cfg=createRequire(join(root,forge.runtime.app,'package.json'))('dotenv').parse(original);
     ensure(JSON.stringify(parsePlanningMap(cfg.ORBIT_FORGE_CODEX_PROJECT_MAP))===JSON.stringify(forge.map),'host-map-changed');
-    const next=extendMap(forge.map,plans);
-    if(JSON.stringify(next)!==JSON.stringify(forge.map))publishPlanningMap(path,original,next);
+    const next=linkProjects(storage,plans,forge.map,path,original,()=>verifyDispatchInputs(root,before));
     forge.map=parsePlanningMap(runtimeEnvironment(root,forge.runtime).ORBIT_FORGE_CODEX_PROJECT_MAP);
     ensure(JSON.stringify(next)===JSON.stringify(forge.map),'mapping-publication-failed');
-    publishBindings(storage,plans,forge.map,()=>JSON.stringify(before)===JSON.stringify(repositoryMatrix(root))&&
-      JSON.stringify(next)===JSON.stringify(parsePlanningMap(runtimeEnvironment(root,forge.runtime).ORBIT_FORGE_CODEX_PROJECT_MAP)));
+    ensure(currentBindings(storage,plans).every(Boolean),'binding-drift');
   }
   const pins=currentBindings(storage,plans);
   return plans.map((p,i)=>({component:p.id,pinned:pins[i],forge:Boolean(p.targetId),workspace:Boolean(p.sourceId),
@@ -144,6 +155,6 @@ export async function bindings(operation='--inspect'){
 }
 
 if(process.argv[1]===import.meta.filename){
-  if(process.argv.length>3)throw Error('Use --inspect, --forge, --workspace or --link');
+  if(process.argv.length>3)throw Error('Use --inspect, --preflight, --forge, --workspace or --link');
   console.log(JSON.stringify(await bindings(process.argv[2]),null,2));
 }

@@ -42,6 +42,33 @@ export function repositoryMatrix(root=supervisorRoot){
     ...composition.components.flatMap(c=>inspectProduct(storage,c))];
 }
 
+// A compatibility result belongs to the entire DEV composition. An old
+// receipt for a single component is insufficient after another ref advances.
+export function verifiedDev(approved,matrix){
+  const rows=matrix.filter(r=>r.stage==='dev');
+  return approved.schemaVersion===1&&approved.stage==='dev'&&approved.compatibility?.status==='passed'&&
+    rows.length===5&&approved.components.length===rows.length&&rows.every(row=>approved.components.some(pin=>
+      pin.id===row.component&&pin.commit===row.commit&&pin.tree===row.tree&&pin.branch===row.branch));
+}
+
+// Project registration and dispatch may use only the tested composition
+// and clean DEV worktrees. Reject a locally substituted receipt or manifest.
+export function verifyDispatchInputs(root=supervisorRoot,expected=repositoryMatrix(root)){
+  const {composition}=layout(root);
+  for(const file of ['orbit.composition.json','control/verified-dev.json']){
+    requireState(git(root,'rev-parse','HEAD:'+file)===git(root,'hash-object','--no-filters',file),'uncommitted-dispatch-input');
+  }
+  const receipt=JSON.parse(readFileSync(join(root,'control/verified-dev.json')));
+  requireState(verifiedDev(receipt,expected),'unverified-dev-composition');
+  for(const c of composition.components){
+    const path=join(root,c.devCheckout);
+    requireState(git(path,'symbolic-ref','HEAD')===ref(c.branches.dev)&&
+      !git(path,'status','--porcelain','--untracked-files=normal'),'unexpected-dev-checkout-'+c.id);
+  }
+  requireState(isDeepStrictEqual(expected,repositoryMatrix(root)),'ref-drift');
+  return true;
+}
+
 // Verify immutable extraction evidence separately from the evolving branch tips.
 export function verifyInitialComposition(root=supervisorRoot){
   const {storage,composition}=layout(root);

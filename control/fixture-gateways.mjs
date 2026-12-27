@@ -22,7 +22,7 @@ function accessFor(actor){
   };
 }
 
-export async function withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map},run){
+export async function withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map,cards=false},run){
   const require=createRequire(join(forge,'package.json'));
   const plugin=(api,name)=>require(join(api,'dist/plugins/codex-ide',name+'.js'));
   const {forgeGatewayHandler}=plugin(forge,'forge-gateway.controller');
@@ -64,10 +64,11 @@ export async function withSignedGateways({workspace,forge,source,db,actor,owner,
       ORBIT_FORGE_CODEX_PROJECT_MAP:JSON.stringify(map)});
     const results=await run({call:callForgeRunGateway,setAuthorizer:fn=>{authorize=fn;}});
     const count=async(pool,table)=>Number((await pool.query('SELECT count(*) FROM '+table)).rows[0].count);
-    // Each product sends enqueue + read, then gets one callback at enqueue
-    // and three during processing. One extra request per side must be denied.
-    assert.equal(await count(db.pool,'workspace_codex_gateway_nonces'),2*results.length+1);
-    assert.equal(await count(source,'forge_run_gateway_nonces'),4*results.length+1);
+    // Success uses two Forge requests and four Workspace callbacks. The
+    // stale facet adds two each per product. Envelope tests add one denial per side.
+    const extra=cards?2*results.length:1;
+    assert.equal(await count(db.pool,'workspace_codex_gateway_nonces'),2*results.length+extra);
+    assert.equal(await count(source,'forge_run_gateway_nonces'),4*results.length+extra);
     return results;
   }finally{
     for(const [key,value] of saved)if(value===undefined)delete process.env[key];else process.env[key]=value;

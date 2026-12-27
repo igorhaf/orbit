@@ -6,6 +6,8 @@ import {createHash,randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
+import {cardFixture} from './fixture-cards.mjs';
+import {linkProjects} from './project-bindings.mjs';
 import {publishBindings} from './dispatch-bindings.mjs';
 import {readFileSync,realpathSync,mkdtempSync,mkdirSync,rmSync,writeFileSync} from 'node:fs';
 import {withSignedGateways} from './fixture-gateways.mjs';
@@ -14,7 +16,8 @@ import {resolve,join} from 'node:path';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 
 const root=resolve(import.meta.dirname,'..');
-const signed=process.argv[2]==='--signed';
+const cards=process.argv[2]==='--cards';
+const signed=cards||process.argv[2]==='--signed';
 const pinned=signed||process.argv[2]==='--pinned';
 const forge=join(root,pinned?'products/dev/forge':stable.forge,'apps/api');
 const workspace=join(root,pinned?'products/dev/workspace':stable.workspace,'apps/api');
@@ -62,17 +65,20 @@ function fixtureMount(base,composition,matrix){
 }
 
 async function rehearse(source,pool,components,fixture,matrix){
-  await source.query('CREATE TABLE project_environments(id text PRIMARY KEY);CREATE TABLE boards(id text PRIMARY KEY,project_environment_id text)');
-  for(const c of components){
-    await source.query('INSERT INTO project_environments VALUES ($1)',[c.projectEnvironmentId]);
-    await source.query('INSERT INTO boards VALUES ($1,$2)',[c.id,c.projectEnvironmentId]);
+  if(!cards){
+    await source.query('CREATE TABLE project_environments(id text PRIMARY KEY);CREATE TABLE boards(id text PRIMARY KEY,project_environment_id text)');
+    for(const c of components){
+      await source.query('INSERT INTO project_environments VALUES ($1)',[c.projectEnvironmentId]);
+      await source.query('INSERT INTO boards VALUES ($1,$2)',[c.id,c.projectEnvironmentId]);
+    }
+    const files=['348_workspace_product_repositories','349_workspace_repository_environment_binding'];
+    if(pinned)files.splice(1,0,'348_workspace_repository_catalog');
+    for(const file of files)await source.query(migration(workspace,file));
   }
-  const files=['348_workspace_product_repositories','349_workspace_repository_environment_binding'];
-  if(pinned)files.splice(1,0,'348_workspace_repository_catalog');
-  for(const file of files)await source.query(migration(workspace,file));
   await pool.query(migration(forge,'228_workspace_codex_runs'));
   await pool.query('CREATE TABLE users(id uuid PRIMARY KEY,email text,email_verified boolean,disabled boolean);CREATE TABLE ai_projects(id uuid PRIMARY KEY,name text,owner_id uuid,local_path text)');
   const actor=randomUUID(),owner=randomUUID(),email='fixture@example.test';
+  const exercise=cards&&await cardFixture(workspace,source,actor,email,repositoryTarget);
   const prepare=pinned||process.argv[2]==='--projects';
   let controller;
   if(prepare){
@@ -80,7 +86,7 @@ async function rehearse(source,pool,components,fixture,matrix){
     const {EnvironmentManagementController}=require(join(api,'api/environment-management.controller.js'));
     const {ProductRepositorySettingsService}=require(join(api,'plugins/environment-management/runtime/product-repository-settings.js'));
     process.env.ORBIT_REPOSITORY_CONTEXT_ROOT=join(root,'workspace/data/repository-context');
-    await source.query(`CREATE TABLE ai_projects(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),owner_id uuid NOT NULL,
+    if(!cards)await source.query(`CREATE TABLE ai_projects(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),owner_id uuid NOT NULL,
       name text,local_path text,is_internal_orbit boolean,ai_default_model text,ai_default_effort text,
       created_at timestamptz DEFAULT now(),updated_at timestamptz DEFAULT now(),UNIQUE(owner_id,local_path))`);
     const adapter={pool:source,one:async(...args)=>(await source.query(...args)).rows[0],query:async(...args)=>(await source.query(...args)).rows};
@@ -120,6 +126,15 @@ async function rehearse(source,pool,components,fixture,matrix){
       fixture.map[sourceId]=targetId;
     }
     pending.push({c,path,sourceId,target});
+  }
+  if(cards){
+    const path=join(fixture.storage,'fixture.env');
+    writeFileSync(path,'',{mode:0o600,flag:'wx'});
+    const map=linkProjects(fixture.storage,fixture.plans,{},path,'',()=>true);
+    assert.deepEqual(map,fixture.map);
+    assert.equal(readFileSync(path,'utf8').trim(),'ORBIT_FORGE_CODEX_PROJECT_MAP='+JSON.stringify(map));
+    await pool.query(migration(forge,'227_workspace_dispatch'));
+    return withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map,cards},gateway=>exercise(gateway,pending,worker));
   }
   if(fixture){
     const current=fixture.plans.map(p=>({...p,targetId:randomUUID()}));
@@ -220,6 +235,6 @@ async function verifyQueue(){
   });
 }
 if(process.argv[1]===import.meta.filename){
-  if(process.argv.length>3||process.argv[2]&&!['--projects','--pinned','--signed'].includes(process.argv[2]))throw Error('Use --projects, --pinned, --signed or no argument');
+  if(process.argv.length>3||process.argv[2]&&!['--projects','--pinned','--signed','--cards'].includes(process.argv[2]))throw Error('Use --projects, --pinned, --signed, --cards or no argument');
   await verifyQueue();
 }

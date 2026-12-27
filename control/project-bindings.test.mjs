@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {writeFileSync,readFileSync,mkdtempSync,rmSync,mkdirSync,symlinkSync} from 'node:fs';
 import {contextFiles,verifyPublished} from './context-export.mjs';
 import {execFileSync} from 'node:child_process';
-import {matchBinding,extendMap} from './project-bindings.mjs';
+import {matchBinding,extendMap,linkProjects} from './project-bindings.mjs';
 import {publishPlanningMap,planningMapPlan} from '../tools/orbit/planning-map.mjs';
 
 test('staging preserves prior mappings, requires exact projects and refuses collisions',t=>{
@@ -109,4 +109,36 @@ test('a private export must match the exact commit, resources, index and permiss
   rmSync(join(dir,'file'));
   symlinkSync(join(dir,'receipt.json'),join(dir,'file'));
   assert.throws(verify,/unsafe-published/);
+});
+
+test('dispatch verifies restrictive pins before exposing a project and resumes after a concurrent edit',t=>{
+  const base=mkdtempSync(join(tmpdir(),'orbit-link-'));
+  t.after(()=>rmSync(base,{recursive:true,force:true}));
+  const file=join(base,'api.env'),pins=join(base,'dispatch.json');
+  const prior={[randomUUID()]:randomUUID()};
+  const original='KEEP=true\nORBIT_FORGE_CODEX_PROJECT_MAP='+JSON.stringify(prior)+'\n';
+  writeFileSync(file,original,{mode:0o600});
+  const plans=[{id:'core',sourceId:randomUUID(),targetId:randomUUID(),
+    dev:{component:'core',stage:'dev',branch:'core-dev',commit:'a'.repeat(40)}}];
+  const link=(recheck,content=original)=>linkProjects(base,plans,prior,file,content,recheck);
+  assert.throws(()=>link(()=>false),/invalid-dev-dispatch/);
+  assert.throws(()=>readFileSync(pins),{code:'ENOENT'});
+  assert.equal(readFileSync(file,'utf8'),original);
+  const concurrent='NEW=true\n'+original;
+  let calls=0;
+  assert.throws(()=>link(()=>{
+    if(++calls===1)writeFileSync(file,concurrent);
+    return true;
+  }),/binding-drift/);
+  assert.equal(readFileSync(file,'utf8'),concurrent);
+  const stored=readFileSync(pins,'utf8');
+  plans[0].dev.commit='b'.repeat(40);
+  assert.throws(()=>link(()=>true,concurrent),/invalid-dev-dispatch/);
+  assert.equal(readFileSync(file,'utf8'),concurrent);
+  plans[0].dev.commit='a'.repeat(40);
+  const next=link(()=>true,concurrent);
+  const result=concurrent.replace(JSON.stringify(prior),JSON.stringify(next));
+  assert.equal(readFileSync(file,'utf8'),result);
+  assert.deepEqual(linkProjects(base,plans,next,file,result,()=>true),next);
+  assert.equal(readFileSync(pins,'utf8'),stored);
 });

@@ -9,7 +9,7 @@ import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {appendFileSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,renameSync,lstatSync,readdirSync,statfsSync} from 'node:fs';
 import {root,stageBase,plans,check,privateDirectory,inspectStage,stageEnvironment} from './stage-layout.mjs';
-import {repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+import {repositoryMatrix,verifiedDev,verifyInitialComposition} from './inventory.mjs';
 import {compareMigrationLedger} from '../tools/orbit/runtime-health.mjs';
 
 const require=createRequire(forgeApi);
@@ -46,14 +46,6 @@ export function approvedHom(repo,plan,initial){
     return op.component===plan.component&&op.operation===match[1]&&op.from==='dev'&&op.to==='hom'&&
       op.commit===plan.commit&&op.tree===plan.tree&&op.published===false&&/^[a-f0-9]{64}$/.test(op.release);
   });
-}
-// A compatibility result belongs to the entire DEV composition. An old
-// receipt for a single component is insufficient after another ref advances.
-export function verifiedDev(approved,matrix){
-  const rows=matrix.filter(r=>r.stage==='dev');
-  return approved.schemaVersion===1&&approved.stage==='dev'&&approved.compatibility?.status==='passed'&&
-    rows.length===5&&approved.components.length===rows.length&&rows.every(row=>approved.components.some(pin=>
-      pin.id===row.component&&pin.commit===row.commit&&pin.tree===row.tree&&pin.branch===row.branch));
 }
 function source(plan,sqlDir,receipt){
   const {component,commit,stage}=plan;
