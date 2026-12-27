@@ -58,17 +58,40 @@ function verifyPhysical(repo,tree){
   check(!/^(120000|160000) /m.test(git(repo,'ls-tree','-r',tree)),'link-in-candidate');
 }
 
+// Keep code constant across the two layouts. Stable sources can legitimately
+// differ from DEV, so a DEV comparison needs its own pre-move baseline.
+function devBaseline(base,head,storage,rows){
+  const dir=join(base,'before');
+  privateGit(dir,git(root,'rev-parse','--absolute-git-dir'),false);
+  git(dir,'update-ref','refs/heads/main',head);
+  git(dir,'read-tree',head);
+  git(dir,'rm','-rq','--cached','--',...Object.values(roots));
+  for(const {component,tree} of rows){
+    const objects=join(storage,component+'.git','objects');
+    check(realpathSync(objects)===objects&&!/[\r\n]/.test(objects),'invalid-object-source');
+    appendFileSync(join(dir,'.git/objects/info/alternates'),objects+'\n');
+    git(dir,'read-tree','--prefix='+roots[component]+'/',tree);
+  }
+  const index=git(dir,'write-tree');
+  for(const {component,tree} of rows)
+    check(git(dir,'rev-parse',index+':'+roots[component])===tree,'wrong-dev-baseline');
+  git(dir,'checkout-index','--all');
+  return dir;
+}
+
 // Reuse only the installed dependency caches and the local compiled Workspace
 // API. The supervisor sources and product trees themselves come from Git.
-function compareHosts(candidate,stable,base,local){
+function compareHosts(candidate,stable,base,local,before){
   const dist='apps/api/dist';
-  cpSync(join(root,local.workspace,dist),join(candidate,stable.workspace,dist),{
+  const copyApi=target=>cpSync(join(root,local.workspace,dist),target,{
     recursive:true,force:false,errorOnExist:true,filter:path=>{
       const stat=lstatSync(path);
       check(stat.isDirectory()||stat.isFile(),'unexpected-dist-entry');
       return stat.isDirectory()||/\.(js|json)$/.test(path);
     }
   });
+  copyApi(join(candidate,stable.workspace,dist));
+  if(before!==root)copyApi(join(before,roots.workspace,dist));
   const modules=[local.forge,local.workspace].flatMap(app=>['node_modules','apps/api/node_modules'].map(dir=>{
     const path=join(root,app,dir);
     check(realpathSync(path)===path,'unexpected-host-dependencies');
@@ -78,7 +101,7 @@ function compareHosts(candidate,stable,base,local){
     cwd,env:{...env,HOME:base,TMPDIR:base,NODE_PATH:modules.join(':'),TSX_DISABLE_CACHE:'1'},
     timeout:30000,stdio:'pipe',encoding:'utf8'
   }));
-  const current=load(root),next=load(candidate);
+  const current=load(before),next=load(candidate);
   check(isDeepStrictEqual(current,next),'host-comparison-drift');
   return next;
 }
@@ -142,7 +165,8 @@ export function rehearseSplit({hosts=false,sourceStage='prod'}={}){
     const audit=inspectShared({root:candidate,config});
     check(!audit.diagnostics.length&&!audit.projections.length&&!audit.locks.length,'incompatible-shared-packages');
     const local=dev?Object.fromEntries(composition.components.map(c=>[c.id,c.devCheckout])):readStableRoots(root);
-    const hostComparison=hosts?compareHosts(candidate,stable,base,local):undefined;
+    const before=hosts&&dev?devBaseline(base,head,storage,rows):root;
+    const hostComparison=hosts?compareHosts(candidate,stable,base,local,before):undefined;
     if(dev)verifyDispatchInputs(root,matrix);
     check(isDeepStrictEqual(matrix,repositoryMatrix(root))&&clean(),'rehearsal-drift');
     return {supervisor:head,mode:'disposable',sourceStage,activated:false,hostComparison,components:rows,relocated:changed,

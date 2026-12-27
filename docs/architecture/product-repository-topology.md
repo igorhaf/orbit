@@ -28,6 +28,10 @@ Branches podem iniciar no mesmo commit-base. Após desenvolvimento, os commits d
 
 ## Configuração
 
+O supervisor usa `igorhaf/orbit` em `main`. Os cinco repositórios privados no GitHub são `igorhaf/workspace`, `igorhaf/forge`, `igorhaf/core`, `igorhaf/gastro-oceanica` e `igorhaf/rumo`. A branch padrão de cada produto tem o mesmo nome do repositório. Os checkouts em `products/dev/` e `products/hom/` usam o mesmo remoto por produto. Publicar as referências existentes no GitHub preserva os estágios e as aprovações do Control.
+
+Para conferir a sincronização, execute `node control/product-remotes.mjs --inspect` e confira os três indicadores de cada componente. Em seguida, compare `git -C products/dev/workspace ls-remote --heads origin` com `git -C products/dev/workspace rev-parse workspace workspace-dev workspace-hom` pelo nome de cada branch. Repita para os demais produtos. Verifique o despacho separadamente com `node control/project-bindings.mjs --preflight`. O vínculo operacional exige `forge`, `workspace`, `linked` e `pinned` verdadeiros para o mesmo commit.
+
 O Workspace oferece configuração autenticada por operador para cada repositório e estágio. A tela registra nome lógico, destino DEV, remote opcional e branches. Estado de conexão e commit observado dependem da integração com o supervisor. Não coleta nem persiste credenciais nos manifests ou arquivos versionados. URLs de remote podem permanecer vazias. Com remote vazio, verificação e teste locais permanecem disponíveis e publicação externa aparece como não configurada.
 
 ## Migração do monorepo
@@ -192,6 +196,8 @@ As portas são previstas. O comando de preparação não abre portas TCP nem ini
 A migração `348_workspace_repository_catalog.sql` fica entre a criação das configurações e a migração 349 na ordem por nome completo. Também é aplicada a instalações que já registraram a 349. A chave composta vincula cada configuração à identidade do catálogo, preservando remotes, branches e auditoria. A existência de um projeto operacional continua dependendo de um quadro, e o despacho exige o vínculo explícito desse quadro. O SQL original sem essa correção falha em instalação vazia após a migração 246. O supervisor identifica essa árvore como `migration-required`. Não criar quadros fictícios para contornar a falha.
 
 ## Ensaio do layout de produção
+
+Antes de promover, use `node control/rehearse-split.mjs --dev --hosts` para ensaiar a reorganização com as cinco revisões de `control/verified-dev.json` e os checkouts DEV limpos. O ensaio monta os mesmos arquivos em dois diretórios descartáveis, primeiro nos caminhos originais e depois nos caminhos separados. Confere identificação dos componentes, árvores Git, projeções, compilador, ambientes e revisões arquiteturais. O resultado deve incluir `sourceStage: "dev"`, `activated: false` e cinco componentes. Para verificar o corte estável, execute novamente com `--hosts` sem `--dev`. A verificação de produção continua exigindo que cada árvore estável corresponda à respectiva branch de produção.
 
 Execute `node --test control/rehearse-split.test.mjs` e `nice -n 17 node control/rehearse-split.mjs` na raiz, com as origens estáveis limpas e pelo menos 2 GiB livres. O ensaio usa índices e referências temporários com leitura dos objetos Git já existentes. Em um diretório privado, retira do índice do supervisor as cinco origens de produto, ajusta os caminhos do catálogo e monta uma worktree por branch de produção em `products/<id>`. A operação recusa diferenças de árvore entre a origem estável e a branch do produto. Somente campos de caminho são redirecionados, preservando os registros de revisão e as identidades de runtime.
 
