@@ -20,4 +20,5 @@ export interface VaultItemHost {
   reject(message:string,status?:number):never;
   rejectCredential(message:string,status:number):never;
   unavailable():never;
+  refreshEnvironment?(owner:string,item:string,fields:VaultCredential[]):Promise<void>;
 }

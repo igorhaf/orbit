@@ -101,6 +101,8 @@ export function BoardList({
   const cardsRef = useRef<HTMLDivElement>(null);
   const [actionError, setActionError] = useState("");
   const visible = filterBoardListCards(list.cards, {query,fieldFilter,labelFilter,dueFilter});
+  const filtering = Boolean(query || fieldFilter || labelFilter || (dueFilter && dueFilter !== 'all'));
+  const count = filtering ? `${visible.length} de ${list.cards.length}` : list.cards.length;
   useEffect(() => {
     if (!pendingScroll || !list.cards.some((card) => card.id === pendingScroll.cardId)) return;
     const frame = window.requestAnimationFrame(() => {
@@ -256,19 +258,22 @@ export function BoardList({
               {displayTitle ? (
                 <span className="flex min-w-0 flex-1 items-center gap-2">
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[10px] font-semibold uppercase leading-4 tracking-wide text-[#626f86]">
+                    <span className="block [overflow-wrap:anywhere] text-[10px] font-semibold uppercase leading-4 tracking-wide text-[#626f86]">
                       {displayTitle.category}
                     </span>
-                    <span className="block truncate text-sm font-bold leading-5 text-[#172b4d]">
+                    <span className="line-clamp-2 text-sm font-bold leading-5 text-[#172b4d] [overflow-wrap:anywhere]">
                       {displayTitle.heading}
                     </span>
                   </span>
                   <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-xs font-medium text-[#626f86]">
-                    {list.cards.length}
+                    {count}
                   </span>
                 </span>
               ) : (
-                <span className="min-w-0 flex-1 truncate text-sm font-bold">{list.title}</span>
+                <span className="flex min-w-0 flex-1 items-center gap-2">
+                  <span className="min-w-0 flex-1 line-clamp-2 text-sm font-bold [overflow-wrap:anywhere]">{list.title}</span>
+                  {filtering && <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-xs font-medium text-[#44546f]">{count}</span>}
+                </span>
               )}
             </button>
           ))}
@@ -298,7 +303,7 @@ export function BoardList({
       {list.collapsed ? (
         <div className="flex min-h-28 flex-col items-center gap-2 pb-3">
           <span className="rounded bg-white px-1 text-xs">
-            {list.cards.length}
+            {count}
           </span>
           <span className="text-sm font-bold [writing-mode:vertical-rl]">
             {displayTitle?.heading ?? list.title}
@@ -317,22 +322,24 @@ export function BoardList({
               <Plus size={12} className="mr-1 inline" />
               Inserir no início
             </button>
+            {filtering && !visible.length && <p className="px-2 py-3 text-sm text-[#44546f]">Nenhum cartão corresponde ao filtro nesta lista.</p>}
             <SortableContext
               items={list.cards.map((card) => "card:" + card.id)}
               strategy={verticalListSortingStrategy}
             >
               {visible.map((card) => (
                 <div key={card.id} className="group relative">
-                  <button
+                  {card.id !== list.cards[0]?.id && <button
+                    aria-label={`Inserir antes de ${card.title}`}
                     onClick={() =>
                       openComposer(
                         list.cards.findIndex((item) => item.id === card.id),
                       )
                     }
-                    className="w-full rounded px-2 py-0.5 text-left text-[11px] text-[#626f86] hover:bg-[#dfe1e6] sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+                    className="flex min-h-8 w-full items-center justify-center rounded text-xs text-[#44546f] hover:bg-[#dfe1e6] sm:min-h-5 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
                   >
                     + Inserir antes
-                  </button>
+                  </button>}
                   {renderCard(card, list.color)}
                 </div>
               ))}
@@ -749,13 +756,14 @@ export function ArchivedLists({
           setOpen(!open);
           if (!open) void refresh();
         }}
-        className="flex items-center gap-1 rounded px-2 py-1.5 text-sm hover:bg-white/20"
+        aria-label="Listas arquivadas" aria-expanded={open}
+        className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-sm hover:bg-white/20"
       >
         <Archive size={15} />{" "}
-        <span className="hidden sm:inline">Arquivadas</span>
+        <span>Arquivadas</span>
       </button>
       {open && (
-        <div className="absolute right-0 top-9 z-40 max-h-[70vh] w-72 overflow-y-auto rounded-lg bg-white p-3 text-[#172b4d] shadow-dialog">
+        <div className="fixed inset-x-3 bottom-3 z-40 max-h-[70dvh] sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:w-72 overflow-y-auto rounded-lg bg-white p-3 text-[#172b4d] shadow-dialog">
           <div className="mb-2 flex justify-between">
             <strong className="text-sm">Listas arquivadas</strong>
             <button onClick={() => setOpen(false)} aria-label="Fechar">

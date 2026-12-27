@@ -27,6 +27,7 @@ export class VaultItemsUseCases {
     const fields=this.credentials(body.credentials===undefined?this.host.decrypt(current.secret_data).credentials:body.credentials);
     await this.store.assertReferencesRetained(user,id,fields);
     await this.store.update(id,user,title,this.host.encrypt({credentials:fields}));
+    await this.host.refreshEnvironment?.(user,id,fields);
     return this.vaultItem(id,user);
   }
   async deleteVaultItem(id:string,user:string){

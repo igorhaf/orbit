@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.345",
+      "version": "1.19.352",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -3151,7 +3151,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.5.8",
+      "version": "1.5.12",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",

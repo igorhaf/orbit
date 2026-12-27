@@ -3,7 +3,6 @@ import { EmailChangeForm } from '@/components/email-change-form';
 import {useCreationAvailability} from '@/plugins/project-boards/use-creation-availability';
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { remember } from "@/lib/history";
 import { updateAccountProfile, updateAccountPreference, readAccountAvatar, changePushSubscription } from "@/lib/profile-account-flow";
 import { GitProjectSettings } from "@/components/git-project-settings";
 import { DeliveryProjectSettings } from "@/components/delivery-project-settings";
@@ -360,7 +359,6 @@ export default function ProfilePage() {
       project_environment_id: projectEnvironmentId,
       project_environment_name: projectEnvironmentName,
     });
-    remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
   }
   if (!ready) return <div className="min-h-screen bg-[#f7f8fa]" />;
@@ -717,7 +715,7 @@ export default function ProfilePage() {
             <CalendarIntegrations providerId="orbit_cards" />
             <form onSubmit={saveEnvironment} className="max-w-4xl rounded-xl border border-[#dfe1e6] bg-white p-6 shadow-sm">
               <h2 className="text-lg font-bold">Configurações do core</h2>
-              <p className="mt-1 text-sm leading-6 text-[#626f86]">Credenciais compartilhadas e configurações da aplicação ficam aqui. Variáveis específicas de serviços ficam no botão Configurar de cada plugin. Campos vazios mantêm o valor atual; use “Remover” para apagar uma configuração.</p>
+              <p className="mt-1 text-sm leading-6 text-[#626f86]">Configurações da aplicação ficam aqui. Segredos de integrações precisam ser cadastrados no Cofre deste produto e vinculados pela constante; o .env guarda a referência. Variáveis específicas de serviços ficam no botão Configurar de cada plugin. Campos vazios mantêm o valor atual; use “Remover” para apagar uma configuração.</p>
               <div className="mt-5 space-y-5">
                 {environment?.groups.map((group) => (
                   <section key={group.id} className="rounded-lg border border-[#dfe1e6] p-4">
@@ -731,7 +729,7 @@ export default function ProfilePage() {
                               autoComplete="off"
                               spellCheck={false}
                               rows={Math.min(5, Math.max(2, (environmentDraft[field.key] || "").split("\n").length))}
-                              disabled={environmentDraft[field.key]?.startsWith("orbit-vault://")} value={environmentDraft[field.key]?.startsWith("orbit-vault://")?"":environmentDraft[field.key] || ""}
+                              disabled={(["google","microsoft","email"].includes(group.id)&&field.secret)||environmentDraft[field.key]?.startsWith("orbit-vault://")} value={environmentDraft[field.key]?.startsWith("orbit-vault://")?"":environmentDraft[field.key] || ""}
                               onChange={(event) => { setEnvironmentDraft((current) => ({ ...current, [field.key]:event.target.value })); if (event.target.value) setClearEnvironment((current) => current.filter((key) => key !== field.key)); }}
                               placeholder={field.configured ? "Configurado; deixe vazio para manter" : "Não configurado"}
                               className="mt-1 w-full resize-y rounded border border-[#c1c7d0] px-3 py-2 text-sm font-normal text-[#172b4d]"
@@ -741,7 +739,7 @@ export default function ProfilePage() {
                               type="text"
                               autoComplete="off"
                               spellCheck={false}
-                              disabled={environmentDraft[field.key]?.startsWith("orbit-vault://")} value={environmentDraft[field.key]?.startsWith("orbit-vault://")?"":environmentDraft[field.key] || ""}
+                              disabled={(["google","microsoft","email"].includes(group.id)&&field.secret)||environmentDraft[field.key]?.startsWith("orbit-vault://")} value={environmentDraft[field.key]?.startsWith("orbit-vault://")?"":environmentDraft[field.key] || ""}
                               onChange={(event) => { setEnvironmentDraft((current) => ({ ...current, [field.key]:event.target.value })); if (event.target.value) setClearEnvironment((current) => current.filter((key) => key !== field.key)); }}
                               placeholder="Não configurado"
                               className="mt-1 w-full rounded border border-[#c1c7d0] px-3 py-2 text-sm font-normal text-[#172b4d]"

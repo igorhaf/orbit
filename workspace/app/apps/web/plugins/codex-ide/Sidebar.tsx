@@ -87,6 +87,12 @@ export function CodexIdeSidebar(){
   const write=availability.enabled('codex-ide','codex.ide.write');
   const canObserve=availability.enabled('platform-operations','environments.read')&&availability.enabled('platform-operations','monitoring.read');
   const [open,setOpen]=useState(false),[wide,setWide]=useState(false);
+  useEffect(()=>{
+    if(!allowed)return;
+    const show=()=>{if(getToken())setOpen(true)};
+    window.addEventListener('orbit:open-codex',show);
+    return ()=>window.removeEventListener('orbit:open-codex',show);
+  },[allowed]);
   const [view,setView]=useState<'activity'|'codex'|'planning'>('activity');
   const [existingRunId,setExistingRunId]=useState<string|null>(null);
   const [targets,setTargets]=useState<ReconciliationTarget[]>([]),[environment,setEnvironment]=useState('');
@@ -332,7 +338,7 @@ export function CodexIdeSidebar(){
         <button className="ci-icon" aria-label="Conversar com Codex no Forge" onClick={()=>{setExistingRunId(null);setError('');clearReconciliationOptions();setView('planning');}}><span aria-hidden>◌</span></button>
         <strong>{existingRunId?'Execução registrada':view==='codex'?'Contexto das demandas':view==='planning'?'Conversa Codex no Forge':'Atividade de IA'}</strong>
         <button className="ci-icon" aria-label={wide?'Reduzir painel':'Ampliar painel'} onClick={()=>setWide(!wide)}>{wide?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
-        <button className="ci-icon" aria-label="Fechar" onClick={()=>{clearReconciliationOptions();setOpen(false);}}><X size={18}/></button>
+        <button className="ci-icon" aria-label="Fechar" onClick={()=>{clearReconciliationOptions();setOpen(false);document.querySelector<HTMLButtonElement>('[data-codex-trigger]')?.focus()}}><X size={18}/></button>
       </header>
       {!existingRunId&&(view==='codex'||view==='planning')&&<div className="ci-context">
         <label className="ci-target-label" htmlFor="codex-context-environment">Ambiente e quadro</label>

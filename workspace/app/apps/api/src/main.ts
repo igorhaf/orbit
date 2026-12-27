@@ -40,7 +40,7 @@ import {recordCardsPlugin,RecordCardsService,RecordCardsController} from './plug
 import { projectBoardsPlugin, projectBoardCreationAccess } from './plugins/project-boards/project-boards.plugin';
 import { BoardMembershipService } from './boards/board-membership';
 import { setCardArchivedWithCardsPlugin } from './plugins/cards-archive';
-import { setBoardClosedWithCardsPlugin } from './plugins/cards-board-state';
+import {boardPromotions} from './plugins/environment-management/runtime/board-promotions';
 import { updateBoardWithCardsPlugin } from './plugins/cards-board-update';
 import { deleteBoardWithCardsPlugin } from './plugins/cards-board-delete';
 import { createBoardWithCardsPlugin } from './plugins/cards-board-create';
@@ -220,7 +220,7 @@ class Service {
     let row = await this.db.one('SELECT bm.role,b.closed_at FROM authorized_board_members bm JOIN boards b ON b.id=bm.board_id WHERE bm.board_id=$1 AND bm.user_id=$2', [boardId, userId]);
     if (!row && this.features.access&&await this.features.access.boardPermission(boardId,userId))row=await this.db.one("SELECT closed_at,'member' AS role FROM boards WHERE id=$1",[boardId]);
     if (!row) return fail('Quadro não encontrado.', 404);
-    if (row.closed_at && !allowClosed) fail('Este quadro está fechado. Reabra-o para editar.', 409);
+    if (row.closed_at && !allowClosed) fail('Quadro indisponível.', 404);
     return row;
   }
   async listBoard(listId: string, userId: string, allowArchived = false) {
@@ -284,11 +284,15 @@ class Service {
   }
   async inboundEmailCard(body:Payload,token:string|undefined){if(!process.env.EMAIL_INGEST_TOKEN||token!==process.env.EMAIL_INGEST_TOKEN)fail('Canal de e-mail não autorizado.',401);const account=await this.db.one('SELECT id FROM users WHERE email=$1',[SINGLE_EMAIL]);if(!account)fail('Conta não encontrada.',404);return this.createEmailCard(String((account as Payload).id),{email:body.body,sender:body.sender,subject:body.subject,list_id:body.list_id})}
   async boards(userId: string, status: string) {
-    if (status !== 'active' && status !== 'closed') fail('Filtro inválido.');
+    if(status==='closed')return []; // Older clients still request this directory.
+    if(status!=='active')fail('Filtro inválido.');
     const rows=await listBoardsWithCardsPlugin(this.db,userId,status,true);
-    if(!this.features.access)return rows;
-    const base=await this.features.access.availableBoards(rows,userId);const provided=await this.features.access.additionalBoards(userId,status);
-    return [...base,...provided.filter(board=>!base.some(existing=>existing.id===board.id))];
+    const access=this.features.access;
+    const base=access?await access.availableBoards(rows,userId):rows;
+    const provided=access?await access.additionalBoards(userId,status):[];
+    const promotion=await boardPromotions();
+    return [...base,...provided.filter(board=>!base.some(existing=>existing.id===board.id))]
+      .map(board=>({...board,promotion:promotion((board as Record<string,unknown>).project_environment_id)}));
   }
   async projectEnvironments(userId: string) {
     if (!this.features.access || !await this.features.access.has(userId,'projects.read') && !await this.features.access.has(userId,'projects.write')) fail('Acesso aos projetos não permitido.',403);
@@ -352,7 +356,8 @@ class Service {
     const recordCard=await this.db.one<{card_id:string}>('SELECT card_id FROM record_card_links WHERE board_id=$1',[boardId]);
     const decorated=(await this.cardLayouts.decorateCards(cards)).map((card):Record<string,unknown>=>({...card,managed_record:recordCard?.card_id===card.id}));
     const record_scope=await this.features.access?.boardScope(boardId,userId);
-    return { ...board, record_scope, lists: lists.map(list => ({...list, cards: decorated.filter(card => card.list_id === list.id)})), labels, members, custom_fields };
+    const promotion=await boardPromotions();
+    return { ...board, promotion:promotion(board?.project_environment_id), record_scope, lists: lists.map(list => ({...list, cards: decorated.filter(card => card.list_id === list.id)})), labels, members, custom_fields };
   }
   async updateBoard(boardId: string,userId: string,body: Payload) {
     await this.member(boardId,userId);
@@ -402,22 +407,6 @@ class Service {
       await client.query('ROLLBACK');
       throw error;
     } finally { client.release(); }
-  }
-  async closeBoard(boardId: string,userId: string) {
-    const member=await this.member(boardId,userId);
-    if (!member || member.role!=='owner') fail('Apenas o proprietário pode fechar o quadro.',403);
-    await setBoardClosedWithCardsPlugin(this.db,boardId,true);
-    await this.features.record(userId,boardId,null,'board_closed','fechou o quadro');
-    return {ok:true};
-  }
-  async reopenBoard(boardId: string,userId: string) {
-    const member=await this.member(boardId,userId,true);
-    if (!member || member.role!=='owner') fail('Apenas o proprietário pode reabrir o quadro.',403);
-    const board=await this.db.one<{project_environment_id:string}>('SELECT project_environment_id FROM boards WHERE id=$1',[boardId]);
-    if (!board || !projectEnvironmentIds().includes(board.project_environment_id)) fail('Este quadro pertence a um ambiente legado e permanece arquivado.',409);
-    await setBoardClosedWithCardsPlugin(this.db,boardId,false);
-    await this.features.record(userId,boardId,null,'board_reopened','reabriu o quadro');
-    return {ok:true};
   }
   async boardActivity(boardId: string,userId: string,commentsOnly: string) {
     await this.member(boardId,userId,true);
@@ -1239,8 +1228,6 @@ class ApiController {
   @Patch('boards/:id') updateBoard(@Req() req: Request,@Param('id') id: string,@Body() body: Payload) { return this.service.updateBoard(id,this.service.user(req),body); }
   @Delete('boards/:id') deleteBoard(@Req() req: Request,@Param('id') id: string) { return this.service.deleteBoard(id,this.service.user(req)); }
   @Post('boards/:id/copy') copyBoard(@Req() req: Request,@Param('id') id: string,@Body() body: Payload) { return this.service.copyBoard(id,this.service.user(req),body); }
-  @Patch('boards/:id/close') closeBoard(@Req() req: Request,@Param('id') id: string) { return this.service.closeBoard(id,this.service.user(req)); }
-  @Patch('boards/:id/reopen') reopenBoard(@Req() req: Request,@Param('id') id: string) { return this.service.reopenBoard(id,this.service.user(req)); }
   @Get('boards/:id/activity') boardActivity(@Req() req: Request,@Param('id') id: string,@Query('commentsOnly') commentsOnly='false') { return this.service.boardActivity(id,this.service.user(req),commentsOnly); }
   @Post('boards/:id/background') background(@Req() req: Request,@Param('id') id: string,@Body() body: Payload) { return this.service.setBackgroundImage(id,this.service.user(req),body); }
   @Delete('boards/:id/background') removeBackground(@Req() req: Request,@Param('id') id: string) { return this.service.removeBackgroundImage(id,this.service.user(req)); }

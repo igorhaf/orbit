@@ -7,6 +7,7 @@ import {mkdirSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {createVersionManifest,fingerprint,git,head} from '../tools/orbit/generation-baseline.mjs';
 import {laboratoryAuthority} from '../tools/orbit/evolution-laboratory.mjs';
 import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
+import {requireNativeStages} from './board-promotions.mjs';
 import {bios} from './bios.mjs';
 import {repositoryMatrix,productPromotions} from './repositories.mjs';
 import {withFixtureDatabases} from './fixture-postgres.mjs';
@@ -96,6 +97,12 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   const stale=candidate(root,dev,keys);
   const staleIntent={...request('hom').intent,release:stale.manifest.manifestSha256};
   await assert.rejects(manager.apply({intent:staleIntent,manifest:stale.manifest,...keys.approve(staleIntent)}),/unbound-candidate/);
+  const blocked=request('hom');
+  await assert.rejects(manager.review(blocked),/native-promotion-required-hom-forge/);
+  await assert.rejects(manager.apply(blocked),/native-promotion-required-hom-forge/);
+  assert.match(bios(root),/homologação travada. Aguarda Forge/);
+  // Return the temporary fixture to its original matrix for the remaining checks.
+  git(forge,'switch','-C','forge-dev',rows.find(r=>r.component==='forge'&&r.stage==='dev').commit);
   observed.healthy=false;
   await assert.rejects(manager.apply(request('hom')),/observation/);
   observed.healthy=true;
@@ -247,3 +254,23 @@ test('mounted production requires a fresh plan and maintenance bound to the exac
     assert.deepEqual(await manager.apply(next),result);
     assert.equal(git(path,'status','--porcelain'),'');
   }));
+
+test('native prerequisites follow the specific destination without blocking one another',()=>{
+  const refs=['core','workspace','forge','rumo','gastro-oceanica'].flatMap(component=>
+    ['dev','hom','prod'].map(stage=>({component,stage,commit:'a'.repeat(40)})));
+  const set=(component,stage)=>{refs.find(r=>r.component===component&&r.stage===stage).commit='b'.repeat(40)};
+  set('workspace','dev');
+  set('core','dev');
+  set('rumo','dev');
+  assert.throws(()=>requireNativeStages(refs,'rumo','hom'),/hom-core-workspace/);
+  assert.doesNotThrow(()=>requireNativeStages(refs,'core','hom'));
+  assert.doesNotThrow(()=>requireNativeStages(refs,'rumo','prod'));
+  set('core','hom');
+  set('workspace','hom');
+  assert.doesNotThrow(()=>requireNativeStages(refs,'rumo','hom'));
+  assert.throws(()=>requireNativeStages(refs,'gastro-oceanica','prod'),/prod-core-workspace/);
+  set('workspace','prod');
+  set('core','prod');
+  assert.doesNotThrow(()=>requireNativeStages(refs,'gastro-oceanica','prod'));
+  assert.throws(()=>requireNativeStages(refs.slice(1),'rumo','hom'),/missing-stage-core/);
+});

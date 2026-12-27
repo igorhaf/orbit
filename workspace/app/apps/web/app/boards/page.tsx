@@ -3,16 +3,13 @@ import {useCreationAvailability} from '@/plugins/project-boards/use-creation-ava
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Archive,
   ArrowDown,
   ArrowUp,
   Clock3,
   LayoutDashboard,
   Plus,
-  RotateCcw,
   Search,
   Star,
-  Trash2,
 } from "lucide-react";
 import {
   api,
@@ -27,13 +24,11 @@ import {
   getToken,
   setUser,
 } from "@/lib/session";
-import { remember } from "@/lib/history";
 import { loadBoardDirectory, toggleBoardFavorite, reorderBoardFavorites, selectBoardDirectory } from "@/lib/board-directory-flow";
 import {
   AppHeader,
   BoardTile,
   CreateBoardModal,
-  useConfirmModal,
   WorkspaceSidebar,
 } from "@/components/ui";
 import { usePluginAvailability } from '@/lib/plugin-availability';
@@ -43,10 +38,8 @@ export default function BoardsPage() {
   const {canCreateBoard}=useCreationAvailability();
   const router = useRouter();
   const {processBoards} = usePluginAvailability();
-  const { confirm, confirmationModal } = useConfirmModal();
   const [user, setCurrentUser] = useState<User | null>(null);
   const [boards, setBoards] = useState<Board[]>([]);
-  const [closedBoards, setClosedBoards] = useState<Board[]>([]);
   const ready = useHydrated();
   const [query, setQuery] = useState("");
   const [create, setCreate] = useState(false);
@@ -54,9 +47,8 @@ export default function BoardsPage() {
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     try {
-      const { boards, closedBoards } = await loadBoardDirectory();
+      const { boards } = await loadBoardDirectory(false);
       setBoards(boards);
-      setClosedBoards(closedBoards);
       setError("");
     } catch (err) {
       setError((err as Error).message);
@@ -97,7 +89,6 @@ export default function BoardsPage() {
       project_environment_id: projectEnvironmentId,
       project_environment_name: projectEnvironmentName,
     });
-    remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
   }
   async function toggleStar(board: Board) {
@@ -108,20 +99,6 @@ export default function BoardsPage() {
       setError((err as Error).message);
     }
   }
-  async function reopenBoard(board: Board) {
-    try {
-      await send(`/boards/${board.id}/reopen`, "PATCH");
-      await load();
-    } catch (err) {
-      setError((err as Error).message);
-    }
-  }
-  function deleteClosedBoard(board: Board) {
-    confirm(
-      { title: "Excluir quadro", description: `Excluir permanentemente o quadro “${board.title}” e todo o conteúdo?`, confirmLabel: "Excluir" },
-      async () => { await send(`/boards/${board.id}`, "DELETE"); await load(); },
-    );
-  }
   async function moveFavorite(index: number, direction: -1 | 1) {
     try {
       if (await reorderBoardFavorites(boards, index, direction)) await load();
@@ -131,7 +108,7 @@ export default function BoardsPage() {
   }
   if (!ready) return (
     <div className="min-h-screen bg-[#f7f8fa]">
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1200px] px-5 py-8 sm:px-8 md:py-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1200px] px-4 py-5 sm:px-8 md:py-8">
         <p className="mb-1 text-xs font-bold uppercase tracking-[.12em] text-[#626f86]">QUADROS</p>
         <h1 className="text-[26px] font-bold tracking-tight sm:text-[30px]">Seus quadros</h1>
         <p role="status" className="mt-2 text-sm text-[#626f86]">Carregando seus quadros…</p>
@@ -149,12 +126,9 @@ export default function BoardsPage() {
          
           onChoose={(id) => router.push(id ? `/board/${id}` : "/boards")}
         />
-        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1200px] px-5 py-8 sm:px-8 md:py-10">
-          <div className="mb-8 flex flex-wrap items-start justify-between gap-3">
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1200px] px-4 py-5 sm:px-8 md:py-8">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="mb-1 text-xs font-bold uppercase tracking-[.12em] text-[#626f86]">
-                QUADROS
-              </p>
               <h1 className="text-[26px] font-bold tracking-tight sm:text-[30px]">
                 Seus quadros
               </h1>
@@ -179,7 +153,7 @@ export default function BoardsPage() {
               {error}
             </p>
           )}
-          <div className="relative mb-8 max-w-[360px]">
+          <div className="relative mb-6 max-w-[360px]">
             <Search
               size={17}
               className="absolute left-3 top-1/2 -translate-y-1/2 text-[#626f86]"
@@ -197,29 +171,29 @@ export default function BoardsPage() {
               <h2 className="mb-4 flex items-center gap-2 text-base font-bold">
                 <Star size={19} /> Quadros favoritos
               </h2>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-4">
                 {favorites.map((board, index) => (
-                  <div key={board.id} className="relative">
-                    <BoardTile
+                  <div key={board.id} className="relative min-w-0">
+                    <BoardTile action="reorder"
                       board={board}
                       onClick={() => router.push(`/board/${board.id}`)}
                     />
-                    <div className="absolute bottom-2 right-2 flex gap-1 rounded bg-black/30 p-0.5 text-white">
+                    <div className="absolute bottom-1 right-1 flex rounded-lg bg-black/25 text-white">
                       <button
                         onClick={() => moveFavorite(index, -1)}
                         disabled={index === 0}
-                        title="Mover favorito para cima"
-                        className="rounded p-0.5 hover:bg-white/20"
+                        title="Mover favorito para cima" aria-label={`Mover ${board.title} para cima`}
+                        className="grid size-11 place-items-center rounded-lg hover:bg-white/20"
                       >
-                        <ArrowUp size={13} />
+                        <ArrowUp size={17} />
                       </button>
                       <button
                         onClick={() => moveFavorite(index, 1)}
                         disabled={index === favorites.length - 1}
-                        title="Mover favorito para baixo"
-                        className="rounded p-0.5 hover:bg-white/20"
+                        title="Mover favorito para baixo" aria-label={`Mover ${board.title} para baixo`}
+                        className="grid size-11 place-items-center rounded-lg hover:bg-white/20"
                       >
-                        <ArrowDown size={13} />
+                        <ArrowDown size={17} />
                       </button>
                     </div>
                   </div>
@@ -232,7 +206,7 @@ export default function BoardsPage() {
               <h2 className="mb-4 flex items-center gap-2 text-base font-bold">
                 <Clock3 size={19} /> Acessados recentemente
               </h2>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-4">
                 {recent.map((board) => (
                   <BoardTile
                     key={board.id}
@@ -247,17 +221,19 @@ export default function BoardsPage() {
             <h2 className="mb-4 flex items-center gap-2 text-base font-bold">
               <LayoutDashboard size={19} /> Todos os quadros
             </h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-4">
               {processBoards.filter(board=>board.name.toLowerCase().includes(query.toLowerCase())).map(board=><button key={board.id} onClick={()=>router.push(board.href)} className="min-h-[112px] min-w-0 rounded-xl border bg-white p-4 text-left shadow-sm"><strong className="block break-words">{board.name}</strong><span className="mt-2 block text-sm">Gestão estruturada · grupos e fases</span></button>)}
               {filtered.filter((board) => !board.is_inbox && !board.is_collection).map((board) => (
-                      <div key={board.id} className="relative">
-                        <BoardTile
+                      <div key={board.id} className="relative min-w-0">
+                        <BoardTile action="favorite"
                           board={board}
                           onClick={() => router.push(`/board/${board.id}`)}
                         />
                         <button
                           onClick={() => toggleStar(board)}
-                          className="absolute right-2 top-2 rounded bg-black/20 p-1 text-white hover:bg-black/40"
+                          aria-pressed={Boolean(board.starred)}
+                          aria-label={`${board.starred ? "Remover dos favoritos" : "Adicionar aos favoritos"} · ${board.title}`}
+                          className="absolute bottom-1 right-1 grid size-11 place-items-center rounded-lg text-white hover:bg-white/20 aria-pressed:text-amber-300"
                           title={
                             board.starred
                               ? "Remover favorito"
@@ -265,7 +241,7 @@ export default function BoardsPage() {
                           }
                         >
                           <Star
-                            size={15}
+                            size={18}
                             fill={board.starred ? "currentColor" : "none"}
                           />
                         </button>
@@ -273,7 +249,7 @@ export default function BoardsPage() {
                     ))}
               {canCreateBoard&&<button
                 onClick={(event) => { setCreateFocusTarget(event.currentTarget); setCreate(true); }}
-                className="flex h-[112px] items-center justify-center gap-2 rounded bg-[#dfe1e6] p-3 text-center text-sm font-semibold text-[#44546f] hover:bg-[#cdd3db]"
+                className="flex min-h-32 items-center justify-center gap-2 rounded-xl bg-[#dfe1e6] p-3 text-center text-sm font-semibold text-[#44546f] hover:bg-[#cdd3db]"
               >
                 <Plus size={18} /> Criar novo quadro
               </button>}
@@ -284,55 +260,6 @@ export default function BoardsPage() {
               </p>
             )}
           </section>
-          {closedBoards.length > 0 && (
-            <section className="mt-10 border-t border-[#dfe1e6] pt-7">
-              <h2 className="mb-2 flex items-center gap-2 text-base font-bold">
-                <Archive size={19} /> Quadros fechados{" "}
-                <span className="text-sm font-normal text-[#626f86]">
-                  ({closedBoards.length})
-                </span>
-              </h2>
-              <p className="mb-4 text-sm text-[#626f86]">
-                Os quadros fechados ficam guardados até serem reabertos ou
-                excluídos.
-              </p>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {closedBoards.map((board) => (
-                  <div
-                    key={board.id}
-                    className="rounded-lg border border-[#dfe1e6] bg-white p-4"
-                  >
-                    <button
-                      onClick={() => router.push(`/board/${board.id}`)}
-                      className="mb-1 block max-w-full truncate text-left font-bold hover:text-[#0c66e4]"
-                    >
-                      {board.title}
-                    </button>
-                    <p className="mb-4 text-xs text-[#626f86]">
-                      Fechado em{" "}
-                      {board.closed_at
-                        ? new Date(board.closed_at).toLocaleDateString("pt-BR")
-                        : ""}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        onClick={() => reopenBoard(board)}
-                        className="flex items-center gap-1 rounded bg-[#e9f2ff] px-2 py-1.5 text-xs font-semibold text-[#0c66e4]"
-                      >
-                        <RotateCcw size={14} /> Reabrir
-                      </button>
-                      <button
-                        onClick={() => deleteClosedBoard(board)}
-                        className="flex items-center gap-1 rounded bg-[#ffebe6] px-2 py-1.5 text-xs font-semibold text-[#ae2a19]"
-                      >
-                        <Trash2 size={14} /> Excluir
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
         </main>
       </div>
       {create && canCreateBoard && (
@@ -342,7 +269,6 @@ export default function BoardsPage() {
           restoreFocusTo={createFocusTarget}
         />
       )}
-      {confirmationModal}
     </div>
   );
 }

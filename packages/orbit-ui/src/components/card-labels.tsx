@@ -1,6 +1,6 @@
 "use client";
 
-import {useState} from "react";
+import {useState, type ReactNode} from "react";
 import {Check,Pencil,Search,Trash2,X} from "lucide-react";
 import type { Board, Card, Label } from "@/lib/api-contract";
 import { labelColors, labelTextColor } from "@/lib/view-helpers";
@@ -14,12 +14,16 @@ export function CardLabelsPanel({
   card,
   run,
   busy = false,
+  labelCaption,
+  renderLabel,
   onClose,
 }: {
   board: Board;
   card: Card;
   run: Run;
   busy?: boolean;
+  labelCaption?: (label: Label) => string;
+  renderLabel?: (label: Label) => ReactNode;
   onClose: () => void;
 }) {
   const { confirm, confirmationModal } = useConfirmModal();
@@ -61,7 +65,9 @@ export function CardLabelsPanel({
     setError("");
   }
   const selectedIds = new Set(card.labels?.map((label) => label.id) || []);
-  const filteredLabels = (board.labels || []).filter((label) => label.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const term = query.trim().toLocaleLowerCase();
+  const filteredLabels = (board.labels || []).filter(label =>
+    label.name.toLocaleLowerCase().includes(term) || labelCaption?.(label).toLocaleLowerCase().includes(term));
   return (
     <>
     <Modal ariaLabel="Etiquetas do cartão" onClose={onClose}>
@@ -78,6 +84,7 @@ export function CardLabelsPanel({
             <button
               type="button"
               disabled={busy}
+              aria-pressed={selectedIds.has(label.id)}
               onClick={() =>
                 void action(() =>
                   send(
@@ -88,7 +95,7 @@ export function CardLabelsPanel({
               }
               className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1.5 text-left hover:bg-[#f1f2f4] disabled:opacity-60"
             >
-              <span className="flex min-h-10 min-w-0 flex-1 items-center rounded-lg px-4 font-semibold" style={{ background: labelColors[label.color] || label.color, color: labelTextColor(label.color) }}>{label.name || <span className="opacity-60">Sem nome</span>}</span>
+              {renderLabel ? <span className="min-w-0 flex-1">{renderLabel(label)}</span> : <span className="flex min-h-10 min-w-0 flex-1 items-center rounded-lg px-4 font-semibold" style={{ background: labelColors[label.color] || label.color, color: labelTextColor(label.color) }}>{label.name || <span className="opacity-60">Sem nome</span>}</span>}
               <span className="flex h-6 w-6 shrink-0 items-center justify-center">{selectedIds.has(label.id) && <Check size={18} />}</span>
             </button>
             <button

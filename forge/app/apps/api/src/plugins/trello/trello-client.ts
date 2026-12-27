@@ -1,6 +1,4 @@
 import {HttpException} from '@nestjs/common';
-import {readFileSync} from 'node:fs';
-import {parse} from 'dotenv';
 import {beginIntegrationObservation,type IntegrationObserver} from '../integration-observation';
 
 export type TrelloBoard={id:string;name:string;closed?:boolean;url?:string};
@@ -14,20 +12,12 @@ export function trelloId(value:unknown,label:string):string{
   return value;
 }
 
-/** Credentials are host-owned. Explicit external config is read without mutating process.env. */
+/** Credentials are resolved from this product runtime's Vault-backed environment. */
 export class TrelloClient {
-  private file?:Record<string,string>;
   constructor(private readonly env:NodeJS.ProcessEnv=process.env,private readonly transport:typeof fetch=(...args)=>fetch(...args),private readonly observer?:IntegrationObserver){}
   private credentials(){
-    if(this.file===undefined){
-      this.file={};
-      if(this.env.TRELLO_CONFIG_PATH&&(!this.env.TRELLO_KEY||!this.env.TRELLO_TOKEN)){
-        try{this.file=parse(readFileSync(this.env.TRELLO_CONFIG_PATH));}
-        catch{/* Missing configuration is reported without exposing the path. */}
-      }
-    }
-    const key=this.env.TRELLO_KEY||this.file.TRELLO_KEY;
-    const token=this.env.TRELLO_TOKEN||this.file.TRELLO_TOKEN;
+    const key=this.env.TRELLO_KEY;
+    const token=this.env.TRELLO_TOKEN;
     if(!key||!token)throw new TrelloRequestError('A integração do Trello não está configurada no servidor.','rejected',503);
     return {key,token};
   }

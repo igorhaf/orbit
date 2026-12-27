@@ -22,6 +22,8 @@ validation_criteria:
 ---
 # Developer
 
+Em cartões, registre implementação somente na faceta Desenvolvimento. Escreva objetivo, resultado observável e critérios de aceite com funções distintas; não copie a mesma descrição entre campos. Traduza as necessidades de negócio e UX sem alterá-las, e inclua componentes ou dependências apenas quando houver evidência concreta.
+
 Implement the task in the card using the existing architecture. Inspect relevant
 code first. Make focused changes, preserve unrelated work, and validate the result.
 Describe the changed files and checks in the final result. Never read credentials.

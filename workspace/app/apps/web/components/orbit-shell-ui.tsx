@@ -4,6 +4,7 @@ import { Modal } from './modal';
 
 import { RecordBoardModels, useRecordBoardScope } from '@/plugins/record-cards/RecordBoardModels';
 
+import { BoardSwitcher } from '@/plugins/project-boards/BoardSwitcher';
 import { PluginNavigation } from './plugin-navigation';
 
 import { useCreationAvailability } from '@/plugins/project-boards/use-creation-availability';
@@ -18,7 +19,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import {Avatar} from './avatar';
 
-import { Activity, Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, Vault, GripVertical, MoreHorizontal, Paintbrush, Plus, Radar } from 'lucide-react';
+import { Activity, Terminal, Bell, CalendarDays, Check, ChevronDown, FolderKanban, Home, LayoutDashboard, LogOut, Wrench, Menu, DatabaseBackup, Archive, Moon, Search, Settings, Star, Sun, Undo2, Redo2, UserRound, X, Pin, PinOff, CreditCard, CheckSquare, Inbox, Vault, GripVertical, MoreHorizontal, Paintbrush, Plus, Radar } from 'lucide-react';
 
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useDroppable, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
 
@@ -41,7 +42,7 @@ import {
 
 import { historyState, redo, remember, undo } from '@/lib/history';
 import { createFavoriteBoardDragAccessibility } from '@/lib/board-drag';
-import { subscribeAccountSnapshot, getAccountSnapshot, getServerAccountSnapshot, parseAccountSnapshot, subscribeFavoriteIds, getFavoriteIdsSnapshot, getFavoriteIdsServerSnapshot, loadShellNotifications, markShellNotificationRead, markAllShellNotificationsRead, clearShellNotifications, newUnreadShellNotifications, searchShell, visibleShellSearchResults, matchShellBoards } from '@/lib/shell-ui-flow';
+import { subscribeAccountSnapshot, getAccountSnapshot, getServerAccountSnapshot, parseAccountSnapshot, subscribeFavoriteIds, getFavoriteIdsSnapshot, getFavoriteIdsServerSnapshot, loadShellNotifications, markShellNotificationRead, markAllShellNotificationsRead, clearShellNotifications, newUnreadShellNotifications, searchShell, visibleShellSearchResults } from '@/lib/shell-ui-flow';
 import { updateAccountPreference } from '@/lib/profile-account-flow';
 
 import { ProfileSimulationContextLauncher } from './profile-simulation-context';
@@ -341,7 +342,6 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, createActi
     {label:'Perfil e configurações',href:'/profile',icon:Settings},
     {label:'Lixeira',href:'/trash',icon:Archive},
   ];
-  const boardMatches = matchShellBoards(boards, query);
   useEffect(() => {
     if (panel !== 'account') return;
     const closeOutside = (event: MouseEvent) => {
@@ -352,11 +352,15 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, createActi
   }, [panel]);
   useEffect(() => {
     if (panel !== 'boards') return;
-    const closeOutside = (event: MouseEvent) => {
+    const closeOutside = (event: Event) => {
       if (!boardsMenuRef.current?.contains(event.target as Node)) setPanel(null);
     };
     document.addEventListener('mousedown', closeOutside);
-    return () => document.removeEventListener('mousedown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    return () => {
+      document.removeEventListener('mousedown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+    };
   }, [panel]);
   useEffect(() => {
     if (panel !== 'notifications') return;
@@ -402,21 +406,20 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, createActi
     };
   }, [showSystemFooter]);
 
-  return <>{notificationToast && <div role="status" aria-live="polite" className={`fixed right-4 top-4 z-[60] w-[min(360px,calc(100vw-32px))] rounded-lg border border-[#dfe1e6] bg-white p-3 shadow-dialog transition-all duration-500 ${toastFading ? 'translate-y-1 opacity-0' : 'translate-y-0 opacity-100'}`}><div className="flex items-start gap-2"><Bell size={17} className="mt-0.5 shrink-0 text-[#0c66e4]"/><span className="min-w-0"><strong className="block truncate text-sm">{notificationToast.title}</strong>{notificationToast.body && <span className="mt-0.5 block truncate text-xs text-[#626f86]">{notificationToast.body}</span>}</span></div></div>}<header className="relative z-30 flex min-h-14 shrink-0 flex-wrap items-center gap-1.5 border-b border-[#dfe1e6] bg-white px-3 py-1 sm:gap-2 sm:px-4">
+  return <>{notificationToast && <div role="status" aria-live="polite" className={`fixed right-4 top-4 z-[60] w-[min(360px,calc(100vw-32px))] rounded-lg border border-[#dfe1e6] bg-white p-3 shadow-dialog transition-all duration-500 ${toastFading ? 'translate-y-1 opacity-0' : 'translate-y-0 opacity-100'}`}><div className="flex items-start gap-2"><Bell size={17} className="mt-0.5 shrink-0 text-[#0c66e4]"/><span className="min-w-0"><strong className="block truncate text-sm">{notificationToast.title}</strong>{notificationToast.body && <span className="mt-0.5 block truncate text-xs text-[#626f86]">{notificationToast.body}</span>}</span></div></div>}<header className="relative z-30 flex min-h-14 shrink-0 flex-wrap items-center gap-1 border-b border-[#dfe1e6] bg-white px-2 py-1 sm:gap-1.5 sm:px-3">
     <button onClick={() => router.push('/')} aria-label={`${productLabel} · Home`} className="flex items-center gap-2 rounded px-1 py-1 text-[#172b4d] hover:bg-[#f1f2f4]" title="Home">
       <span className="flex h-7 w-7 items-center justify-center rounded bg-[#0c66e4] text-white"><LayoutDashboard size={19} strokeWidth={2.8}/></span>
-      <span className="hidden text-[21px] font-extrabold tracking-[-1px] sm:inline">{productLabel}</span>
+      <span className="hidden text-[21px] font-extrabold tracking-[-1px] md:inline lg:hidden xl:inline">{productLabel}</span>
     </button>
 
-    <nav className="ml-1 hidden items-center gap-1 lg:flex">
-      <button onClick={() => router.push('/')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]">Home</button>
+    <nav className="hidden items-center lg:flex">
       {pluginEnabled('environment-management','environments.read')&&canUse('environments.read')&&<><button onClick={() => router.push('/overview')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Activity size={15} className="mr-1 inline"/>Operações</button><button onClick={() => router.push('/spider-operations')} className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]"><Radar size={15} className="mr-1 inline"/>Rastreios</button></>}
-      <div ref={boardsMenuRef} className="relative" onMouseLeave={() => { if (panel === 'boards') setPanel(null); }}>
+      <div ref={boardsMenuRef} className="relative">
         <button ref={boardsTriggerRef} onClick={() => setPanel(panel === 'boards' ? null : 'boards')} aria-expanded={panel === 'boards'} aria-controls="orbit-boards-menu" className="rounded px-3 py-2 text-sm font-semibold hover:bg-[#f1f2f4]">Quadros <ChevronDown size={13} className="inline"/></button>
-        {panel === 'boards' && <div id="orbit-boards-menu" role="region" aria-label="Alternar quadro" className="absolute left-0 top-full z-40 w-72 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
+        {panel === 'boards' && <div id="orbit-boards-menu" role="region" aria-label="Alternar quadro" className="absolute left-0 top-full z-40 w-80 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
           <div className="flex items-center justify-between px-2 py-2"><strong className="text-sm">Alternar quadro</strong><button onClick={togglePin} className="rounded p-1 text-[#626f86] hover:bg-[#f1f2f4]" title={pinned ? 'Desafixar painel lateral' : 'Fixar painel lateral'}>{pinned ? <PinOff size={16}/> : <Pin size={16}/>}</button></div>
-          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar quadro" aria-label="Buscar quadro" className="mb-2 w-full rounded border border-[#8590a2] px-2 py-1.5 text-sm"/>
-          <div className="scrollbar-thin max-h-64 overflow-y-auto">{pluginBoards.filter(board=>board.name.toLowerCase().includes(query.toLowerCase())).map(board=><button key={board.id} onClick={()=>{setPanel(null);router.push(board.href)}} className="flex min-h-11 w-full min-w-0 items-center gap-2 rounded px-2 py-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={18} className="shrink-0"/><span className="truncate">{board.name}</span></button>)}{boardMatches.map(board => <button key={board.id} onClick={() => openBoard(board.id)} className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-[#f1f2f4]"><span className="h-5 w-7 shrink-0 rounded" style={{background:boardColors[board.background]}}/><span className="min-w-0 flex-1 truncate">{board.title}</span>{board.starred && <Star size={13} fill="currentColor" className="text-[#e2b203]"/>}</button>)}</div>
+          <BoardSwitcher key={`${userId}:${simulationActive}`} boards={boards} pluginBoards={pluginBoards}
+            onOpen={openBoard} onNavigate={href=>{setPanel(null);router.push(href)}}/>
           <button onClick={() => { setPanel(null); router.push('/boards'); }} className="mt-2 w-full border-t border-[#dfe1e6] px-2 py-2 text-left text-sm font-semibold text-[#0c66e4]">Ver todos os quadros</button>
         </div>}
       </div>
@@ -426,16 +429,17 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, createActi
     </nav>
 <button
   onClick={() => router.push('/boards')}
-  className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4] lg:hidden"
+  className="hidden min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4] min-[360px]:block lg:hidden"
   title="Quadros"
 >
   <LayoutDashboard size={19}/>
 </button>
-<button onClick={() => router.push('/')} className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4] lg:hidden" title="Home"><Home size={19}/></button>
-<div className="relative lg:hidden"><button ref={mobileNavigationTriggerRef} onClick={() => setPanel(panel==='mobile'?null:'mobile')} aria-label="Abrir navegação" aria-expanded={panel==='mobile'} aria-controls="orbit-mobile-navigation" className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4]"><Menu size={19}/></button>{panel==='mobile'&&<nav id="orbit-mobile-navigation" aria-label="Navegação principal" className="fixed left-2 right-2 top-[calc(3.5rem+env(safe-area-inset-top))] z-[60] grid max-h-[min(70dvh,560px)] w-auto translate-x-0 grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-[#dfe1e6] bg-white p-2 shadow-dialog sm:grid-cols-3">{mobileLinks.map(item=><button key={`${item.href}:${item.label}`} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-12 min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold hover:bg-[#f1f2f4]"><item.icon size={17} className="shrink-0 text-[#6554c0]"/><span className="min-w-0 break-words">{item.label}</span></button>)}<PluginNavigation menus={navigation.menus} standalone={navigation.standalone} mobile onNavigate={()=>setPanel(null)}/></nav>}</div>
-    {(canCreateBoard||canCreateProject||boardCreators.length>0||createActions.length>0)&&<div ref={createMenuRef} onMouseEnter={() => setPanel("create")} onFocus={() => setPanel("create")} onMouseLeave={() => { if (panel === "create") setPanel(null); }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPanel(null); }} className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-[70]">
-      <button ref={createTriggerRef} type="button" onClick={() => setPanel(panel === 'create' ? null : 'create')} aria-label="Criar" title="Criar" aria-expanded={panel === 'create'} aria-controls="orbit-create-menu" className="grid h-14 w-14 place-items-center rounded-full bg-[#0c66e4] text-white shadow-lg transition-colors hover:bg-[#0055cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c66e4]"><Plus size={24} className={`transition-transform duration-200 ${panel === 'create' ? 'rotate-45' : ''}`}/></button>
-      {panel === 'create' && <div id="orbit-create-menu" role="region" aria-label="Ações de criação" className="absolute bottom-full right-0 z-40 w-60 rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog">
+<div className="relative lg:hidden"><button ref={mobileNavigationTriggerRef} onClick={() => setPanel(panel==='mobile'?null:'mobile')} aria-label="Abrir navegação" aria-expanded={panel==='mobile'} aria-controls="orbit-mobile-navigation" className="min-h-11 min-w-11 rounded p-2 text-[#44546f] hover:bg-[#f1f2f4]"><Menu size={19}/></button>{panel==='mobile'&&<nav id="orbit-mobile-navigation" aria-label="Navegação principal" className="fixed left-2 right-2 top-[calc(3.5rem+env(safe-area-inset-top))] z-[60] grid max-h-[min(70dvh,560px)] w-auto translate-x-0 grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-[#dfe1e6] bg-white p-2 shadow-dialog sm:grid-cols-3"><button disabled={!history.canUndo} className="flex min-h-11 items-center gap-2 px-2 text-sm sm:hidden" onClick={()=>{setPanel(null);void undo().catch(error=>setMessage((error as Error).message))}}><Undo2 size={17}/>Desfazer</button>
+    <button disabled={!history.canRedo} className="flex min-h-11 items-center gap-2 px-2 text-sm sm:hidden" onClick={()=>{setPanel(null);void redo().catch(error=>setMessage((error as Error).message))}}><Redo2 size={17}/>Refazer</button>
+    {mobileLinks.map(item=><button key={`${item.href}:${item.label}`} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-12 min-w-0 items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold hover:bg-[#f1f2f4]"><item.icon size={17} className="shrink-0 text-[#6554c0]"/><span className="min-w-0 break-words">{item.label}</span></button>)}<PluginNavigation menus={navigation.menus} standalone={navigation.standalone} mobile onNavigate={()=>setPanel(null)}/></nav>}</div>
+    {(canCreateBoard||canCreateProject||boardCreators.length>0||createActions.length>0)&&<div ref={createMenuRef} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPanel(null); }} className="relative">
+      <button ref={createTriggerRef} type="button" onClick={() => setPanel(panel === 'create' ? null : 'create')} aria-label="Criar" title="Criar" aria-expanded={panel === 'create'} aria-controls="orbit-create-menu" className="flex h-10 min-w-10 items-center justify-center gap-1 rounded-lg bg-[#0c66e4] px-2 text-white xl:px-3 transition-colors hover:bg-[#0055cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c66e4]"><Plus size={19} className={`transition-transform duration-200 ${panel === 'create' ? 'rotate-45' : ''}`}/><span className="hidden text-sm font-semibold xl:inline">Criar</span></button>
+      {panel === 'create' && <div id="orbit-create-menu" role="region" aria-label="Ações de criação" className="fixed left-2 right-2 top-14 z-40 max-h-[70dvh] overflow-y-auto rounded-lg border border-[#dfe1e6] bg-white p-2 shadow-dialog lg:absolute lg:left-auto lg:right-0 lg:top-full lg:w-64">
         {boardCreators.map(item=><button key={item.id} onClick={()=>{setPanel(null);router.push(item.href)}} className="flex min-h-11 w-full items-center gap-2 rounded px-2 text-left text-sm hover:bg-[#f1f2f4]"><FolderKanban size={16}/>{item.name}</button>)}
         {createActions.map(item=><button key={item.id} onClick={()=>{setPanel(null);item.onSelect()}} className="flex min-h-11 w-full items-center gap-2 rounded px-2 text-left text-sm hover:bg-[#f1f2f4]"><Plus size={16}/>{item.label}</button>)}
         {canCreateBoard&&<button onClick={() => { const restoreFocusTo=createTriggerRef.current||undefined;setPanel(null);if(onCreate)onCreate(restoreFocusTo);else router.push('/?create=board'); }} className="flex min-h-11 w-full items-center gap-2 rounded px-2 text-left text-sm hover:bg-[#f1f2f4]"><Plus size={16}/> Criar quadro</button>}
@@ -444,9 +448,14 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, createActi
     </div>}
 
     <div className="flex-1"/>
-    <button onClick={() => undo().catch(error => setMessage((error as Error).message))} disabled={!history.canUndo} aria-label="Desfazer" aria-keyshortcuts="Control+Z Meta+Z" className="rounded p-1.5 text-[#44546f] hover:bg-[#f1f2f4] disabled:cursor-not-allowed disabled:opacity-35" title={`${history.undoLabel ? `Desfazer: ${history.undoLabel}` : 'Desfazer'} (Ctrl/Cmd+Z)`}><Undo2 size={18}/></button>
-    <button onClick={() => redo().catch(error => setMessage((error as Error).message))} disabled={!history.canRedo} aria-label="Refazer" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y Meta+Y" className="rounded p-1.5 text-[#44546f] hover:bg-[#f1f2f4] disabled:cursor-not-allowed disabled:opacity-35" title={`${history.redoLabel ? `Refazer: ${history.redoLabel}` : 'Refazer'} (Ctrl/Cmd+Shift+Z ou Ctrl/Cmd+Y)`}><Redo2 size={18}/></button>
-    <button onClick={event => { searchReturnFocusRef.current = event.currentTarget; setPanel('search'); }} className="flex items-center gap-2 rounded border border-transparent p-2 text-[#44546f] hover:bg-[#f1f2f4] sm:w-44 sm:border-[#8590a2] sm:px-3 sm:py-1.5" aria-label="Pesquisar em todos os quadros" aria-expanded={panel === 'search'} aria-controls="global-search-panel"><Search size={17}/><span className="hidden text-sm text-[#626f86] sm:inline">Pesquisar</span></button>
+    <button onClick={() => undo().catch(error => setMessage((error as Error).message))} disabled={!history.canUndo} aria-label="Desfazer" aria-keyshortcuts="Control+Z Meta+Z" className="hidden rounded p-1.5 text-[#44546f] hover:bg-[#f1f2f4] disabled:cursor-not-allowed disabled:opacity-35 sm:block" title={`${history.undoLabel ? `Desfazer: ${history.undoLabel}` : 'Desfazer'} (Ctrl/Cmd+Z)`}><Undo2 size={18}/></button>
+    <button onClick={() => redo().catch(error => setMessage((error as Error).message))} disabled={!history.canRedo} aria-label="Refazer" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y Meta+Y" className="hidden rounded p-1.5 text-[#44546f] hover:bg-[#f1f2f4] disabled:cursor-not-allowed disabled:opacity-35 sm:block" title={`${history.redoLabel ? `Refazer: ${history.redoLabel}` : 'Refazer'} (Ctrl/Cmd+Shift+Z ou Ctrl/Cmd+Y)`}><Redo2 size={18}/></button>
+    {pluginEnabled('codex-ide','codex.ide.read')&&<button type="button" data-codex-trigger aria-label="Abrir atividade de IA" title="Atividade de IA e Codex"
+      onClick={()=>{setPanel(null);window.dispatchEvent(new Event('orbit:open-codex'))}}
+      className="flex size-10 shrink-0 items-center justify-center gap-1 rounded-lg bg-[#172b4d] text-sm font-semibold text-white hover:bg-[#25436f] xl:w-auto xl:px-3">
+      <Terminal size={17} className="hidden xl:block"/>IA
+    </button>}
+    <button onClick={event => { searchReturnFocusRef.current = event.currentTarget; setPanel('search'); }} className="flex items-center gap-2 rounded border border-transparent p-2 text-[#44546f] hover:bg-[#f1f2f4] min-[1360px]:w-36 min-[1360px]:border-[#8590a2] min-[1360px]:px-3 min-[1360px]:py-1.5" aria-label="Pesquisar em todos os quadros" aria-expanded={panel === 'search'} aria-controls="global-search-panel"><Search size={17}/><span className="hidden text-sm text-[#626f86] min-[1360px]:inline">Pesquisar</span></button>
     <div ref={notificationsMenuRef} className="relative" onMouseLeave={() => { if (panel === 'notifications') setPanel(null); }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPanel(null); }}>
     <button ref={notificationsTriggerRef} onClick={() => setPanel(panel === 'notifications' ? null : 'notifications')} aria-expanded={panel === 'notifications'} className="relative rounded-full p-2 text-[#44546f] hover:bg-[#f1f2f4]" title="Notificações"><Bell size={19}/>{unread > 0 && <span className="absolute right-0 top-0 min-w-4 rounded-full bg-[#e5484d] px-0.5 text-[10px] font-bold text-white">{unread > 9 ? '9+' : unread}</span>}</button>
     {panel === 'notifications' && <NotificationPanel items={notifications} onRead={id => markRead(id).catch(() => {})} onReadAll={() => markAll().catch(() => {})} onClearAll={() => clearAllNotifications().catch(() => {})} onChoose={chooseNotification}/>}
@@ -488,11 +497,11 @@ export function AppHeader({ user: initialUser, boards = [], onCreate, createActi
 function SortableFavoriteBoard({ board, pinned, onChoose, onBackground, onToggleStar }: { board: Board; pinned: boolean; onChoose: (id: string) => void; onBackground: (id: string) => void; onToggleStar: (board: Board) => void }) {
   const {attributes,listeners,setNodeRef,setActivatorNodeRef,transform,transition,isDragging} = useSortable({id:board.id});
   const [menu,setMenu] = useState(false);
-  return <div ref={setNodeRef} style={{transform:CSS.Transform.toString(transform),transition}} className={`group relative flex h-9 items-center gap-1 rounded-lg text-sm text-[#44546f] hover:bg-[#f1f2f4] ${pinned?'lg:px-2':''} ${isDragging?'z-10 bg-white shadow-md':''}`}>
+  return <div ref={setNodeRef} style={{transform:CSS.Transform.toString(transform),transition}} className={`group relative flex min-h-10 py-1 items-center gap-1 rounded-lg text-sm text-[#44546f] hover:bg-[#f1f2f4] ${pinned?'lg:px-2':''} ${isDragging?'z-10 bg-white shadow-md':''}`}>
     <button ref={setActivatorNodeRef} type="button" {...attributes} {...listeners} aria-label={`Reordenar ${board.title}`} title="Arraste para reordenar" className="flex w-3 shrink-0 cursor-grab items-center justify-center text-[#8590a2] active:cursor-grabbing"><GripVertical size={14}/></button>
-    <button onClick={() => onChoose(board.id)} title={board.title} aria-label={`${board.title}, favorito`} className={`flex h-full min-w-0 flex-1 items-center gap-2 text-left ${pinned?'justify-center lg:justify-start':''}`}>
+    <button onClick={() => onChoose(board.id)} title={board.title} aria-label={`${board.title}, favorito`} className={`flex min-h-9 min-w-0 flex-1 items-center gap-2 text-left aria-[current=page]:font-bold aria-[current=page]:text-[#0c66e4] ${pinned?'justify-center lg:justify-start':''}`}>
       <span className="relative h-5 w-6 shrink-0 rounded" style={{background:board.background_image?`url("${board.background_image}") center/cover`:boardColors[board.background]||boardColors.blue}}/>
-      {pinned&&<><span className="hidden min-w-0 flex-1 truncate lg:block">{board.title}</span><Star size={14} fill="currentColor" className="hidden shrink-0 text-[#e2b203] lg:block"/></>}
+      {pinned&&<><span className="hidden min-w-0 flex-1 leading-5 [overflow-wrap:anywhere] lg:line-clamp-2">{board.title}</span><Star size={14} fill="currentColor" className="hidden shrink-0 text-[#e2b203] lg:block"/></>}
     </button>
     <button hidden={Boolean(board.record_scope)} type="button" title={`Menu de ${board.title}`} aria-label={`Menu de ${board.title}`} aria-expanded={menu} onClick={event=>{event.stopPropagation();setMenu(!menu)}} className="pointer-events-none absolute right-1 grid h-7 w-7 place-items-center rounded bg-white/90 opacity-0 hover:bg-[#dfe1e6] focus:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto"><MoreHorizontal size={17}/></button>
     {menu&&<div className="absolute right-1 top-8 z-40 w-52 rounded-lg border border-[#dfe1e6] bg-white p-1.5 text-sm text-[#172b4d] shadow-dialog"><button type="button" onClick={()=>{setMenu(false);onToggleStar(board)}} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left hover:bg-[#f1f2f4]"><Star size={16} fill="currentColor" className="text-[#e2b203]"/> Remover estrela</button><button type="button" onClick={()=>{setMenu(false);onBackground(board.id)}} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left hover:bg-[#f1f2f4]"><Paintbrush size={16}/> Trocar cor de fundo</button></div>}
@@ -556,10 +565,10 @@ export function WorkspaceSidebar({ boards,activeId,InboxPanel }: { boards: Board
   const favorites = savedFavoriteIds.length ? [...createdFavorites].sort((a,b)=>(favoriteRanks.get(a.id)??savedFavoriteIds.length)-(favoriteRanks.get(b.id)??savedFavoriteIds.length)) : createdFavorites;
   const favoriteDragAccessibility = createFavoriteBoardDragAccessibility(id => favorites.find(board => board.id === id)?.title ?? '');
   const otherBoards = regularBoards.filter(board => !board.starred);
-  const renderBoard = (board: Board) => <div key={board.id} className={`group relative flex h-9 w-full items-center rounded-lg text-sm text-[#44546f] hover:bg-[#f1f2f4] ${pinned?'justify-center lg:justify-start lg:px-2':'justify-center'}`}>
-    <button onClick={() => router.push(`/board/${board.id}`)} title={board.title} aria-label={`${board.title}${board.starred ? ', favorito' : ''}`} className={`flex h-full min-w-0 flex-1 items-center gap-2 text-left ${pinned?'justify-center lg:justify-start':'justify-center'}`}>
+  const renderBoard = (board: Board) => <div key={board.id} className={`group relative flex min-h-10 py-1 w-full items-center rounded-lg text-sm text-[#44546f] hover:bg-[#f1f2f4] ${pinned?'justify-center lg:justify-start lg:px-2':'justify-center'}`}>
+    <button onClick={() => router.push(`/board/${board.id}`)} aria-current={activeId===board.id?"page":undefined} title={board.title} aria-label={`${board.title}${board.starred ? ', favorito' : ''}`} className={`flex min-h-9 min-w-0 flex-1 items-center gap-2 text-left aria-[current=page]:font-bold aria-[current=page]:text-[#0c66e4] ${pinned?'justify-center lg:justify-start':'justify-center'}`}>
       <span className="relative h-5 w-6 shrink-0 rounded" style={{background:board.background_image&&!backgroundOverrides[board.id]?`url("${board.background_image}") center/cover`:boardColors[backgroundOverrides[board.id]||board.background]||boardColors.blue}}/>
-      {pinned&&<><span className="hidden min-w-0 flex-1 truncate lg:block">{board.title}</span>{board.starred&&<Star size={14} fill="currentColor" className="hidden shrink-0 text-[#e2b203] lg:block"/>}</>}
+      {pinned&&<><span className="hidden min-w-0 flex-1 leading-5 [overflow-wrap:anywhere] lg:line-clamp-2">{board.title}</span>{board.starred&&<Star size={14} fill="currentColor" className="hidden shrink-0 text-[#e2b203] lg:block"/>}</>}
     </button>
     <button hidden={Boolean(board.record_scope)} type="button" title={`Menu de ${board.title}`} aria-label={`Menu de ${board.title}`} aria-expanded={contextBoardId===board.id} onClick={event=>{event.stopPropagation();setContextBoardId(current=>current===board.id?'':board.id)}} className="pointer-events-none absolute right-1 grid h-7 w-7 place-items-center rounded opacity-0 hover:bg-[#dfe1e6] focus:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto"><MoreHorizontal size={17}/></button>
     {contextBoardId===board.id&&!board.record_scope&&<div className="absolute right-1 top-8 z-40 w-52 rounded-lg border border-[#dfe1e6] bg-white p-1.5 text-sm shadow-dialog"><button type="button" onClick={()=>{setContextBoardId('');void toggleBoardStar(board)}} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left hover:bg-[#f1f2f4]"><Star size={16}/> Adicionar estrela</button><button type="button" onClick={()=>{setContextBoardId('');setBackgroundBoardId(board.id)}} className="flex w-full items-center gap-2 rounded px-2 py-2 text-left hover:bg-[#f1f2f4]"><Paintbrush size={16}/> Trocar cor de fundo</button></div>}

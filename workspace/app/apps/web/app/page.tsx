@@ -10,14 +10,13 @@ import { useRouter } from 'next/navigation';
 import { Archive, ArrowRight, Clock3, DatabaseBackup, FileArchive, LayoutDashboard, Search, Star } from 'lucide-react';
 import { api, send } from '@/lib/api-client';
 import type { Board, HomeData, User } from '@/lib/api-contract';
+import {BoardPromotion} from '@/plugins/project-boards/BoardPromotion';
 import { cardUrl } from '@/lib/view-helpers';
 import { AppHeader, BoardTile, CreateBoardModal, WorkspaceSidebar } from '@/components/ui';
 import { AuthScreen } from '@/components/auth-screen';
 import { useHydrated } from '@/lib/use-hydrated';
-import { remember } from '@/lib/history';
 
 type BackupSummary={archive:string;created_at?:string;archive_bytes?:number;reason?:string};
-type ArchivedBoard=Board;
 type ArchivedList={id:string;title:string;card_count:number;board_id:string;board_title:string;archived_at?:string};
 type ArchivedCard={id:string;title:string;archived_at:string;list_id:string;list_title:string;board_id:string;board_title:string};
 type BoardSection='favorites'|'recent';
@@ -33,7 +32,6 @@ export default function Home() {
   const [boards,setBoards]=useState<Board[]>([]);
   const [data,setData]=useState<HomeData>(blank);
   const [backups,setBackups]=useState<BackupSummary[]>([]);
-  const [archivedBoards,setArchivedBoards]=useState<ArchivedBoard[]>([]);
   const [archivedLists,setArchivedLists]=useState<ArchivedList[]>([]);
   const [archivedCards,setArchivedCards]=useState<ArchivedCard[]>([]);
   const {query,setQuery,searchResults,searchResultsTerm,searchLoading}=useHomeBoardSearch();
@@ -43,11 +41,10 @@ export default function Home() {
   useEffect(()=>{if(new URLSearchParams(window.location.search).get('create')!=='board'||!canCreateBoard)return;const task=window.setTimeout(()=>{setCreate(true);router.replace('/',{scroll:false})},0);return()=>window.clearTimeout(task)},[canCreateBoard,router]);
   const load = useCallback(async () => {
     try {
-      const [home,all,backupRows,closed]=await Promise.all([
+      const [home,all,backupRows]=await Promise.all([
         api<HomeData>('/home'),
         api<Board[]>('/boards'),
         api<BackupSummary[]>('/backups').catch(()=>[]),
-        api<Board[]>('/boards?status=closed').catch(()=>[]),
       ]);
       const active=all.filter(board=>!board.is_inbox&&!board.is_collection);
       const archiveDetails=await Promise.all(active.map(async board=>{
@@ -56,7 +53,7 @@ export default function Home() {
         const cards=await Promise.all((full.lists||[]).map(async list=>({list,cards:await api<Array<{id:string;title:string;archived_at:string}>>(`/lists/${list.id}/cards/archived`)})));
         return {board,lists,cards};
       }));
-      setData(home);setBoards(all);setBackups(backupRows);setArchivedBoards(closed.filter(board=>!board.is_inbox&&!board.is_collection));
+      setData(home);setBoards(all);setBackups(backupRows);
       setArchivedLists(archiveDetails.flatMap(({board,lists})=>lists.map(list=>({...list,board_id:board.id,board_title:board.title}))).sort((a,b)=>new Date(b.archived_at||0).getTime()-new Date(a.archived_at||0).getTime()));
       setArchivedCards(archiveDetails.flatMap(({board,cards})=>cards.flatMap(({list,cards:items})=>items.map(card=>({...card,list_id:list.id,list_title:list.title,board_id:board.id,board_title:board.title})))).sort((a,b)=>new Date(b.archived_at).getTime()-new Date(a.archived_at).getTime()));
       setError('');
@@ -66,7 +63,6 @@ export default function Home() {
 
   async function createBoard(title:string,background:string,workspaceId:string|undefined,projectEnvironmentId:string,projectEnvironmentName:string) {
     const board=await send<Board>('/boards','POST',{title,background,workspace_id:workspaceId,project_environment_id:projectEnvironmentId,project_environment_name:projectEnvironmentName});
-    remember({label:'criar quadro',undo:[{path:`/boards/${board.id}/close`,method:'PATCH'}],redo:[{path:`/boards/${board.id}/reopen`,method:'PATCH'}]});
     router.push(`/board/${board.id}`);
   }
   if (!ready||!sessionResolved) return <OrbitLoadingState />;
@@ -98,10 +94,13 @@ export default function Home() {
     </div>
 
     <div className="mt-5 grid gap-5 xl:grid-cols-2">
-      <section aria-label="Quadros arquivados recentes" className="overflow-hidden rounded-xl border border-[#dfe1e6] bg-white shadow-sm">
-        <div className="flex items-center gap-3 border-b border-[#f1f2f4] px-5 py-4"><span className="grid h-9 w-9 place-items-center rounded-lg bg-[#e9f2ff] text-[#0c66e4]"><LayoutDashboard size={18}/></span><div><h2 className="font-bold">Quadros arquivados</h2><p className="text-xs text-[#626f86]">{archivedBoards.length} quadros fechados</p></div></div>
-        <div className="divide-y divide-[#f1f2f4]">{archivedBoards.slice(0,5).map(board=><div key={board.id} className="flex items-center gap-3 px-5 py-3"><span className="h-7 w-1.5 shrink-0 rounded" style={{background:board.background}}/><strong className="min-w-0 flex-1 truncate text-sm">{board.title}</strong><span className="text-[11px] text-[#626f86]">{board.card_count||0} cartões</span></div>)}{archivedBoards.length===0&&<p className="px-5 py-6 text-sm text-[#626f86]">Nenhum quadro arquivado.</p>}</div>
-        <div className="border-t border-[#f1f2f4] px-5 py-3"><button onClick={()=>router.push('/trash')} className="text-xs font-semibold text-[#0c66e4] hover:underline">Gerenciar todos os quadros <ArrowRight size={13} className="ml-1 inline"/></button></div>
+      <section aria-label="Promoção dos quadros" className="overflow-hidden rounded-xl border border-[#dfe1e6] bg-white shadow-sm">
+        <h2 className="flex items-center gap-3 border-b border-[#f1f2f4] px-5 py-4 font-bold"><LayoutDashboard size={18}/> Promoção dos quadros</h2>
+        {boards.filter(board=>!board.is_inbox&&!board.is_collection).map(board=>
+          <button key={board.id} onClick={()=>router.push(`/board/${board.id}`)} className="flex w-full flex-wrap items-center justify-between gap-2 border-b border-[#f1f2f4] px-5 py-3 text-left text-sm hover:bg-slate-50">
+            <strong className="min-w-0 truncate">{board.title}</strong>
+            <BoardPromotion board={board} summary/>
+          </button>)}
       </section>
 
       <section aria-label="Listas arquivadas recentes" className="overflow-hidden rounded-xl border border-[#dfe1e6] bg-white shadow-sm">
@@ -111,6 +110,6 @@ export default function Home() {
       </section>
     </div>
 
-    <section aria-label="Painel de quadros" className="mt-7 rounded-xl border border-[#dfe1e6] bg-white p-5 shadow-sm"><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><h2 className="flex items-center gap-2 text-lg font-bold"><LayoutDashboard size={19} className="text-[#0c66e4]"/> Seus quadros</h2><p className="mt-1 text-xs text-[#626f86]">{visibleBoards.length+processBoards.length} quadros{totalCards>0?` · ${totalCards} cartões`:""}</p></div><div className="flex rounded-lg bg-[#f1f2f4] p-1"><button onClick={()=>setBoardSection('favorites')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${boardSection==='favorites'?'bg-white text-[#0c66e4] shadow-sm':'text-[#626f86]'}`}><Star size={13} className="mr-1 inline"/>Favoritos</button><button onClick={()=>setBoardSection('recent')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${boardSection==='recent'?'bg-white text-[#0c66e4] shadow-sm':'text-[#626f86]'}`}><Clock3 size={13} className="mr-1 inline"/>Recentes</button></div></div>{boardTiles.length||processBoards.length?<div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{processBoards.map(board=><button key={board.id} onClick={()=>router.push(board.href)} className="min-h-28 min-w-0 rounded-xl border bg-[#e9f2ff] p-4 text-left"><strong className="block break-words">{board.name}</strong><span className="mt-2 block text-xs">Gestão de processos</span></button>)}{boardTiles.slice(0,8).map(board=><BoardTile key={board.id} board={boardStats(board)} onClick={()=>router.push(`/board/${board.id}`)}/>)}</div>:<div className="rounded-lg border border-dashed border-[#c1c7d0] p-7 text-center text-sm text-[#626f86]">{boardSection==='favorites'?'Marque quadros como favoritos para acompanhá-los aqui.':'Os quadros que você abrir aparecerão aqui.'}</div>}<button onClick={()=>router.push('/boards')} className="mt-4 text-xs font-semibold text-[#0c66e4] hover:underline">Ver todos os quadros <ArrowRight size={13} className="ml-1 inline"/></button></section>
+    <section aria-label="Painel de quadros" className="mt-7 rounded-xl border border-[#dfe1e6] bg-white p-5 shadow-sm"><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><h2 className="flex items-center gap-2 text-lg font-bold"><LayoutDashboard size={19} className="text-[#0c66e4]"/> Seus quadros</h2><p className="mt-1 text-xs text-[#626f86]">{visibleBoards.length+processBoards.length} quadros{totalCards>0?` · ${totalCards} cartões`:""}</p></div><div className="flex rounded-lg bg-[#f1f2f4] p-1"><button onClick={()=>setBoardSection('favorites')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${boardSection==='favorites'?'bg-white text-[#0c66e4] shadow-sm':'text-[#626f86]'}`}><Star size={13} className="mr-1 inline"/>Favoritos</button><button onClick={()=>setBoardSection('recent')} className={`rounded-md px-3 py-1.5 text-xs font-semibold ${boardSection==='recent'?'bg-white text-[#0c66e4] shadow-sm':'text-[#626f86]'}`}><Clock3 size={13} className="mr-1 inline"/>Recentes</button></div></div>{boardTiles.length||processBoards.length?<div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-4">{processBoards.map(board=><button key={board.id} onClick={()=>router.push(board.href)} className="min-h-28 min-w-0 rounded-xl border bg-[#e9f2ff] p-4 text-left"><strong className="block break-words">{board.name}</strong><span className="mt-2 block text-xs">Gestão de processos</span></button>)}{boardTiles.slice(0,8).map(board=><BoardTile key={board.id} board={boardStats(board)} onClick={()=>router.push(`/board/${board.id}`)}/>)}</div>:<div className="rounded-lg border border-dashed border-[#c1c7d0] p-7 text-center text-sm text-[#626f86]">{boardSection==='favorites'?'Marque quadros como favoritos para acompanhá-los aqui.':'Os quadros que você abrir aparecerão aqui.'}</div>}<button onClick={()=>router.push('/boards')} className="mt-4 text-xs font-semibold text-[#0c66e4] hover:underline">Ver todos os quadros <ArrowRight size={13} className="ml-1 inline"/></button></section>
   </main></div>{create&&canCreateBoard&&<CreateBoardModal onClose={()=>setCreate(false)} onCreate={createBoard} restoreFocusTo={createFocusTarget}/>}</div>;
 }

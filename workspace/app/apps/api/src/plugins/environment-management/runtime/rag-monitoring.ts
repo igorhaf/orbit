@@ -288,7 +288,7 @@ export class RagMonitoringService {
 
   private async inspectEconomy(id: keyof typeof runtimeSources, days: number) {
     const source = runtimeSources[id];
-    const unavailable = { id, name: source.name, status: 'unavailable', successfulActions: 0, failedActions: 0, measuredActions: 0, unmeasuredActions: 0, estimatedTokensSaved: 0, averageEstimatedTokensSaved: null, error: 'Banco indisponível ou sem o schema de telemetria.' };
+    const unavailable = { id, name: source.name, status: 'unavailable', successfulActions: 0, failedActions: 0, measuredActions: 0, unmeasuredActions: 0, estimatedTokensSaved: null, averageEstimatedTokensSaved: null, error: 'Banco indisponível ou sem o schema de telemetria.' };
     let pool: Pool | undefined;
     let client: PoolClient | undefined;
     try {
@@ -307,37 +307,50 @@ export class RagMonitoringService {
           to_regclass('ai_activity_events') IS NOT NULL AS ai_activity_events,
           to_regclass('context_run_manifests') IS NOT NULL AS context_run_manifests,
           to_regclass('context_manifest_verifications') IS NOT NULL AS context_manifest_verifications`)).rows[0] || {};
-      const actionSources = [
-        schema.card_ai_runs && "SELECT status FROM card_ai_runs WHERE created_at>=now()-($1::int*interval '1 day') AND status IN ('success','error')",
-        schema.ai_activity_events && "SELECT status FROM ai_activity_events WHERE created_at>=now()-($1::int*interval '1 day') AND kind IN ('assistant','planning','plugin') AND status IN ('success','error')",
+      // Keep runtime-local code runs separate from assistance. A remote execution
+      // can have a record at both ends, so never add the two hosts' run counts.
+      const sources = [
+        schema.card_ai_runs && "SELECT 'card_ai_runs' AS queue,id AS run_id,status FROM card_ai_runs WHERE created_at>=now()-($1::int*interval '1 day') AND status IN ('success','error')",
+        schema.card_runs && source.aiMode === 'development' && "SELECT 'card_runs' AS queue,id AS run_id,status FROM card_runs WHERE created_at>=now()-($1::int*interval '1 day') AND status IN ('success','failed','error')",
+        schema.ai_activity_events && "SELECT 'activity' AS queue,NULL::uuid AS run_id,status FROM ai_activity_events WHERE created_at>=now()-($1::int*interval '1 day') AND kind IN ('assistant','planning','plugin') AND status IN ('success','error')",
       ].filter((query): query is string => typeof query === 'string');
-      if (!actionSources.length) throw new Error('Nenhuma fonte de ações de IA disponível.');
-      const actions = await client.query<Record<string, unknown>>(`WITH actions(status) AS (
-          ${actionSources.join('\n          UNION ALL ')}
-        ) SELECT count(*) FILTER(WHERE status='success')::int AS successful,
-            count(*) FILTER(WHERE status IN ('error','failed'))::int AS failed FROM actions`, [days]);
-      const measured = schema.context_run_manifests && schema.context_manifest_verifications && schema.card_ai_runs
-        ? await client.query<Record<string, unknown>>(`WITH delivered AS (
-          SELECT DISTINCT ON (m.queue,m.run_id) m.queue,m.run_id,
-            CASE WHEN (m.manifest->'configuration'->'contextCompilation'->'metrics'->>'originalEligibleEstimatedTokens') ~ '^[0-9]+$'
-              AND (m.manifest->'configuration'->'contextCompilation'->'metrics'->>'compiledEstimatedTokens') ~ '^[0-9]+$'
-              THEN GREATEST(0,
-                (m.manifest->'configuration'->'contextCompilation'->'metrics'->>'originalEligibleEstimatedTokens')::numeric
-                -(m.manifest->'configuration'->'contextCompilation'->'metrics'->>'compiledEstimatedTokens')::numeric)
-              ELSE 0 END AS saved
-          FROM context_run_manifests m
-          WHERE m.created_at>=now()-($1::int*interval '1 day')
-            AND m.manifest->'configuration'->'contextCompilation'->>'status'='ready'
-            AND m.manifest->'configuration'->'contextCompilation'->'metrics'->>'estimator'='utf8-bytes-upper-bound/1'
-            AND EXISTS(SELECT 1 FROM context_manifest_verifications v WHERE v.manifest_id=m.id AND v.phase='delivered' AND v.status='compatible' AND v.observation ? 'delivery')
-          ORDER BY m.queue,m.run_id,m.turn DESC
-        ), successful AS (
-          ${[
-            schema.card_ai_runs && "SELECT 'card_ai_runs'::text AS queue,id AS run_id FROM card_ai_runs WHERE status='success' AND created_at>=now()-($1::int*interval '1 day')",
-          ].filter((query): query is string => typeof query === 'string').join('\n          UNION ALL ')}
-        ) SELECT count(*)::int AS measured,COALESCE(sum(delivered.saved),0)::numeric AS saved
-          FROM delivered JOIN successful USING(queue,run_id)`, [days])
-        : { rows: [{ measured: 0, saved: 0 }] };
+      if (!sources.length) throw new Error('Nenhuma fonte de ações de IA disponível.');
+      const hasCompiler = schema.context_run_manifests && schema.context_manifest_verifications;
+      const actions = await client.query(`WITH actions AS (
+          ${sources.join('\n          UNION ALL ')}
+        ), contexts AS (
+          ${hasCompiler ? `SELECT m.queue,m.run_id,
+              m.manifest#>'{configuration,contextCompilation,metrics}' AS metrics,
+              EXISTS(SELECT 1 FROM context_manifest_verifications v WHERE v.manifest_id=m.id
+                AND v.phase='delivered' AND v.status='compatible' AND jsonb_typeof(v.observation->'delivery')='object') AS delivered
+            FROM context_run_manifests m JOIN actions a USING(queue,run_id)
+            WHERE a.status='success' AND m.manifest#>>'{configuration,contextCompilation,status}'='ready'`
+          : 'SELECT queue,run_id,NULL::jsonb AS metrics,false AS delivered FROM actions WHERE false'}
+        ), runs AS (
+          SELECT queue,run_id,
+            sum((metrics->>'originalEligibleEstimatedTokens')::numeric) FILTER (WHERE delivered AND valid) AS original,
+            sum((metrics->>'compiledEstimatedTokens')::numeric) FILTER (WHERE delivered AND valid) AS compiled
+          FROM (SELECT *, metrics->>'estimator'='utf8-bytes-upper-bound/1'
+              AND metrics->>'originalEligibleEstimatedTokens' ~ '^[0-9]{1,15}$'
+              AND metrics->>'compiledEstimatedTokens' ~ '^[0-9]{1,15}$' AS valid FROM contexts) c
+          GROUP BY queue,run_id
+        )
+        SELECT a.queue='card_runs' AS engineering,
+          count(*) FILTER (WHERE a.status='success') AS successful,
+          count(*) FILTER (WHERE a.status<>'success') AS failed,
+          count(r.run_id) AS prepared, count(r.original) AS measured,
+          sum(r.original) AS original,sum(r.compiled) AS compiled
+        FROM actions a LEFT JOIN runs r USING(queue,run_id) GROUP BY 1`, [days]);
+      function summary(engineering: boolean) {
+        const row = actions.rows.find(item => item.engineering === engineering);
+        const successfulActions = numeric(row?.successful), measuredActions = numeric(row?.measured);
+        const original = numeric(row?.original), compiled = numeric(row?.compiled);
+        const estimatedTokensSaved = measuredActions ? Math.max(0, original - compiled) : null;
+        return { successfulActions, failedActions: numeric(row?.failed), preparedActions: numeric(row?.prepared),
+          measuredActions, unmeasuredActions: successfulActions - measuredActions,
+          originalEstimatedTokens: measuredActions ? original : null, compiledEstimatedTokens: measuredActions ? compiled : null,
+          estimatedTokensSaved, averageEstimatedTokensSaved: estimatedTokensSaved === null ? null : estimatedTokensSaved / measuredActions };
+      }
       const hasUsage = schema.ai_activity_events && (await client.query<{present:boolean}>(`SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='ai_activity_events' AND column_name='provider_total_tokens') AS present`)).rows[0]?.present;
       const observed = hasUsage ? (await client.query<Record<string, unknown>>(`SELECT count(*) FILTER (WHERE provider_total_tokens IS NOT NULL)::int AS measured,
         count(*) FILTER (WHERE provider_total_tokens IS NULL)::int AS unmeasured,
@@ -346,12 +359,8 @@ export class RagMonitoringService {
         FROM ai_activity_events WHERE created_at>=now()-($1::int*interval '1 day') AND kind IN ('card','comment','planning','assistant','plugin') AND status IN ('success','error')`, [days])).rows[0] : null;
       await client.query('COMMIT');
       const providerUsage = normalizeProviderUsage(observed);
-      const successfulActions = numeric(actions.rows[0]?.successful), failedActions = numeric(actions.rows[0]?.failed);
-      const measuredActions = Math.min(successfulActions, numeric(measured.rows[0]?.measured));
-      const estimatedTokensSaved = Math.max(0, numeric(measured.rows[0]?.saved));
-      return { id, name: source.name, status: 'available', providerUsage, successfulActions, failedActions, measuredActions,
-        unmeasuredActions: Math.max(0, successfulActions - measuredActions), estimatedTokensSaved,
-        averageEstimatedTokensSaved: measuredActions ? estimatedTokensSaved / measuredActions : null };
+      return { id, name: source.name, status: 'available', providerUsage, ...summary(false),
+        engineering: schema.card_runs && source.aiMode === 'development' ? summary(true) : null };
     } catch {
       try { await client?.query('ROLLBACK'); } catch { /* Do not expose query or connection details. */ }
       return unavailable;
@@ -368,19 +377,19 @@ export class RagMonitoringService {
     const available = environments.filter(environment => environment.status === 'available');
     const total = (key: 'successfulActions' | 'failedActions' | 'measuredActions' | 'unmeasuredActions' | 'estimatedTokensSaved') => available.reduce((sum, environment) => sum + Number(environment[key] || 0), 0);
     const measuredActions = total('measuredActions');
-    const estimatedTokensSaved = total('estimatedTokensSaved');
+    const estimatedTokensSaved = measuredActions ? total('estimatedTokensSaved') : null;
     return {
       generatedAt: new Date().toISOString(), windowDays: days, estimator: 'utf8-bytes-upper-bound/1',
       totals: { successfulActions: total('successfulActions'), failedActions: total('failedActions'), measuredActions,
         unmeasuredActions: total('unmeasuredActions'), estimatedTokensSaved,
-        averageEstimatedTokensSaved: measuredActions ? estimatedTokensSaved / measuredActions : null,
+        averageEstimatedTokensSaved: estimatedTokensSaved === null ? null : estimatedTokensSaved / measuredActions,
         availableEnvironments: available.length, environmentCount: environments.length },
       environments,
       limitations: [
         'Consumo observado cobre somente eventos assistivos com usage completo; execuções de código, embeddings, latência e hits/misses permanecem sem captura comprovada.',
         'A economia estimada vem apenas de contextos compilados e entregues com sucesso pelo Context Compiler; ações sem essa evidência não entram na média.',
         'O estimador usa bytes UTF-8 como limite superior aproximado. Isso não mede tokens faturados, cache do provedor, imagens nem o contexto interno do modelo.',
-        'A contagem reúne execuções assistivas de cards e eventos de atividade de IA; ela não equivale ao número de chamadas do provedor.'
+        'Cada ambiente conta suas execuções de desenvolvimento separadamente. Uma execução remota pode aparecer em dois ambientes.'
       ],
     };
   }

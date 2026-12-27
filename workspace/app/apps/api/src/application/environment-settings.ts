@@ -36,7 +36,11 @@ export class EnvironmentSettingsUseCases {
 
   async update(owner:string,body:Record<string,unknown>) {
     const {changes,clear:clearKeys}=validateEnvironmentChanges(body,new Set(environmentFieldsByKey.keys()),this.reject);
-    await this.validateReferences(changes,owner,new Set(environmentGroups.filter(group=>['google','microsoft','email'].includes(group.id)).flatMap(group=>group.fields.map(field=>field.key))));
+    const integrationGroups=environmentGroups.filter(group=>['google','microsoft','email'].includes(group.id));
+    const integrationKeys=new Set(integrationGroups.flatMap(group=>group.fields.map(field=>field.key)));
+    const secretKeys=new Set(integrationGroups.flatMap(group=>group.fields.filter(field=>field.secret).map(field=>field.key)));
+    for(const key of Object.keys(changes))if(secretKeys.has(key)&&!this.host.isVaultReference(changes[key]))return this.reject(`O segredo de ${environmentFieldsByKey.get(key)!.label} deve ser salvo no Cofre deste produto e selecionado como constante.`,400);
+    await this.validateReferences(changes,owner,integrationKeys);
     const webChanges: Record<string,string> = {};
     const apiChanges = { ...changes };
     const webClear = clearKeys.includes('NEXT_PUBLIC_API_URL') ? ['NEXT_PUBLIC_API_URL'] : [];

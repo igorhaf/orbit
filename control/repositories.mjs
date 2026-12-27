@@ -7,6 +7,7 @@ import {git,head,dirty,requireState,fingerprint,verifyProof,verifyVersionManifes
 import {verifyTransition} from '../tools/orbit/global-reconciliation.mjs';
 
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+import {requireNativeStages,publishBoardPromotions} from './board-promotions.mjs';
 import {withPromotionLease} from './promotion-lease.mjs';
 export {repositoryMatrix};
 const supervisorRoot=resolve(import.meta.dirname,'..');
@@ -69,13 +70,15 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
     if(operational)requireState(live.observed?.control?.stage==='prod'&&live.observed.control.authority===true&&
       live.observed.control.commit===head(root)&&live.observed.acm?.healthy===true,'missing-operational-authority');
     const matrix=manifest.payload.reconciliation.body.payload.matrix;
-    const destinationSet=repositoryMatrix(root).filter(row=>row.stage===to);
+    const refs=repositoryMatrix(root);
+    const destinationSet=refs.filter(row=>row.stage===to);
     requireState(matrix.length===destinationSet.length&&destinationSet.every(peer=>matrix.some(row=>
       row.id===peer.component&&row.release.commit===(peer.component===id?source.commit:peer.commit)))&&
       live.integrationGate===manifest.payload.gate&&manifest.payload.commit===source.commit&&
       manifest.payload.composition.tree===source.tree&&manifest.payload.repositoryId===id&&
       matrix.some(row=>row.id===id&&row.release.commit===source.commit&&
         row.release.artifact===manifest.payload.artifact),'unbound-candidate');
+    requireNativeStages(refs,id,to);
     if(to==='prod')requireState(live.homolog&&intent.homolog===fingerprint(live.homolog),'homolog-required');
     if(checkout){
       const maintenance=live.maintenance;
@@ -140,6 +143,9 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       verifyTransition(manifest,keys,live.observed,homolog);
       if(to==='prod')requireState(productionCheckout(root,component,repo,destination)===(current.checkout??null),'production-mount-drift');
       requireState(Date.now()<intent.expires,'plan-expired');
+      const finalRefs=repositoryMatrix(root);
+      requireState(fingerprint(finalRefs)===current.matrix,'plan-expired');
+      requireNativeStages(finalRefs,id,to);
       // If ownership or the process is lost after this point, leave the
       // attempt visible for reconciliation. Never retry or roll back blindly.
       const mount=current.checkout?{checkout:current.checkout,maintenance:fingerprint(live.maintenance)}:{};
@@ -156,6 +162,9 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       writeFileSync(receipt,JSON.stringify(result)+'\n',{flag:'wx',mode:0o600,flush:true});
       requireState(fingerprint(JSON.parse(readFileSync(pending,'utf8')))===fingerprint(attempt),'promotion-review-required');
       unlinkSync(pending);
+      if(operational){
+        try{publishBoardPromotions()}catch{console.warn('board-promotion-projection-pending')}
+      }
       return result;
     });
   }

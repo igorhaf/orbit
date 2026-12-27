@@ -1,0 +1,30 @@
+[
+  {
+    "id": "orbit",
+    "name": "Workspace",
+    "prod": 3000,
+    "hom": 23000,
+    "dev": 13000
+  },
+  {
+    "id": "orbit-dev",
+    "name": "Forge",
+    "prod": 3001,
+    "hom": 23001,
+    "dev": 13001
+  },
+  {
+    "id": "gastro-oceanica",
+    "name": "Gastro Oceânica",
+    "prod": 3011,
+    "hom": 23011,
+    "dev": 13011
+  },
+  {
+    "id": "rumo",
+    "name": "Rumo",
+    "prod": 3012,
+    "hom": 23012,
+    "dev": 13012
+  }
+]

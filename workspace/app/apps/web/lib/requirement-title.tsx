@@ -34,10 +34,13 @@ export function RequirementCardTitle({ title }: { title: string }) {
     : 'bg-[#fff7d6] text-[#7f5f01]';
 
   return <span className="block min-w-0" title={title}>
-    <span className="mb-1 flex flex-wrap items-center gap-1">
-      <span className="max-w-full truncate rounded bg-[#e9f2ff] px-1.5 py-0.5 text-[10px] font-semibold text-[#0747a6]">{parts.id}</span>
-      <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${statusStyle}`}>{parts.status}</span>
+    <span className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${statusStyle}`}
+        title={parts.status === 'Observada' ? 'A regra foi observada diretamente.' : 'A regra foi deduzida e precisa de confirmação.'}>
+        {parts.status === 'Observada' ? 'Regra observada' : 'Regra inferida'}
+      </span>
+      <span className="max-w-full text-xs font-medium text-[#44546f]" title="Código da regra de negócio">{parts.id}</span>
     </span>
-    <span className="line-clamp-3 block text-sm font-medium leading-5 text-[#172b4d]">{parts.subject}</span>
+    <span className="line-clamp-4 text-sm font-medium leading-5 text-[#172b4d]">{parts.subject}</span>
   </span>;
 }

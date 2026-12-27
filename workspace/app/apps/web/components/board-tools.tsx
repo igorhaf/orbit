@@ -1,9 +1,9 @@
 "use client";
+import {labelCaption} from '@/plugins/card-layouts/CardBadges';
 import {useCreationAvailability} from '@/plugins/project-boards/use-creation-availability';
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Archive,
   Copy,
   History,
   ImagePlus,
@@ -12,7 +12,6 @@ import {
   MoreHorizontal,
   Paintbrush,
   Printer,
-  RotateCcw,
   Sparkles,
   Trash2,
   SlidersHorizontal,
@@ -39,13 +38,11 @@ type Panel =
 export function BoardTools({
   board,
   onChanged,
-  onClosed,
   onDeleted,
   filters,
 }: {
   board: Board;
   onChanged: () => Promise<void>;
-  onClosed: () => void;
   onDeleted: () => void;
   filters?: {
     field: string; setField: (value: string) => void;
@@ -144,12 +141,6 @@ export function BoardTools({
       setError("Não foi possível copiar o link.");
     }
   }
-  function closeBoard() {
-    confirm(
-      { title: "Fechar quadro", description: `Fechar o quadro “${board.title}”? Você poderá reabri-lo depois.`, confirmLabel: "Fechar" },
-      async () => { if (await run(() => send(`/boards/${board.id}/close`, "PATCH"), false)) onClosed(); },
-    );
-  }
   function deleteBoard() {
     confirm(
       { title: "Excluir quadro", description: `Excluir permanentemente o quadro “${board.title}” e todo o conteúdo? Esta ação não pode ser desfeita.`, confirmLabel: "Excluir" },
@@ -158,37 +149,35 @@ export function BoardTools({
   }
   return (
     <>
-      {!board.closed_at && (
         <button
           type="button"
           onClick={() => open("ai")}
-          className="flex items-center gap-1.5 rounded bg-white/20 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-white/30"
-          title="Definir modelo, versão e esforço padrão para os cartões deste quadro"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg bg-white/20 px-2.5 text-sm font-semibold text-white hover:bg-white/30"
+          aria-label="Padrões de IA" title="Definir modelo, versão e esforço padrão para os cartões deste quadro"
         >
           <Sparkles size={15} />
-          <span className="hidden md:inline">Padrões de IA</span>
+          <span className="hidden md:inline">Padrões de IA</span><span className="md:hidden">IA</span>
         </button>
-      )}
       <div ref={menuRef} className="relative">
         <button
           onClick={() => setMenu(!menu)}
-          className="rounded p-1.5 hover:bg-white/20"
+          className="grid size-11 place-items-center rounded-lg hover:bg-white/20"
           title="Menu do quadro"
           aria-expanded={menu}
         >
           <MoreHorizontal size={20} />
         </button>
         {menu && (
-          <div className="absolute right-0 top-9 z-30 max-h-[75vh] w-60 overflow-y-auto rounded-lg bg-white p-2 text-sm text-[#172b4d] shadow-dialog">
+          <div className="fixed inset-x-3 bottom-3 z-30 max-h-[70dvh] sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:w-60 overflow-y-auto rounded-lg bg-white p-2 text-sm text-[#172b4d] shadow-dialog">
             <p className="px-2 py-2 font-bold">Menu do quadro</p>
-            {filters && !board.closed_at && (
+            {filters && (
               <section className="mb-2 border-b border-[#dfe1e6] pb-2">
                 <button type="button" onClick={() => setAdvancedFilters(value => !value)} aria-expanded={advancedFilters} className="flex min-h-9 w-full items-center gap-2 rounded px-2 text-left font-semibold hover:bg-[#f1f2f4]">
                   <SlidersHorizontal size={16} /> Filtro avançado
                 </button>
                 {advancedFilters && <div className="space-y-2 px-2 pb-2 pt-1">
                   <select aria-label="Filtrar por campo" value={filters.field} onChange={event => filters.setField(event.target.value)} className="h-9 w-full rounded border border-[#c1c7d0] bg-white px-2 text-sm text-[#172b4d]"><option value="">Campos: todos</option>{board.custom_fields?.flatMap(field => field.type === "checkbox" ? [<option key={customFieldFilterValue(field.id,"checkbox","true")} value={customFieldFilterValue(field.id,"checkbox","true")}>{field.name}: marcado</option>, <option key={customFieldFilterValue(field.id,"checkbox","false")} value={customFieldFilterValue(field.id,"checkbox","false")}>{field.name}: desmarcado</option>] : field.type === "dropdown" ? field.options.map(option => <option key={customFieldFilterValue(field.id,"dropdown",option)} value={customFieldFilterValue(field.id,"dropdown",option)}>{field.name}: {option}</option>) : [])}</select>
-                  <select aria-label="Filtrar por etiqueta" value={filters.label} onChange={event => filters.setLabel(event.target.value)} className="h-9 w-full rounded border border-[#c1c7d0] bg-white px-2 text-sm text-[#172b4d]"><option value="">Todas as etiquetas</option>{board.labels?.map(label => <option key={label.id} value={label.id}>{label.name || "Sem nome"}</option>)}</select>
+                  <select aria-label="Filtrar por etiqueta" value={filters.label} onChange={event => filters.setLabel(event.target.value)} className="h-9 w-full rounded border border-[#c1c7d0] bg-white px-2 text-sm text-[#172b4d]"><option value="">Todas as etiquetas</option>{board.labels?.map(label => <option key={label.id} value={label.id}>{labelCaption(label)}</option>)}</select>
                   <select aria-label="Filtrar por prazo" value={filters.due} onChange={event => filters.setDue(event.target.value)} className="h-9 w-full rounded border border-[#c1c7d0] bg-white px-2 text-sm text-[#172b4d]"><option value="">Todos os prazos</option><option value="overdue">Vencidos</option><option value="week">7 dias</option><option value="none">Sem prazo</option></select>
                 </div>}
               </section>
@@ -203,20 +192,16 @@ export function BoardTools({
               label="Atividade"
               onClick={() => open("activity")}
             />
-            {!board.closed_at && (
             <MenuButton
               icon={<Sparkles size={16} />}
               label="Padrões de IA dos cartões"
               onClick={() => open("ai")}
             />
-            )}
-            {!board.closed_at && (
               <MenuButton
                 icon={<Paintbrush size={16} />}
                 label="Plano de fundo"
                 onClick={() => open("background")}
               />
-            )}
             {canCreateBoard&&<MenuButton
               icon={<Copy size={16} />}
               label="Copiar quadro"
@@ -232,28 +217,6 @@ export function BoardTools({
               label="Imprimir quadro"
               onClick={() => router.push(`/board/${board.id}/print`)}
             />
-            {board.closed_at ? (
-              <MenuButton
-                icon={<RotateCcw size={16} />}
-                label="Reabrir quadro"
-                onClick={async () => {
-                  setMenu(false);
-                  if (
-                    await run(() => send(`/boards/${board.id}/reopen`, "PATCH"))
-                  )
-                    setFeedback("Quadro reaberto.");
-                }}
-              />
-            ) : (
-              <MenuButton
-                icon={<Archive size={16} />}
-                label="Fechar quadro"
-                onClick={() => {
-                  setMenu(false);
-                  closeBoard();
-                }}
-              />
-            )}
             <div className="my-1 border-t border-[#dfe1e6]" />
             <MenuButton
               icon={<Trash2 size={16} />}
@@ -311,7 +274,6 @@ export function BoardTools({
                     aparecem em destaque.
                   </p>
                   <textarea
-                    disabled={Boolean(board.closed_at)}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     maxLength={10000}
@@ -319,7 +281,6 @@ export function BoardTools({
                     className="w-full resize-y rounded border border-[#8590a2] p-3 text-sm"
                     placeholder="Adicione uma descrição..."
                   />
-                  {!board.closed_at && (
                     <button
                       disabled={
                         busy || description === (board.description || "")
@@ -329,7 +290,6 @@ export function BoardTools({
                     >
                       Salvar descrição
                     </button>
-                  )}
                 </div>
                 {board.description && (
                   <div className="rounded bg-[#f1f2f4] p-3 text-sm">

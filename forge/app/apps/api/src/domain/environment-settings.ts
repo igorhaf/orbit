@@ -48,6 +48,7 @@ export function validatePluginEnvironmentFields(changes:Record<string,string>,cl
         if(!(field.secret||field.allowVaultReference))return reject(`O campo ${field.label} não aceita referência ao Cofre.`,400);
         continue;
       }
+      if(field.secret)return reject(`O segredo de ${field.label} deve ser salvo no Cofre deste produto e selecionado como constante.`,400);
       if(field.required&&!value.trim())return reject(`O campo ${field.label} é obrigatório.`,400);
       if(field.maxLength!==undefined&&value.length>field.maxLength)return reject(`O campo ${field.label} excede o limite de ${field.maxLength} caracteres.`,400);
       if(type==='number'){

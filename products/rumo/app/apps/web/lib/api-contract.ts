@@ -87,6 +87,7 @@ export type ListIntegration = { id: string; service: string; direction: 'inbound
 export type List = { id: string; board_id: string; title: string; position: number; parent_list_id?: string | null; color: string | null; collapsed: boolean; archived_at?: string | null; card_count?: number; cards: Card[]; integrations?: ListIntegration[] };
 export type RecordBoardScope={board_id:string;record_id:string;plugin_id:string;workspace_id:string;primary_card_id:string;label:string;fixed_scope:true;state:string;record_href:string;can_write:boolean;phases:Array<{id:string;label:string;list_id:string}>;templates:Array<{id:string;name:string;phase:string;description:string;checklist:string[]}>};
 export type Board = {
+  promotion?: {checkedAt:string;stages:Array<{to:'hom'|'prod';changed:boolean;waiting:string[]}>}|null;
   record_scope?:RecordBoardScope|null;
 
   id: string;

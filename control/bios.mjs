@@ -1,4 +1,5 @@
 import {plans,inspectStage,root as supervisorRoot} from './stage-layout.mjs';
+import {promotionStatus} from './board-promotions.mjs';
 import {repositoryMatrix} from './inventory.mjs';
 
 const names={workspace:'Workspace',forge:'Forge',core:'Core',rumo:'Rumo','gastro-oceanica':'Gastro Oceânica'};
@@ -16,9 +17,11 @@ export function bios(root,proposals=[]){
   const rows=Object.entries(names).map(([id,name])=>{
     const stages=matrix.filter(item=>item.component===id);
     const same=new Set(stages.map(row=>row.commit)).size===1;
+    const waits=['hom','prod'].map(to=>promotionStatus(matrix,id,to)).filter(s=>s.changed&&s.waiting.length)
+      .map(s=>`<small>Promoção para ${s.to==='hom'?'homologação':'produção'} travada. Aguarda ${s.waiting.map(key=>names[key]).join(', ')}.</small>`).join('');
     return `<tr><th scope="row">${name}${id==='core'?'<small>Validação sem runtime</small>':''}</th>
       ${['dev','hom','prod'].map(stage=>`<td>${cell(stages.find(row=>row.stage===stage))}</td>`).join('')}
-      <td><span class="${same?'equal':'different'}">${same?'Mesmo commit':'Há diferenças'}</span></td></tr>`;
+      <td><span class="${same?'equal':'different'}">${same?'Mesmo commit':'Há diferenças'}</span>${waits}</td></tr>`;
   }).join('');
   const forms=proposals.map(({operation,component,source,previous,from,to,proof,expires,mountedProduction})=>`
     <form method="post" action="/promote">

@@ -2,10 +2,10 @@ import { api, send } from './api-client';
 import type { Board } from './api-contract';
 import { remember } from './history';
 
-export async function loadBoardDirectory() {
+export async function loadBoardDirectory(includeClosed = true) {
   const [boards, closedBoards] = await Promise.all([
     api<Board[]>('/boards'),
-    api<Board[]>('/boards?status=closed'),
+    includeClosed ? api<Board[]>('/boards?status=closed') : [],
   ]);
   return { boards, closedBoards };
 }

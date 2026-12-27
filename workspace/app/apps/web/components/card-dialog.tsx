@@ -1,6 +1,7 @@
 "use client";
+import {CardEvidence} from '@/plugins/card-layouts/CardEvidence';
 import {WorkspaceIdentity} from '@/components/workspace-identity';
-import {CardBadges} from '@/plugins/card-layouts/CardBadges';
+import {CardBadges, CardLabel, labelCaption} from '@/plugins/card-layouts/CardBadges';
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CheckSquare,
@@ -28,8 +29,6 @@ import type {
 import {
   runRevisionFreshness,
   runRevisionLabel,
-  labelColors,
-  labelTextColor,
   withExpansion,
 } from "@/lib/view-helpers";
 import {
@@ -331,7 +330,7 @@ export function CardDialog({
           <div className="flex items-start gap-3">
             <CreditCard size={22} className="mt-1 shrink-0" />
             <div className="min-w-0 flex-1"><WorkspaceIdentity card={card}/>
-            <CardBadges badges={cardPlugins.state.badges} architecture={card.architecture_badges}/>
+            <CardBadges detailed badges={cardPlugins.state.badges} architecture={card.architecture_badges}/>
               <input
                 data-autofocus
                 value={title}
@@ -390,6 +389,8 @@ export function CardDialog({
             ...(cardPlugins.has("ai.execution") ? [{ id: "output", content: "Execução" }] : []),
           ]}
         />
+        {!managedRecord && (visibleTab === "management" || visibleTab === "development") &&
+          <CardEvidence board={board} card={card} onOpen={visibleTab === "management" ? () => setTab("development") : undefined}/>}
         {!managedRecord && (visibleTab === "management" || visibleTab === "development") && <CardFacetsPanel key={`${card.id}:${visibleTab}`} cardId={card.id} allowProposals initialFacet={visibleTab} showTabs={false} />}
         {(!managedRecord && ["management", "development", "card"].includes(visibleTab) || managedRecord && visibleTab === "card") && <div className={sidePanel?"mt-6 grid gap-7":"mt-6 grid gap-7 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,.92fr)]"}>
           <div className="min-w-0 space-y-7">
@@ -405,13 +406,9 @@ export function CardDialog({
                       <button
                         key={label.id}
                         onClick={() => setPanel("labels")}
-                        className="min-w-12 rounded px-2 py-1 text-xs font-semibold"
-                        style={{
-                          background: labelColors[label.color] || label.color,
-                          color: labelTextColor(label.color),
-                        }}
+                        className="max-w-full rounded-md text-left"
                       >
-                        {label.name || "Sem nome"}
+                        <CardLabel label={label}/>
                       </button>
                     ))}
                     <button
@@ -764,6 +761,8 @@ export function CardDialog({
       </Modal>
       {panel === "labels" && (
         <CardLabelsPanel
+          labelCaption={labelCaption}
+          renderLabel={label=><CardLabel label={label}/>}
           board={board}
           card={card}
           run={run}

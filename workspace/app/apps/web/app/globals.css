@@ -10,7 +10,7 @@ main > :is(div, section)[class*="mx-auto"][class*="max-w-"] { width: 100%; max-w
 
 img, video, canvas, iframe { max-width: 100%; }
 pre, code { overflow-wrap: anywhere; }
-button, input, textarea { font: inherit; }
+@layer base { button, input, textarea { font: inherit; } }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .55; }
 input:focus, textarea:focus { outline: 2px solid #388bff; outline-offset: 0; }
@@ -33,7 +33,7 @@ input:focus, textarea:focus { outline: 2px solid #388bff; outline-offset: 0; }
 .side-panel-in { animation: sidePanelFadeIn .18s ease-out; }
 @keyframes sidePanelFadeIn { from { opacity: 0; } to { opacity: 1; } }
 html[data-compact-cards="true"] .kanban-card > div:last-child { padding: 5px 9px; }
-html[data-compact-cards="true"] .kanban-card > div:first-child > div { height: 18px; }
+html[data-compact-cards="true"] .kanban-card > div:first-child > * { margin-block-end: 3px; }
 .notebook-tool { border-radius: .25rem; padding: .4rem; color: #44546f; }
 .notebook-tool:hover { background: #dfe1e6; color: #172b4d; }
 .notebook-paper { background-color: #fbfcfe; }

@@ -1,5 +1,6 @@
 'use client';
 
+import {BoardPromotion} from '@/plugins/project-boards/BoardPromotion';
 import dynamic from 'next/dynamic';
 import type {ComponentProps} from 'react';
 import {WorkspaceSidebar as OrbitWorkspaceSidebar} from './orbit-shell-ui';
@@ -15,15 +16,21 @@ import { boardColors } from '@/lib/view-helpers';
 export { Modal, useConfirmModal } from './modal';
 
 
-export function BoardTile({ board, onClick }: { board: Board; onClick: () => void }) {
+export function BoardTile({ board, onClick, action }: { board: Board; onClick: () => void; action?: 'favorite' | 'reorder' }) {
   const total = board.card_count || 0;
-  return <button onClick={onClick} className="group relative flex h-[112px] w-full flex-col overflow-hidden rounded-[5px] p-3 text-left text-white shadow-sm transition hover:brightness-90" style={{background:board.background_image ? `linear-gradient(#0005,#0005),url("${board.background_image}") center/cover` : boardColors[board.background] || boardColors.blue}}>
-    <span className="relative z-10 max-w-[90%] truncate rounded bg-black/35 px-1.5 py-1 text-[10px] font-semibold">{board.project_environment_name || board.project_environment_id || 'Workspace'}</span>
-    <span className="relative z-10 mt-1 rounded bg-black/35 px-1.5 py-1 text-[10px] font-semibold">{total} cartões</span>
-    <strong className="relative z-10 mt-auto max-w-[90%] truncate text-[16px] leading-5">{board.title}</strong>
-    <span className="absolute -bottom-6 -right-6 h-28 w-28 rounded-full bg-white/10"/>
-    <span className="absolute -top-10 right-8 h-28 w-28 rounded-full bg-white/5"/>
-    {board.starred && <Star size={15} fill="currentColor" className="absolute bottom-3 right-3"/>}
+  const project = board.project_environment_name || board.project_environment_id;
+  const background = board.background_image ? `url("${board.background_image}") center/cover` : boardColors[board.background] || boardColors.blue;
+  return <button type="button" onClick={onClick} title={board.title}
+    className="relative flex h-full min-h-24 sm:min-h-32 w-full min-w-0 flex-col items-start gap-4 rounded-xl p-4 text-left text-white shadow-sm transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0c66e4]"
+    style={{background:`linear-gradient(115deg,#061b34a8,#061b3466),${background}`}}>
+    <strong className="line-clamp-3 text-base font-bold leading-5 [overflow-wrap:anywhere]">{board.title}</strong>
+    <span className={`mt-auto flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium ${action==='reorder'?'pr-20':action==='favorite'||board.starred?'pr-9':''}`}>
+      {project && !board.title.toLocaleLowerCase('pt-BR').startsWith(project.toLocaleLowerCase('pt-BR')) &&
+        <span className="max-w-full truncate rounded bg-black/25 px-2 py-1">{project}</span>}
+      <BoardPromotion board={board}/>
+      <span>{total} {Number(total) === 1 ? 'cartão' : 'cartões'}</span>
+    </span>
+    {board.starred && !action && <Star size={17} aria-label="Favorito" fill="currentColor" className="absolute bottom-4 right-4 text-amber-300"/>}
   </button>;
 }
 
