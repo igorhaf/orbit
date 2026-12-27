@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "64d0f7c794524057965b11613cb00f1bf6274f73",
+  "supervisor": "e6de6c883f5c581dd9cb2af9cf4f270b169ab451",
   "verification": "disposable-postgresql-pinned-dev-checkouts-and-fixture-actors",
   "components": [
     {
       "id": "workspace",
       "branch": "workspace-dev",
-      "commit": "155a22f412a56cf1f5d091ac03ffbdd5212a0c6e",
-      "tree": "81f139956843190adfc50d19b13fa81fbd0580d8",
+      "commit": "bdabcfee8c448a651d364c957118cd17089c4b09",
+      "tree": "15804e8cd39d0f464e124487620b8ebddfa13d4c",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
       "contextResources": 31
@@ -51,15 +51,17 @@
     }
   ],
   "compatibility": {
-    "tree": "45a60a237aee56a3034bc67eb74c9ef9629c0f1c",
+    "tree": "ab030166cc2e7a2a29a61516735b57fa3a00bcf9",
     "status": "passed",
-    "logSha256": "085eda01342696e77813df463e16da5dfd57943d24e24e36d72895a21771345d",
+    "logSha256": "aaeb8e9768375a1cd97aa4734f7e24e104edda2e54543851793eef861951eb9e",
     "productionApproval": false
   },
   "evidence": {
-    "verify-composition-pin.log": "085eda01342696e77813df463e16da5dfd57943d24e24e36d72895a21771345d",
+    "verify-composition-stages.log": "aaeb8e9768375a1cd97aa4734f7e24e104edda2e54543851793eef861951eb9e",
     "forge-pin-pg-tests.log": "0fab4d8019284d943754f46fb0f1026b4b754f808c1ff682ee3eb53c8c86d647",
     "forge-dev-pin-resume.log": "1e0bd6dba158cdc3caa3b44b19ef66732e95ec1e709d85d7d31700ed5866a72d",
-    "pinned-queue.json": "2c86e5fe725193af6d61791a4c33447eb89749583cf3eeca114b45143ac2e75e"
+    "stage-queue.json": "2c86e5fe725193af6d61791a4c33447eb89749583cf3eeca114b45143ac2e75e",
+    "workspace-catalog-build.log": "86ff1184886bd7ece54a7a4a28cdb1fa9e5d7207e970b5a423a16ccc6a6d2b61",
+    "workspace-catalog-stage.log": "cdc6be71c65b41910e00a38ddd18a7fdaa37ed8063c8a13e0823cd5a9342cbaa"
   }
 }

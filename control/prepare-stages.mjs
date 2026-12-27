@@ -1,0 +1,188 @@
+// Prepare dormant native databases. No running product, user database, remote
+// transport, or application credential is an input to this command.
+import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+import {userInfo} from 'node:os';
+import {join,resolve} from 'node:path';
+import {isDeepStrictEqual} from 'node:util';
+import {appendFileSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,renameSync,lstatSync,readdirSync,statfsSync} from 'node:fs';
+import {root,stageBase,plans,check,privateDirectory,inspectStage,stageEnvironment} from './stage-layout.mjs';
+import {verifyInitialComposition} from './inventory.mjs';
+import {compareMigrationLedger} from '../tools/orbit/runtime-health.mjs';
+
+const require=createRequire(join(root,'forge/app/apps/api/package.json'));
+const {Client}=require('pg');
+const {require:load}=require('tsx/cjs/api');
+const {applyVersionedMigrations}=load(join(root,'packages/orbit-core/src/migrations.ts'),import.meta.url);
+const env={PATH:'/usr/bin:/bin',LC_ALL:'C',HOME:'/nonexistent',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_NO_REPLACE_OBJECTS:'1'};
+const bin=execFileSync('/usr/bin/pg_config',['--bindir'],{encoding:'utf8',env}).trim();
+const hash=content=>createHash('sha256').update(content).digest('hex');
+const admin=userInfo().username;
+const quiet={env,stdio:'pipe',timeout:45000,maxBuffer:8388608};
+const configFiles=['postgresql.conf','postgresql.auto.conf','pg_hba.conf','pg_ident.conf','PG_VERSION'];
+const configHash=home=>hash(configFiles.map(name=>hash(readFileSync(join(home,'pgdata',name)))).join(':'));
+function pg(home,command,...args){
+  return execFileSync(join(bin,command),args,{...quiet,cwd:home,encoding:'utf8'});
+}
+function control(home){
+  const text=pg(home,'pg_controldata','pgdata');
+  const system=text.match(/^Database system identifier:\s+(\d+)$/m)?.[1];
+  check(system&&/^Database cluster state:\s+shut down\s*$/m.test(text),'database-not-offline');
+  return system;
+}
+// Initial HOM is pinned by the immutable extraction receipt. A subsequent
+// HOM revision must have the matching completed Control transaction.
+export function approvedHom(repo,plan,initial){
+  if(plan.stage!=='hom'||lstatSync(join(repo,'orbit-promotion.pending'),{throwIfNoEntry:false}))return false;
+  if(plan.commit===initial)return true;
+  return readdirSync(repo).some(name=>{
+    const match=name.match(/^orbit-promotion-([a-f0-9]{64})\.json$/);
+    if(!match)return false;
+    const path=join(repo,name),info=lstatSync(path);
+    if(!info.isFile()||info.nlink!==1||info.uid!==process.getuid()||(info.mode&0o077)||info.size>4096)return false;
+    const op=JSON.parse(readFileSync(path));
+    return op.component===plan.component&&op.operation===match[1]&&op.from==='dev'&&op.to==='hom'&&
+      op.commit===plan.commit&&op.tree===plan.tree&&op.published===false&&/^[a-f0-9]{64}$/.test(op.release);
+  });
+}
+function source(plan,sqlDir){
+  const {component,commit,stage}=plan;
+  const repo=resolve(root,'../orbit-repositories',component+'.git');
+  const git=(...args)=>execFileSync('/usr/bin/git',['-c','core.hooksPath=/dev/null',...args],{...quiet,cwd:repo});
+  const text=(...args)=>git(...args).toString().trim();
+  const path=plan.app.endsWith('/app')?'app/apps/api/':'apps/api/';
+  const approved=JSON.parse(readFileSync(join(root,stage==='dev'?'control/verified-dev.json':'orbit.composition.lock.json')));
+  const pin=approved.components.find(c=>c.id===component);
+  const allowed=stage==='dev'?approved.compatibility?.status==='passed'&&pin?.commit===commit&&pin.tree===plan.tree:
+    approvedHom(repo,plan,pin?.commit);
+  check(allowed&&text('rev-parse',commit+'^{tree}')===plan.tree,'unverified-stage-revision');
+  for(const name of ['migrations.ts','migration-equivalence.ts']){
+    const bytes=git('show',commit+':'+path+'src/'+name);
+    check(bytes.equals(readFileSync(join(root,'packages/orbit-core/src',name))),'migration-runner-drift');
+  }
+  const sql=commit+':'+path+'sql';
+  check(!text('ls-tree','-r',sql).split('\n').some(line=>!/^100(644|755) blob /.test(line)),'unexpected-sql-source');
+  execFileSync('/usr/bin/tar',['-x','--no-same-owner','--no-same-permissions','-C',sqlDir],
+    {...quiet,input:git('archive','--format=tar',sql)});
+  const migrations=join(sqlDir,'migrations');
+  const expected=new Map(readdirSync(migrations).filter(name=>/^\d+_[\w-]+\.sql$/.test(name)).map(name=>[name,hash(readFileSync(join(migrations,name)))]));
+  check(expected.size>0,'empty-stage-migrations');
+  return {tree:text('rev-parse',sql),expected,migrations};
+}
+
+function client(home,plan,user=plan.role,database=plan.database){
+  return new Client({host:join(home,'socket'),port:plan.pgPort,user,database,ssl:false,
+    statement_timeout:25000,connectionTimeoutMillis:5000,application_name:'orbit-stage-preparation'});
+}
+async function deny(home,plan,user,database){
+  const probe=client(home,plan,user,database);
+  try{
+    try{await probe.connect();}catch(error){if(error.code==='28000')return;throw error;}
+    throw Error('unexpected-cross-stage-access');
+  }finally{await probe.end();}
+}
+async function provision(home,plan,peer){
+  const {role,database,namespace,pgPort}=plan;
+  check(/^[a-z_][a-z0-9_]*$/.test(admin)&&admin!==role,'invalid-local-owner');
+  for(const part of ['home','socket','data','backups','tmp','sql'])mkdirSync(join(home,part),{mode:0o700});
+  const sqlDir=join(home,'sql');
+  const {tree,expected,migrations}=source(plan,sqlDir);
+  pg(home,'initdb','-D','pgdata','--auth-local=peer','--auth-host=scram-sha-256','--locale=C','--encoding=UTF8','-U',admin);
+  const cfg=name=>join(home,'pgdata',name);
+  appendFileSync(cfg('postgresql.conf'),"\nlisten_addresses = ''\nunix_socket_directories = '../socket'\nunix_socket_permissions = 0700\n"+
+    'port = '+pgPort+'\nshared_buffers = 16MB\nmax_connections = 20\n');
+  const access='local '+database+' '+role+' peer map=orbit_stage\n';
+  writeFileSync(cfg('pg_ident.conf'),'orbit_stage '+admin+' '+role+'\n');
+  writeFileSync(cfg('pg_hba.conf'),'local postgres '+admin+' peer\n'+access);
+  let prefix=null;
+  pg(home,'pg_ctl','-D','pgdata','-l','bootstrap.log','-w','start');
+  try{
+    const db=client(home,plan,admin,'postgres');
+    try{
+      await db.connect();
+      await db.query('CREATE ROLE '+role+' LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION');
+      await db.query('CREATE DATABASE '+database+' OWNER '+role);
+      await db.query('REVOKE ALL ON DATABASE '+database+' FROM PUBLIC');
+      await db.query("ALTER DATABASE "+database+" SET orbit.identity_namespace TO '"+namespace+"'");
+      writeFileSync(cfg('pg_hba.conf'),access);
+      check((await db.query('SELECT pg_reload_conf() AS ok')).rows[0].ok,'profile-reload-failed');
+      await db.query('SELECT pg_sleep(0.1)');
+    }finally{await db.end();}
+    await deny(home,plan,admin,'postgres');
+    await deny(home,plan,peer.role,database);
+    await deny(home,plan,role,peer.database);
+    const app=client(home,plan);
+    try{
+      await app.connect();
+      const state=(await app.query("SELECT current_database() AS db,current_user AS role,current_setting('is_superuser') AS elevated,"+
+        "current_setting('listen_addresses') AS network,current_setting('orbit.identity_namespace') AS namespace")).rows[0];
+      check(state.db===database&&state.role===role&&state.elevated==='off'&&state.network===''&&state.namespace===namespace,'wrong-stage-identity');
+      await app.query('BEGIN');
+      for(const name of ['schema.sql','pre-022-compat.sql'])await app.query(readFileSync(join(sqlDir,name),'utf8'));
+      await applyVersionedMigrations(app,migrations);
+      const ledger=compareMigrationLedger(expected,(await app.query('SELECT version,checksum FROM schema_migrations')).rows);
+      check(ledger.status==='aligned'&&!ledger.extraApplied.length,'stage-ledger-drift');
+      if(plan.component==='workspace'){
+        const values=(await app.query('SELECT DISTINCT prefix FROM workspace_identity_clock')).rows;
+        check(values.length===1&&new RegExp('^'+namespace+'[A-F0-9]{12}-$').test(values[0].prefix),'invalid-stage-card-namespace');
+        prefix=hash(values[0].prefix);
+      }
+      await app.query('COMMIT');
+    }finally{await app.end();}
+  }finally{pg(home,'pg_ctl','-D','pgdata','-m','fast','-w','stop');}
+  rmSync(sqlDir,{recursive:true});
+  const receipt={schema:'orbit.native-stage/1',plan,sqlTree:tree,migrations:expected.size,cluster:control(home),
+    config:configHash(home),prefix,isolationVerified:true};
+  writeFileSync(join(home,'receipt.json'),JSON.stringify(receipt)+'\n',{flag:'wx',mode:0o400,flush:true});
+}
+
+export function verifyOffline(plan){
+  check(inspectStage(plan)==='prepared','stage-unavailable-'+plan.slot);
+  const home=join(stageBase,plan.slot);
+  const record=JSON.parse(readFileSync(join(home,'receipt.json')));
+  const api=stageEnvironment(plan,'api'),web=stageEnvironment(plan,'web');
+  const parsed=new Client({connectionString:api.DATABASE_URL});
+  check(parsed.host===join(home,'socket')&&parsed.user===plan.role&&parsed.database===plan.database&&parsed.port===plan.pgPort&&
+    !web.DATABASE_URL&&web.ORBIT_API_PROXY_URL==='http://127.0.0.1:'+api.API_PORT,'invalid-stage-host');
+  check(control(home)===record.cluster&&record.config===configHash(home),'offline-config-drift');
+  return record;
+}
+async function main(mode,slots){
+  check(['--plan','--prepare','--verify'].includes(mode),'use --plan, --prepare or --verify');
+
+  verifyInitialComposition();
+  const entries=plans();
+  const selected=slots.length?entries.filter(p=>slots.includes(p.slot)):entries;
+  check(!slots.length||slots.length===selected.length,'unknown-stage');
+  if(mode==='--plan')return selected.map(plan=>({...plan,status:inspectStage(plan)}));
+  if(mode==='--prepare'){
+    if(!lstatSync(stageBase,{throwIfNoEntry:false}))mkdirSync(stageBase,{mode:0o700});
+    privateDirectory(stageBase);
+    const fs=statfsSync(stageBase);
+    check(fs.bavail*fs.bsize>2*1024**3,'insufficient-stage-space');
+    const failed=[];
+    for(const plan of selected){
+      const status=inspectStage(plan);
+      if(status==='prepared'){try{verifyOffline(plan);}catch{failed.push(plan.slot);}continue;}
+      if(status!=='absent'){console.error(plan.slot,status);failed.push(plan.slot);continue;}
+      const home=mkdtempSync(join(stageBase,'.prepare-'+plan.slot+'-'));
+      try{
+        await provision(home,plan,entries.find(p=>p.component===plan.component&&p.stage!==plan.stage));
+        check(inspectStage(plan)==='absent'&&isDeepStrictEqual(entries,plans()),'stage-drift');
+        renameSync(home,join(stageBase,plan.slot));
+      }catch(error){
+        console.error(plan.slot,error.code??'failed',error.message?.slice(0,120));
+        failed.push(plan.slot);
+      }
+    }
+    check(!failed.length,'stage-not-published '+failed.join(','));
+  }
+  const records=selected.map(verifyOffline);
+  check(new Set(records.map(row=>row.cluster)).size===records.length,'duplicate-stage-cluster');
+  check(new Set(records.map(row=>row.prefix).filter(Boolean)).size===selected.filter(p=>p.component==='workspace').length,'duplicate-card-namespace');
+  return records.map(({plan,migrations})=>({slot:plan.slot,migrations,status:'prepared-offline'}));
+}
+if(process.argv[1]===import.meta.filename)main(process.argv[2],process.argv.slice(3)).then(rows=>console.log(JSON.stringify(rows,null,2))).catch(error=>{
+  console.error(error.message);process.exitCode=1;
+});

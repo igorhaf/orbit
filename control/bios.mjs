@@ -1,3 +1,4 @@
+import {plans,inspectStage,root as supervisorRoot} from './stage-layout.mjs';
 import {repositoryMatrix} from './inventory.mjs';
 
 const names={workspace:'Workspace',forge:'Forge',core:'Core',rumo:'Rumo','gastro-oceanica':'Gastro Oceânica'};
@@ -5,11 +6,18 @@ const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
 const revision=row=>`<code>${escape(row.branch)}</code><small title="${escape(row.commit)}">${escape(row.commit.slice(0,12))}</small>`;
 export function bios(root,proposals=[]){
   const [supervisor,...matrix]=repositoryMatrix(root);
+  const databaseLabels={prepared:'Banco preparado',absent:'Banco pendente',stale:'Revisão diferente',
+    'in-use':'Verificar processo','migration-required':'Aguarda migração do catálogo',unverified:'Banco não verificado'};
+  const statuses=new Map();
+  if(root===undefined||root===supervisorRoot){
+    for(const plan of plans(matrix))statuses.set(plan.branch,databaseLabels[inspectStage(plan)]);
+  }
+  const cell=row=>revision(row)+(statuses.has(row.branch)?'<small>'+escape(statuses.get(row.branch))+'</small>':'');
   const rows=Object.entries(names).map(([id,name])=>{
     const stages=matrix.filter(item=>item.component===id);
     const same=new Set(stages.map(row=>row.commit)).size===1;
     return `<tr><th scope="row">${name}${id==='core'?'<small>Validação sem runtime</small>':''}</th>
-      ${['dev','hom','prod'].map(stage=>`<td>${revision(stages.find(row=>row.stage===stage))}</td>`).join('')}
+      ${['dev','hom','prod'].map(stage=>`<td>${cell(stages.find(row=>row.stage===stage))}</td>`).join('')}
       <td><span class="${same?'equal':'different'}">${same?'Mesmo commit':'Há diferenças'}</span></td></tr>`;
   }).join('');
   const forms=proposals.map(({operation,component,source,previous,from,to,proof,expires})=>`
@@ -41,7 +49,7 @@ export function bios(root,proposals=[]){
   <aside>Supervisor ${revision(supervisor)}</aside></header>
   <p>Leitura de ${escape(new Date().toLocaleString('pt-BR',{timeZone:'America/Recife'}))} · Recife</p>
   <section><table aria-label="Branches por produto"><thead><tr><th>Produto</th><th>DEV</th><th>Homologação</th><th>Produção</th><th>Comparação</th></tr></thead><tbody>${rows}</tbody></table></section>
-  <p>As referências mostram o estado local do Git. A versão em execução depende do recibo de implantação.</p>
+  <p>As referências mostram o estado local do Git. Os bancos preparados têm recibo local. A versão em execução depende do recibo de implantação.</p>
   ${forms?'<h2>Promoções com duas assinaturas</h2><p>O Control confere a compatibilidade novamente antes de atualizar a branch. A operação não publica nem reinicia o produto.</p>'+forms:''}</main></html>`;
 }
 if(process.argv[1]===import.meta.filename)process.stdout.write(bios());

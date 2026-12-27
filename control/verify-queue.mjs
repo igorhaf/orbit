@@ -64,8 +64,9 @@ async function rehearse(source,pool,components,fixture,matrix){
     await source.query('INSERT INTO project_environments VALUES ($1)',[c.projectEnvironmentId]);
     await source.query('INSERT INTO boards VALUES ($1,$2)',[c.id,c.projectEnvironmentId]);
   }
-  for(const file of ['348_workspace_product_repositories','349_workspace_repository_environment_binding'])
-    await source.query(migration(workspace,file));
+  const files=['348_workspace_product_repositories','349_workspace_repository_environment_binding'];
+  if(pinned)files.splice(1,0,'348_workspace_repository_catalog');
+  for(const file of files)await source.query(migration(workspace,file));
   await pool.query(migration(forge,'228_workspace_codex_runs'));
   await pool.query('CREATE TABLE users(id uuid PRIMARY KEY,email text,email_verified boolean,disabled boolean);CREATE TABLE ai_projects(id uuid PRIMARY KEY,name text,owner_id uuid,local_path text)');
   const actor=randomUUID(),owner=randomUUID(),email='fixture@example.test';

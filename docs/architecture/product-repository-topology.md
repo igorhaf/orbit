@@ -142,3 +142,26 @@ O modo `--link` de `control/project-bindings.mjs` publica também `../orbit-repo
 Na branch Forge DEV a validação das projeções usa o Core do mesmo estágio. No host do Forge, quando o despacho está habilitado, cada autorização do Workspace é conferida com a execução na fila, o par de projetos, o caminho, a composição, a branch e o commit da publicação privada. A conferência se repete sob a coordenação de escrita. Uma referência DEV que avançou antes da primeira autorização também impede o uso do contexto anterior.
 
 Com as APIs de Workspace DEV e Forge DEV compiladas e os contextos publicados, execute `env -i PATH=/usr/bin:/bin HOME=/nonexistent node control/verify-queue.mjs --pinned`. O ensaio cria checkouts descartáveis dos cinco commits e bancos temporários. Primeiro tenta uma autorização com projeto de destino incorreto. Depois aplica os vínculos de teste e confere três autorizações por execução e os hashes dos cinco arquivos. Compare com o resultado de `--projects` para verificar as leituras nas montagens originais. Identidades e transporte de autorização são simulados. O arquivo operacional de vínculos não é usado nem substituído pelo teste.
+
+## Dados dos estágios DEV e HOM
+
+O supervisor reserva um perfil por aplicação e etapa em `../orbit-stages/<produto>-<etapa>`, fora de todos os checkouts. O identificador interno do Forge continua sendo `dev` e o do Workspace continua sendo `prod`. A etapa Git é outro campo. O Core participa da verificação de fontes, sem aplicação ou banco.
+
+| Aplicação | Web DEV | API DEV | Web HOM | API HOM |
+|---|---:|---:|---:|---:|
+| Workspace | 13000 | 14000 | 23000 | 24000 |
+| Forge | 13001 | 14001 | 23001 | 24001 |
+| Gastro Oceânica | 13011 | 14011 | 23011 | 24011 |
+| Rumo | 13012 | 14012 | 23012 | 24012 |
+
+As portas são previstas. O comando de preparação não abre portas TCP nem inicia as aplicações. O PostgreSQL usa um socket Unix privado por perfil. As variáveis da API e da web são construídas por lista explícita em `control/stage-layout.mjs`. Somente a API recebe a conexão do seu próprio banco. As chaves das aplicações e a ativação dos serviços ficam fora dessa preparação. A autenticação local por peer mapeia a conta do host ao papel restrito de cada banco. Os perfis compartilham o usuário do sistema operacional. Para executar código não confiável é necessário isolamento adicional do processo e do acesso aos diretórios.
+
+1. Execute `node control/prepare-stages.mjs --plan` para conferir os oito perfis. A BIOS exibe o estado do recibo ao lado de cada branch. Use a verificação abaixo para conferir a configuração física.
+2. Para preparar um perfil local inexistente, execute por exemplo `env -i PATH=/usr/bin:/bin HOME=/nonexistent nice -n 16 node control/prepare-stages.mjs --prepare forge-dev`. O comando exige os utilitários do PostgreSQL nativo, a árvore Git conferida e as dependências do Forge. DEV precisa corresponder ao conjunto verificado. HOM usa a referência inicial ou exige o recibo local do Control do commit e da árvore promovidos. Um recibo de preparação nunca concede permissão de promoção.
+3. O supervisor cria o cluster em um diretório privado temporário, verifica que a conexão administrativa, o papel e o banco da outra etapa são recusados, aplica o schema e as migrações em banco vazio e compara os checksums. Não executa o seed de usuários nem restaura dados operacionais. O Workspace usa o prefixo de identidade de DEV ou HOMOLOG. O diretório final só aparece com o PostgreSQL desligado e os commits reconferidos. Uma falha mantém o diagnóstico no diretório temporário.
+4. Execute `node control/prepare-stages.mjs --verify forge-dev forge-hom` para conferir o estado de desligamento, a identidade física dos clusters, os hashes das configurações e o destino da conexão, sem subir serviços. Use os demais identificadores do plano ou omita a lista para exigir todos. Um diretório ocupado, um processo ativo ou uma revisão diferente exige conciliação. A ferramenta não substitui a base existente.
+5. Execute `node --test control/stage-layout.test.mjs` para conferir portas, isolamento dos parâmetros, recibos e recusa de um alvo Core. Para conferir o catálogo no Workspace DEV, execute `./node_modules/.bin/tsx --test src/plugins/environment-management/runtime/product-repository-settings.spec.ts` em `products/dev/workspace/apps/api` com `DATABASE_URL` apontando exclusivamente para PostgreSQL descartável.
+
+### Instalação vazia do Workspace
+
+A migração `348_workspace_repository_catalog.sql` fica entre a criação das configurações e a migração 349 na ordem por nome completo. Também é aplicada a instalações que já registraram a 349. A chave composta vincula cada configuração à identidade do catálogo, preservando remotes, branches e auditoria. A existência de um projeto operacional continua dependendo de um quadro, e o despacho exige o vínculo explícito desse quadro. O SQL original sem essa correção falha em instalação vazia após a migração 246. O supervisor identifica essa árvore como `migration-required`. Não criar quadros fictícios para contornar a falha.
