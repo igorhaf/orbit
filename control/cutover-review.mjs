@@ -45,6 +45,41 @@ export function compareFiles(base,main,product){
   return {...counts,exact:!differences.length,delta:digest(differences),differences};
 }
 
+// Reconstruct the pre-existing Workspace overlap report from Git, without
+// accepting paths, revisions or a replacement digest from the command line.
+export function matchesWorkspaceReview(previous,baseline,workspaceDev,differences,expected){
+  const overlaps=differences.filter(d=>d.action==='conflicts');
+  if(!overlaps.length||!expected||baseline===workspaceDev)return false;
+  const files=[];
+  for(const {path,stable,candidate} of overlaps){
+    if(!/^100644 blob [a-f0-9]{40}$/.test(stable)||!/^100644 blob [a-f0-9]{40}$/.test(candidate)||
+      previous.get(path)!==stable)return false;
+    const blob=stable.slice(12);
+    files.push({path,stable:blob,previous:blob,dev:candidate.slice(12)});
+  }
+  const bytes=JSON.stringify({baseline,workspaceDev,files},null,2)+'\n';
+  return createHash('sha256').update(bytes).digest('hex')===expected;
+}
+
+function reviewedWorkspace(root,repo,main,commit,differences){
+  const record='control/verified-dev.json';
+  const receipt=revision=>JSON.parse(git(root,'show',revision+':'+record));
+  const expected=receipt(main).evidence?.['review-overlap.json'];
+  if(!expected)return false;
+  const [,prior]=git(root,'log','--first-parent','-2','--format=%H',main,'--',record).split('\n');
+  if(!prior)return false;
+  const old=receipt(prior);
+  const pin=old.components.find(row=>row.id==='workspace');
+  if(old.stage!=='dev'||old.compatibility?.status!=='passed'||pin?.branch!=='workspace-dev'||
+    !/^[a-f0-9]{40}$/.test(pin.commit)||git(repo,'merge-base',pin.commit,commit)!==pin.commit||
+    git(repo,'rev-parse',pin.commit+'^{tree}')!==pin.tree)return false;
+  return matchesWorkspaceReview(files(repo,pin.tree),pin.commit,commit,differences,expected);
+}
+
+export function reconciledForPreview(dev){
+  return dev.missing===0&&dev.removed===0&&dev.conflicts===dev.reviewed;
+}
+
 export function reviewCutover(root=supervisor,{details=false}={}){
   const {baseline}=verifyInitialComposition(root);
   const {storage,composition}=layout(root);
@@ -65,7 +100,9 @@ export function reviewCutover(root=supervisor,{details=false}={}){
       const {tree,commit}=matrix.find(row=>row.component===c.id&&row.stage===name);
       if(!cache.has(tree))cache.set(tree,compareFiles(base,stable,files(repo,tree)));
       const {differences,...summary}=cache.get(tree);
-      return {commit,tree,...summary,...(details?{differences}:{})};
+      const reviewed=name==='dev'&&c.id==='workspace'&&summary.conflicts&&
+        reviewedWorkspace(root,repo,main,commit,differences)?summary.conflicts:0;
+      return {commit,tree,...summary,reviewed,unresolved:summary.conflicts-reviewed,...(details?{differences}:{})};
     }
     // Count ignored top-level entries without reading or publishing their names or contents.
     const ignored=git(root,'ls-files','-oz','--ignored','--exclude-standard','--directory','--',source);
@@ -75,6 +112,7 @@ export function reviewCutover(root=supervisor,{details=false}={}){
   check(clean()&&isDeepStrictEqual(matrix,repositoryMatrix(root)),'cutover-review-drift');
   return {schema:'orbit.cutover-review/1',baseline,main,components,
     devPreservesMain:components.every(({dev})=>!dev.missing&&!dev.conflicts&&!dev.removed),
+    devReconciled:components.every(({dev})=>reconciledForPreview(dev)),
     productionExact:components.every(({prod})=>prod.exact),approved:false,activated:false};
 }
 

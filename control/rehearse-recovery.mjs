@@ -55,7 +55,7 @@ function restoreRefs(repo,bundle,branches){
 // Detach at the pinned DEV commits without moving or impersonating any PROD ref.
 function previewMount(scratch,root,storage,matrix){
   const review=reviewCutover(root);
-  check(review.devPreservesMain,'candidate-loses-main-changes');
+  check(review.devReconciled,'candidate-loses-main-changes');
   const {composition}=layout(root);
   const previous=readStableRoots(root),parked=join(scratch,'parked');
   const config=join(root,'orbit.workspace.json'),ignore=join(root,'.gitignore');
@@ -103,6 +103,7 @@ function previewMount(scratch,root,storage,matrix){
   verifyInitialComposition(root);
   verifyDispatchInputs(root,matrix);
   return {sourceStage:'dev',detached:mounts.length,supervisorTree,restoredIndex:index,
+    reviewed:review.components.reduce((n,c)=>n+c.dev.reviewed,0),devPreservesMain:review.devPreservesMain,
     ignoredFixturesRestored:mounts.length,productionExact:review.productionExact,rolledBack:true};
 }
 
