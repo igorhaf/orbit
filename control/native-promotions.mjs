@@ -12,6 +12,7 @@ import {promotionApi} from './promotion-api.mjs';
 import {setSchema} from './promotion-set.mjs';
 import {deploymentAuthorizer,deploymentJournal} from './deployment-authorization.mjs';
 import {openTrafficSwitch} from './traffic-switch.mjs';
+import {nativeProbe} from './native-traffic.mjs';
 
 const supervisorRoot=resolve(import.meta.dirname,'..');
 export function nativeSettings(root,directory){
@@ -46,8 +47,19 @@ export function nativeSettings(root,directory){
   const options={root,credentials,keys,pending,observe};
   // Host-only adapter. The promotion API cannot bind a listener or select
   // a deployment target. The private, signed inbox is consulted on each check.
-  function openTraffic({component,initial,listen,probe}){
-    return openTrafficSwitch({component,initial,listen,probe,authorize:deploymentAuthorizer(options),
+  async function openTraffic(operation){
+    const authorize=deploymentAuthorizer(options);
+    const plan=pending().find(row=>fingerprint(row.intent)===operation)?.intent.plan;
+    requireState(plan?.schema==='orbit.traffic-switch/1','withdrawn-deployment');
+    authorize(plan,operation);
+    const {component,previous,next,front}=plan;
+    const ports=[previous,next,front].flatMap(row=>[row.api,row.web]);
+    requireState(ports.every(p=>Number.isInteger(p)&&p>=1024&&p<=65535)&&new Set(ports).size===6&&
+      previous.listeners&&next.listeners,'invalid-native-deployment');
+    const repo=join(layout(root).storage,component+'.git');
+    requireState(!lstatSync(join(repo,'orbit-traffic.pending'),{throwIfNoEntry:false})&&
+      !lstatSync(join(repo,'orbit-traffic-'+operation+'.json'),{throwIfNoEntry:false}),'deployment-review-required');
+    return openTrafficSwitch({component,initial:previous,listen:front,probe:nativeProbe,authorize,
       journal:deploymentJournal(root)});
   }
   return {port,coordination,options,openTraffic};

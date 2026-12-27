@@ -1,5 +1,8 @@
 import {forgeApi} from '../tools/orbit/host-sources.mjs';
 import test from 'node:test';
+import {createServer} from 'node:http';
+import {once} from 'node:events';
+import {inspectEndpoint} from './native-traffic.mjs';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -136,12 +139,37 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   write('settings.json',{approver:pem(keys.approver),supervisor:pem(keys.supervisor),port:19876,
     credentials:{operator:'a'.repeat(64),observer:'b'.repeat(64)},
     coordination:{host:'/var/run/postgresql',database:'fixture',user:'fixture',port:5432}});
-  const previous={commit:result.previous,artifact:fingerprint('previous'),api:18081,web:18082};
-  const next={commit:result.commit,artifact:manifest.payload.artifact,api:18083,web:18084};
-  const router=await nativeSettings(root,directory).openTraffic({component:'rumo',initial:previous,
-    listen:{api:0,web:0},probe:async({component,channel,slot})=>({component,channel,...slot,healthy:true})});
-  t.after(()=>router.close());
-  const plan={schema:'orbit.traffic-switch/1',component:'rumo',front:router.front,previous,next};
+  async function service(channel,name){
+    const server=createServer((request,response)=>{
+      if(request.url==='/health'){
+        response.setHeader('Content-Type','application/json');
+        response.end('{"status":"ok"}');
+      }else{
+        response.setHeader('Content-Type','text/html');
+        response.end('<!doctype html><html>'+name+'-'+channel+'</html>');
+      }
+    });
+    server.listen(0,'127.0.0.1');
+    await once(server,'listening');
+    t.after(()=>server.close());
+    return server;
+  }
+  async function slot(name,commit,artifact){
+    const row={commit,artifact,listeners:{}};
+    for(const channel of ['web','api']){
+      const server=await service(channel,name);
+      const port=row[channel]=server.address().port;
+      row.listeners[channel]=await inspectEndpoint({port,channel});
+    }
+    return row;
+  }
+  const previous=await slot('old',result.previous,fingerprint('previous'));
+  const next=await slot('new',result.commit,manifest.payload.artifact);
+  const api=await service('api','reserve'),web=await service('web','reserve');
+  const front={api:api.address().port,web:web.address().port};
+  await Promise.all([api,web].map(server=>new Promise(done=>server.close(done))));
+  const plan={schema:'orbit.traffic-switch/1',component:'rumo',front,previous,next};
+  const {openTraffic}=nativeSettings(root,directory);
   const intent={action:'deploy',plan,stage:keys.stage,release:manifest.manifestSha256,expires:Date.now()+30000,
     promotion:result.operation,receipt:fingerprint(result),homolog:fingerprint(homolog),coexistence:fingerprint('compatible')};
   const operation=fingerprint(intent);
@@ -152,14 +180,26 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
         acm:{healthy:true}}}};
   const deployment={intent,manifest,...keys.approve(intent),witness:{body,...keys.approve(body)}};
   write('pending.json',[prod]);
-  await assert.rejects(router.switchTo(next,operation),/withdrawn-deployment/);
+  await assert.rejects(openTraffic(operation),/withdrawn-deployment/);
   write('pending.json',[{...deployment,control:deployment.approval}]);
-  await assert.rejects(router.switchTo(next,operation),/unapproved-deployment/);
+  await assert.rejects(openTraffic(operation),/unapproved-deployment/);
   write('pending.json',[deployment]);
-  await assert.rejects(router.switchTo({...next,web:18085},operation),/unapproved-deployment/);
+  const router=await openTraffic(operation);
+  t.after(()=>router.close());
+  assert.deepEqual(router.front,front);
+  const read=async()=>Promise.all(['api','web'].map(async key=>
+    (await fetch('http://127.0.0.1:'+front[key],{headers:{connection:'close'}})).text()));
+  assert.deepEqual(await read(),['api','web'].map(key=>'<!doctype html><html>old-'+key+'</html>'));
+  write('pending.json',[prod]);
+  await assert.rejects(router.switchTo(next,operation),/withdrawn-deployment/);
+  write('pending.json',[deployment]);
+  await assert.rejects(router.switchTo({...next,web:next.web===18085?18086:18085},operation),/unapproved-deployment/);
+  await assert.rejects(router.switchTo({...next,listeners:previous.listeners},operation),/unapproved-deployment/);
   assert.equal(router.status().active,previous.commit);
   assert.equal((await router.switchTo(next,operation)).status,'switched');
   assert.equal(router.status().active,next.commit);
+  assert.deepEqual(await read(),['api','web'].map(key=>'<!doctype html><html>new-'+key+'</html>'));
+  await assert.rejects(openTraffic(operation),/deployment-review-required/);
   const deployed=JSON.parse(readFileSync(join(repo,'orbit-traffic-'+operation+'.json')));
   assert.deepEqual(deployed.plan,plan);
   assert.equal(deployed.result.active,next.commit);

@@ -7,10 +7,16 @@ const channels=['api','web'];
 const host='127.0.0.1';
 const check=(ok,error)=>{if(!ok)throw new Error(error);};
 const validPort=n=>Number.isInteger(n)&&n>=1024&&n<=65535;
-function slot({commit,artifact,api,web}){
+function slot({commit,artifact,api,web,listeners}){
   check(/^[a-f0-9]{40}$/.test(commit)&&/^[a-f0-9]{64}$/.test(artifact)&&
     validPort(api)&&validPort(web)&&api!==web,'invalid-service-slot');
-  return Object.freeze({commit,artifact,api,web});
+  const release={commit,artifact,api,web};
+  if(listeners!==undefined){
+    check(channels.every(key=>typeof listeners?.[key]==='string'&&/^[a-f0-9]{64}$/.test(listeners[key]))&&
+      listeners.web!==listeners.api,'invalid-listener-identities');
+    release.listeners=Object.freeze({api:listeners.api,web:listeners.web});
+  }
+  return Object.freeze(release);
 }
 
 export async function openTrafficSwitch({component,initial,listen,probe,authorize,journal}){
