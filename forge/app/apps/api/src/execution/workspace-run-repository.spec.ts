@@ -39,6 +39,17 @@ test('aceita somente snapshot com fingerprint íntegro',()=>{
   assert.throws(()=>validateWorkspaceRunInput(snapshot({writeScope:[]})),/contrato/);
 });
 
+test('alvo do repositório é explícito, DEV e protegido pelo fingerprint da execução',()=>{
+  const repositoryTarget={componentId:'workspace' as const,projectEnvironmentId:'orbit',checkoutPath:'products/workspace',stage:'dev' as const,branch:'workspace-dev'};
+  const input=snapshot({repositoryTarget});
+  assert.deepEqual(validateWorkspaceRunInput(input).repositoryTarget,repositoryTarget);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,checkoutPath:'../../forge/app'}})),/contrato/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,checkoutPath:'products/forge'}})),/contrato/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,stage:'hom' as 'dev'}})),/contrato/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,projectEnvironmentId:'orbit-dev'}})),/contrato/);
+  assert.throws(()=>validateWorkspaceRunInput({...input,repositoryTarget:{...repositoryTarget,branch:'workspace-hom'}}),/Fingerprint/);
+});
+
 test('o modelo selecionado compõe o fingerprint remoto e não aceita valores de opção',()=>{
   const input=snapshot({model:'gpt-6.2-codex'});
   assert.equal(validateWorkspaceRunInput(input).model,'gpt-6.2-codex');

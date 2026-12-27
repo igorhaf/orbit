@@ -49,6 +49,7 @@ import {emptyConfig,ExecutionConfig,ExecutionInput,ExecutionResult,permissions} 
 import {validateConfig,ExecutionConfigurationFieldError} from '../domain/execution-configuration';
 import {PLUGIN_NOTIFICATION_PUBLISHER,type PluginNotificationPublisher} from '../ports/notification-delivery';
 import {assertForgeExecutor,forgeRunDispatchDigest,validateWorkspaceRunInput,ForgeRunDispatch} from './forge-run-contract';
+import {verifiedRepositoryCheckout} from './repository-checkout';
 
 function assertIsolatedChecksForEnqueue(value:unknown){if(validateProjectChecks(value).length)throw new Error('Verificações requerem provisionamento seguro antes de executar em worktree isolada.');}
 
@@ -987,9 +988,11 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         if(await this.hostOperations.resolveForgeRunActor(run.actor_id,current.actorEmail)!==forgeActorId)throw new Error('Identidade do Forge mudou durante a execução.');
         if(!isDeepStrictEqual(current.contextDelivery,source.contextDelivery)||!isDeepStrictEqual(current.projectChecks,source.projectChecks))throw new Error('Políticas remotas mudaram durante a execução.');
         await this.projects.get(run.forge_project_id,forgeActorId);
+        if(input.repositoryTarget&&await verifiedRepositoryCheckout(input.repositoryTarget)!==executionRoot)throw new Error('O checkout DEV mudou durante a execução.');
       };
       const project=await this.projects.get(run.forge_project_id,forgeActorId);
-      const workingDirectory=await this.hostOperations.resourceSecurity.safePath(project.root,input.workingDirectory,'directory');
+      const executionRoot=input.repositoryTarget?await verifiedRepositoryCheckout(input.repositoryTarget):project.root;
+      const workingDirectory=await this.hostOperations.resourceSecurity.safePath(executionRoot,input.workingDirectory,'directory');
       const executor=this.executors.get(input.executor??'codex');
       const targetChecks=validateProjectChecks(project.config.post_execution_checks);
       if(source.projectChecks&&!isDeepStrictEqual(source.projectChecks,targetChecks))throw new Error('Verificações obrigatórias divergem entre os projetos Workspace e Forge.');
@@ -1009,9 +1012,9 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       const action=executor.actions.find(item=>item.id===input.action);
       if(!action||action.permissions.some(permission=>!input.permissions.includes(permission)))throw new Error('A ação do executor exige permissões que não foram autorizadas.');
       await this.workspaceRuns.stage(id,'context','Manifesto e contexto autorizados pelo Workspace.');
-      await this.hostOperations.workspaceHost.withWriteLease({queue:'workspace_remote_runs',runId:id,cardId:input.sourceCardId,projectId:project.id,projectRoot:project.root,workingDirectory,signal:controller.signal},async lease=>{
+      await this.hostOperations.workspaceHost.withWriteLease({queue:'workspace_remote_runs',runId:id,cardId:input.sourceCardId,projectId:project.id,projectRoot:executionRoot,workingDirectory,signal:controller.signal},async lease=>{
         await this.workspaceRuns.stage(id,'executor',deterministic?'Executando ferramentas determinísticas na raiz validada do Forge.':'Executando Codex na raiz validada do Forge.');
-        const verifyScope=deterministic?null:input.action!=='implement-feature'?await this.hostOperations.workspaceHost.captureFileScope(project.root,[]):input.writeScope?.length?await this.hostOperations.workspaceHost.captureFileScope(project.root,input.writeScope):null;
+        const verifyScope=deterministic?null:input.action!=='implement-feature'?await this.hostOperations.workspaceHost.captureFileScope(executionRoot,[]):input.writeScope?.length?await this.hostOperations.workspaceHost.captureFileScope(executionRoot,input.writeScope):null;
         try{
         await lease.assertActive();await reauthorize();await lease.assertActive();
         controller.signal.throwIfAborted();
@@ -1026,7 +1029,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
             closeRemoteBridge=async()=>{await this.hostOperations.callWorkspaceGateway({...binding,operation:'bridge_close'},8_000,id)};
             remoteBridge={descriptor,codexMcp:true,signal:AbortSignal.any([controller.signal,lease.signal]),exchange:async request=>{await lease.assertActive();const result=await this.hostOperations.callWorkspaceGateway({...binding,operation:'bridge_exchange',request},8_000,id);await lease.assertActive();if(!Object.hasOwn(result,'response'))throw new Error('Resposta remota do Bridge inválida.');return result.response;}};
           }
-          output=await executor.execute({providerProcessContext:{cardRevision:input.cardRevision,projectId:input.sourceProjectId,actorId:input.actorId},runId:id,cardId:input.sourceCardId,userId:forgeActorId,projectId:project.id,title:input.title,prompt:input.prompt,workingDirectory,projectRoot:project.root,permissions:input.permissions,action:input.action,integrations:input.integrations??[],signal:AbortSignal.any([controller.signal,lease.signal]),model:input.model,usageBudget:source.contextDelivery?.usageBudget,onUsage:receipt=>{aiUsage=receipt},writeScope:input.writeScope,...(source.contextDelivery?{contextDelivery:{...source.contextDelivery,onDelivery:async receipt=>{await lease.assertActive();await this.hostOperations.authorizeWorkspaceRun({...authorization,operation:'record_delivery',receipt},id);await lease.assertActive()}}}:{}),...(remoteBridge?{contextBridge:remoteBridge}:{}),onProgress:message=>this.workspaceRuns.stage(id,'executor',message)});
+          output=await executor.execute({providerProcessContext:{cardRevision:input.cardRevision,projectId:input.sourceProjectId,actorId:input.actorId},runId:id,cardId:input.sourceCardId,userId:forgeActorId,projectId:project.id,title:input.title,prompt:input.prompt,workingDirectory,projectRoot:executionRoot,permissions:input.permissions,action:input.action,integrations:input.integrations??[],signal:AbortSignal.any([controller.signal,lease.signal]),model:input.model,usageBudget:source.contextDelivery?.usageBudget,onUsage:receipt=>{aiUsage=receipt},writeScope:input.writeScope,...(source.contextDelivery?{contextDelivery:{...source.contextDelivery,onDelivery:async receipt=>{await lease.assertActive();await this.hostOperations.authorizeWorkspaceRun({...authorization,operation:'record_delivery',receipt},id);await lease.assertActive()}}}:{}),...(remoteBridge?{contextBridge:remoteBridge}:{}),onProgress:message=>this.workspaceRuns.stage(id,'executor',message)});
         }finally{if(closeRemoteBridge)await closeRemoteBridge();}
         if(!output||typeof output.summary!=='string'||!Array.isArray(output.outputs)||output.outputs.length>30||Buffer.byteLength(JSON.stringify(output))>199744)throw new Error('Resultado do executor inválido.');
         if(deterministic){
@@ -1038,7 +1041,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
             controller.signal.throwIfAborted();
             const item=output.outputs[index];
             if(integration.plugin==='filesystem'){
-              const path=String(integration.config!.path),current=await this.hostOperations.resourceSecurity.readResource(project.root,path);
+              const path=String(integration.config!.path),current=await this.hostOperations.resourceSecurity.readResource(executionRoot,path);
               if(item.type!=='text'||item.label!==path||item.value!==current||this.hostOperations.resourceSecurity.containsSecretText(current))throw new Error('Leitura não verificada ou contém material reservado.');
               reads.push({path,sha256:hashContextText(current),bytes:Buffer.byteLength(current)});
               continue;
@@ -1046,10 +1049,10 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
             const receipt=verifyLocalToolReceipt(item,integration.action);
             let validation:'independent_file_hash'|'receipt_contract'='receipt_contract';
             if(integration.action==='inspect-file'){
-              const file=await this.hostOperations.resourceSecurity.safePath(project.root,String(integration.config!.path),'file',10_000_000);
+              const file=await this.hostOperations.resourceSecurity.safePath(executionRoot,String(integration.config!.path),'file',10_000_000);
               const hash=createHash('sha256');let bytes=0;
               for await(const chunk of createReadStream(file,{signal:controller.signal})){bytes+=chunk.length;if(bytes>10_000_000)throw new Error('Arquivo alterado durante a verificação.');hash.update(chunk);}
-              const current={path:relative(await realpath(project.root),file).replaceAll('\\','/'),bytes,sha256:hash.digest('hex')};
+              const current={path:relative(await realpath(executionRoot),file).replaceAll('\\','/'),bytes,sha256:hash.digest('hex')};
               if(!isDeepStrictEqual(receipt.data,current))throw new Error('Fingerprint de arquivo divergente da inspeção.');
               validation='independent_file_hash';
             }
@@ -1060,7 +1063,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
           if(receipts.length)output.outputs.push({type:'verification',label:'Recibos de ferramentas verificados',value:{kind:'local_tool_receipts',receipts}});
           if(Buffer.byteLength(JSON.stringify(output))>199744)throw new Error('Resultado verificado excede o limite.');
         }
-        if(!deterministic&&targetChecks.length){if(verifyScope)await verifyScope();await this.workspaceRuns.stage(id,'verification','Executando verificações obrigatórias do projeto no Forge.');await this.hostOperations.runProjectChecks(project.root,targetChecks,90000,AbortSignal.any([controller.signal,lease.signal]));if(verifyScope)await verifyScope();}
+        if(!deterministic&&targetChecks.length){if(verifyScope)await verifyScope();await this.workspaceRuns.stage(id,'verification','Executando verificações obrigatórias do projeto no Forge.');await this.hostOperations.runProjectChecks(executionRoot,targetChecks,90000,AbortSignal.any([controller.signal,lease.signal]));if(verifyScope)await verifyScope();}
         try{
           const budget=Math.min(64000,199744-Buffer.byteLength(JSON.stringify(output))-128);
           output.fileScopeEvidence=verifyScope&&budget>=512?await verifyScope.evidence(budget):{version:1,status:'unavailable',reason:deterministic?'read_only_action_no_diff_capture':verifyScope?'result_limit':'write_scope_missing'};
