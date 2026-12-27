@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "e6de6c883f5c581dd9cb2af9cf4f270b169ab451",
-  "verification": "disposable-postgresql-pinned-dev-checkouts-and-fixture-actors",
+  "supervisor": "4a21aed6246129f9759f0e6efb155fd1b3841a49",
+  "verification": "disposable-postgresql-signed-dev-gateways-pinned-checkouts-and-fixture-actors",
   "components": [
     {
       "id": "workspace",
       "branch": "workspace-dev",
-      "commit": "bdabcfee8c448a651d364c957118cd17089c4b09",
-      "tree": "15804e8cd39d0f464e124487620b8ebddfa13d4c",
+      "commit": "7f3f3a2a402a414b9c2fb5fe5aabca363e9d7160",
+      "tree": "67d5f0fb81483e3c2291a3ad539f0796e46d4911",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
       "contextResources": 31
@@ -51,17 +51,25 @@
     }
   ],
   "compatibility": {
-    "tree": "ab030166cc2e7a2a29a61516735b57fa3a00bcf9",
+    "tree": "6aeee9d73b6300e28b4a93448e2d55412d70300b",
     "status": "passed",
-    "logSha256": "aaeb8e9768375a1cd97aa4734f7e24e104edda2e54543851793eef861951eb9e",
+    "logSha256": "e5eb98a74938cdf220d27a380150c33a31760934f0b02a1fc2f323a27ec8fbe9",
     "productionApproval": false
   },
   "evidence": {
-    "verify-composition-stages.log": "aaeb8e9768375a1cd97aa4734f7e24e104edda2e54543851793eef861951eb9e",
+    "registry-composition.log": "e5eb98a74938cdf220d27a380150c33a31760934f0b02a1fc2f323a27ec8fbe9",
     "forge-pin-pg-tests.log": "0fab4d8019284d943754f46fb0f1026b4b754f808c1ff682ee3eb53c8c86d647",
     "forge-dev-pin-resume.log": "1e0bd6dba158cdc3caa3b44b19ef66732e95ec1e709d85d7d31700ed5866a72d",
-    "stage-queue.json": "2c86e5fe725193af6d61791a4c33447eb89749583cf3eeca114b45143ac2e75e",
-    "workspace-catalog-build.log": "86ff1184886bd7ece54a7a4a28cdb1fa9e5d7207e970b5a423a16ccc6a6d2b61",
-    "workspace-catalog-stage.log": "cdc6be71c65b41910e00a38ddd18a7fdaa37ed8063c8a13e0823cd5a9342cbaa"
+    "registry-signed.json": "4526aec54fa6363e9a3ae798d0db1cebcfee82b0ae1789f36546ecf4f7858fbc",
+    "registry-contexts-verified.json": "ef4e1c62b0a92e423d46b2622d7a67036d83470a96aedc6d4d6e3f00a868992f",
+    "workspace-catalog-stage.log": "cdc6be71c65b41910e00a38ddd18a7fdaa37ed8063c8a13e0823cd5a9342cbaa",
+    "workspace-registry-build.log": "931982cfa065d4ddeb4fd5cf4f29a4ab92ca6aca134274e03093c0a1c08f5dd6",
+    "workspace-registry-web.log": "8876e78d8f415e9c31ecbb6d65482e12a8fa3c4ea2780e62f0dae3c2895871da",
+    "workspace-registry-unit.log": "43a9c9b6195fddb0cd96573d740971b3b867cc9a10e9a51a0a1df887da870cb2",
+    "registry-unit-home.log": "fb5eb5dc701f5073759fb22e9b3e151e0dfa80c44cd7a8a5ffba8001fdd1c67b",
+    "stable-hosts-complete.log": "003480abf95a05688aa333182e4c35af05b8611c830aa17823135739845ef26f",
+    "registry-split.json": "d79c7f47d70120c1b861e74b59c3641e4f79a88862e556ca34a513de3b48e5a9",
+    "registry-consumers.log": "3c2f5abdf0783dece846206192c150f75333f9070b94f3a0331266908dab910d",
+    "production-control.log": "bb47374469ebe6e8497b7c4ba4258eb225481004e3e154930f2131d1508dabb4"
   }
 }
