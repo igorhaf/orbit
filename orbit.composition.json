@@ -17,7 +17,7 @@
       "sourceRoots": ["workspace/app"],
       "projectEnvironmentId": "orbit",
       "branches": {"dev": "workspace-dev", "hom": "workspace-hom", "prod": "workspace"},
-      "remote": null,
+      "remote": "git@github.com:igorhaf/workspace.git",
       "runtime": "prod",
       "state": "planned"
     },
@@ -30,7 +30,7 @@
       "sourceRoots": ["forge/app"],
       "projectEnvironmentId": "orbit-dev",
       "branches": {"dev": "forge-dev", "hom": "forge-hom", "prod": "forge"},
-      "remote": null,
+      "remote": "git@github.com:igorhaf/forge.git",
       "runtime": "dev",
       "state": "planned"
     },
@@ -43,7 +43,7 @@
       "sourceRoots": ["packages/orbit-core"],
       "projectEnvironmentId": "core",
       "branches": {"dev": "core-dev", "hom": "core-hom", "prod": "core"},
-      "remote": null,
+      "remote": "git@github.com:igorhaf/core.git",
       "runtime": null,
       "state": "planned",
       "kind": "validation-source"
@@ -57,7 +57,7 @@
       "sourceRoots": ["products/gastro-oceanica"],
       "projectEnvironmentId": "gastro-oceanica",
       "branches": {"dev": "gastro-oceanica-dev", "hom": "gastro-oceanica-hom", "prod": "gastro-oceanica"},
-      "remote": null,
+      "remote": "git@github.com:igorhaf/gastro-oceanica.git",
       "runtime": "gastro-oceanica",
       "state": "planned"
     },
@@ -70,7 +70,7 @@
       "sourceRoots": ["products/rumo"],
       "projectEnvironmentId": "rumo",
       "branches": {"dev": "rumo-dev", "hom": "rumo-hom", "prod": "rumo"},
-      "remote": null,
+      "remote": "git@github.com:igorhaf/rumo.git",
       "runtime": "rumo",
       "state": "planned"
     }
