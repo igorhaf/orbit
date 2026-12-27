@@ -17,10 +17,13 @@ const excluded = /(?:^|\/)(?:node_modules|data|backups?|sessions?|credentials?|s
 const phases = new Set(['setup', 'implementation', 'integration', 'validation', 'coordination', 'rework']);
 const isLockfile = (path) => /(?:^|\/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock)$/.test(path);
 const isKnowledgeRecord = path => path.startsWith('Data Doc/Knowledge Records/') || path === recordRoot || path.startsWith(`${recordRoot}/`);
-const snapshotExcluded = (path) => excluded.test(path) || isKnowledgeRecord(path);
-const knowledgeExcluded = (path) => snapshotExcluded(path) || isLockfile(path) ||
+const snapshotExcluded = (path) => excluded.test(path) || isKnowledgeRecord(path) ||
   /(?:^|\/)\.orbit\/cards\/local(?:\/|$)/.test(path);
+// Independent checkouts have their own authorization scope. Never treat them as shared.
+const knowledgeExcluded = (path) => snapshotExcluded(path) || isLockfile(path) ||
+  /^products\/(dev|hom)(?:\/|$)/.test(path);
 const informationalArchive = path=>path.startsWith('Data Doc/')&&knowledgeContract.functionalCatalogScope(path)===undefined;
+const indexablePath = path=>!knowledgeExcluded(path)&&!informationalArchive(path);
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 const slash = (value) => value.split(sep).join('/');
 
@@ -197,6 +200,7 @@ function gitFiles(root) {
 
 function collectInclude(root, path, output, shouldExclude = knowledgeExcluded) {
   const target = safePath(root, path);
+  path = slash(relative(root, target));
   if (!existsSync(target)) throw new Error(`Included path does not exist: ${path}`);
   if (shouldExclude(path)) return;
   const stat = lstatSync(target);
@@ -228,7 +232,7 @@ function indexKnowledge(options, { root, config }) {
   const documents = [];
   let reused = 0, skipped = 0;
   for (const path of [...candidates].sort()) {
-    if (informationalArchive(path) || knowledgeExcluded(path) || !extensions.has(extname(path))) { skipped++; continue; }
+    if (!indexablePath(path) || !extensions.has(extname(path))) { skipped++; continue; }
     let text;
     try {
       const target = safePath(root, path), stat = lstatSync(target);
@@ -299,7 +303,7 @@ function reviewedKnowledgeDocuments(options, { root, config }) {
 
 function rankLegacyKnowledge(index, recordDocuments, query, runtime, pathPrefix, all, config, functionalReviews) {
   // Reclassify legacy cached paths against the current registered products.
-  const documents = [...index.documents.filter(doc => !isKnowledgeRecord(doc.path)).map(doc => ({ ...doc, runtime: runtimeFor(doc.path, config) })), ...recordDocuments];
+  const documents = [...index.documents.filter(doc => indexablePath(doc.path)).map(doc => ({ ...doc, runtime: runtimeFor(doc.path, config) })), ...recordDocuments];
   const scopedDocuments = documents.filter((doc) => doc.runtime!==null && (knowledgeContract.functionalCatalogScope(doc.path)===undefined||functionalReviews.has(doc.path)) && (all || doc.runtime === runtime || doc.runtime === 'shared') && (!pathPrefix || doc.path === pathPrefix || doc.path.startsWith(`${pathPrefix}/`)));
   // Scope filtering precedes deduplication: aliases must never reveal another product's references.
   const equivalent = new Map();
@@ -457,7 +461,7 @@ function knowledgeInventory(options, { root, config }) {
     const index = load(root, indexPath, null);
     if (!index || index.schema !== SCHEMA) throw new Error('Build the local index first: knowledge index.');
     indexedAt = index.indexedAt;
-    inventory = index.documents.map(doc => ({ path: doc.path, hash: doc.hash, runtime: runtimeFor(doc.path, config), chunkCount: doc.chunks.length })).filter(doc => doc.runtime!==null && (all || doc.runtime === runtime || doc.runtime === 'shared'));
+    inventory = index.documents.filter(doc=>indexablePath(doc.path)).map(doc => ({ path: doc.path, hash: doc.hash, runtime: runtimeFor(doc.path, config), chunkCount: doc.chunks.length })).filter(doc => doc.runtime!==null && (all || doc.runtime === runtime || doc.runtime === 'shared'));
   }
   const documents = inventory.map((doc) => {
     const scope = runtimeFor(doc.path, config);

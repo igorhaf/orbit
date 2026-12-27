@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "4a21aed6246129f9759f0e6efb155fd1b3841a49",
-  "verification": "disposable-postgresql-signed-dev-gateways-pinned-checkouts-and-fixture-actors",
+  "supervisor": "97204f78277f71a7e26334f821fb0f930b7e1d40",
+  "verification": "disposable-postgresql-signed-dev-gateways-workspace-cards-and-pinned-checkouts",
   "components": [
     {
       "id": "workspace",
       "branch": "workspace-dev",
-      "commit": "7f3f3a2a402a414b9c2fb5fe5aabca363e9d7160",
-      "tree": "67d5f0fb81483e3c2291a3ad539f0796e46d4911",
+      "commit": "a6ead957e6d40a318e70faa650b83ff35302316f",
+      "tree": "5dfafb4a31039e7e5e2f73ef9c4e4f98e2989d9d",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
       "contextResources": 31
@@ -16,8 +16,8 @@
     {
       "id": "forge",
       "branch": "forge-dev",
-      "commit": "ce8c7338479ab1499af9fc858d0c96217327bf81",
-      "tree": "f4052b8783c506fb64ebe1e99bab6b5e10e2028c",
+      "commit": "457cf00ae416786e9e65e63d76aa50326a7bb5ec",
+      "tree": "b1703e6b4b0e9dcf806ed8d1c0efbaca5a748ac9",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
       "contextResources": 27
@@ -25,8 +25,8 @@
     {
       "id": "core",
       "branch": "core-dev",
-      "commit": "5bd267de16d864906ac009a283414c651abb6564",
-      "tree": "6644c1af16f2b34451ecf14184df1155ecab1035",
+      "commit": "c02d6933b2ae79823e5e95a184811ed755cb9872",
+      "tree": "9583768317951e449598b5f9c1715c56ebb391e4",
       "read": "core-version.json",
       "sha256": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
       "contextResources": 2
@@ -34,8 +34,8 @@
     {
       "id": "gastro-oceanica",
       "branch": "gastro-oceanica-dev",
-      "commit": "9a170790118b2bf9eab89d1161ffd0ea3096e094",
-      "tree": "7b6aa935776d7c4b1aa3f7a18a95541d51ef99c7",
+      "commit": "0f6d751755cb6fe53779ecf5472167d7fe5460ad",
+      "tree": "d11e7dd2523ace374dd51697004f7ed302427000",
       "read": "app/apps/api/src/runtime-identity.ts",
       "sha256": "056311ab38744dc734666c7888399d05496f9b0c8e83552d69a6a72a4151f1d4",
       "contextResources": 3
@@ -43,33 +43,28 @@
     {
       "id": "rumo",
       "branch": "rumo-dev",
-      "commit": "333eb17d078cde6d7c319598435089daeab6062f",
-      "tree": "e17e267a5259b15f307b0a601aea660240d8b3e3",
+      "commit": "d057a878e0df35324bbb592f30bb34fc8f375184",
+      "tree": "e724939cb9ed560432a66b589d25b6a87fedec16",
       "read": "app/apps/api/src/runtime-identity.ts",
       "sha256": "e5b6bada03c18701c7b7933ea222b7b793981abf51061ea0836149d8dd09b82d",
       "contextResources": 3
     }
   ],
   "compatibility": {
-    "tree": "6aeee9d73b6300e28b4a93448e2d55412d70300b",
+    "tree": "ec86b0a5245c0724abf08f3c82f373e3e15b42dd",
     "status": "passed",
-    "logSha256": "e5eb98a74938cdf220d27a380150c33a31760934f0b02a1fc2f323a27ec8fbe9",
+    "logSha256": "90ea25980874b83484278754e8e3b697c0cbf91aec951cfa747c8525f8a5b03e",
     "productionApproval": false
   },
   "evidence": {
-    "registry-composition.log": "e5eb98a74938cdf220d27a380150c33a31760934f0b02a1fc2f323a27ec8fbe9",
-    "forge-pin-pg-tests.log": "0fab4d8019284d943754f46fb0f1026b4b754f808c1ff682ee3eb53c8c86d647",
-    "forge-dev-pin-resume.log": "1e0bd6dba158cdc3caa3b44b19ef66732e95ec1e709d85d7d31700ed5866a72d",
-    "registry-signed.json": "4526aec54fa6363e9a3ae798d0db1cebcfee82b0ae1789f36546ecf4f7858fbc",
-    "registry-contexts-verified.json": "ef4e1c62b0a92e423d46b2622d7a67036d83470a96aedc6d4d6e3f00a868992f",
-    "workspace-catalog-stage.log": "cdc6be71c65b41910e00a38ddd18a7fdaa37ed8063c8a13e0823cd5a9342cbaa",
-    "workspace-registry-build.log": "931982cfa065d4ddeb4fd5cf4f29a4ab92ca6aca134274e03093c0a1c08f5dd6",
-    "workspace-registry-web.log": "8876e78d8f415e9c31ecbb6d65482e12a8fa3c4ea2780e62f0dae3c2895871da",
-    "workspace-registry-unit.log": "43a9c9b6195fddb0cd96573d740971b3b867cc9a10e9a51a0a1df887da870cb2",
-    "registry-unit-home.log": "fb5eb5dc701f5073759fb22e9b3e151e0dfa80c44cd7a8a5ffba8001fdd1c67b",
-    "stable-hosts-complete.log": "003480abf95a05688aa333182e4c35af05b8611c830aa17823135739845ef26f",
-    "registry-split.json": "d79c7f47d70120c1b861e74b59c3641e4f79a88862e556ca34a513de3b48e5a9",
-    "registry-consumers.log": "3c2f5abdf0783dece846206192c150f75333f9070b94f3a0331266908dab910d",
-    "production-control.log": "bb47374469ebe6e8497b7c4ba4258eb225481004e3e154930f2131d1508dabb4"
+    "wiki-composition.log": "90ea25980874b83484278754e8e3b697c0cbf91aec951cfa747c8525f8a5b03e",
+    "wiki-dispatch.json": "e8282daec6a317d13eb766067381c86f1c1828964c7d2809ff82d1d4345e7eeb",
+    "wiki-contexts.json": "fc1677c9168bf263d651b0f5b51a67792b2e12df961c70ebf530f02daffa1471",
+    "wiki-cards.json": "35bea3804749cb90b222cc7c11bf5bcf11d4e1e6f8ac5b24f3395bcd08de1fa2",
+    "wiki-history-verified.json": "c29578633b263da2a13abee2bca12fbdab5a4cec5c9bb34524460c57140653ed",
+    "wiki-archive.json": "5d293f97aee02e6a232eaea1e05357c85fc560afa87d716d9d09baffb2793d3c",
+    "wiki-oke-final.log": "c0455a57de29c5c80be916be541fe4797d46ca1808e1c938b9b63070646cbfde",
+    "wiki-product-tests.log": "5976d8048dd0e47211083361025c1ce35c0057f23ac44b596a488d147897a9ab",
+    "wiki-python-final.log": "0bef3632d0244a27d59a4dbc82781cfc559d79203c3a45df71d95b073b8afc0c"
   }
 }

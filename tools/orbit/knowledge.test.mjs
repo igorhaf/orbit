@@ -44,9 +44,13 @@ test('index excludes secret paths and actual tokens, reuses unchanged chunks and
   context.put('forge/app/credentials/access.json', '{"moonstone":"private credentials"}');
   context.put('forge/app/config.json', `{"moonstone":"ghp_${'A'.repeat(35)}"}`);
   context.put('forge/app/.orbit/sessions/session.md', 'moonstone private conversation');
+  context.put('products/dev/workspace/.orbit/knowledge/wiki/index.md', 'moonstone separate DEV');
+  context.put('products/hom/forge/.orbit/knowledge/wiki/index.md', 'moonstone separate HOM');
+  context.put('products/rumo/.orbit/cards/local/current.json', '{"moonstone":"private index"}');
+  context.put('Data Doc/historical.md', 'moonstone archived');
   context.put('forge/app/private.md', 'moonstone postgres://user:password@example.com/database');
   context.track();
-  const first = await execute('knowledge', ['index'], context);
+  const first = await execute('knowledge', ['index','--include','./products/dev','--include','products/rumo/.orbit/./cards/local','--include','./Data Doc'], context);
   assert.equal(first.indexed, 3);
   assert.equal(first.bank.status, 'available');
   assert.equal(first.bank.documents, 3);

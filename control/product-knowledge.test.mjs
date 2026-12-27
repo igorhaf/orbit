@@ -3,13 +3,19 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,readFileSync,readdirSync,rmSync,statSync,symlinkSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {partitionCards,publishCards} from './product-knowledge.mjs';
+import {partitionCards,publishCards,rankWiki} from './product-knowledge.mjs';
 import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
 
 const {components}=loadComposition();
 const row={code:'DEV123-CARD-00001',environment:'orbit',revision:2,development:null};
 const component=components.find(c=>c.projectEnvironmentId==='orbit');
 const group=rows=>partitionCards(components,rows).get(component.id);
+test('local wiki search returns only matching sections and accepts unaccented queries',()=>{
+  const page='# Teste\n\n## Repositórios\n\nBranches.\n\n## Tarefas\n\nListas.';
+  assert.deepEqual(rankWiki(page,'repositorios').map(row=>row.section),['## Repositórios\n\nBranches.']);
+  assert.deepEqual(rankWiki(page,'ausente'),[]);
+  for(const query of [' ','x'.repeat(513)])assert.throws(()=>rankWiki(page,query),/invalid-wiki-query/);
+});
 test('engineering references use the explicit board environment, without bodies or user data',()=>{
   const selected=group([{...row,description:'private',title:'test',email:'fixture@example.test'},
     {...row,code:'CARD-00002',environment:'orbit-dev'}]);

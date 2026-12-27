@@ -216,7 +216,7 @@ export function openKnowledgeBank(path, sourceIndexPath, scopeSignature) {
 }
 
 export function knowledgeScopeSignature(config) {
-  return digest(JSON.stringify({policy:'functional-catalog-scope/1',runtimes:config.runtimes.map(({ id, app, root }) => [id, app, root ?? null])}));
+  return digest(JSON.stringify({policy:'product-wiki-scope/2',runtimes:config.runtimes.map(({ id, app, root }) => [id, app, root ?? null])}));
 }
 
 export function knowledgeBankStatus(path, sourceIndexPath, scopeSignature) {

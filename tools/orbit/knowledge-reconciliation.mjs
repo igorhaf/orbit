@@ -51,7 +51,10 @@ function activeHistory(root,runtime,key,cutover){
   const pin=cutover?.tips[runtime+'/'+key];
   if(!pin)verifyKnowledgeHistory(history.map(item=>item.record));
   else{
-    if(pin.retained&&history[0]?.record.digest!==pin.digest)throw Error('Missing retained knowledge receipt');
+    if(typeof pin.retained!=='boolean'||!Number.isSafeInteger(pin.revision)||pin.revision<1||!sha.test(pin.digest))
+      throw Error('Invalid knowledge history anchor');
+    if(pin.retained&&(history[0]?.record.digest!==pin.digest||history[0].record.revision!==pin.revision))
+      throw Error('Missing retained knowledge receipt');
     let previous=pin;
     for(const {record} of history.slice(pin.retained?1:0)){
       if(record.revision!==previous.revision+1||record.previousDigest!==previous.digest)

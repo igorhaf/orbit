@@ -1,13 +1,15 @@
 // Development metadata only. PostgreSQL retains the card and its ACL.
 // No archival document, card body, user, clinical field or prompt is read.
 import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {join,resolve} from 'node:path';
 import {readFileSync,writeFileSync,mkdirSync,lstatSync,realpathSync,renameSync,unlinkSync} from 'node:fs';
 import {isDeepStrictEqual} from 'node:util';
 import {runtimeEnvironment} from '../tools/orbit/plugin-state.mjs';
 import {workspaceApi} from '../tools/orbit/host-sources.mjs';
-import {layout,verifyInitialComposition,repositoryMatrix} from './inventory.mjs';
+import {layout,verifyDispatchInputs,verifyInitialComposition,repositoryMatrix} from './inventory.mjs';
+import {lexical} from '../tools/orbit/core-knowledge.mjs';
 
 const root=resolve(import.meta.dirname,'..'),require=createRequire(workspaceApi);
 const hash=value=>createHash('sha256').update(value).digest('hex');
@@ -75,6 +77,27 @@ export function publishCards(path,component,cards,mode){
   return {product:id,cards:cards.length,index:hash(content),status:mode==='--plan'?'planned':'verified'};
 }
 
+// Search a single versioned DEV page directly. No database, archived files,
+// untracked pages or external service participate in this local operation.
+export function rankWiki(page,query){
+  check(typeof query==='string'&&query.trim()&&query.length<=512,'invalid-wiki-query');
+  const sections=page.split(/(?=^## )/m).map((text,i)=>({id:String(i),text:text.trim()}));
+  return lexical.rankLexical(query,sections).slice(0,5).map(({document,score})=>({section:document.text,score}));
+}
+function searchWiki(product,query){
+  const {storage,composition}=layout(root);
+  const c=composition.components.find(row=>row.id===product);
+  check(c,'unknown-wiki-product');
+  const matrix=repositoryMatrix(root);
+  verifyDispatchInputs(root,matrix);
+  const {commit,branch}=matrix.find(row=>row.component===product&&row.stage==='dev');
+  const file='.orbit/knowledge/wiki/index.md';
+  const page=execFileSync('/usr/bin/git',['show',commit+':'+file],{
+    cwd:join(storage,c.repository+'.git'),encoding:'utf8',maxBuffer:131072,timeout:5000,
+    env:{PATH:'/usr/bin:/bin',GIT_NO_LAZY_FETCH:'1',GIT_NO_REPLACE_OBJECTS:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1'}
+  });
+  return {product,branch,commit,file,sha256:hash(page),results:rankWiki(page,query)};
+}
 async function main(mode){
   verifyInitialComposition(root);
   const {composition}=layout(root),before=repositoryMatrix(root);
@@ -102,6 +125,8 @@ async function main(mode){
   return apply(mode);
 }
 if(process.argv[1]===import.meta.filename){
-  check(process.argv.length<=3,'use --plan, --write or --verify');
-  console.log(JSON.stringify(await main(process.argv[2]??'--plan'),null,2));
+  const [, ,mode,product,query]=process.argv;
+  const wiki=mode==='--wiki';
+  check(wiki?process.argv.length===5:process.argv.length<=3,'use --plan, --write, --verify or --wiki <product> <query>');
+  console.log(JSON.stringify(wiki?searchWiki(product,query):await main(mode??'--plan'),null,2));
 }
