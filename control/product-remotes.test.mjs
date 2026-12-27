@@ -1,11 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {tmpdir} from 'node:os';
+import {homedir,tmpdir} from 'node:os';
 import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {loadComposition,githubRemote} from '../tools/orbit/composition-manifest.mjs';
-import {prepareDestinations,bindRemote,localState,manifestText,verifyDestination,workspaceState} from './product-remotes.mjs';
+import {sshArgs,prepareDestinations,bindRemote,localState,manifestText,verifyDestination,workspaceState,verifyBranchTips} from './product-remotes.mjs';
+
+test('a published product requires exactly the expected branches at the local commits',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'orbit-tips-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('/usr/bin/git',args,{cwd:dir,encoding:'utf8',input:'',stdio:'pipe'}).trim();
+  git('init','--bare');
+  const c=loadComposition().components[0];
+  const tree=git('mktree');
+  const rows=Object.values(c.branches).map(branch=>{
+    const sha=git('-c','user.name=Test','-c','user.email=test@example.invalid','commit-tree',tree,'-m',branch);
+    git('update-ref','refs/heads/'+branch,sha);
+    return sha+'\trefs/heads/'+branch;
+  });
+  verifyBranchTips(dir,c,rows.join('\n'));
+  verifyBranchTips(dir,c,'',false);
+  for(const data of ['',rows.slice(1).join('\n'),[...rows,rows[0]].join('\n'),
+    rows.join('\n').replace(rows[0].slice(0,40),rows[1].slice(0,40))])
+    assert.throws(()=>verifyBranchTips(dir,c,data),/remote-history-conflict/);
+});
 
 test('private, writable, exact GitHub repository and immutable initial snapshot',()=>{
   const owner='test-owner',id='core';
@@ -80,4 +99,35 @@ test('a conflict on the last product or a different SSH account prevents creatin
   assert.deepEqual(checked,['rumo',...created]);
   prepare({login:()=>assert.fail('no new destinations')});
   assert.equal(created.length,4);
+});
+
+test('bare Git transports select only the configured non-interactive SSH identity',t=>{
+  const repo=mkdtempSync(join(tmpdir(),'orbit-identity-'));
+  t.after(()=>rmSync(repo,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('/usr/bin/git',args,{cwd:repo,stdio:'pipe'});
+  git('init','--bare');
+  const defaults=['-o','BatchMode=yes','-o','ConnectTimeout=8'];
+  assert.deepEqual(sshArgs(repo),defaults);
+  const profile='ssh -F /dev/null -i ~/.ssh/project_test -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=8';
+  git('config','core.sshCommand',profile);
+  assert.deepEqual(sshArgs(repo),['-F','/dev/null','-i',join(homedir(),'.ssh','project_test'),'-o','IdentitiesOnly=yes',...defaults]);
+  for(const value of ['../file','a b','a/b','a;echo','a$(echo)','a\nb']){
+    git('config','core.sshCommand',profile.replace('project_test',value));
+    assert.throws(()=>sshArgs(repo),/unsupported-ssh-profile/);
+  }
+  git('config','core.sshCommand',profile.replace('.ssh','Xssh'));
+  assert.throws(()=>sshArgs(repo),/unsupported-ssh-profile/);
+  git('config','core.sshCommand',profile);
+  git('config','--add','core.sshCommand',profile);
+  assert.throws(()=>sshArgs(repo),/unsupported-ssh-profile/);
+});
+
+test('every missing destination is checked before creating the first private repository',()=>{
+  const plans=['workspace','forge'].map(repo=>({repo,c:{id:repo,remote:githubRemote('owner',repo)}}));
+  const checked=[];
+  assert.throws(()=>prepareDestinations(plans,'owner','ssh',true,{
+    url:(_,url)=>url,exists:()=>false,create:()=>assert.fail('must not create'),
+    login:repo=>{checked.push(repo);return repo==='workspace'?'owner':'other'}
+  }),/github-ssh-owner-mismatch/);
+  assert.deepEqual(checked,['workspace','forge']);
 });
