@@ -1,5 +1,5 @@
 // Local rehearsal only. Separate disposable databases, synthetic identities,
-// actual Forge queue/worker/coordinator, no real card, network gateway or AI.
+// actual Forge queue/worker/coordinator, no real card, external gateway or AI.
 import assert from 'node:assert/strict';
 import {createHash,randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -7,12 +7,14 @@ import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
 import {publishBindings} from './dispatch-bindings.mjs';
 import {readFileSync,realpathSync,mkdtempSync,mkdirSync,rmSync,writeFileSync} from 'node:fs';
+import {withSignedGateways} from './fixture-gateways.mjs';
 import {withFixtureDatabases} from './fixture-postgres.mjs';
 import {resolve,join} from 'node:path';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 
 const root=resolve(import.meta.dirname,'..');
-const pinned=process.argv[2]==='--pinned';
+const signed=process.argv[2]==='--signed';
+const pinned=signed||process.argv[2]==='--pinned';
 const forge=join(root,pinned?'products/dev/forge/apps/api':'forge/app/apps/api');
 const workspace=join(root,pinned?'products/dev/workspace/apps/api':'workspace/app/apps/api');
 const require=createRequire(join(forge,'package.json'));
@@ -123,57 +125,78 @@ async function rehearse(source,pool,components,fixture,matrix){
     const map=Object.fromEntries(current.map(p=>[p.sourceId,p.targetId]));
     publishBindings(fixture.storage,current,map,()=>true);
   }
-  for(const {c,path,sourceId,target} of pending){
-    const file=c.id==='core'?'core-version.json':
-      (['forge','workspace'].includes(c.id)?'':'app/')+'apps/api/src/runtime-identity.ts';
-    const prompt='Leitura da identidade do componente';
-    const input={sourceRuntime:'prod',sourceProjectId:sourceId,sourceRunId:randomUUID(),sourceCardId:randomUUID(),actorId:actor,
-      cardRevision:1,developmentFacetRevision:1,developmentFacetHash:hash(c.id),contextManifestId:randomUUID(),
-      contextManifestHash:hash(sourceId),promptHash:hash(prompt),title:prompt,prompt,workingDirectory:'.',
-      action:'execute',executor:'plugin',writeScope:[file],permissions:['filesystem.read'],repositoryTarget:await repositoryTarget(source,c.id),
-      integrations:[{plugin:'filesystem',action:'read',config:{path:file}}]};
-    input.dispatchDigest=forgeRunDispatchDigest(input);
-    let authorizations=0;
-    host.authorizeWorkspaceRun=async request=>{
-      assert.equal(request.dispatchDigest,input.dispatchDigest);
-      assert.equal(request.actorId,actor);
-      assert.equal(request.sourceProjectId,sourceId);
-      assert.deepEqual(await repositoryTarget(source,c.id),input.repositoryTarget);
-      authorizations++;
-      return {authorized:true,actorEmail:email,dispatchDigest:input.dispatchDigest};
-    };
-    await assert.rejects(runtime.verifyRepository(input.repositoryTarget,join(mount,c.homCheckout)));
-    await assert.rejects(runtime.verifyRepository(input.repositoryTarget,join(mount,components.find(peer=>peer!==c).devCheckout)));
-    await worker.acceptWorkspaceRun(input,target);
-    const run=await worker.workspaceRuns.claim();
-    assert.equal(run.source_run_id,input.sourceRunId);
-    if(fixture&&c===components[0]){
-      const auth={sourceRunId:input.sourceRunId,sourceProjectId:sourceId,dispatchDigest:input.dispatchDigest,actorId:actor};
-      await assert.rejects(runtime.authorizeWorkspaceRun(auth,input.sourceRunId),/Vínculo DEV/);
-      const invalid=join(fixture.storage,'dispatch.json');
-      rmSync(invalid);
-      publishBindings(fixture.storage,fixture.plans,fixture.map,()=>true);
-      assert.equal(authorizations,1);
-      authorizations=0;
-    }
-    await worker.processWorkspaceRun(run);
-    assert.equal(await worker.workspaceRunDetail(randomUUID(),input.sourceRunId,target),null);
-    const detail=await worker.workspaceRunDetail(actor,input.sourceRunId,target);
-    if(detail.status!=='success'){
-      results.push({id:c.id,status:detail.status,reason:detail.error?.slice(0,140)});
-      continue;
-    }
-    assert.equal(authorizations,3);
-    const fileHash=hash(readFileSync(join(path,file)));
-    if(prepare){
-      const {local_path:context}=(await source.query('SELECT local_path FROM ai_projects WHERE id=$1',[sourceId])).rows[0];
-      assert.equal(hash(readFileSync(join(context,file))),fileHash);
-    }
-    assert.equal(detail.output.outputs[1].value.reads[0].sha256,fileHash);
-    results.push({id:c.id,status:'verified',authorizations,file,fileHash});
+  if(signed){
+    await source.query(migration(workspace,'228_forge_run_authorization'));
+    await pool.query(migration(forge,'227_workspace_dispatch'));
+    return withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map:fixture.map},execute);
   }
-  if(prepare)assert.equal((await source.query('SELECT count(*) FROM ai_projects')).rows[0].count,String(components.length));
-  return results;
+  return execute();
+
+  async function execute(gateway){
+    for(const {c,path,sourceId,target} of pending){
+      const file=c.id==='core'?'core-version.json':
+        (['forge','workspace'].includes(c.id)?'':'app/')+'apps/api/src/runtime-identity.ts';
+      const prompt='Leitura da identidade do componente';
+      const input={sourceRuntime:'prod',sourceProjectId:sourceId,sourceRunId:randomUUID(),sourceCardId:randomUUID(),actorId:actor,
+        cardRevision:1,developmentFacetRevision:1,developmentFacetHash:hash(c.id),contextManifestId:randomUUID(),
+        contextManifestHash:hash(sourceId),promptHash:hash(prompt),title:prompt,prompt,workingDirectory:'.',
+        action:'execute',executor:'plugin',writeScope:[file],permissions:['filesystem.read'],repositoryTarget:await repositoryTarget(source,c.id),
+        integrations:[{plugin:'filesystem',action:'read',config:{path:file}}]};
+      input.dispatchDigest=forgeRunDispatchDigest(input);
+      let authorizations=0;
+      const auth=Object.fromEntries(['actorId','sourceRunId','sourceCardId','sourceProjectId','cardRevision','developmentFacetRevision',
+        'developmentFacetHash','contextManifestId','contextManifestHash','promptHash','dispatchDigest'].map(key=>[key,input[key]]));
+      auth.operation='authorize_run';
+      const authorize=async request=>{
+        assert.deepEqual(request,auth);
+        assert.deepEqual(await repositoryTarget(source,c.id),input.repositoryTarget);
+        authorizations++;
+        return {authorized:true,actorEmail:email,dispatchDigest:input.dispatchDigest};
+      };
+      if(gateway)gateway.setAuthorizer(authorize);
+      else host.authorizeWorkspaceRun=authorize;
+      const envelope={actorId:actor,actorEmail:email,projectId:sourceId};
+      await assert.rejects(runtime.verifyRepository(input.repositoryTarget,join(mount,c.homCheckout)));
+      await assert.rejects(runtime.verifyRepository(input.repositoryTarget,join(mount,components.find(peer=>peer!==c).devCheckout)));
+      if(gateway){
+        if(c===components[0]){
+          await assert.rejects(gateway.call({...envelope,operation:'run_enqueue',projectId:randomUUID(),run:input}),error=>error.getStatus()===403);
+          assert.equal(authorizations,0);
+        }
+        await gateway.call({...envelope,operation:'run_enqueue',run:input});
+        assert.equal(authorizations,1);
+        authorizations=0;
+      }else await worker.acceptWorkspaceRun(input,target);
+      const run=await worker.workspaceRuns.claim();
+      assert.equal(run.source_run_id,input.sourceRunId);
+      if(fixture&&c===components[0]){
+        await assert.rejects(runtime.authorizeWorkspaceRun(auth,input.sourceRunId),/Vínculo DEV/);
+        const invalid=join(fixture.storage,'dispatch.json');
+        rmSync(invalid);
+        publishBindings(fixture.storage,fixture.plans,fixture.map,()=>true);
+        assert.equal(authorizations,1);
+        authorizations=0;
+      }
+      await worker.processWorkspaceRun(run);
+      assert.equal(await worker.workspaceRunDetail(randomUUID(),input.sourceRunId,target),null);
+      const detail=gateway?await gateway.call({...envelope,operation:'run_read',sourceRunId:input.sourceRunId}):
+        await worker.workspaceRunDetail(actor,input.sourceRunId,target);
+      if(detail.status!=='success'){
+        results.push({id:c.id,status:detail.status,reason:detail.error?.slice(0,140)});
+        continue;
+      }
+      assert.equal(authorizations,3);
+      const fileHash=hash(readFileSync(join(path,file)));
+      if(prepare){
+        const {local_path:context}=(await source.query('SELECT local_path FROM ai_projects WHERE id=$1',[sourceId])).rows[0];
+        assert.equal(hash(readFileSync(join(context,file))),fileHash);
+      }
+      assert.equal(detail.output.outputs[1].value.reads[0].sha256,fileHash);
+      results.push({id:c.id,status:'verified',authorizations,file,fileHash,...(gateway?{signedEnqueue:true,signedRead:true}:{})});
+    }
+    if(prepare)assert.equal((await source.query('SELECT count(*) FROM ai_projects')).rows[0].count,String(components.length));
+    return results;
+  }
 }
 
 async function verifyQueue(){
@@ -196,6 +219,6 @@ async function verifyQueue(){
   });
 }
 if(process.argv[1]===import.meta.filename){
-  if(process.argv.length>3||process.argv[2]&&!['--projects','--pinned'].includes(process.argv[2]))throw Error('Use --projects, --pinned or no argument');
+  if(process.argv.length>3||process.argv[2]&&!['--projects','--pinned','--signed'].includes(process.argv[2]))throw Error('Use --projects, --pinned, --signed or no argument');
   await verifyQueue();
 }

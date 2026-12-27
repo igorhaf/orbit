@@ -85,3 +85,26 @@ test('a changed HOM needs the matching local Control receipt and no pending tran
   writeFileSync(join(repo,'orbit-promotion.pending'),'interrupted');
   assert.ok(!approvedHom(repo,plan,initial));
 });
+
+test('DEV preparation requires every verified branch, commit and tree, including Core',async()=>{
+  const {verifiedDev}=await import('./prepare-stages.mjs');
+  const approved={schemaVersion:1,stage:'dev',compatibility:{status:'passed'},
+    components:matrix.filter(r=>r.stage==='dev').map(({component,branch,commit,tree})=>({id:component,branch,commit,tree}))};
+  assert.ok(verifiedDev(approved,matrix));
+  for(const field of ['commit','tree','branch']){
+    const changed=structuredClone(matrix);
+    changed.find(r=>r.component==='core'&&r.stage==='dev')[field]='changed';
+    assert.equal(verifiedDev(approved,changed),false);
+  }
+  approved.compatibility.status='failed';
+  assert.equal(verifiedDev(approved,matrix),false);
+});
+
+test('a newer revision cannot borrow a different host or stage',async()=>{
+  const {verifyRevision}=await import('./prepare-stages.mjs');
+  const plan=stages[0];
+  for(const field of ['component','stage','slot','branch','pgPort','role','database','namespace','app']){
+    const old={...plan,commit:'e'.repeat(40),tree:'f'.repeat(40),[field]:'other'};
+    assert.throws(()=>verifyRevision(plan,{plan:old}),/stage-profile-drift/);
+  }
+});

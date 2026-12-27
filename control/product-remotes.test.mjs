@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {loadComposition,githubRemote} from '../tools/orbit/composition-manifest.mjs';
-import {bindRemote,localState,manifestText,verifyDestination,workspaceState} from './product-remotes.mjs';
+import {prepareDestinations,bindRemote,localState,manifestText,verifyDestination,workspaceState} from './product-remotes.mjs';
 
 test('private, writable, exact GitHub repository and immutable initial snapshot',()=>{
   const owner='test-owner',id='core';
@@ -59,4 +59,25 @@ test('each bare origin is shared by its worktrees and a retry preserves every co
     await assert.rejects(bindRemote(repo,c,api),/local-conflict/);
   }
   assert.equal(writes,5);
+});
+
+test('a conflict on the last product or a different SSH account prevents creating any private repository',()=>{
+  const owner='test-owner';
+  const plans=loadComposition().components.map(c=>({c:{...c,remote:githubRemote(owner,c.id)},repo:c.id}));
+  const existing=new Set(['rumo']);
+  const created=[],checked=[];
+  const ops={url:(_,url)=>url,exists:(_,id)=>existing.has(id),login:()=>owner,
+    refs:repo=>checked.push(repo),create:(_,id)=>{created.push(id);existing.add(id)}};
+  const prepare=patch=>prepareDestinations(plans,owner,'ssh',true,{...ops,...patch});
+  assert.throws(()=>prepare({refs:()=>{throw Error('remote-history-conflict')}}),/remote-history-conflict/);
+  assert.throws(()=>prepare({url:(repo,url)=>repo==='rumo'?'file:///other':url}),/unexpected-git-rewrite/);
+  assert.throws(()=>prepare({login:()=>'other'}),/github-ssh-owner-mismatch/);
+  assert.throws(()=>prepareDestinations(plans,owner,'ssh',false,ops),/missing-destination/);
+  assert.deepEqual(created,[]);
+  checked.length=0;
+  prepare({});
+  assert.equal(created.length,4);
+  assert.deepEqual(checked,['rumo',...created]);
+  prepare({login:()=>assert.fail('no new destinations')});
+  assert.equal(created.length,4);
 });

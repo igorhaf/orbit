@@ -8,7 +8,7 @@ import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {appendFileSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,renameSync,lstatSync,readdirSync,statfsSync} from 'node:fs';
 import {root,stageBase,plans,check,privateDirectory,inspectStage,stageEnvironment} from './stage-layout.mjs';
-import {verifyInitialComposition} from './inventory.mjs';
+import {repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 import {compareMigrationLedger} from '../tools/orbit/runtime-health.mjs';
 
 const require=createRequire(join(root,'forge/app/apps/api/package.json'));
@@ -46,22 +46,41 @@ export function approvedHom(repo,plan,initial){
       op.commit===plan.commit&&op.tree===plan.tree&&op.published===false&&/^[a-f0-9]{64}$/.test(op.release);
   });
 }
-function source(plan,sqlDir){
+// A compatibility result belongs to the entire DEV composition. An old
+// receipt for a single component is insufficient after another ref advances.
+export function verifiedDev(approved,matrix){
+  const rows=matrix.filter(r=>r.stage==='dev');
+  return approved.schemaVersion===1&&approved.stage==='dev'&&approved.compatibility?.status==='passed'&&
+    rows.length===5&&approved.components.length===rows.length&&rows.every(row=>approved.components.some(pin=>
+      pin.id===row.component&&pin.commit===row.commit&&pin.tree===row.tree&&pin.branch===row.branch));
+}
+function source(plan,sqlDir,receipt){
   const {component,commit,stage}=plan;
   const repo=resolve(root,'../orbit-repositories',component+'.git');
   const git=(...args)=>execFileSync('/usr/bin/git',['-c','core.hooksPath=/dev/null',...args],{...quiet,cwd:repo});
   const text=(...args)=>git(...args).toString().trim();
   const path=plan.app.endsWith('/app')?'app/apps/api/':'apps/api/';
-  const approved=JSON.parse(readFileSync(join(root,stage==='dev'?'control/verified-dev.json':'orbit.composition.lock.json')));
+  const file=stage==='dev'?'control/verified-dev.json':'orbit.composition.lock.json';
+  const bytes=git('-C',root,'show','HEAD:'+file);
+  check(bytes.equals(readFileSync(join(root,file))),'uncommitted-stage-evidence');
+  const approved=JSON.parse(bytes);
   const pin=approved.components.find(c=>c.id===component);
-  const allowed=stage==='dev'?approved.compatibility?.status==='passed'&&pin?.commit===commit&&pin.tree===plan.tree:
+  const allowed=stage==='dev'?verifiedDev(approved,repositoryMatrix())&&pin?.commit===commit&&pin.tree===plan.tree:
     approvedHom(repo,plan,pin?.commit);
-  check(allowed&&text('rev-parse',commit+'^{tree}')===plan.tree,'unverified-stage-revision');
+  check(allowed&&text('rev-parse','refs/heads/'+plan.branch)===commit&&text('rev-parse',commit+'^{tree}')===plan.tree,'unverified-stage-revision');
   for(const name of ['migrations.ts','migration-equivalence.ts']){
     const bytes=git('show',commit+':'+path+'src/'+name);
     check(bytes.equals(readFileSync(join(root,'packages/orbit-core/src',name))),'migration-runner-drift');
   }
   const sql=commit+':'+path+'sql';
+  if(receipt){
+    const old=receipt.plan;
+    check(/^[a-f0-9]{40}$/.test(old.commit)&&text('rev-parse',old.commit+'^{tree}')===old.tree&&
+      text('merge-base',old.commit,commit)===old.commit,'stage-history-drift');
+    check(text('rev-parse',old.commit+':'+path+'sql')===receipt.sqlTree&&
+      text('rev-parse',sql)===receipt.sqlTree,'stage-needs-database-migration');
+    return;
+  }
   check(!text('ls-tree','-r',sql).split('\n').some(line=>!/^100(644|755) blob /.test(line)),'unexpected-sql-source');
   execFileSync('/usr/bin/tar',['-x','--no-same-owner','--no-same-permissions','-C',sqlDir],
     {...quiet,input:git('archive','--format=tar',sql)});
@@ -137,10 +156,19 @@ async function provision(home,plan,peer){
   writeFileSync(join(home,'receipt.json'),JSON.stringify(receipt)+'\n',{flag:'wx',mode:0o400,flush:true});
 }
 
+// The original receipt stays immutable. Only the Git revision can differ.
+// Check the old plan against the physically present profile before reuse.
+export function verifyRevision(plan,record){
+  check(isDeepStrictEqual({...record.plan,commit:plan.commit,tree:plan.tree},plan),'stage-profile-drift');
+  source(plan,null,record);
+}
 export function verifyOffline(plan){
-  check(inspectStage(plan)==='prepared','stage-unavailable-'+plan.slot);
+  const state=inspectStage(plan);
+  check(['prepared','stale'].includes(state),'stage-unavailable-'+plan.slot);
   const home=join(stageBase,plan.slot);
   const record=JSON.parse(readFileSync(join(home,'receipt.json')));
+  check(record.plan.slot===plan.slot&&inspectStage(record.plan)==='prepared','stage-not-offline');
+  verifyRevision(plan,record);
   const api=stageEnvironment(plan,'api'),web=stageEnvironment(plan,'web');
   const parsed=new Client({connectionString:api.DATABASE_URL});
   check(parsed.host===join(home,'socket')&&parsed.user===plan.role&&parsed.database===plan.database&&parsed.port===plan.pgPort&&
@@ -164,7 +192,7 @@ async function main(mode,slots){
     const failed=[];
     for(const plan of selected){
       const status=inspectStage(plan);
-      if(status==='prepared'){try{verifyOffline(plan);}catch{failed.push(plan.slot);}continue;}
+      if(status==='prepared'||status==='stale'){try{verifyOffline(plan);}catch{failed.push(plan.slot);}continue;}
       if(status!=='absent'){console.error(plan.slot,status);failed.push(plan.slot);continue;}
       const home=mkdtempSync(join(stageBase,'.prepare-'+plan.slot+'-'));
       try{
@@ -181,7 +209,9 @@ async function main(mode,slots){
   const records=selected.map(verifyOffline);
   check(new Set(records.map(row=>row.cluster)).size===records.length,'duplicate-stage-cluster');
   check(new Set(records.map(row=>row.prefix).filter(Boolean)).size===selected.filter(p=>p.component==='workspace').length,'duplicate-card-namespace');
-  return records.map(({plan,migrations})=>({slot:plan.slot,migrations,status:'prepared-offline'}));
+  check(isDeepStrictEqual(entries,plans()),'stage-drift');
+  return records.map(({plan,migrations},i)=>({slot:plan.slot,migrations,...(plan.commit===selected[i].commit?
+    {status:'prepared-offline'}:{status:'compatible-offline',preparedAt:plan.commit,verifiedFor:selected[i].commit})}));
 }
 if(process.argv[1]===import.meta.filename)main(process.argv[2],process.argv.slice(3)).then(rows=>console.log(JSON.stringify(rows,null,2))).catch(error=>{
   console.error(error.message);process.exitCode=1;

@@ -1,6 +1,6 @@
 // Provision empty private targets only. Never push, change branches, replace
 // a remote, or supply credentials through a URL or command-line argument.
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import {readFileSync,writeFileSync,renameSync,unlinkSync,statSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {join,resolve} from 'node:path';
@@ -25,16 +25,38 @@ export function verifyDestination(info,owner,id){
     !info.archived&&!info.disabled&&!info.fork&&info.permissions?.push===true&&
     info.ssh_url===githubRemote(owner,id)&&info.clone_url===githubRemote(owner,id,'https'),'github-conflict-'+id);
 }
-function destination(owner,id,create){
-  const name=owner+'/'+id;
-  const get=()=>JSON.parse(gh('api','repos/'+name));
+function destination(owner,id){
   let info;
-  try{info=get();}catch(error){
-    if(error.message!=='gh-api-failed-404'||!create)throw error;
-    gh('repo','create',name,'--private');
-    info=get();
+  try{info=JSON.parse(gh('api','repos/'+owner+'/'+id));}catch(error){
+    if(error.message==='gh-api-failed-404')return false;
+    throw error;
   }
   verifyDestination(info,owner,id);
+  return true;
+}
+function sshLogin(){
+  const result=spawnSync('ssh',['-o','BatchMode=yes','-o','ConnectTimeout=8','-T','git@github.com'],
+    {cwd:root,encoding:'utf8',env,timeout:12000,stdio:'pipe'});
+  return result.stderr?.match(/^Hi ([a-zA-Z0-9-]+)! You've successfully authenticated,/m)?.[1];
+}
+// Existing repositories can use an authorized collaborator's SSH key. A new
+// private repository initially belongs to its creator alone.
+export function prepareDestinations(plans,owner,protocol,prepare,ops){
+  const missing=[];
+  for(const {c,repo} of plans){
+    ensure(ops.url(repo,c.remote)===c.remote,'unexpected-git-rewrite-'+c.id);
+    if(ops.exists(owner,c.id))ops.refs(repo,c);
+    else{
+      ensure(prepare,'missing-destination-'+c.id);
+      missing.push({c,repo});
+    }
+  }
+  if(missing.length&&protocol==='ssh')ensure(ops.login()===owner,'github-ssh-owner-mismatch');
+  for(const {c,repo} of missing){
+    ops.create(owner,c.id);
+    ensure(ops.exists(owner,c.id),'github-creation-unverified-'+c.id);
+    ops.refs(repo,c);
+  }
 }
 export function workspaceState(c,rows){
   const matching=rows.filter(row=>row.component_id===c.id);
@@ -104,10 +126,11 @@ export async function configure(mode,owner,protocol='ssh'){
   });
   validateComposition(composition);
   if(prepare||apply){
-    for(const {c,repo} of plans){
-      destination(owner,c.id,prepare);
-      checkRefs(repo,c);
-    }
+    prepareDestinations(plans,owner,protocol,prepare,{
+      url:(repo,url)=>git(repo,'ls-remote','--get-url',url),
+      exists:destination,refs:checkRefs,login:sshLogin,
+      create:(name,id)=>gh('repo','create',name+'/'+id,'--private')
+    });
     ensure(readFileSync(file,'utf8')===original,'manifest-changed');
   }
   if(prepare){
