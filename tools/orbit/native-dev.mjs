@@ -1,16 +1,20 @@
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuntimeHostConfig } from './runtime-host-config.mjs';
 
+export function localEnvironmentPaths(appRoot) {
+  const paths = [resolve(appRoot, 'apps/api/.env'), resolve(appRoot, '.env')];
+  // Only a nested app has its own product directory above it. At the
+  // checkout root, the parent is shared with other products.
+  if (basename(resolve(appRoot)) === 'app') paths.push(resolve(appRoot, '../.env'));
+  return paths;
+}
+
 function loadLocalEnvironment(appRoot) {
-  for (const path of [
-    resolve(appRoot, 'apps/api/.env'),
-    resolve(appRoot, '.env'),
-    resolve(appRoot, '../.env'),
-  ]) {
+  for (const path of localEnvironmentPaths(appRoot)) {
     if (existsSync(path)) process.loadEnvFile(path);
   }
 }

@@ -1,15 +1,17 @@
-import { access, lstat, mkdir, open, readFile } from 'node:fs/promises';
-import { spawn } from 'node:child_process';
+import { access, lstat, mkdir, open, readFile, realpath } from 'node:fs/promises';
+import { execFileSync, spawn } from 'node:child_process';
 import { parseEnv } from 'node:util';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { originalRoots, stableRoots } from './stable-sources.mjs';
+import { loadComposition } from './composition-manifest.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const root = resolve(process.env.ORBIT_ROOT_DIR || projectRoot);
 const configRoot = resolve(process.env.ORBIT_NATIVE_CONFIG_DIR || join(process.env.HOME || '/home/meada', '.config/orbit'));
 const runtimes = {
-  orbit: { manifestId: 'prod', configId: 'orbit' },
-  'orbit-dev': { manifestId: 'dev', configId: 'orbit-dev' },
+  orbit: { manifestId: 'prod', configId: 'orbit', component: 'workspace' },
+  'orbit-dev': { manifestId: 'dev', configId: 'orbit-dev', component: 'forge' },
   safdoulas: { manifestId: 'safdoulas', configId: 'safdoulas' },
   suinda: { manifestId: 'suinda', configId: 'suinda' },
 };
@@ -33,6 +35,28 @@ function inside(parent, child) {
   return path !== '' && !path.startsWith(`..${sep}`) && path !== '..' && !resolve(child).startsWith(`${resolve(parent)}${sep}..`);
 }
 
+// systemd starts at the supervisor. Only the validated manifest selects the
+// child's cwd. The historical runtime "dev" is the stable Forge host.
+async function verifyHost(workspace, alias, appRoot) {
+  if (!alias.component) return;
+  const roots = stableRoots(workspace);
+  if (join(root, roots[alias.component]) !== appRoot) throw new Error('Runtime divergente.');
+  if (roots === originalRoots) return;
+  const composition = loadComposition(root);
+  const component = composition.components.find(c => c.id === alias.component);
+  if (component.runtime !== alias.manifestId || component.checkout !== roots[alias.component])
+    throw new Error('Componente divergente.');
+  const storage = resolve(root, '../orbit-repositories', component.id + '.git');
+  const [top, common, branch] = execFileSync('/usr/bin/git', [
+    '-c', 'core.fsmonitor=false', 'rev-parse', '--path-format=absolute',
+    '--show-toplevel', '--git-common-dir', '--symbolic-full-name', 'HEAD',
+  ], { cwd: appRoot, encoding: 'utf8', timeout: 4000, stdio: 'pipe',
+    env: { PATH: '/usr/bin:/bin', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_OPTIONAL_LOCKS: '0' },
+  }).trimEnd().split('\n');
+  if (top !== appRoot || common !== storage || await realpath(storage) !== storage ||
+      branch !== 'refs/heads/' + component.branches.prod) throw new Error('Checkout estável divergente.');
+}
+
 async function prepare(id, kind) {
   const alias = runtimes[id];
   if (!alias || !['api', 'web'].includes(kind)) throw new Error('Informe um runtime e componente autorizados.');
@@ -40,7 +64,9 @@ async function prepare(id, kind) {
   const runtime = workspace.runtimes?.find(item => item.id === alias.manifestId);
   if (!runtime || typeof runtime.app !== 'string' || !Number.isInteger(runtime.apiPort) || !Number.isInteger(runtime.webPort)) throw new Error('Manifesto Orbita não contém o runtime autorizado.');
   const appRoot = resolve(root, runtime.app);
-  if (!inside(root, appRoot) || !(await lstat(appRoot)).isDirectory()) throw new Error('Diretório do runtime fora do monorepo.');
+  if (!inside(root, appRoot) || await realpath(appRoot) !== appRoot || !(await lstat(appRoot)).isDirectory())
+    throw new Error('Diretório de aplicação inválido.');
+  await verifyHost(workspace, alias, appRoot);
 
   const envDir = resolve(configRoot, 'environments', alias.configId);
   const settingsPath = resolve(envDir, `${kind}.json`);
@@ -48,7 +74,9 @@ async function prepare(id, kind) {
   const settings = JSON.parse(await regularFile(settingsPath));
   if (typeof settings.mutableEnvFile !== 'string') throw new Error('Configuração mutável não definida.');
   const mutablePath = resolve(settings.mutableEnvFile);
-  if (!inside(envDir, mutablePath)) throw new Error('Arquivo de ambiente fora do runtime.');
+  if (!inside(envDir, mutablePath) || await realpath(envDir) !== envDir ||
+      await realpath(mutablePath) !== mutablePath || mutablePath !== join(envDir, kind + '.env'))
+    throw new Error('Arquivo de ambiente fora do runtime.');
   const mutable = parseEnv(await regularFile(mutablePath));
   const env = { ...process.env, ...settings.environment, ...mutable, ...settings.overrides };
   for (const value of Object.values(env)) if (typeof value !== 'string') throw new Error('Configuração inválida.');
@@ -63,12 +91,16 @@ async function prepare(id, kind) {
   env.ORBIT_API_PROXY_URL = `http://127.0.0.1:${runtime.apiPort}`;
   env.API_URL = `http://127.0.0.1:${runtime.apiPort}`;
   const cwd = join(appRoot, 'apps', kind);
+  if (await realpath(cwd) !== cwd || !(await lstat(cwd)).isDirectory()) throw new Error('Diretório de execução inválido.');
   let args;
   if (kind === 'web') args = [join(appRoot, 'node_modules/next/dist/bin/next'), 'dev', '--turbopack', '--hostname', '127.0.0.1', '--port', String(runtime.webPort)];
   else {
     try { await access(join(cwd, 'dev-watch.mjs')); args = ['dev-watch.mjs']; }
     catch { await access(join(cwd, 'dist/main.js')); args = ['--watch', 'dist/main.js']; }
   }
+  const executable = resolve(cwd, args[0] === '--watch' ? args[1] : args[0]);
+  const physical = await realpath(executable);
+  if (!inside(appRoot, physical) || !(await lstat(physical)).isFile()) throw new Error('Executável fora do produto.');
   return { cwd, env, args };
 }
 

@@ -214,6 +214,25 @@ A migração `348_workspace_repository_catalog.sql` fica entre a criação das c
 
 ## Ensaio do layout de produção
 
+### Inicialização nativa de Workspace e Forge
+
+As unidades de usuário `native-orbit-api`, `native-orbit-web`, `native-orbit-dev-api` e `native-orbit-dev-web` iniciam o lançador `tools/orbit/run-native.mjs` a partir da raiz absoluta do supervisor. Para cada unidade, a configuração local em `~/.config/systemd/user/<unidade>.service.d/70-orbita-supervisor-root.conf` define `WorkingDirectory` na seção `[Service]`. Preserve o comando de inicialização, os limites de memória e os arquivos privados existentes. O lançador seleciona a pasta do processo filho pelo manifesto. O identificador histórico `orbit-dev` designa o Forge estável, que usa a branch `forge` após a separação.
+
+Confira a instalação sem iniciar serviços com os comandos abaixo, na raiz do supervisor.
+
+```bash
+for host in orbit orbit-dev; do
+  for kind in api web; do
+    systemctl --user show "native-$host-$kind.service" -p WorkingDirectory -p ActiveState -p MainPID
+    node tools/orbit/run-native.mjs "$host" "$kind" --check
+  done
+done
+```
+
+O diretório do systemd deve coincidir com a raiz do supervisor. O modo `--check` valida o caminho do executável, o diretório do produto e a configuração privada. No layout separado também confere a raiz Git, o repositório externo e a branch de produção. A configuração da aplicação permanece por produto. Um checkout em `products/workspace` ou `products/forge` não herda `products/.env`. Para exercitar os dois layouts com processos de teste, use `node --test tools/orbit/run-native.test.mjs`.
+
+### Verificação das árvores
+
 Antes de promover, use `node control/rehearse-split.mjs --dev --hosts` para ensaiar a reorganização com as cinco revisões de `control/verified-dev.json` e os checkouts DEV limpos. O ensaio monta os mesmos arquivos em dois diretórios descartáveis, primeiro nos caminhos originais e depois nos caminhos separados. Confere identificação dos componentes, árvores Git, projeções, compilador, ambientes e revisões arquiteturais. O resultado deve incluir `sourceStage: "dev"`, `activated: false` e cinco componentes. Para verificar o corte estável, execute novamente com `--hosts` sem `--dev`. A verificação de produção continua exigindo que cada árvore estável corresponda à respectiva branch de produção.
 
 Execute `node --test control/rehearse-split.test.mjs` e `nice -n 17 node control/rehearse-split.mjs` na raiz, com as origens estáveis limpas e pelo menos 2 GiB livres. O ensaio usa índices e referências temporários com leitura dos objetos Git já existentes. Em um diretório privado, retira do índice do supervisor as cinco origens de produto, ajusta os caminhos do catálogo e monta uma worktree por branch de produção em `products/<id>`. A operação recusa diferenças de árvore entre a origem estável e a branch do produto. Somente campos de caminho são redirecionados, preservando os registros de revisão e as identidades de runtime.

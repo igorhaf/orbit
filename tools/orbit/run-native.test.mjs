@@ -1,21 +1,27 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdtemp, mkdir, rm, stat, writeFile } from 'node:fs/promises';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtemp, mkdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 
+import { localEnvironmentPaths } from './native-dev.mjs';
+import { splitWorkspace } from '../../control/rehearse-split.mjs';
+
+const manifest = JSON.parse(await readFile(resolve('orbit.workspace.json')));
+const composition = JSON.parse(await readFile(resolve('orbit.composition.json')));
 const runner = resolve('tools/orbit/run-native.mjs');
 
 async function fixture(t) {
-  const root = await mkdtemp(join(tmpdir(), 'orbit-native-runner-'));
-  t.after(() => rm(root, { recursive: true, force: true }));
+  const home = await mkdtemp(join(tmpdir(), 'orbit-native-runner-'));
+  const root = join(home, 'orbit');
+  t.after(() => rm(home, { recursive: true, force: true }));
   const app = join(root, 'workspace/app');
   const config = join(root, 'private/environments/orbit');
   await mkdir(join(app, 'apps/api'), { recursive: true });
   await mkdir(config, { recursive: true });
   await writeFile(join(app, 'apps/api/dev-watch.mjs'), '');
-  await writeFile(join(root, 'orbit.workspace.json'), JSON.stringify({ runtimes: [{ id: 'prod', app: 'workspace/app', webPort: 3000, apiPort: 4000 }] }));
+  await writeFile(join(root, 'orbit.workspace.json'), JSON.stringify(manifest));
   await writeFile(join(config, 'api.env'), 'DATABASE_URL=postgresql://local/fixture\n');
   await writeFile(join(config, 'api.json'), JSON.stringify({ mutableEnvFile: join(config, 'api.env'), overrides: { API_PORT: '9999' } }));
   const env = { ...process.env, HOME: root, ORBIT_ROOT_DIR: root, ORBIT_NATIVE_CONFIG_DIR: join(root, 'private') };
@@ -54,4 +60,69 @@ test('creates the configured dev build lock before starting the native API watch
   const result = spawnSync(process.execPath, [runner, 'orbit', 'api'], { env: fixtureData.env, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   assert.equal((await stat(lock)).isFile(), true);
+});
+
+test('native product checkouts never inherit the shared parent environment', () => {
+  for (const name of ['products/workspace', 'products/forge', 'products/dev/workspace', 'products/hom/forge']) {
+    assert.deepEqual(localEnvironmentPaths(name), [resolve(name, 'apps/api/.env'), resolve(name, '.env')]);
+  }
+  for (const name of ['workspace/app', 'forge/app', 'products/rumo/app', 'products/gastro-oceanica/app']) {
+    assert.equal(localEnvironmentPaths(name).at(-1), resolve(name, '../.env'));
+  }
+});
+
+test('stable runner rejects DEV paths, mixed layouts and executables outside the product', async t => {
+  const {root,env} = await fixture(t);
+  const check = () => spawnSync(process.execPath, [runner, 'orbit', 'api', '--check'], {env, encoding: 'utf8'});
+  const config = structuredClone(manifest);
+  const host = config.runtimes.find(r => r.id === 'prod');
+  for (const path of ['products/dev/workspace', 'products/hom/workspace', 'products/workspace']) {
+    host.app = path;
+    await mkdir(join(root,path,'apps/api'),{recursive:true});
+    await writeFile(join(root,path,'apps/api/dev-watch.mjs'),'');
+    await writeFile(join(root,'orbit.workspace.json'),JSON.stringify(config));
+    assert.equal(check().status,1);
+  }
+  await writeFile(join(root,'orbit.workspace.json'),JSON.stringify(manifest));
+  const file = join(root,'workspace/app/apps/api/dev-watch.mjs');
+  await rm(file);
+  await symlink(join(root,'products/dev/workspace/apps/api/dev-watch.mjs'),file);
+  assert.equal(check().status,1);
+});
+
+test('the launcher starts in the stable product from the supervisor directory and rejects a switched branch', async t => {
+  const {root,env} = await fixture(t);
+  const {projected} = splitWorkspace(manifest,composition.components);
+  await writeFile(join(root,'orbit.workspace.json'),JSON.stringify(projected));
+  await writeFile(join(root,'orbit.composition.json'),JSON.stringify(composition));
+  const git=(cwd,...args)=>execFileSync('/usr/bin/git',['-c','user.name=Fixture','-c','user.email=test@example.invalid',
+    '-c','core.hooksPath=/dev/null',...args],{cwd,stdio:'pipe'});
+  for (const [id,component] of [['orbit','workspace'],['orbit-dev','forge']]) {
+    const repo=resolve(root,'../orbit-repositories',component+'.git');
+    const checkout=join(root,'products',component);
+    git(root,'init','--bare','-b',component,repo);
+    git(repo,'worktree','add','--orphan','-b',component,checkout);
+    const config=join(root,'private/environments',id);
+    await mkdir(config,{recursive:true});
+    for (const kind of ['api','web']) {
+      const cwd=join(checkout,'apps',kind);
+      await mkdir(cwd,{recursive:true});
+      const dir=kind==='api'?cwd:join(checkout,'node_modules/next/dist/bin');
+      await mkdir(dir,{recursive:true});
+      await writeFile(join(dir,kind==='api'?'dev-watch.mjs':'next'),'console.log(process.cwd())');
+      await writeFile(join(config,kind+'.env'),'');
+      await writeFile(join(config,kind+'.json'),JSON.stringify({mutableEnvFile:join(config,kind+'.env')}));
+    }
+    git(checkout,'add','.');
+    git(checkout,'commit','-m','fixture');
+    for (const kind of ['api','web']) {
+      const result=spawnSync(process.execPath,[runner,id,kind],{env,cwd:root,encoding:'utf8'});
+      assert.equal(result.status,0,result.stderr);
+      assert.equal(result.stdout.trim(),join(checkout,'apps',kind));
+    }
+    git(checkout,'switch','-c',component+'-dev');
+    const switched=spawnSync(process.execPath,[runner,id,'api','--check'],{env,cwd:root,encoding:'utf8'});
+    assert.equal(switched.status,1);
+    assert.doesNotMatch(switched.stderr,/DATABASE_URL|postgresql:|orbit-repositories/);
+  }
 });
