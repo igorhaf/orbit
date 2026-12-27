@@ -124,6 +124,16 @@ Use `node control/scopes.mjs --compare` depois de verificar a publicação dos c
 
 O campo `reasons` agrega diferenças por produto. `checks-changed` indica que a mudança de projeto alteraria as verificações obrigatórias. `scope-setting-changed` identifica diferença na declaração do perfil. O Core continua exigindo um escopo explícito na execução. Preserve os projetos originais até compatibilizar as verificações, o contexto e a autorização do ator. A comparação não aprova o despacho. Execute `node --test control/scopes.test.mjs` para validar a classificação e o tratamento de divergências.
 
+### Revisão por cartão
+
+Execute `node control/scopes.mjs --review` na raiz do supervisor. A consulta usa o Workspace de desenvolvimento em modo de leitura, os cinco DEV limpos e os contextos verificados. Abra o HTML privado indicado por `path`. O arquivo fica fora dos repositórios, em `../orbit-repositories/`, com acesso somente pelo titular local. Contém códigos e links de cartões, nomes de arquivos, diferenças de configuração e revisões. Não publique esse arquivo. Os links usam o Workspace local na porta 3000 e exigem a sessão normal do operador.
+
+1. Confira as referências de main e DEV. A página é uma fotografia. Gere outra após mudanças nos projetos, cartões ou branches. O nome deriva do conteúdo e uma repetição idêntica preserva o arquivo.
+2. Use os atalhos no topo para revisar os cartões que citam cópias geradas sem incluir a fonte canônica. Expanda cada linha e confira o pacote, o arquivo relativo ao repositório e o caminho da fonte relativo à raiz. O catálogo de pacotes compartilhados e os locks determinam a origem de cada cópia. Contagens de caminhos são por cartão.
+3. Confira o projeto de prompt que o cartão escolhe ou herda do quadro, separadamente do projeto de execução. A diferença entre eles pode ser intencional. Mudar o padrão do quadro também afeta cartões sem execução habilitada.
+4. Em um projeto de contexto já publicado, a verificação exige o componente do quadro e a publicação exata do commit. Os caminhos permanecem relativos à raiz DEV. A classificação simples sem verificação retorna `unchecked-context`. A verificação não concede autoridade ao Forge e não amplia o escopo.
+5. Rode `node --test --test-concurrency=1 control/scope*.test.mjs` para verificar classificações, divergências, acesso aos arquivos e renderização sem scripts.
+
 ## Remotes privados dos produtos
 
 O manifesto do supervisor registra a URL aprovada de cada componente. O recibo de extração e o arquivo de lock continuam com os remotes vazios da montagem inicial. O supervisor conserva seu próprio `origin`. DEV e HOM compartilham um único `origin` por produto.

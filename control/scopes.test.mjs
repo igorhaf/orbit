@@ -57,3 +57,25 @@ test('identical files do not hide changed checks, resources, permissions or cont
   assert.equal(drift.equal,0);
   for(const reason of ['file-changed','file-unverified','new-path'])assert.ok(drift.reasons.includes(reason));
 });
+
+test('a published context has a component-relative scope only for the verified current commit',t=>{
+  const root=mkdtempSync(join(tmpdir(),'orbit-scope-published-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const composition=loadComposition(resolve(import.meta.dirname,'..'));
+  const commit='c'.repeat(40),component='core';
+  const project=join(root,'workspace/data/repository-context',component,commit);
+  const checkout=join(root,'products/dev/core');
+  mkdirSync(project,{recursive:true});
+  mkdirSync(checkout,{recursive:true});
+  symlinkSync(tmpdir(),join(checkout,'alias'));
+  const row={environment:'core',project,scope:['src/a','forge/app/file']};
+  const publication={component,commit,verified:true};
+  const run=(patch={},published=[publication])=>partitionScope(root,composition,{...row,...patch},published);
+  assert.deepEqual(run(),{state:'published-context',groups:{core:row.scope}});
+  assert.equal(run({environment:'orbit'}).state,'wrong-context');
+  assert.equal(run({},null).state,'unchecked-context');
+  for(const diff of [{commit:'a'.repeat(40)},{component:'forge'},{verified:false}]){
+    assert.equal(run({},[{...publication,...diff}]).state,'stale-context');
+  }
+  for(const file of ['.env','alias/file','data/file','../forge/a'])assert.equal(run({scope:[file]}).state,'invalid-scope');
+});
