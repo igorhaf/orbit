@@ -45,11 +45,11 @@ export function compareFiles(base,main,product){
   return {...counts,exact:!differences.length,delta:digest(differences),differences};
 }
 
-// Reconstruct the pre-existing Workspace overlap report from Git, without
+// Reconstruct the component overlap report from Git, without
 // accepting paths, revisions or a replacement digest from the command line.
-export function matchesWorkspaceReview(previous,baseline,workspaceDev,differences,expected){
+export function matchesProductReview(previous,baseline,devCommit,differences,expected,component='workspace'){
   const overlaps=differences.filter(d=>d.action==='conflicts');
-  if(!overlaps.length||!expected||baseline===workspaceDev)return false;
+  if(!overlaps.length||!expected||baseline===devCommit)return false;
   const files=[];
   for(const {path,stable,candidate} of overlaps){
     if(!/^100644 blob [a-f0-9]{40}$/.test(stable)||!/^100644 blob [a-f0-9]{40}$/.test(candidate)||
@@ -57,13 +57,16 @@ export function matchesWorkspaceReview(previous,baseline,workspaceDev,difference
     const blob=stable.slice(12);
     files.push({path,stable:blob,previous:blob,dev:candidate.slice(12)});
   }
-  const bytes=JSON.stringify({baseline,workspaceDev,files},null,2)+'\n';
+  // Preserve historical Workspace receipt bytes. All new report formats
+  // bind the product name as well as both exact Git revisions.
+  const report=component==='workspace'?{baseline,workspaceDev:devCommit,files}:{component,baseline,devCommit,files};
+  const bytes=JSON.stringify(report,null,2)+'\n';
   return createHash('sha256').update(bytes).digest('hex')===expected;
 }
 
 // The same stable files may be edited across several DEV releases. Every
 // distinct intermediate tree needs its own complete, pinned overlap report.
-export function matchesWorkspaceChain(current,history){
+export function matchesProductChain(current,history,component='workspace'){
   const pending=[current];
   for(const prior of history){
     if(!prior)return false;
@@ -71,8 +74,8 @@ export function matchesWorkspaceChain(current,history){
     if(prior.commit===latest.commit)continue;
     const anchor=pending.every(entry=>entry.differences.every(d=>
       d.action!=='conflicts'||prior.files.get(d.path)===d.stable));
-    if(anchor)return pending.every(entry=>matchesWorkspaceReview(
-      prior.files,prior.commit,entry.commit,entry.differences,entry.expected));
+    if(anchor)return pending.every(entry=>matchesProductReview(
+      prior.files,prior.commit,entry.commit,entry.differences,entry.expected,component));
     if(!prior.expected||!prior.differences.some(d=>d.action==='conflicts')||
       prior.differences.some(d=>d.action==='removed'||d.action==='missing'))return false;
     pending.push(prior);
@@ -80,27 +83,30 @@ export function matchesWorkspaceChain(current,history){
   return false;
 }
 
-function reviewedWorkspace(root,repo,main,commit,differences,base,stable){
+export {matchesProductReview as matchesWorkspaceReview,matchesProductChain as matchesWorkspaceChain};
+
+function reviewedProduct(root,repo,main,commit,differences,base,stable,component){
+  const key=component==='workspace'?'review-overlap.json':'review-overlap-'+component+'.json';
   const record='control/verified-dev.json';
   const receipt=revision=>JSON.parse(git(root,'show',revision+':'+record));
-  const expected=receipt(main).evidence?.['review-overlap.json'];
+  const expected=receipt(main).evidence?.[key];
   if(!expected)return false;
   function* history(){
     const revisions=git(root,'log','--first-parent','--format=%H',main,'--',record).split('\n');
     let descendant=commit;
     for(const revision of revisions.slice(1)){
-      const old=receipt(revision),pin=old.components.find(row=>row.id==='workspace');
-      if(old.stage!=='dev'||old.compatibility?.status!=='passed'||pin?.branch!=='workspace-dev'||
+      const old=receipt(revision),pin=old.components.find(row=>row.id===component);
+      if(old.stage!=='dev'||old.compatibility?.status!=='passed'||pin?.branch!==component+'-dev'||
         !/^[a-f0-9]{40}$/.test(pin.commit)||git(repo,'merge-base',pin.commit,descendant)!==pin.commit||
         git(repo,'rev-parse',pin.commit+'^{tree}')!==pin.tree)return;
       if(pin.commit===descendant)continue;
       descendant=pin.commit;
       const previous=files(repo,pin.tree);
-      yield {commit:pin.commit,files:previous,expected:old.evidence?.['review-overlap.json'],
+      yield {commit:pin.commit,files:previous,expected:old.evidence?.[key],
         differences:compareFiles(base,stable,previous).differences};
     }
   }
-  return matchesWorkspaceChain({commit,differences,expected},history());
+  return matchesProductChain({commit,differences,expected},history(),component);
 }
 
 export function reconciledForPreview(dev){
@@ -127,8 +133,8 @@ export function reviewCutover(root=supervisor,{details=false}={}){
       const {tree,commit}=matrix.find(row=>row.component===c.id&&row.stage===name);
       if(!cache.has(tree))cache.set(tree,compareFiles(base,stable,files(repo,tree)));
       const {differences,...summary}=cache.get(tree);
-      const reviewed=name==='dev'&&c.id==='workspace'&&summary.conflicts&&
-        reviewedWorkspace(root,repo,main,commit,differences,base,stable)?summary.conflicts:0;
+      const reviewed=name==='dev'&&summary.conflicts&&
+        reviewedProduct(root,repo,main,commit,differences,base,stable,c.id)?summary.conflicts:0;
       return {commit,tree,...summary,reviewed,unresolved:summary.conflicts-reviewed,...(details?{differences}:{})};
     }
     // Count ignored top-level entries without reading or publishing their names or contents.

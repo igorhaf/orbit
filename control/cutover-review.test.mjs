@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {compareFiles,matchesWorkspaceReview,matchesWorkspaceChain,reconciledForPreview} from './cutover-review.mjs';
+import {compareFiles,matchesProductChain,matchesWorkspaceReview,matchesWorkspaceChain,reconciledForPreview} from './cutover-review.mjs';
 
 const files=entries=>new Map(Object.entries(entries));
 test('separates inherited edits, product additions and changes that only exist on main',()=>{
@@ -80,4 +80,20 @@ test('successive DEV revisions must each prove the entire overlap against the co
     const differences=[...first.differences,{...first.differences[0],action}];
     assert.ok(!matchesWorkspaceChain(next,[{...first,differences},initial]));
   }
+});
+
+test('a product review binds its name and the entire Git overlap without accepting a different product receipt',()=>{
+  const component='rumo',baseline='1'.repeat(40),devCommit='2'.repeat(40),path='AGENTS.md';
+  const stable='3'.repeat(40),dev='4'.repeat(40);
+  const previous={commit:baseline,files:files({[path]:'100644 blob '+stable}),differences:[]};
+  const change={path,action:'conflicts',stable:'100644 blob '+stable,candidate:'100644 blob '+dev};
+  const report={component,baseline,devCommit,files:[{path,stable,previous:stable,dev}]};
+  const expected=createHash('sha256').update(JSON.stringify(report,null,2)+'\n').digest('hex');
+  const candidate={commit:devCommit,differences:[change],expected};
+  assert.ok(matchesProductChain(candidate,[previous],component));
+  for(const id of ['forge','workspace','core','gastro-oceanica'])
+    assert.ok(!matchesProductChain(candidate,[previous],id));
+  assert.ok(!matchesProductChain({...candidate,commit:'5'.repeat(40)},[previous],component));
+  assert.ok(!matchesProductChain({...candidate,differences:[change,{...change,path:'other'}]},[previous],component));
+  assert.ok(!matchesProductChain(candidate,[{...previous,files:new Map()}],component));
 });
