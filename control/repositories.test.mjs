@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {mkdirSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {chmodSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {createVersionManifest,fingerprint,git,head} from '../tools/orbit/generation-baseline.mjs';
 import {laboratoryAuthority} from '../tools/orbit/evolution-laboratory.mjs';
 import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
@@ -128,6 +128,46 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   assert.equal(manager.plan('rumo','prod').changed,false);
   assert.equal(head(root),original);
   const repo=join(root,'../orbit-repositories/rumo.git');
+  chmodSync(repo,0o700);
+  const directory=join(root,'../private');
+  mkdirSync(directory,{mode:0o700});
+  const pem=key=>key.export({type:'spki',format:'pem'});
+  const write=(file,value)=>writeFileSync(join(directory,file),JSON.stringify(value),{mode:0o600});
+  write('settings.json',{approver:pem(keys.approver),supervisor:pem(keys.supervisor),port:19876,
+    credentials:{operator:'a'.repeat(64),observer:'b'.repeat(64)},
+    coordination:{host:'/var/run/postgresql',database:'fixture',user:'fixture',port:5432}});
+  const previous={commit:result.previous,artifact:fingerprint('previous'),api:18081,web:18082};
+  const next={commit:result.commit,artifact:manifest.payload.artifact,api:18083,web:18084};
+  const router=await nativeSettings(root,directory).openTraffic({component:'rumo',initial:previous,
+    listen:{api:0,web:0},probe:async({component,channel,slot})=>({component,channel,...slot,healthy:true})});
+  t.after(()=>router.close());
+  const plan={schema:'orbit.traffic-switch/1',component:'rumo',front:router.front,previous,next};
+  const intent={action:'deploy',plan,stage:keys.stage,release:manifest.manifestSha256,expires:Date.now()+30000,
+    promotion:result.operation,receipt:fingerprint(result),homolog:fingerprint(homolog),coexistence:fingerprint('compatible')};
+  const operation=fingerprint(intent);
+  const body={schema:'orbit.control-observation/1',stage:keys.stage,revision:head(root),operation,
+    composition:fingerprint(JSON.parse(readFileSync(join(root,'orbit.composition.json')))),
+    component:'rumo',to:'prod',release:intent.release,live:{integrationGate:manifest.payload.gate,homolog,
+      coexistence:intent.coexistence,observed:{...observed,control:{stage:keys.stage,authority:true,commit:head(root)},
+        acm:{healthy:true}}}};
+  const deployment={intent,manifest,...keys.approve(intent),witness:{body,...keys.approve(body)}};
+  write('pending.json',[prod]);
+  await assert.rejects(router.switchTo(next,operation),/withdrawn-deployment/);
+  write('pending.json',[{...deployment,control:deployment.approval}]);
+  await assert.rejects(router.switchTo(next,operation),/unapproved-deployment/);
+  write('pending.json',[deployment]);
+  await assert.rejects(router.switchTo({...next,web:18085},operation),/unapproved-deployment/);
+  assert.equal(router.status().active,previous.commit);
+  assert.equal((await router.switchTo(next,operation)).status,'switched');
+  assert.equal(router.status().active,next.commit);
+  const deployed=JSON.parse(readFileSync(join(repo,'orbit-traffic-'+operation+'.json')));
+  assert.deepEqual(deployed.plan,plan);
+  assert.equal(deployed.result.active,next.commit);
+  const {deploymentJournal}=await import('./deployment-authorization.mjs');
+  assert.throws(()=>deploymentJournal(root)(plan,operation),/already-attempted/);
+  const finish=deploymentJournal(root)(plan,fingerprint('isolated-claim'));
+  await assert.rejects(manager.apply(prod),/deployment-review-required/);
+  finish({status:'rolled-back'});
   writeFileSync(join(repo,'orbit-promotion.pending'),'interrupted');
   await assert.rejects(manager.apply(prod),/promotion-review-required/);
 }));

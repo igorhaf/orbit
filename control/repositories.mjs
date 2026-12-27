@@ -13,6 +13,9 @@ import {withPromotionLease} from './promotion-lease.mjs';
 export {repositoryMatrix};
 const supervisorRoot=resolve(import.meta.dirname,'..');
 const ref=branch=>'refs/heads/'+branch;
+function requireSettledTraffic(repo){
+  requireState(!lstatSync(join(repo,'orbit-traffic.pending'),{throwIfNoEntry:false}),'deployment-review-required');
+}
 
 // A signed plan for a bare ref must never authorize writes to a mounted tree.
 function productionCheckout(root,component,repo,destination){
@@ -94,6 +97,7 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
   function checkStep(step){
     const c=composition.components.find(item=>item.id===step.component);
     const repo=join(storage,c.id+'.git');
+    requireSettledTraffic(repo);
     requireState(!existsSync(join(repo,'orbit-promotion.pending')),'promotion-review-required');
     assertBoundCheckout(root,c,step.from,step.source,repo);
     if(step.to==='hom'||step.checkout)assertBoundCheckout(root,c,step.to,step.destination,repo);
@@ -116,6 +120,7 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
     requireState(current.changed&&fingerprint(current)===fingerprint(intent.plan)&&
       Number.isSafeInteger(intent.expires)&&Date.now()<intent.expires&&intent.expires<=Date.now()+300000,'plan-expired');
     requireState(!existsSync(join(storage,id+'.git','orbit-promotion.pending')),'promotion-review-required');
+    requireSettledTraffic(join(storage,id+'.git'));
     await validateCandidate(request,current,operation);
     return {operation,component:component.id,from:current.from,to,source:current.source.commit,mountedProduction:Boolean(current.checkout),
       previous:current.destination.commit,release:intent.release,expires:intent.expires};
@@ -136,6 +141,7 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       if(group)group.check();
       else requireState(!pendingSet(root),'promotion-review-required');
       requireState(!existsSync(pending),'promotion-review-required');
+      requireSettledTraffic(repo);
       if(existsSync(receipt)){
         requireState(!group,'promotion-review-required');
         const info=lstatSync(receipt);
@@ -176,6 +182,7 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       const attempt={operation,component:id,from,to,previous:destination.commit,commit:source.commit,release:intent.release,...mount};
       group?.start();
       writeFileSync(pending,JSON.stringify(attempt)+'\n',{flag:'wx',mode:0o600,flush:true});
+      requireSettledTraffic(repo);
       await lease.mutate(path,mounted?['merge','--ff-only','--no-edit','--no-overwrite-ignore',source.commit]:
         ['update-ref',ref(destination.branch),source.commit,destination.commit]);
       if(mounted)assertBoundCheckout(root,component,to,{...destination,commit:source.commit},repo);
