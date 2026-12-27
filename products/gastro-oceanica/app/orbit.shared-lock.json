@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.353",
-      "integrity": "0c58b94bdb7a2c63a1cef8b3d823c5162b823e265dedad15b42f86068b7db636",
+      "version": "1.19.354",
+      "integrity": "ead2df18022b19874466836eb5b1477d52ed36ea9404afbcaf719806d1e9f711",
       "files": {
         "apps/api/dev-watch-core.mjs": "a008ece5c68b377c3beac5f044a2141d9d558f088725e24df1ec56f2638529e1",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -317,7 +317,7 @@
         "apps/api/src/planner/planner.plugin.ts": "5530155c47d981fb5156ab12288e106fe67e01fc960e5785ac1c7e9b46eb0550",
         "apps/api/src/plugins/ai-port.ts": "1676d0fd4ca0cfee4297a34051756e1f8e51b0771c4340e691b579a38b864da8",
         "apps/api/src/plugins/ai/card-service.ts": "4e856ae696167cb58844f3edbe0499c3a310f7a4e3969eb514fc5a5b85bf955d",
-        "apps/api/src/plugins/ai/codex-provider.policy.spec.ts": "6f4094c6b0fbcac29b14285152fb71e71a41baa93b41ca6364de7a89ab9347d6",
+        "apps/api/src/plugins/ai/codex-provider.policy.spec.ts": "08405a52361fe80e0fcf24dfb131351e66c8411886955fde6f7c2c404c5f3468",
         "apps/api/src/plugins/ai/codex-provider.ts": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9",
         "apps/api/src/plugins/ai/embeddings.ts": "8978d797eb313dd6b7a77a34243deb548686c3c730df11f5a3f169d1baf08aa8",
         "apps/api/src/plugins/ai/routes.ts": "073b9f183b020da6cd3f2dc4121f1b18ff64255127e686932edba5ca92ec7e11",
@@ -384,7 +384,7 @@
         "apps/api/src/workspaces/workspace-branding.ts": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
         "apps/api/src/access/environment-inventory-auth.ts": "634ca1d4ade2e833c1e50f0bf8b20ff18ee8485be0e5060456802b0c08dd01dc",
         "apps/api/src/access/environment-inventory-auth.spec.ts": "c6654f47f5eb2b108200c3d65bb5978a44a912d1d69c364e4e6ba0cfd3f4538e",
-        "apps/api/src/orbit-architecture-prompt.ts": "6330fc9d6e6d1d0db65b15174d4358b57f132e3e5a9f4a5dcb02d8a1f40a8081",
+        "apps/api/src/orbit-architecture-prompt.ts": "9f1f2f1315a7d1b6d251b8e4c924fa8a791d8d2472d1ebd2ffeb77178cca8ffc",
         "apps/api/sql/migrations/240_card_facets.sql": "e2adba2c3d48842e48c1b009d251e814d756ba966145558d90bba832b2f14031",
         "apps/api/src/plugins/card-facet-store.ts": "9295a3400bcf65c3e125d111f3dbf80cbb4bf75da7107c4b2fdaa9cffdc58489",
         "apps/api/src/plugins/card-facet-store.spec.ts": "081fa7e4e227af400960ff36e1fed0d433b54b1d40274ab20df6adbf12622a4f",
