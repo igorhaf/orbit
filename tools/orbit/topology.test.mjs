@@ -17,8 +17,11 @@ test('T10 — scopes registrados, versões e capacidades por produto',()=>{
   assert.notDeepEqual(projects[0].capabilities,projects[1].capabilities);
 });
 
-test('18 faixas únicas, Core só valida, estado implantado exige prova',()=>{
-  assert.equal(targets.length,18);
+test('15 faixas únicas, Control fica na raiz e Core só valida',()=>{
+  assert.equal(targets.length,15);
+  assert.equal(topology().supervisor.branch,'main');
+  assert.deepEqual(topology().supervisor.stages,['main']);
+  assert.ok(targets.every(target=>target.component!=='control'));
   for (const target of targets) {
     assert.equal(target.branch,target.component+({dev:'-dev',homolog:'-hom',prod:''}[target.stage]));
     assert.equal(target.deployed,null);

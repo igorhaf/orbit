@@ -18,7 +18,7 @@ const hash = value => createHash('sha256').update(JSON.stringify(value)).digest(
 const products = ['rumo','gastro-oceanica'];
 const components = [
   ['workspace','orbit','orbit','workspace/app'], ['forge','orbit','orbit-dev','forge/app'],
-  ['core','orbit','core','packages/orbit-core'], ['control','orbit-control',null,'.'],
+  ['core','orbit','core','packages/orbit-core'],
   ...products.map(id => [id,id,id,'.'])
 ];
 const stages = ['dev','homolog','prod'];
@@ -122,6 +122,7 @@ export function topology({baseline='HEAD', directory, apply=false}={}) {
     registry:'workspace/app/apps/api/config/environment-catalog.json',
     control:controlContract(),
     generation:{executor:'forge',interface:'workspace',foundation:'core',ui:'packages/orbit-ui',promotion:'blocked'},
+    supervisor:{repository:'orbit',path:'tools/orbit',branch:'main',stages:['main']},
     featureParent:'<component>-dev',featureBranch:'feature/<goal>',
     compatibility:{source:commit,products:products,gate:'catalog+shared-lock+tree',projection:'products/<id>/app -> <id>.git:app'},
     management:{registry:'workspace',execution:'forge',projectKey:'project_environment_id',bindings:'preserve-existing'},
