@@ -4,6 +4,18 @@ import {resolve} from 'node:path';
 const expectedStages = ['dev','hom','prod'];
 const safeName = /^[a-z][a-z0-9-]*$/;
 
+export function githubRemote(owner,id,protocol='ssh'){
+  if(!/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(owner)||!safeName.test(id)||!['ssh','https'].includes(protocol))
+    throw Error('Identidade GitHub inválida');
+  return (protocol==='ssh'?'git@github.com:':'https://github.com/')+owner+'/'+id+'.git';
+}
+function validRemote(url,id){
+  if(url===null)return true;
+  const match=typeof url==='string'&&url.match(/^(git@github\.com:|https:\/\/github\.com\/)([a-zA-Z0-9-]+)\//);
+  if(!match)return false;
+  return url===githubRemote(match[2],id,match[1].startsWith('git@')?'ssh':'https');
+}
+
 export function validateComposition(manifest) {
   if (manifest?.schemaVersion !== 1 || manifest.repository?.id !== 'orbit' ||
       manifest.repository.branch !== 'main' || manifest.repository.remote !== 'origin' ||
@@ -19,7 +31,7 @@ export function validateComposition(manifest) {
     environments.add(component.projectEnvironmentId);
     if (component.repository !== component.id || component.checkout !== `products/${component.id}` ||
         component.devCheckout !== `products/dev/${component.id}` || component.homCheckout !== `products/hom/${component.id}` ||
-        component.remote !== null || component.state !== 'planned' || !Array.isArray(component.sourceRoots) ||
+        !validRemote(component.remote,component.id) || component.state !== 'planned' || !Array.isArray(component.sourceRoots) ||
         !component.sourceRoots.length || component.sourceRoots.some(path => !path || path.startsWith('/') || path.split('/').includes('..')))
       throw new Error(`Contrato de checkout inválido em ${component.id}`);
     const branches = component.branches;

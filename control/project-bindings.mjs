@@ -6,6 +6,7 @@ import {join,resolve} from 'node:path';
 import {runtimeEnvironment,runtimeEnvironmentPath} from '../tools/orbit/plugin-state.mjs';
 import {parsePlanningMap,publishPlanningMap} from '../tools/orbit/planning-map.mjs';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+import {currentBindings,publishBindings} from './dispatch-bindings.mjs';
 import {exportContexts} from './context-export.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -37,18 +38,27 @@ function host(id,port){
     }finally{await db.end();}
   }
   async function authorize(owner){
-    const post=async(path,body,token)=>{
-      const response=await fetch('http://127.0.0.1:'+port+path,{method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),
+    const request=async(path,body,token,method='POST')=>{
+      const response=await fetch('http://127.0.0.1:'+port+path,{method,redirect:'error',signal:AbortSignal.timeout(8000),
         headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
       if(!response.ok){await response.body?.cancel();throw Error(id+' '+path+' HTTP '+response.status);}
       return response.json();
     };
     ensure(env.ORBIT_BOOTSTRAP_ROOT_PASSWORD,'missing-local-login');
-    const {token,user}=await post('/auth/login',{email,password:env.ORBIT_BOOTSTRAP_ROOT_PASSWORD});
+    const {token,user}=await request('/auth/login',{email,password:env.ORBIT_BOOTSTRAP_ROOT_PASSWORD});
     ensure(user?.is_root&&user.id===owner&&typeof token==='string'&&token,'unexpected-actor');
-    return (path,body)=>post(path,body,token);
+    return (path,body,method)=>request(path,body,token,method);
   }
   return {inspect,authorize,email,runtime,map:parsePlanningMap(env.ORBIT_FORGE_CODEX_PROJECT_MAP)};
+}
+
+export async function workspaceRepositories(){
+  const workspace=host('prod',4000);
+  const {owner}=await workspace.inspect();
+  const request=await workspace.authorize(owner);
+  const url='/environment-management/repositories';
+  return {list:async()=>(await request(url,undefined,'GET')).repositories,
+    update:(id,settings)=>request(url+'/'+id,settings,'PUT')};
 }
 
 export function matchBinding(projects,path,name,internal){
@@ -73,7 +83,7 @@ export function extendMap(current,plans){
 export async function bindings(operation='--inspect'){
   ensure(['--forge','--workspace','--inspect','--link'].includes(operation),'invalid-operation');
   verifyInitialComposition(root);
-  const {composition}=layout(root),before=repositoryMatrix(root);
+  const {composition,storage}=layout(root),before=repositoryMatrix(root);
   const forge=host('dev',4001),workspace=host('prod',4000);
   const target=await forge.inspect(),source=await workspace.inspect();
   ensure(forge.email===workspace.email&&source.identity!==target.identity,'runtime-or-owner-conflict');
@@ -124,8 +134,11 @@ export async function bindings(operation='--inspect'){
     if(JSON.stringify(next)!==JSON.stringify(forge.map))publishPlanningMap(path,original,next);
     forge.map=parsePlanningMap(runtimeEnvironment(root,forge.runtime).ORBIT_FORGE_CODEX_PROJECT_MAP);
     ensure(JSON.stringify(next)===JSON.stringify(forge.map),'mapping-publication-failed');
+    publishBindings(storage,plans,forge.map,()=>JSON.stringify(before)===JSON.stringify(repositoryMatrix(root))&&
+      JSON.stringify(next)===JSON.stringify(parsePlanningMap(runtimeEnvironment(root,forge.runtime).ORBIT_FORGE_CODEX_PROJECT_MAP)));
   }
-  return plans.map(p=>({component:p.id,forge:Boolean(p.targetId),workspace:Boolean(p.sourceId),
+  const pins=currentBindings(storage,plans);
+  return plans.map((p,i)=>({component:p.id,pinned:pins[i],forge:Boolean(p.targetId),workspace:Boolean(p.sourceId),
     linked:Boolean(p.sourceId&&p.targetId&&forge.map[p.sourceId]===p.targetId)}));
 }
 

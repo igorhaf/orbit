@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {loadComposition,validateComposition} from './composition-manifest.mjs';
 import {readFileSync} from 'node:fs';
 
-test('manifesto declara cinco checkouts separados com remotes vazios e branches por produto',()=>{
+test('manifesto declara cinco checkouts separados com remotes opcionais e branches por produto',()=>{
   const manifest=loadComposition();
   assert.deepEqual(manifest.components.map(component=>component.id),['workspace','forge','core','gastro-oceanica','rumo']);
   for (const component of manifest.components) {
     assert.equal(component.checkout,`products/${component.id}`);
     assert.equal(component.devCheckout,`products/dev/${component.id}`);
     assert.equal(component.homCheckout,`products/hom/${component.id}`);
-    assert.equal(component.remote,null);
+    if(component.remote!==null)assert.ok(component.remote.endsWith('/'+component.id+'.git'));
     assert.deepEqual(component.branches,{dev:`${component.id}-dev`,hom:`${component.id}-hom`,prod:component.id});
   }
   assert.equal(manifest.repository.branch,'main');
@@ -46,4 +46,21 @@ test('a composição recusa troca de projetos ou sobreposição física de está
   const overlap=loadComposition();
   overlap.components[0].devCheckout=overlap.components[0].checkout;
   assert.throws(()=>validateComposition(overlap),/checkout/);
+});
+
+test('aceita o repositório explícito de cada produto sem credenciais e preserva a extração sem remotes',()=>{
+  const manifest=loadComposition();
+  const lock=JSON.parse(readFileSync(new URL('../../orbit.composition.lock.json',import.meta.url)));
+  for(const component of manifest.components){
+    assert.equal(lock.components.find(c=>c.id===component.id).remote,null);
+    for(const prefix of ['git@github.com:','https://github.com/']){
+      component.remote=prefix+'owner/'+component.id+'.git';
+      validateComposition(manifest);
+    }
+  }
+  for(const url of ['git@github.com:user/forge.git','https://user@github.com/user/workspace.git',
+    'git@github.com:user/workspace.git?x','git@github.com:../workspace.git','file:///workspace.git']){
+    manifest.components[0].remote=url;
+    assert.throws(()=>validateComposition(manifest));
+  }
 });

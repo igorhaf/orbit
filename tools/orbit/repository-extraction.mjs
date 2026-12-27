@@ -54,7 +54,7 @@ function prepareBare(path,component,split){
 }
 
 export function extractRepositories({directory,baseline='HEAD',apply=false,reuse}={}){
-  if(!directory){if(apply)throw new Error('Diretório externo obrigatório.');return {mode:'plan',manifest:'orbit.composition.json',components:loadComposition(root).components.map(({id,checkout,sourceRoots,projectEnvironmentId,branches,remote})=>({id,checkout,sourceRoots,projectEnvironmentId,branches,remote}))};}
+  if(!directory){if(apply)throw new Error('Diretório externo obrigatório.');return {mode:'plan',manifest:'orbit.composition.json',components:loadComposition(root).components.map(({id,checkout,sourceRoots,projectEnvironmentId,branches})=>({id,checkout,sourceRoots,projectEnvironmentId,branches,remote:null}))};}
   const base=directoryFor(directory),composition=loadComposition(root),previous=reuse?verifyExtraction(reuse):null;
   const commit=git(root,'rev-parse','--verify','--end-of-options',baseline+'^{commit}');
   if(git(root,'rev-parse','--is-shallow-repository')!=='false')throw new Error('Histórico principal incompleto.');
