@@ -22,9 +22,12 @@ export function nativeSettings(root,directory){
   const keys={stage,...authorities};
   const {credentials,coordination,port}=config;
   const revision=head(root),composition=fingerprint(layout(root).composition);
-  const pending=()=>{
+  const checkCurrent=()=>{
     requireState(fingerprint(config)===fingerprint(readPrivateJson(directory,'settings.json',8192))&&
       head(root)===revision&&fingerprint(layout(root).composition)===composition,'control-reload-required');
+  };
+  const pending=()=>{
+    checkCurrent();
     const entries=readPrivateJson(directory,'pending.json',2097152);
     requireState(Array.isArray(entries)&&entries.length<=10,'invalid-inbox');
     return entries;
@@ -45,7 +48,7 @@ export function nativeSettings(root,directory){
     if(stage==='prod')requireState(!dirty(root),'dirty-supervisor');
     return body.live;
   }
-  const options={root,credentials,keys,pending,observe};
+  const options={root,credentials,keys,pending,observe,checkCurrent};
   // Host-only adapter. The promotion API cannot bind a listener or select
   // a deployment target. The private, signed inbox is consulted on each check.
   async function openTraffic(operation){

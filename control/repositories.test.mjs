@@ -14,6 +14,7 @@ import {requireNativeStages} from './board-promotions.mjs';
 import {bios} from './bios.mjs';
 import {repositoryMatrix,productPromotions} from './repositories.mjs';
 import {withFixtureDatabases} from './fixture-postgres.mjs';
+import {checkBiosAccess} from './verify-bios.mjs';
 import {nativeSettings} from './native-promotions.mjs';
 import {createRequire} from 'node:module';
 const {withWorkspaceWriteLease}=createRequire(forgeApi)('./dist/execution/workspace-coordinator.js');
@@ -240,6 +241,30 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   writeFileSync(join(repo,'orbit-promotion.pending'),'interrupted');
   await assert.rejects(manager.apply(prod),/promotion-review-required/);
 }));
+
+test('read-only native BIOS checks both roles without a manager and revokes access when settings change',async t=>{
+  const {promotionApi}=await import('./promotion-api.mjs');
+  const {root}=laboratory(t),keys=laboratoryAuthority();
+  const directory=join(root,'../private');
+  mkdirSync(directory,{mode:0o700});
+  const file=join(directory,'settings.json');
+  const pem=key=>key.export({type:'spki',format:'pem'});
+  const credentials={operator:'a'.repeat(64),observer:'b'.repeat(64)};
+  const config={approver:pem(keys.approver),supervisor:pem(keys.supervisor),port:19035,credentials,
+    coordination:{host:'/var/run/postgresql',database:'fixture',user:'fixture',port:5432}};
+  writeFileSync(file,JSON.stringify(config),{mode:0o600});
+  const {options}=nativeSettings(root,directory);
+  let inboxReads=0;
+  const server=promotionApi({...options,readOnly:true,pending:()=>{inboxReads++;throw Error('unexpected-inbox');}});
+  const result=await checkBiosAccess(server,credentials,repositoryMatrix(root));
+  assert.deepEqual(result,{readOnly:true,authenticatedRoles:2,branches:16,writeRoutesDenied:2});
+  assert.equal(inboxReads,0);
+  const url=await server.open();
+  try{
+    writeFileSync(file,JSON.stringify({...config,port:19036}));
+    assert.equal((await fetch(url+'/',{headers:{authorization:'Bearer '+credentials.operator}})).status,503);
+  }finally{await server.close();}
+});
 
 test('native BIOS displays only signed proposals, applies by ID and rejects replays, cross-origin and injected input',async t=>
   withFixtureDatabases(async coordinationPool=>{

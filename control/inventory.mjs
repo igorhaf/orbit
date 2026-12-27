@@ -14,6 +14,10 @@ function git(cwd,...args){
 const head=cwd=>git(cwd,'rev-parse','--verify','HEAD^{commit}');
 const supervisorRoot=resolve(import.meta.dirname,'..');
 const ref=branch=>'refs/heads/'+branch;
+export const promotionJournal=root=>join(root,'.git','orbit-promotion-set.pending');
+export function pendingSet(root){
+  return Boolean(lstatSync(promotionJournal(root),{throwIfNoEntry:false}));
+}
 export function layout(root){
   const storage=resolve(root,'../orbit-repositories');
   const info=lstatSync(storage);

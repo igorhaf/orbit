@@ -4,8 +4,7 @@ import {createServer} from 'node:http';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {resolve} from 'node:path';
 import {bios} from './bios.mjs';
-import {productPromotions,repositoryMatrix} from './repositories.mjs';
-import {fingerprint} from '../tools/orbit/generation-baseline.mjs';
+import {repositoryMatrix} from './inventory.mjs';
 
 const hex=/^[a-f0-9]{64}$/;
 function check(ok,status){if(!ok)throw Object.assign(new Error('request-refused'),{status});}
@@ -29,10 +28,12 @@ async function readBody(req){
   }
   return Buffer.concat(parts).toString('utf8');
 }
-export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,...dependencies}){
+export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,readOnly=false,checkCurrent,...dependencies}){
   check(['operator','observer'].every(role=>typeof credentials?.[role]==='string'&&hex.test(credentials[role]))&&
     credentials.operator!==credentials.observer&&typeof pending==='function',403);
-  const manager=productPromotions({root,...dependencies});
+  check(typeof readOnly==='boolean',403);
+  // A host being verified cannot apply operations, even if its inbox changes.
+  let manager,fingerprint;
   const proofs=new Map();
   async function inbox(){
     const rows=structuredClone(await pending());
@@ -78,14 +79,16 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
         check((req.headersDistinct[name]?.length??0)<=1,400);
       const actor=authenticate(req.headers.authorization,credentials);
       check(actor,401);
+      checkCurrent?.();
+      const canPromote=!readOnly&&actor==='operator';
       if(req.method==='GET'&&req.url==='/'){
-        return reply(200,bios(root,actor==='operator'?await proposals(true):[]),true);
+        return reply(200,bios(root,canPromote?await proposals(true):[],readOnly),true);
       }
       if(req.method==='GET'&&req.url==='/v1/repositories'){
-        return reply(200,{matrix:repositoryMatrix(root),pending:actor==='operator'?await proposals(false):[]});
+        return reply(200,{matrix:repositoryMatrix(root),pending:canPromote?await proposals(false):[],readOnly});
       }
       check(req.method==='POST'&&['/promote','/v1/promotions'].includes(req.url),404);
-      check(actor==='operator',403);
+      check(canPromote,403);
       let operation;
       const raw=await readBody(req);
       if(req.url==='/promote'){
@@ -125,6 +128,11 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
   return {
     async open(port=0){
       check(Number.isInteger(port)&&(port===0||port>=1024&&port<=65535),400);
+      if(!readOnly&&!manager){
+        const {productPromotions}=await import('./repositories.mjs');
+        ({fingerprint}=await import('../tools/orbit/generation-baseline.mjs'));
+        manager=productPromotions({root,...dependencies});
+      }
       await new Promise((done,fail)=>{server.once('error',fail);server.listen(port,'127.0.0.1',done);});
       return 'http://127.0.0.1:'+server.address().port;
     },

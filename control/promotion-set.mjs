@@ -3,15 +3,12 @@
 import {join} from 'node:path';
 import {lstatSync,readFileSync,realpathSync,writeFileSync,renameSync} from 'node:fs';
 import {fingerprint,requireState,verifyProof,verifyVersionManifest} from '../tools/orbit/generation-baseline.mjs';
-import {repositoryMatrix} from './inventory.mjs';
+import {repositoryMatrix,pendingSet,promotionJournal as journal} from './inventory.mjs';
 import {requireNativeStages} from './board-promotions.mjs';
 
 export const setSchema='orbit.product-promotion-set/1';
 const order=['core','forge','workspace','gastro-oceanica','rumo'];
-const journal=root=>join(root,'.git','orbit-promotion-set.pending');
-export function pendingSet(root){
-  return Boolean(lstatSync(journal(root),{throwIfNoEntry:false}));
-}
+export {pendingSet} from './inventory.mjs';
 function advance(matrix,{component,to,source}){
   return matrix.map(r=>r.component===component&&r.stage===to?{...r,commit:source.commit,tree:source.tree}:r);
 }

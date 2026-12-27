@@ -141,6 +141,16 @@ O usuário do serviço executa o instalador fora do processo do supervisor. O di
 
 Para testar com chaves temporárias e diretórios descartáveis, use `node --test scripts/provision-control-git.test.mjs`.
 
+### Consulta independente da BIOS
+
+O cadastro usa dois pares Ed25519 separados. O operador mantém a chave do aprovador cifrada com `systemd-creds` no escopo do seu usuário. A chave do supervisor pertence a uma conta de serviço sem login, em diretório privado. A configuração Git recebe apenas as chaves públicas de assinatura e os dois segredos de transporte. Cada identidade precisa de recuperação própria fora do Git. A credencial cifrada vinculada ao host não é um backup portável. Cadastrar uma identidade não emite uma assinatura de promoção.
+
+Execute `scripts/control-observe.sh --check-host` como usuário da BIOS para conferir a instalação em uma porta temporária. O comando usa o Git local, Node e o Landlock do Linux via `setpriv`. O processo verifica a recusa de leitura da fila e, quando presente, da credencial cifrada do aprovador. Consulta a BIOS com o perfil de observador e a API com o perfil de operador, exige 401 sem autenticação e 403 nas duas rotas de promoção e compara as 16 referências antes e depois. Confira `authenticatedRoles: 2`, `writeRoutesDenied: 2`, `inboxAccess: false` e `listening: false`.
+
+Para servir a consulta, use `scripts/control-observe.sh --observe`. A BIOS atende em `http://127.0.0.1:19035/` na configuração inicial. Use o usuário `observer` e o valor local de `credentials.observer` do arquivo privado `settings.json`. A página deve mostrar “Somente leitura” com os cinco produtos e suas branches. Os recibos de bancos são lidos como arquivos. A consulta funciona sem iniciar o Forge, o Workspace, o gerenciador de promoções ou uma conexão ao PostgreSQL. O lançador restringe a leitura ao sistema, ferramentas, dados Git, configuração e recibos necessários. A proteção de arquivos desse processo não isola outros programas da conta do operador.
+
+Para executar em uma unidade transitória de usuário a partir da raiz, use `systemd-run --user --unit=orbit-control-bios --collect -p NoNewPrivileges=yes -p UMask=0077 "$PWD/scripts/control-observe.sh" --observe`. Confira o estado com `systemctl --user is-active orbit-control-bios.service`. A consulta e o modo operacional reservam a mesma porta. Uma futura mudança de modo exige encerrar a consulta e validar a autoridade de produção. Uma substituição de configuração ou de recibos pode exigir recarregar a unidade para reconhecer os novos arquivos.
+
 ### Coordenação no host do Forge
 
 Neste host, o Forge usa o PostgreSQL nativo em `~/.local/share/orbit-dev-postgres/socket`, porta 5433 e banco `orbit_native_dev`. O Control usa o papel dedicado `orbit_control_git`, autenticado por `peer` somente nesse banco. O mapa local `orbit_control_local` vincula o usuário do serviço ao papel. As regras específicas recusam conexões desse papel a outros bancos e via TCP. O papel inicia em modo de leitura, sem senha, associação a papéis de administração ou privilégios em tabelas de produto.

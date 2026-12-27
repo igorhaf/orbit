@@ -1,12 +1,11 @@
 import {plans,inspectStage,root as supervisorRoot} from './stage-layout.mjs';
 import {promotionStatus} from './board-promotions.mjs';
-import {repositoryMatrix} from './inventory.mjs';
-import {pendingSet} from './promotion-set.mjs';
+import {repositoryMatrix,pendingSet} from './inventory.mjs';
 
 const names={workspace:'Workspace',forge:'Forge',core:'Core',rumo:'Rumo','gastro-oceanica':'Gastro Oceânica'};
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const revision=row=>`<code>${escape(row.branch)}</code><small title="${escape(row.commit)}">${escape(row.commit.slice(0,12))}</small>`;
-export function bios(root,proposals=[]){
+export function bios(root,proposals=[],readOnly=false){
   const [supervisor,...matrix]=repositoryMatrix(root);
   const databaseLabels={prepared:'Banco preparado',absent:'Banco pendente',stale:'Revisão diferente',
     'in-use':'Verificar processo','migration-required':'Aguarda migração do catálogo',unverified:'Banco não verificado'};
@@ -25,7 +24,7 @@ export function bios(root,proposals=[]){
       <td><span class="${same?'equal':'different'}">${same?'Mesmo commit':'Há diferenças'}</span>${waits}</td></tr>`;
   }).join('');
   const interrupted=pendingSet(root??supervisorRoot);
-  const forms=(interrupted?[]:proposals).map(({operation,component,source,previous,from,to,proof,expires,mountedProduction,changes})=>`
+  const forms=(interrupted||readOnly?[]:proposals).map(({operation,component,source,previous,from,to,proof,expires,mountedProduction,changes})=>`
     <form method="post" action="/promote">
       <strong>${changes?'Promoção coordenada':escape(names[component])} · ${from==='dev'?'DEV → Homologação':'Homologação → Produção'}</strong>
       <ol>${(changes??[{component,source,previous}]).map(item=>`<li>${escape(names[item.component])} · <code>${escape(item.previous.slice(0,12))}</code> → <code>${escape(item.source.slice(0,12))}</code></li>`).join('')}</ol>
@@ -54,6 +53,7 @@ export function bios(root,proposals=[]){
   button{display:block;background:#2553b8;color:white;border:0;border-radius:8px;padding:12px 18px;margin-top:14px;cursor:pointer}
   </style><main><header><div><b>Orbita / BIOS</b><h1>Referências Git locais</h1></div>
   <aside>Supervisor ${revision(supervisor)}</aside></header>
+  ${readOnly?'<p role="status">Somente leitura. As promoções estão desativadas neste processo.</p>':''}
   ${interrupted?'<p role="alert">Promoção coordenada em andamento ou interrompida. Confira as branches e os recibos antes de qualquer outra promoção.</p>':''}
   <p>Leitura de ${escape(new Date().toLocaleString('pt-BR',{timeZone:'America/Recife'}))} · Recife</p>
   <section><table aria-label="Branches por produto"><thead><tr><th>Produto</th><th>DEV</th><th>Homologação</th><th>Produção</th><th>Comparação</th></tr></thead><tbody>${rows}</tbody></table></section>
