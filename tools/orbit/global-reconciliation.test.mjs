@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createVersionManifest,fingerprint} from './generation-baseline.mjs';
 import {laboratoryAuthority} from './evolution-laboratory.mjs';
-import {verifyHistoricalReview,analyzerPolicy,dependencyPlan,globalEvidence,validationPolicy,globalProjection,verifyTransition} from './global-reconciliation.mjs';
+import {verifyHistoricalReview,supervisorInventory,analyzerPolicy,dependencyPlan,globalEvidence,validationPolicy,globalProjection,verifyTransition} from './global-reconciliation.mjs';
 import {renderGlobalDashboard} from './reconciliation-observation.mjs';
 import {loadWorkspaceConfig} from './workspace-config.mjs';
 import {topology} from './topology.mjs';
+import {compareReplay} from './p06-snapshot.mjs';
 import {readFileSync} from 'node:fs';
 
 const baseline='a'.repeat(40),commit='b'.repeat(40),tree='c'.repeat(40);
@@ -49,6 +50,29 @@ test('R10 | bind the reconciled checkpoint to the original event without rewriti
     'P06_CONCILIACAO.md','P06_FONTES/diff-analysis.mjs.txt','P07_EVIDENCE.json']){
     assert.throws(()=>verifyHistoricalReview(file=>file===dir+suffix?Buffer.from('{}'):read(file)),
       /historical-(receipt|input)-drift/);
+  }
+});
+
+test('R10 | live line shifts preserve the original evidence and both replay adapters stay pinned',()=>{
+  const read=file=>readFileSync(new URL('../../'+file,import.meta.url));
+  for(const path of ['scripts/p06-replay.mjs','tools/orbit/p06-snapshot.mjs']){
+    assert.throws(()=>verifyHistoricalReview(file=>file===path?Buffer.from('other'):read(file)),/replay-adapter-drift/);
+  }
+  const prior=JSON.parse(read('Data Doc/GOAL_003_CONSOLIDADO/P06_REPRODUCAO.json'));
+  const live=structuredClone(prior);
+  const first=Object.values(live.bindings)[0];
+  first.current.import++;
+  assert.equal(compareReplay(prior,live),1);
+  for(const change of [
+    value=>{value.groups--;},
+    value=>{value.referenceHash='0'.repeat(64);},
+    value=>{Object.values(value.bindings)[0].candidate.import++;},
+    value=>{Object.values(value.bindings)[0].current.import=0;},
+    value=>{delete Object.values(value.bindings)[0].current.plugin;}
+  ]){
+    const tampered=structuredClone(live);
+    change(tampered);
+    assert.throws(()=>compareReplay(prior,tampered));
   }
 });
 
@@ -154,7 +178,18 @@ test('T05 T44 | all configured consumers and the product registry must match the
   const plan=topology(),hosts=loadWorkspaceConfig(process.cwd()).runtimes;
   assert.ok(hosts.length>=4);
   const known=new Set(plan.targets.map(item=>item.component));
-  for(const name of ['forge','core','workspace','control'])assert.ok(known.has(name));
+  assert.deepEqual([...known].sort(),['core','forge','gastro-oceanica','rumo','workspace']);
+  assert.equal(plan.targets.length,15);
+  for(const component of known)assert.deepEqual(plan.targets.filter(t=>t.component===component).map(t=>t.branch).sort(),
+    [component,component+'-dev',component+'-hom']);
+  const row=supervisorInventory(process.cwd(),plan.baseline,plan);
+  assert.equal(row.kind,'supervisor');
+  assert.equal(row.version,'main');
+  assert.notEqual(row.source,plan.control.sourceHash);
+  assert.throws(()=>supervisorInventory(process.cwd(),plan.baseline,{...plan,targets:[...plan.targets,{component:'control'}]}),
+    /invalid-supervisor-placement/);
+  assert.throws(()=>supervisorInventory(process.cwd(),plan.baseline,{...plan,supervisor:{...plan.supervisor,branch:'dev'}}),
+    /invalid-supervisor-placement/);
   assert.ok(plan.acm.source && plan.control.operationalAuthority===false);
   assert.equal(new Set(plan.targets.map(item=>item.id)).size,plan.targets.length);
   assert.equal(JSON.parse(readFileSync('orbit.workspace.json','utf8')).schemaVersion,1);

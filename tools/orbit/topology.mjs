@@ -122,7 +122,7 @@ export function topology({baseline='HEAD', directory, apply=false}={}) {
     registry:'workspace/app/apps/api/config/environment-catalog.json',
     control:controlContract(),
     generation:{executor:'forge',interface:'workspace',foundation:'core',ui:'packages/orbit-ui',promotion:'blocked'},
-    supervisor:{repository:'orbit',path:'tools/orbit',branch:'main',stages:['main']},
+    supervisor:{repository:'orbit',path:'control',bios:'control/bios.mjs',branch:'main',stages:['main']},
     featureParent:'<component>-dev',featureBranch:'feature/<goal>',
     compatibility:{source:commit,products:products,gate:'catalog+shared-lock+tree',projection:'products/<id>/app -> <id>.git:app'},
     management:{registry:'workspace',execution:'forge',projectKey:'project_environment_id',bindings:'preserve-existing'},

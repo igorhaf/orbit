@@ -11,6 +11,7 @@ import {impactDigest,impactReviewReasons} from './impact-evidence.mjs';
 import {destination,valueInventory} from './architecture/value-gate.mjs';
 import {controlContract} from './control-registry.mjs';
 import {topology} from './topology.mjs';
+import {checkpointScript,replayFile} from './p06-snapshot.mjs';
 import {registry} from './architecture/registry.mjs';
 
 const host=resolve(import.meta.dirname,'../..');
@@ -38,6 +39,12 @@ const archivedInputs=Object.freeze({
   "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json": "47cf37616bf8cec8941291bf017b5d1c262f56bd0b8d99dd7ba26a07594b0d8a",
   "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_CHECKPOINT.json": "7ff31779795749a21bd7fd77cb59d7b2c6b8b0f0d97eab2ef8d45a6f7a49e090"
 });
+// The replay entry point now uses the committed historical executable and an
+// isolated second snapshot. Bind both adapters separately from the P06 inputs.
+const replayAdapters=Object.freeze({
+  [replayFile]:'b5c7f1e7f6553e9700ccf40cd70a184f7dfcd6679fdfefaafe6dfbbba8b9854a',
+  'tools/orbit/p06-snapshot.mjs':'ee8ea35056920c403c3abe126d2bc8af6be3429b7637b3e86fc2938cae7ea853'
+});
 // Read once and parse the exact verified bytes. This check is not a grant.
 // The gate always uses the host directory, never a candidate-supplied path.
 export function verifyHistoricalReview(read){
@@ -55,8 +62,11 @@ export function verifyHistoricalReview(read){
   // Only evidence inputs participate. Dispatcher and documentation tooling may evolve.
   for(const [file,expected] of Object.entries(proof.inputs)){
     if(!file.startsWith('Data Doc/') && !file.startsWith('scripts/p06-'))continue;
-    requireState(hash(read(file))===expected,'historical-input-drift:'+file);
+    const bytes=file===replayFile?checkpointScript():read(file);
+    requireState(hash(bytes)===expected,'historical-input-drift:'+file);
   }
+  for(const [file,expected] of Object.entries(replayAdapters))
+    requireState(hash(read(file))===expected,'replay-adapter-drift:'+file);
   requireState(checkpoint.goal==='P06' && checkpoint.status==='validado' &&
     checkpoint.input_fingerprint===historicalInputs['P06_VERIFICACAO.json'] &&
     checkpoint.tests.some(row=>row.id==='R10' && row.status==='pass') &&
@@ -72,7 +82,7 @@ export function verifyHistoricalReview(read){
 export function analyzerPolicy(){
   const review=verifyHistoricalReview(file=>readFileSync(join(host,file)));
   requireState(stamp(join(import.meta.dirname,'diff-analysis.mjs'))===review.analyzer,'P07-analysis-revision-unverified');
-  return {...review,previousInputs:fingerprint([archivedInputs,historicalInputs]),checkpoint:historicalInputs['P07_CHECKPOINT.json'],
+  return {...review,previousInputs:fingerprint([archivedInputs,historicalInputs,replayAdapters]),checkpoint:historicalInputs['P07_CHECKPOINT.json'],
     validators:Object.fromEntries(sources.map(id=>[id,stamp(join(import.meta.dirname,id+'.mjs'))]))};
 }
 
@@ -108,6 +118,24 @@ function inspectRevision(root,baseline,gate,files){
     consumers:delta.runtimes.map(row=>row.id),knowledge:fingerprint(current.knowledgeImpact)};
 }
 const headTree=root=>git(root,'rev-parse','HEAD^{tree}');
+
+// The independent supervisor is versioned on main, outside the 15 product
+// targets. Its live source must participate in proof invalidation alongside
+// the historical Control candidate without inheriting its deployment status.
+export function supervisorInventory(root,revision,plan){
+  const control=controlContract(),{supervisor}=plan;
+  requireState(supervisor?.repository==='orbit'&&supervisor.branch==='main'&&equal(supervisor.stages,['main'])&&
+    supervisor.path==='control'&&supervisor.bios==='control/bios.mjs'&&control.repository===supervisor.repository&&
+    control.stages.length===1&&control.stages[0].branch===supervisor.branch&&
+    !plan.targets.some(target=>target.component==='control'),'invalid-supervisor-placement');
+  const files=git(root,'ls-tree','-r',revision,'--','control','scripts/control-observe.sh',
+    'scripts/provision-control-git.mjs','tools/orbit/control-registry.mjs','tools/orbit/control','orbit.composition.json');
+  const paths=new Set(files.split('\n').map(row=>row.split('\t')[1]));
+  requireState([supervisor.bios,'control/native-promotions.mjs','control/observe.mjs','control/traffic-service.mjs',
+    'scripts/control-observe.sh',control.evidence].every(file=>paths.has(file)),'missing-supervisor-source');
+  return {id:'control',kind:'supervisor',path:supervisor.path,version:supervisor.branch,source:hash(files),
+    contract:fingerprint({control,supervisor}),dependencies:[]};
+}
 
 // The catalog is walked once. Reuse its registered projection instead of
 // inventing a second plugin discovery algorithm.
@@ -161,9 +189,8 @@ export function inventoryAt(root,plan=topology(),{preview=false}={}){
           .map(dep=>name+'/'+dep).concat('core'))});
     }
   }
-  const control=controlContract(),acm=plan.acm;
-  components.push({id:'control',kind:'supervisor',path:control.evidence,version:control.stages[0].branch,
-    source:control.sourceHash,contract:fingerprint(control),dependencies:[]});
+  const acm=plan.acm;
+  components.push(supervisorInventory(root,composition.revision,plan));
   // G18 owns the future migration. Observe the actual Forge provider now.
   const provider=git(root,'ls-tree',composition.revision,'--',acm.source);
   components.push({id:'acm',kind:'connection',path:acm.source,version:acm.status,
@@ -173,7 +200,7 @@ export function inventoryAt(root,plan=topology(),{preview=false}={}){
   requireState(components.length===included.size && registered.every(id=>included.has(id)),'incomplete-registered-scope');
   requireState(head(root)===composition.revision && (preview||!dirty(root)),'inventory-drift');
   return {composition,components:components.sort((a,b)=>a.id.localeCompare(b.id,'en')),
-    registered,architecture:fingerprint(registry),topology:fingerprint(plan.targets)};
+    registered,architecture:fingerprint(registry),topology:fingerprint({targets:plan.targets,supervisor:plan.supervisor})};
 }
 
 // A component digest is a build input. A proof key also covers the complete

@@ -157,6 +157,14 @@ Neste host, o Forge usa o PostgreSQL nativo em `~/.local/share/orbit-dev-postgre
 
 O modo `--check-peer` confere a identidade local, a propriedade do socket, o papel, o banco, os privilégios e uma trava consultiva liberada ao fim da transação. A verificação pode ser executada antes da entrega das chaves. O modo `--serve` também verifica a conexão configurada antes de abrir a porta. As credenciais da BIOS permitem acessar a interface. A promoção ainda exige o manifesto, as provas e as assinaturas do aprovador e do supervisor sobre a mesma operação.
 
+### Revisão das fontes para homologação
+
+Execute `node scripts/p06-replay.mjs` e `node scripts/p06-replay.mjs --dev` com o histórico completo disponível. O programa original do commit `c6a43b38` é lido do Git e conferido contra o SHA-256 registrado em P06. O primeiro ensaio exige a reprodução exata do JSON histórico. Na segunda leitura, a ferramenta usa os arquivos físicos atuais do conjunto escolhido e refaz a análise das importações e dos registros. Apenas as posições de linha dos registros atuais podem mudar. O resultado deve indicar 29 grupos, quatro candidatos, quatro módulos e o mesmo hash de referência. A opção `--print` emite o detalhe atual. Os recibos de P06 e P07 permanecem intactos. A verificação histórica não representa aprovação operacional.
+
+Com a árvore limpa, use `node control/hom-review.mjs <pasta-do-pacote> <sha256-do-índice>` para revisar o conjunto DEV → HOM. O comando compara o plano e as referências do backup com as seis origens Git, verifica os arquivos de evidência de DEV e monta as cinco árvores em uma área descartável. O inventário inclui o código do Control em `main` e as quinze branches de produto. A revisão registra o hash do plano, a composição, os contratos, as dependências e os impedimentos observados. Mantenha o relatório em diretório privado, fora da fila de aprovação.
+
+Confira `compatibility.sameSupervisor` e `compatibility.sameTree`. Se algum valor for falso, o recibo atesta a composição anterior. É preciso comparar as entradas afetadas e renovar os testes pertinentes antes de atribuir o resultado à nova composição. O relatório sai sem assinaturas, com `approved: false` e `activated: false`. O procedimento não move branches, não atribui saúde ao ACM e não entrega a autoridade de produção ao supervisor.
+
 ### Promoção coordenada de componentes
 
 Quando várias branches precisam avançar juntas para manter as versões compartilhadas compatíveis, execute `node control/repositories.mjs --set hom` para obter o plano DEV → HOM. Para HOM → produção use `--set prod`. A consulta só lê as referências. A promoção individual continua disponível para mudanças independentes.
