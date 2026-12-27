@@ -76,15 +76,21 @@ function certified(proof,policy,targets) {
      !Number.isSafeInteger(payload.sequence) || payload.sequence<1 || !Array.isArray(payload.releases) ||
      !verifyProof(proof.approval,policy.approver,proof.manifest) ||
      !verifyProof(proof.control,policy.supervisor,proof.manifest) || policy.supervisor===policy.approver)return false;
+  return validReleaseRows(targets,payload.releases,policy.confirm);
+}
+
+// Shape and source checks shared with the unsigned issuer worksheet.
+// No authentication or release authorization is implied by this check.
+export function validReleaseRows(targets,releases,confirm){
   const seen=new Set();
-  for(const row of payload.releases){
+  for(const row of releases){
     if(!row || typeof row!=='object' || !targets.some(t=>t.id===row.id && t.repository===row.repository) || seen.has(row.id) ||
        !/^[0-9a-f]{40}(?:[a-f0-9]{24})?$/.test(row.commit) || !/^[a-f0-9]{64}$/.test(row.artifact) ||
        typeof row.version!=='string' || typeof row.tag!=='string' ||
        !/^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)?\/v?\d+\.\d+\.\d+(?:[-+][a-zA-Z0-9.+-]+)?$/.test(row.tag) ||
        row.tag.split('/').at(-1).replace(/^v/,'')!==row.version.replace(/^v/,'') ||
        ![row.contract,row.migrations,row.scaffold].every(value=>typeof value==='string' && /^[a-f0-9]{64}$/.test(value)) ||
-       row.health!=='verified' || policy.confirm(row)!==true)return false;
+       row.health!=='verified' || confirm(row)!==true)return false;
     seen.add(row.id);
   }
   return targets.length>0 && seen.size===targets.length;

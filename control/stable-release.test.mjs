@@ -1,3 +1,4 @@
+import {worksheet,unsignedManifest,unsignedObservation} from './release-exchange.mjs';
 import {authorizeBootstrap,delegation} from './handover.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -122,4 +123,46 @@ test('bootstrap needs explicit signed delegation and loses authority on withdraw
     assert.throws(()=>check({...observed,...patch}),/baseline-drift/);
   writeFileSync(file,JSON.stringify(proof));
   assert.throws(()=>check(observed),/withdrawn/);
+});
+
+test('issuer exchange binds evidence to the backup, six sources, live listeners and two signers',t=>{
+  const snapshot=stableSources(fixture(t,false));
+  const {keys,hosts,receipt,run}=signed(snapshot);
+  const request={...snapshot,backup:fingerprint('backup'),hosts:fingerprint(hosts),authorities:{approver:'a',supervisor:'b'}};
+  const input=worksheet(request);
+  assert.equal(input.releases.length,6);
+  assert.ok(input.releases.every(row=>row.artifact===null&&row.health===null));
+  const tag=()=>true;
+  assert.throws(()=>unsignedManifest(request,input,tag),/sequence-required/);
+  input.sequence=2;
+  assert.throws(()=>unsignedManifest(request,input,tag),/invalid-release-evidence/);
+  for(const [i,{path,...row}] of receipt.manifest.payload.releases.entries())input.releases[i]=row;
+  for(const key of ['backup','hosts','registry','authorities'])
+    assert.throws(()=>unsignedManifest(request,{...input,[key]:null},tag),/worksheet-drift/);
+  for(const key of ['commit','branch','tree','artifact','version','tag','health','extra']){
+    const copy=structuredClone(input);
+    copy.releases[0][key]='wrong';
+    assert.throws(()=>unsignedManifest(request,copy,tag),/invalid-release-evidence/);
+  }
+  assert.throws(()=>unsignedManifest(request,input,()=>false),/invalid-release-evidence/);
+  const manifest=unsignedManifest(request,input,tag);
+  assert.ok(!manifest.approval&&!manifest.control);
+  const record={manifest,...keys.approve(manifest)};
+  const observe=(r,options={})=>unsignedObservation(request,r,keys,options.tag??tag,options.hosts??hosts,options.grant,now);
+  for(const field of ['approval','control']){
+    assert.throws(()=>observe({...record,[field]:null}),/independent-release-signatures/);
+  }
+  assert.throws(()=>observe(record,{tag:()=>false}),/independent-release-signatures/);
+  assert.throws(()=>observe(record,{hosts:hosts.slice(1)}),/listener-drift/);
+  const body=observe(record);
+  assert.equal(body.supervisor.handover,undefined);
+  const proof=value=>({receipts:[record],observation:{body:value,...keys.approve(value)}});
+  assert.equal(run(proof(body)).handover,null);
+  const grant=observe(record,{grant:true});
+  assert.equal(grant.supervisor.handover,delegation);
+  const issued=proof(grant);
+  assert.equal(run(issued).status,'resolved');
+  assert.equal(run(issued,{now:now+60000}).status,'blocked');
+  issued.observation.body.supervisor.commit='tampered';
+  assert.equal(run(issued).status,'blocked');
 });

@@ -79,6 +79,17 @@ export function resolveStableRelease(snapshot,hosts,proof,keys,confirmTag,now=Da
     checkedAt:body.checkedAt,expires:body.checkedAt+60000};
 }
 
+export function stableTagVerifier(){
+  const {storage}=layout(root);
+  return function confirmTag(source,tag){
+    const repo=source.repository==='orbit'?root:join(storage,source.repository+'.git');
+    const ref='refs/tags/'+tag;
+    try{
+      return git(repo,'cat-file','-t',ref)==='tag'&&git(repo,'rev-parse','--verify',ref+'^{commit}')===source.commit;
+    }catch{return false}
+  };
+}
+
 export async function inspectStableRelease(){
   const snapshot=stableSources(),directory=join(userInfo().homedir,'.config/orbit/control-git');
   const name='stable-release.json';
@@ -86,14 +97,7 @@ export async function inspectStableRelease(){
   const proof=read();
   const keys=proof?readSettings(directory).keys:null;
   const {hosts}=await inspectStableHosts();
-  const {storage}=layout(root);
-  function confirmTag(source,tag){
-    const repo=source.repository==='orbit'?root:join(storage,source.repository+'.git');
-    const ref='refs/tags/'+tag;
-    try{
-      return git(repo,'cat-file','-t',ref)==='tag'&&git(repo,'rev-parse','--verify',ref+'^{commit}')===source.commit;
-    }catch{return false}
-  }
+  const confirmTag=stableTagVerifier();
   requireState(isDeepStrictEqual(snapshot,stableSources())&&isDeepStrictEqual(proof,read()),'stable-release-drift');
   if(proof){
     const current=readSettings(directory).keys;
