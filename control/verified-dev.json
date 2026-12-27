@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "15a6d82f6227aaa59d0ef6daa7b713de02a0cc25",
+  "supervisor": "b89f0a735866a550dcc7959ec1b1c88d4cef377b",
   "verification": "disposable-postgresql-signed-dev-gateways-workspace-cards-and-pinned-checkouts",
   "components": [
     {
@@ -34,8 +34,8 @@
     {
       "id": "gastro-oceanica",
       "branch": "gastro-oceanica-dev",
-      "commit": "6cd57eb789101e59a2256f7ead58a4c0e31f168c",
-      "tree": "b38fc08959f5925034c8be410e67e938e9808cc3",
+      "commit": "429475d49d4fb84f5003a4f0f22560e3be48f0f8",
+      "tree": "23f63876e896ecafe8023010e0f7e5dc6f18d7c2",
       "read": "app/apps/api/src/runtime-identity.ts",
       "sha256": "056311ab38744dc734666c7888399d05496f9b0c8e83552d69a6a72a4151f1d4",
       "contextResources": 3
@@ -51,18 +51,23 @@
     }
   ],
   "compatibility": {
-    "tree": "c28eeeea10e51a4630ada11cdec46b77726d7f8c",
+    "tree": "5d47527c366db35c36b5046a7be180924b3d5059",
     "status": "passed",
-    "logSha256": "765e31eaad5c1c3f6be25c4a0f44e41416a33370176b2297e8fc3889d1d0fd28",
+    "logSha256": "c7846b5893b2c3a4991bf587060b4735acbc49828586fa34bcdf15fd38b993cc",
     "productionApproval": false
   },
   "evidence": {
-    "sync-composition.log": "765e31eaad5c1c3f6be25c4a0f44e41416a33370176b2297e8fc3889d1d0fd28",
+    "gastro-isolation-pre.log": "ffa4ee1ffe40b5750bace10acd1b5bc1fff02ed65b32c8325eb5694ceba0e557",
+    "gastro-isolation-post.log": "ce9ff421eca306be283f35893455d97f756d1f36ec03ea47debeb41e46472710",
+    "gastro-unit.log": "e43b221d634dfa2fd6c64a9cb0ab7da402bd3c811ceab990c651dbb05e9f7111",
+    "gastro-recheck.log": "cc811ff573c6f773f09dfe928e59e3870950de8aed9719f7527c99e7d1177d9e",
+    "gastro-isolation-policy.log": "f3dca57b798881d0c2ca5c0f60deab02c54cac07d65897c7e1e706d63afdef8b",
+    "sync-composition.log": "c7846b5893b2c3a4991bf587060b4735acbc49828586fa34bcdf15fd38b993cc",
     "sync-dispatch.json": "e8282daec6a317d13eb766067381c86f1c1828964c7d2809ff82d1d4345e7eeb",
-    "sync-contexts.json": "a74234be0a55f4a92a2781f4c1dc2c074c2b9550369a11a8ba3981000a73148d",
+    "sync-contexts.json": "620a2b12ecd993b8dc117fc87c54d1c06e3c0dbd1cb0fb45280069154cb4de88",
     "sync-cards.json": "35bea3804749cb90b222cc7c11bf5bcf11d4e1e6f8ac5b24f3395bcd08de1fa2",
     "sync-evidence.log": "ae1d8e30b7f09f575c8f7f078dc7aafc2e8bf579c76c74dd75899c5c5a7e806d",
-    "sync-control.log": "337d38dc12412634ea566ecee0784b859b66bdb655223c4e2eee277010bfb168",
+    "sync-control.log": "7dc1222083972b4b838462625349ba77fca3efc13c086a68a58c9ccd41843ff6",
     "sync-shared.log": "db04983b6bdae8a40d61ebfab120d6f090a26ac055f510c1e051d97be6fffb54",
     "sync-archive.json": "5d293f97aee02e6a232eaea1e05357c85fc560afa87d716d9d09baffb2793d3c",
     "sync-targeted-tests.log": "10bf65cf9333477de99200564a36c6f8b06af593f6c79dbf015ed92ced194bd4",
