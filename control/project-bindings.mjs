@@ -6,6 +6,7 @@ import {join,resolve} from 'node:path';
 import {runtimeEnvironment,runtimeEnvironmentPath} from '../tools/orbit/plugin-state.mjs';
 import {parsePlanningMap,publishPlanningMap} from '../tools/orbit/planning-map.mjs';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+import {exportContexts} from './context-export.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const config=JSON.parse(readFileSync(join(root,'orbit.workspace.json')));
@@ -89,8 +90,8 @@ export async function bindings(operation='--inspect'){
   let authorize;
   if(operation==='--workspace'||operation==='--link'){
     ensure(plans.every(p=>p.targetId),'missing-forge-project');
-    const index=JSON.parse(readFileSync(join(root,'workspace/data/repository-context/current.json')));
-    ensure(plans.every(p=>index.some(row=>row.id===p.id&&row.commit===p.dev.commit)),'unpublished-context');
+    const index=exportContexts(false,true);
+    ensure(plans.every(p=>index.some(row=>row.component===p.id&&row.commit===p.dev.commit)),'unpublished-context');
   }
   for(const plan of plans){
     if(operation==='--forge'&&!plan.targetId){

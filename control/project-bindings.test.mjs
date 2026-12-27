@@ -1,9 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {writeFileSync,readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {writeFileSync,readFileSync,mkdtempSync,rmSync,mkdirSync,symlinkSync} from 'node:fs';
+import {contextFiles,verifyPublished} from './context-export.mjs';
+import {execFileSync} from 'node:child_process';
 import {matchBinding,extendMap} from './project-bindings.mjs';
 import {publishPlanningMap,planningMapPlan} from '../tools/orbit/planning-map.mjs';
 
@@ -45,4 +47,66 @@ test('the general planner may preserve a mapped context but never provision its 
     assert.equal(plan.blocked.length,1);
     assert.equal(plan.changes.length,0);
   }
+});
+
+
+test('context selection reads only committed descriptors, omits machine data and rejects symlinks',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'context-export-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('/usr/bin/git',['-c','user.name=Fixture','-c','user.email=f@example.test','-c','core.hooksPath=/dev/null',...args],
+    {encoding:'utf8',cwd:dir,env:{PATH:'/usr/bin:/bin',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1'}}).trim();
+  git('init','-q','-b','core-dev');
+  mkdirSync(join(dir,'.orbit/rules'),{recursive:true});
+  writeFileSync(join(dir,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n');
+  writeFileSync(join(dir,'core-version.json'),'{}');
+  writeFileSync(join(dir,'.orbit/rules/example.md'),'token=synthetic-test-placeholder\n');
+  writeFileSync(join(dir,'.env'),'not selected');
+  git('add','.');
+  git('commit','-q','-m','fixture');
+  const commit=git('rev-parse','HEAD');
+  writeFileSync(join(dir,'core-version.json'),'dirty edits');
+  const files=contextFiles(dir,commit,'core');
+  assert.equal(files.get('core-version.json').bytes.toString(),'{}');
+  assert.equal(files.has('.env'),false);
+  assert.equal(files.get('.orbit/rules/example.md').redacted,true);
+  assert.equal(files.get('.orbit/rules/example.md').bytes.toString().includes('synthetic-test-placeholder'),false);
+  writeFileSync(join(dir,'.orbit/orbit.yaml'),'project_context:\n  documentation: [.env]\n');
+  git('add','.orbit/orbit.yaml');
+  git('commit','-q','-m','invalid');
+  assert.throws(()=>contextFiles(dir,git('rev-parse','HEAD'),'core'),/invalid-context/);
+  git('restore','--source='+commit,'--','.orbit/orbit.yaml');
+  rmSync(join(dir,'core-version.json'));
+  symlinkSync('.env',join(dir,'core-version.json'));
+  git('add','.');
+  git('commit','-q','-m','invalid-link');
+  assert.throws(()=>contextFiles(dir,git('rev-parse','HEAD'),'core'),/invalid-context/);
+});
+
+test('a private export must match the exact commit, resources, index and permissions before linking',t=>{
+  const base=mkdtempSync(join(tmpdir(),'orbit-published-context-'));
+  t.after(()=>rmSync(base,{recursive:true,force:true}));
+  const commit='a'.repeat(40),dir=join(base,'core',commit);
+  mkdirSync(dir,{recursive:true,mode:0o700});
+  const manifest={component:'core',commit},receipt=JSON.stringify(manifest)+'\n';
+  const index=[{id:'core',commit,receipt:createHash('sha256').update(receipt).digest('hex')}];
+  const files=new Map([['file',{bytes:Buffer.from('fixture')}]]);
+  const verify=()=>verifyPublished(base,[{manifest,files}]);
+  const put=(path,text,mode=0o400)=>writeFileSync(path,text,{mode,flag:'wx'});
+  put(join(base,'current.json'),JSON.stringify(index));
+  put(join(dir,'receipt.json'),receipt);
+  assert.throws(verify,/missing-context/);
+  put(join(dir,'file'),'fixture');
+  verify();
+  put(join(dir,'other'),'x');
+  assert.throws(verify,/extra-context/);
+  rmSync(join(dir,'other'));
+  rmSync(join(dir,'file'));
+  put(join(dir,'file'),'changed');
+  assert.throws(verify,/changed-context/);
+  rmSync(join(dir,'file'));
+  put(join(dir,'file'),'fixture',0o600);
+  assert.throws(verify,/unsafe-published/);
+  rmSync(join(dir,'file'));
+  symlinkSync(join(dir,'receipt.json'),join(dir,'file'));
+  assert.throws(verify,/unsafe-published/);
 });

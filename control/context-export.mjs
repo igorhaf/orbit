@@ -1,7 +1,7 @@
 // Export only the committed, bounded project descriptors needed by Workspace.
 // No Git checkout, database, working copy changes or environment files are copied.
 import {createHash,randomUUID} from 'node:crypto';
-import {mkdirSync,lstatSync,readFileSync,realpathSync,writeFileSync,renameSync,mkdtempSync,rmSync} from 'node:fs';
+import {mkdirSync,lstatSync,readFileSync,realpathSync,writeFileSync,renameSync,mkdtempSync,rmSync,readdirSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
@@ -49,7 +49,47 @@ function ensurePrivate(path){
   if(realpathSync(path)!==path||!st.isDirectory()||st.uid!==process.getuid()||(st.mode&0o077))throw Error('unsafe-context-directory');
 }
 
-export function exportContexts(write=false){
+export function verifyPublished(base,plans,index=join(base,'current.json')){
+  const check=(path,directory=false)=>{
+    const info=lstatSync(path);
+    if(realpathSync(path)!==path||info.uid!==process.getuid()||(info.mode&0o077)||
+       (directory?!info.isDirectory():!info.isFile()||info.nlink!==1||info.size>64000||(info.mode&0o222)))
+      throw Error('unsafe-published-context');
+  };
+  check(base,true);
+  check(index);
+  const original=readFileSync(index);
+  const entries=JSON.parse(original);
+  if(!Array.isArray(entries)||entries.length!==plans.length)throw Error('invalid-context-index');
+  for(const {manifest,files} of plans){
+    const parent=join(base,manifest.component),dir=join(parent,manifest.commit);
+    check(parent,true);
+    check(dir,true);
+    const receipt=Buffer.from(JSON.stringify(manifest)+'\n');
+    if(!entries.some(item=>item.id===manifest.component&&item.commit===manifest.commit&&item.receipt===digest(receipt)))
+      throw Error('unpublished-context');
+    const expected=new Map([['receipt.json',receipt],...[...files].map(([name,{bytes}])=>[name,bytes])]);
+    const directories=new Set();
+    for(const name of expected.keys()){
+      for(let dir=dirname(name);dir!=='.';dir=dirname(dir))directories.add(dir);
+    }
+    function inspect(prefix){
+      for(const part of readdirSync(join(dir,prefix))){
+        const name=join(prefix,part),path=join(dir,name);
+        if(directories.has(name)){check(path,true);inspect(name);continue;}
+        if(!expected.has(name))throw Error('extra-context-resource');
+        check(path);
+        if(!expected.get(name).equals(readFileSync(path)))throw Error('changed-context-resource');
+        expected.delete(name);
+      }
+    }
+    inspect('');
+    if(expected.size)throw Error('missing-context-resource');
+  }
+  if(!original.equals(readFileSync(index)))throw Error('published-context-changed');
+}
+
+export function exportContexts(write=false,verify=false){
   verifyInitialComposition(root);
   const {storage,composition}=layout(root);
   const before=repositoryMatrix(root);
@@ -87,11 +127,16 @@ export function exportContexts(write=false){
     const index=plans.map(({manifest})=>({id:manifest.component,commit:manifest.commit,receipt:digest(JSON.stringify(manifest)+'\n')}));
     const temp=join(base,'.'+randomUUID()+'.tmp');
     writeFileSync(temp,JSON.stringify(index)+'\n',{mode:0o400,flag:'wx',flush:true});
-    try{renameSync(temp,join(base,'current.json'));}finally{rmSync(temp,{force:true});}
+    try{
+      verifyPublished(base,plans,temp);
+      if(JSON.stringify(before)!==JSON.stringify(repositoryMatrix(root)))throw Error('refs-changed-during-export');
+      renameSync(temp,join(base,'current.json'));
+    }finally{rmSync(temp,{force:true});}
   }
-  return plans.map(({manifest})=>({component:manifest.component,commit:manifest.commit,resources:manifest.files.length,written:write}));
+  if(verify||write)verifyPublished(base,plans);
+  return plans.map(({manifest})=>({component:manifest.component,commit:manifest.commit,resources:manifest.files.length,written:write,verified:verify||write}));
 }
 if(process.argv[1]===import.meta.filename){
-  if(process.argv.length>3||process.argv[2]&&process.argv[2]!=='--write')throw Error('Use --write or omit to preview');
-  console.log(JSON.stringify(exportContexts(process.argv[2]==='--write'),null,2));
+  if(process.argv.length>3||process.argv[2]&&!['--write','--verify'].includes(process.argv[2]))throw Error('Use --write, --verify or omit to preview');
+  console.log(JSON.stringify(exportContexts(process.argv[2]==='--write',process.argv[2]==='--verify'),null,2));
 }

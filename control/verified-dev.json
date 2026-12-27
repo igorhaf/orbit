@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "fa7c2f0f024dba21e0a50ccecebe6b6ef73e4856",
+  "supervisor": "e900b0999b78ee2dc85218c70ae6571157d2bdf5",
   "verification": "disposable-postgresql-and-fixture-actors",
   "components": [
     {
       "id": "workspace",
       "branch": "workspace-dev",
-      "commit": "12aa9e7816f8d89fde977505d459d33ff2c697ee",
-      "tree": "1ed188c94f5d2296a84e25f0d83e1303084e4e89",
+      "commit": "155a22f412a56cf1f5d091ac03ffbdd5212a0c6e",
+      "tree": "81f139956843190adfc50d19b13fa81fbd0580d8",
       "read": "apps/api/src/runtime-identity.ts",
-      "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d"
+      "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
+      "contextResources": 31
     },
     {
       "id": "forge",
@@ -18,7 +19,8 @@
       "commit": "4327b37d9770f4fa13c237d35c7e787706a43a1c",
       "tree": "443bdb8f8f20777b655a9006490d1aa3cccb20cb",
       "read": "apps/api/src/runtime-identity.ts",
-      "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92"
+      "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
+      "contextResources": 27
     },
     {
       "id": "core",
@@ -26,7 +28,8 @@
       "commit": "5bd267de16d864906ac009a283414c651abb6564",
       "tree": "6644c1af16f2b34451ecf14184df1155ecab1035",
       "read": "core-version.json",
-      "sha256": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584"
+      "sha256": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
+      "contextResources": 2
     },
     {
       "id": "gastro-oceanica",
@@ -34,7 +37,8 @@
       "commit": "9a170790118b2bf9eab89d1161ffd0ea3096e094",
       "tree": "7b6aa935776d7c4b1aa3f7a18a95541d51ef99c7",
       "read": "app/apps/api/src/runtime-identity.ts",
-      "sha256": "056311ab38744dc734666c7888399d05496f9b0c8e83552d69a6a72a4151f1d4"
+      "sha256": "056311ab38744dc734666c7888399d05496f9b0c8e83552d69a6a72a4151f1d4",
+      "contextResources": 3
     },
     {
       "id": "rumo",
@@ -42,7 +46,14 @@
       "commit": "333eb17d078cde6d7c319598435089daeab6062f",
       "tree": "e17e267a5259b15f307b0a601aea660240d8b3e3",
       "read": "app/apps/api/src/runtime-identity.ts",
-      "sha256": "e5b6bada03c18701c7b7933ea222b7b793981abf51061ea0836149d8dd09b82d"
+      "sha256": "e5b6bada03c18701c7b7933ea222b7b793981abf51061ea0836149d8dd09b82d",
+      "contextResources": 3
     }
-  ]
+  ],
+  "compatibility": {
+    "tree": "00d2c632eaf20ac6657fd5341fa34e3c3951c4df",
+    "status": "passed",
+    "logSha256": "6c65431e45770ac4ef9d5ab7d907894f7381ced6ac5cc77530b22ac9c685b0b7",
+    "productionApproval": false
+  }
 }
