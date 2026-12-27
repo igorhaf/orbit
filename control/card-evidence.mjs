@@ -38,6 +38,8 @@ const sources={
     [api+'plugins/codex-ide/codex-ide.controller.ts','proposeCardFacets','Propostas para Gestão e Desenvolvimento',['facetas']],
     ['apps/web/plugins/codex-ide/Sidebar.tsx','CodexIdeSidebar','Conversa lateral do Codex',['codex ide','painel codex']],
     ['apps/web/components/card-dialog.tsx','CardDialog','Detalhes do cartão',['modal do cartão']],
+    ['apps/web/plugins/workspace-help/FeatureHelp.tsx','FeatureHelp','Ajuda contextual da wiki',['ajuda contextual','ícone de ia']],
+    ['apps/web/plugins/environment-management/StageVersions.tsx','StageVersions','Comparação de DEV, HOM e PROD',['comparar versões','versões e publicação']],
     [runtime+'rag-monitoring.ts','RagMonitoringService','Monitoramento de contexto e consumo',['rag','tokens']],
     [runtime+'product-repository-settings.ts','ProductRepositorySettingsService','Configuração dos repositórios',['repositórios']],
   ],

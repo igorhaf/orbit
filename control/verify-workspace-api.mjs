@@ -12,6 +12,8 @@ import {withFixtureDatabases} from './fixture-postgres.mjs';
 import {layout,repositoryMatrix,verifyDispatchInputs} from './inventory.mjs';
 import {exportContexts} from './context-export.mjs';
 import {plans,stageEnvironment} from './stage-layout.mjs';
+import {stageVersions} from './stage-versions.mjs';
+import {promotionStatus,writeProjection} from './board-promotions.mjs';
 import {workspaceState} from './product-remotes.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -95,6 +97,19 @@ async function checkApi(request,account,pool,components,matrix){
     return {token,id:user.id};
   };
   const admin=await login(account.email),member=await login(account.member);
+  const versionsPath='/environment-management/versions';
+  await request('GET',versionsPath,undefined,null,401);
+  const {snapshot}=await request('GET',versionsPath,undefined,admin.token,200);
+  assert.equal(snapshot.supervisor,matrix[0].commit);
+  assert.equal(snapshot.products.length,5);
+  for(const item of snapshot.products){
+    assert.deepEqual(item.versions.map(row=>row.stage),['dev','hom','prod']);
+    for(const row of item.versions){
+      assert.equal(row.commit,matrix.find(r=>r.stage===row.stage&&r.component===item.id).commit);
+      assert.deepEqual(row.waiting,row.stage==='dev'?[]:promotionStatus(matrix,item.id,row.stage).waiting);
+      assert.equal(row.running,null);
+    }
+  }
   const list=async()=> (await request('GET',path,undefined,admin.token,200)).repositories;
   const initial=await list();
   assert.equal(initial.length,5);
@@ -144,6 +159,10 @@ async function verify(){
   try{
     const home=join(base,plan.slot),stage=stageEnvironment(plan,'api',base);
     for(const part of ['','data','home','tmp','backups'])mkdirSync(join(home,part),{mode:0o700});
+    const versions=stageVersions(root,layout(root).storage,composition,matrix);
+    const boards=composition.components.map(c=>({environment:c.projectEnvironmentId,
+      stages:['hom','prod'].map(to=>promotionStatus(matrix,c.id,to))}));
+    writeProjection(stage.ORBIT_ROOT_DIR,JSON.stringify({checkedAt:new Date().toISOString(),boards,versions}));
     const contexts=join(root,'workspace/data/repository-context');
     mkdirSync(join(home,'context'),{mode:0o700});
     for(const row of matrix.filter(r=>r.stage==='dev')){

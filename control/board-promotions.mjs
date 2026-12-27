@@ -1,6 +1,8 @@
-import {writeFileSync,renameSync,mkdirSync} from 'node:fs';
+import {writeFileSync,renameSync,mkdirSync,lstatSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
+import {privateDirectory,stageBase} from './stage-layout.mjs';
+import {stageVersions,checkSnapshot} from './stage-versions.mjs';
 import {layout,repositoryMatrix} from './inventory.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -27,17 +29,41 @@ export function requireNativeStages(matrix,id,to){
 }
 
 // Display only. Control rechecks the live matrix under its write lease.
-export function publishBoardPromotions(){
-  const {composition}=layout(root),matrix=repositoryMatrix(root);
+export function publishBoardPromotions(observation){
+  const {composition,storage}=layout(root),matrix=repositoryMatrix(root);
   const boards=composition.components.map(({id,projectEnvironmentId})=>({
     environment:projectEnvironmentId,stages:['hom','prod'].map(to=>promotionStatus(matrix,id,to))
   }));
-  const directory=join(root,'.orbit/local');
-  mkdirSync(directory,{recursive:true,mode:0o700});
-  const temp=join(directory,randomUUID()+'.tmp');
-  writeFileSync(temp,JSON.stringify({checkedAt:new Date().toISOString(),boards})+'\n',{flag:'wx',mode:0o600});
-  renameSync(temp,join(directory,'board-promotions.json'));
+  const versions=stageVersions(root,storage,composition,matrix,observation);
+  checkSnapshot(matrix,repositoryMatrix(root));
+  const body=JSON.stringify({checkedAt:new Date().toISOString(),boards,versions})+'\n';
+  writeProjection(root,body);
+  const dev=join(stageBase,'workspace-dev');
+  if(lstatSync(dev,{throwIfNoEntry:false})){
+    for(const dir of [stageBase,dev,join(dev,'data')])privateDirectory(dir);
+    writeProjection(join(dev,'data'),body);
+  }
   return boards;
 }
 
-if(process.argv[1]===import.meta.filename&&process.argv[2]==='--write')console.log(JSON.stringify(publishBoardPromotions()));
+export function writeProjection(dataRoot,body){
+  let directory=dataRoot;
+  for(const part of ['.orbit','local']){
+    directory=join(directory,part);
+    if(!lstatSync(directory,{throwIfNoEntry:false}))mkdirSync(directory,{mode:0o700});
+    if(dataRoot!==root)privateDirectory(directory);
+    else if(!lstatSync(directory).isDirectory())throw Error('invalid-projection-directory');
+  }
+  const temp=join(directory,randomUUID()+'.tmp');
+  writeFileSync(temp,body,{flag:'wx',mode:0o600});
+  renameSync(temp,join(directory,'board-promotions.json'));
+}
+
+if(process.argv[1]===import.meta.filename&&process.argv[2]==='--write'){
+  const {inspectStableRelease}=await import('./stable-release.mjs');
+  const observation=await inspectStableRelease().catch(()=>{
+    console.error('Versão ativa sem confirmação. Publicando somente referências Git e escuta das portas.');
+    return null;
+  });
+  console.log(JSON.stringify(publishBoardPromotions(observation)));
+}

@@ -3,7 +3,8 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
-import {stableRoots} from '../tools/orbit/stable-sources.mjs';
+import {execFileSync} from 'node:child_process';
+import {realpathSync,lstatSync} from 'node:fs';
 import {plans,root} from './stage-layout.mjs';
 
 const config=JSON.parse(readFileSync(join(root,'orbit.workspace.json'),'utf8'));
@@ -16,6 +17,11 @@ const catalog=loadComposition(root).components.flatMap(component=>{
 });
 const data=JSON.stringify(catalog,null,2)+'\n';
 if(process.argv.includes('--write')){
-  const path=join(root,stableRoots(config).workspace,'apps/web/plugins/project-boards/board-environments.json');
+  const workspace=loadComposition(root).components.find(c=>c.id==='workspace');
+  const cwd=join(root,workspace.devCheckout),file='apps/web/plugins/project-boards/board-environments.json',path=join(cwd,file);
+  const git=(...args)=>execFileSync('git',args,{cwd,encoding:'utf8'}).trim();
+  if(realpathSync(path)!==path||lstatSync(path).nlink!==1||git('rev-parse','--show-toplevel')!==cwd||
+    git('branch','--show-current')!==workspace.branches.dev||git('status','--porcelain','--',file))
+    throw Error('review-workspace-dev-checkout');
   writeFileSync(path,data);
 }else process.stdout.write(data);
