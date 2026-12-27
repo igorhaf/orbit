@@ -60,7 +60,7 @@ function provisionTools(dir){
   }
 }
 
-export function verifyComposition(stage){
+export function verifyComposition(stage,{registry=false}={}){
   requireState(['dev','hom','prod'].includes(stage),'select-dev-hom-or-prod');
   verifyInitialComposition(root);
   const {storage,composition}=layout(root);
@@ -71,6 +71,8 @@ export function verifyComposition(stage){
   try{
     const receipt=assemble(dir,root,storage,composition,before,stage);
     console.log(JSON.stringify(receipt));
+    if(registry)execFileSync(process.execPath,['tools/orbit/architecture/generate-diagrams.mjs','--check-projection'],
+      {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:'inherit',timeout:30000});
     provisionTools(dir);
     execFileSync(process.execPath,['tools/orbit/cli.mjs','core','verify','--run','--no-receipt'],
       {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:'inherit',timeout:1800000});
@@ -79,4 +81,8 @@ export function verifyComposition(stage){
     return {...receipt,verification:'passed',activated:false};
   }finally{rmSync(dir,{recursive:true,force:true});}
 }
-if(process.argv[1]===import.meta.filename)console.log(JSON.stringify(verifyComposition(process.argv[2])));
+if(process.argv[1]===import.meta.filename){
+  const registry=process.argv[3]==='--registry';
+  requireState(process.argv.length===(registry?4:3),'select-stage-and-optional-registry');
+  console.log(JSON.stringify(verifyComposition(process.argv[2],{registry})));
+}

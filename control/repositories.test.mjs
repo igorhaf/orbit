@@ -200,3 +200,50 @@ test('native BIOS displays only signed proposals, applies by ID and rejects repl
       assert.doesNotMatch(await (await fetch(url+'/',{headers:basic})).text(),/<form/);
     }finally{await server.close();}
   }));
+
+test('mounted production requires a fresh plan and maintenance bound to the exact clean worktree',async t=>
+  withFixtureDatabases(async coordinationPool=>{
+    const {root,dev}=laboratory(t),keys={...laboratoryAuthority(),stage:'laboratory'};
+    writeFileSync(join(root,'.gitignore'),'/products/rumo/\n');
+    git(root,'add','.gitignore');
+    git(root,'commit','-m','ignore independent production');
+    const {manifest,observed}=candidate(root,dev,keys);
+    let homolog,maintenance;
+    const manager=productPromotions({root,keys,coordinationPool,observe:()=>({observed,homolog,maintenance,integrationGate:manifest.payload.gate})});
+    const request=to=>{
+      const intent={plan:manager.plan('rumo',to),stage:keys.stage,release:manifest.manifestSha256,
+        homolog:homolog?fingerprint(homolog):null,expires:Date.now()+30000};
+      return {intent,manifest,...keys.approve(intent)};
+    };
+    const receipt=await manager.apply(request('hom'));
+    homolog={digest:fingerprint(receipt),verification:fingerprint('verified'),type:'healthy',target:'homolog',health:{ok:true},
+      artifact:manifest.payload.artifact,configuration:manifest.payload.configuration,manifest:manifest.manifestSha256,commit:receipt.commit};
+    const bare=request('prod'),path=join(root,'products/rumo');
+    git(dev,'worktree','add',path,'rumo');
+    await assert.rejects(manager.apply(bare),/plan-expired/);
+    const next=request('prod'),previous=head(path);
+    await assert.rejects(manager.apply(next),/production-maintenance-required/);
+    maintenance={component:'rumo',checkout:'products/rumo',quiescent:true,previous,next:head(dev),verifiedBackup:fingerprint('backup')};
+    for(const patch of [{checkout:'products/dev/rumo'},{quiescent:false},{previous:head(dev)},{verifiedBackup:''}]){
+      const saved=maintenance;
+      maintenance={...saved,...patch};
+      await assert.rejects(manager.review(next),/production-maintenance-required/);
+      maintenance=saved;
+    }
+    writeFileSync(join(path,'local'),'preserve');
+    await assert.rejects(manager.apply(next),/checkout-changed/);
+    assert.equal(head(path),previous);
+    rmSync(join(path,'local'));
+    git(dev,'worktree','lock',path);
+    await assert.rejects(manager.review(next),/unexpected-production-mount/);
+    git(dev,'worktree','unlock',path);
+    const proposal=await manager.review(next);
+    assert.equal(proposal.mountedProduction,true);
+    assert.match(bios(root,[proposal]),/arquivos locais de produção/);
+    const result=await manager.apply(next);
+    assert.equal(result.maintenance,fingerprint(maintenance));
+    assert.equal(result.published,false);
+    assert.equal(head(path),head(dev));
+    assert.deepEqual(await manager.apply(next),result);
+    assert.equal(git(path,'status','--porcelain'),'');
+  }));

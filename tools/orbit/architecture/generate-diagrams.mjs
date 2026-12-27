@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {architectureProjection} from '../host-sources.mjs';
 import {existsSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
@@ -33,7 +34,7 @@ if(requestedIndex>=0||review){
  if(review){await print(JSON.stringify({schemaVersion:1,operation:'architecture-knowledge-review',knowledge,projectionHash:createHash('sha256').update(serialized).digest('hex'),components:registry.nodes.length,relations:registry.relations.length,views:registry.views.length},null,2)+'\n');process.exit(0);}
 }
 if(process.argv.includes('--check-projection')){
- const target=resolve(root,'workspace/app/apps/web/public/architecture-registry.json');
+ const target=resolve(root,architectureProjection);
  if(!existsSync(target)||readFileSync(target,'utf8')!==serialized)throw new Error('Projeção do Architecture Registry divergente; gere com --json.');
  await print(`Architecture Registry: projeção sincronizada, ${registry.views.length} fluxos.\n`);
  process.exit(0);

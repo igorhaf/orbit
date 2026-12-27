@@ -20,11 +20,12 @@ export function bios(root,proposals=[]){
       ${['dev','hom','prod'].map(stage=>`<td>${cell(stages.find(row=>row.stage===stage))}</td>`).join('')}
       <td><span class="${same?'equal':'different'}">${same?'Mesmo commit':'Há diferenças'}</span></td></tr>`;
   }).join('');
-  const forms=proposals.map(({operation,component,source,previous,from,to,proof,expires})=>`
+  const forms=proposals.map(({operation,component,source,previous,from,to,proof,expires,mountedProduction})=>`
     <form method="post" action="/promote">
       <strong>${escape(names[component])} · ${from==='dev'?'DEV → Homologação':'Homologação → Produção'}</strong>
       <p>Substituir <code>${escape(previous.slice(0,12))}</code> por <code>${escape(source.slice(0,12))}</code>
       até ${escape(new Date(expires).toLocaleTimeString('pt-BR',{timeZone:'America/Recife'}))} (Recife).</p>
+      ${mountedProduction?'<p>A operação atualizará os arquivos locais de produção durante a manutenção aprovada.</p>':''}
       <input type="hidden" name="operation" value="${escape(operation)}">
       <input type="hidden" name="proof" value="${escape(proof)}">
       <label><input type="checkbox" required name="confirm" value="yes"> Confirmo a atualização local de ${escape(names[component])}</label>

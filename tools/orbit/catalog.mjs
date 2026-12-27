@@ -1,3 +1,4 @@
+import {architectureProjection} from './host-sources.mjs';
 import { impactDigest } from './impact-evidence.mjs';
 import { safePath } from './shared.mjs';
 import { dependencyCycleObservation, impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
@@ -823,7 +824,7 @@ export async function execute(command, args, context) {
       const runtime=option(args,'--runtime'),path=option(args,'--path');
       if(args.includes('--path')&&!path||args.includes('--runtime')&&!runtime)throw new Error('Dependency inventory requires an explicit option value.');
       const architecture=args.includes('--architecture')
-        ? JSON.parse(readFileSync(resolve(context.root,'workspace/app/apps/web/public/architecture-registry.json'),'utf8')).nodes : undefined;
+        ? JSON.parse(readFileSync(resolve(context.root,architectureProjection),'utf8')).nodes : undefined;
       const rolePlan=option(args,'--role-plan'),proposedLayer=option(args,'--proposed-layer');
       if(args.includes('--role-plan')&&!rolePlan||args.includes('--proposed-layer')&&(!proposedLayer||!path)||rolePlan&&proposedLayer)throw new Error('Role preview requires a plan or one source and proposed layer.');
       let roleProposals;

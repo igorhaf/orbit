@@ -1,3 +1,4 @@
+import {architectureProjection} from './host-sources.mjs';
 import {createHash,createHmac,randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
@@ -126,7 +127,7 @@ export async function execute(_command,args,{root}){
   if(!response.ok){await response.body?.cancel().catch(()=>{});return {ok:false,operation:'observability-verify',hours:options.hours,error:`gateway-http-${response.status}`}}
   let value;
   try{value=await response.json()}catch{return {ok:false,operation:'observability-verify',hours:options.hours,error:'invalid-json'}}
-  const registry=JSON.parse(readFileSync(resolve(root,'workspace/app/apps/web/public/architecture-registry.json'),'utf8'));
+  const registry=JSON.parse(readFileSync(resolve(root,architectureProjection),'utf8'));
   const registeredEdges=new Set(registry.relations.map(relation=>relation.id));
   const summary=summarize(value,options.hours,registeredEdges);
   const observedComponents=new Set(summary.componentObservations.filter(row=>row.events>0).map(row=>row.component));
