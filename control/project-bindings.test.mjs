@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {writeFileSync,readFileSync,mkdtempSync,rmSync,mkdirSync,symlinkSync} from 'node:fs';
 import {contextFiles,verifyPublished} from './context-export.mjs';
 import {execFileSync} from 'node:child_process';
-import {matchBinding,extendMap,linkProjects,checkDispatchHost,developmentPolicy} from './project-bindings.mjs';
+import {checkCatalog,checkRegistration,matchBinding,extendMap,linkProjects,checkDispatchHost,developmentPolicy} from './project-bindings.mjs';
 import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
 import {publishPlanningMap,planningMapPlan} from '../tools/orbit/planning-map.mjs';
 
@@ -31,6 +31,36 @@ test('stable platform hosts serve product Goals while HOM only validates',()=>{
     assert.deepEqual(policy.promotions.map(p=>p.waiting),[['workspace'],['forge']]);
   }
   assert.throws(()=>developmentPolicy(composition,matrix,'unknown'),/unknown-development-target/);
+});
+
+test('registration checks the entire catalog before probing a route without a usable commit',async()=>{
+  const components=loadComposition(join(import.meta.dirname,'..')).components.map(c=>({...c,remote:'git@example.test:org/'+c.id+'.git'}));
+  const supervisor={repository:'orbit',branch:'main',remote:'origin'};
+  const repositories=components.map(c=>({component_id:c.id,project_environment_id:c.projectEnvironmentId,
+    checkout_path:c.checkout,dev_branch:c.branches.dev,hom_branch:c.branches.hom,prod_branch:c.branches.prod,remote_url:c.remote}));
+  checkCatalog(components.map(c=>({...c,remote:null})),{supervisor,
+    repositories:repositories.map(row=>({...row,remote_url:null}))});
+  const url='/environment-management/repositories';
+  const calls=[];
+  const check=(catalog,status)=>checkRegistration(components,async(...args)=>{
+    calls.push(args);
+    return args[2]==='GET'?catalog:status;
+  });
+  for(const catalog of [null,{supervisor:{...supervisor,branch:'dev'},repositories},
+    {supervisor,repositories:repositories.slice(1)},{supervisor,repositories:[...repositories,repositories[0]]},
+    ...['dev_branch','hom_branch','prod_branch','project_environment_id','checkout_path','remote_url'].map(field=>({
+      supervisor,repositories:[...repositories.slice(0,-1),{...repositories.at(-1),[field]:'different'}]})),
+    {supervisor,repositories:[...repositories.slice(0,-1),{...repositories.at(-1),remote_url:null}]}]){
+    calls.length=0;
+    await assert.rejects(check(catalog,400),/workspace/);
+    assert.deepEqual(calls,[[url,undefined,'GET']]);
+  }
+  for(const [status,route] of [[400,'invalid-input-rejected'],[401,'unauthorized'],[403,'forbidden'],
+    [404,'route-not-found'],[503,'unexpected-response'],[201,'unexpected-response']]){
+    calls.length=0;
+    assert.deepEqual(await check({supervisor,repositories},status),{catalog:5,route,status});
+    assert.deepEqual(calls,[[url,undefined,'GET'],[url+'/workspace/project',{},'POST',true]]);
+  }
 });
 
 test('staging preserves prior mappings, requires exact projects and refuses collisions',t=>{

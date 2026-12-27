@@ -7,7 +7,8 @@ import {join,resolve} from 'node:path';
 import {homedir} from 'node:os';
 import {githubRemote,validateComposition} from '../tools/orbit/composition-manifest.mjs';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
-import {workspaceRepositories} from './project-bindings.mjs';
+import {workspaceRepositories,workspaceState} from './project-bindings.mjs';
+export {workspaceState};
 
 const root=resolve(import.meta.dirname,'..');
 const file=join(root,'orbit.composition.json');
@@ -69,14 +70,6 @@ export function prepareDestinations(plans,owner,protocol,prepare,ops){
     ensure(ops.exists(owner,c.id),'github-creation-unverified-'+c.id);
     ops.refs(repo,c);
   }
-}
-export function workspaceState(c,rows){
-  const matching=rows.filter(row=>row.component_id===c.id);
-  const row=matching[0];
-  ensure(matching.length===1&&row.project_environment_id===c.projectEnvironmentId&&row.checkout_path===c.checkout&&
-    row.dev_branch===c.branches.dev&&row.hom_branch===c.branches.hom&&row.prod_branch===c.branches.prod&&
-    (row.remote_url===null||row.remote_url===c.remote),'workspace-conflict-'+c.id);
-  return row.remote_url!==null;
 }
 export function localState(repo,c){
   const names=git(repo,'remote').split('\n').filter(Boolean);

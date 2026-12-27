@@ -46,25 +46,55 @@ function host(id,port,stage){
     }finally{await db.end();}
   }
   async function authorize(owner){
-    const request=async(path,body,token,method='POST')=>{
+    const request=async(path,body,token,method='POST',statusOnly=false)=>{
       const response=await fetch('http://127.0.0.1:'+port+path,{method,redirect:'error',signal:AbortSignal.timeout(8000),
         headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+      if(statusOnly){await response.body?.cancel();return response.status;}
       if(!response.ok){await response.body?.cancel();throw Error(id+' '+path+' HTTP '+response.status);}
       return response.json();
     };
     ensure(env.ORBIT_BOOTSTRAP_ROOT_PASSWORD,'missing-local-login');
     const {token,user}=await request('/auth/login',{email,password:env.ORBIT_BOOTSTRAP_ROOT_PASSWORD});
     ensure(user?.is_root&&user.id===owner&&typeof token==='string'&&token,'unexpected-actor');
-    return (path,body,method)=>request(path,body,token,method);
+    return (path,body,method,statusOnly)=>request(path,body,token,method,statusOnly);
   }
   return {inspect,authorize,email,runtime,map:parsePlanningMap(env.ORBIT_FORGE_CODEX_PROJECT_MAP)};
+}
+
+export function workspaceState(c,rows){
+  const matching=rows.filter(row=>row.component_id===c.id);
+  const row=matching[0];
+  ensure(matching.length===1&&row.project_environment_id===c.projectEnvironmentId&&row.checkout_path===c.checkout&&
+    row.dev_branch===c.branches.dev&&row.hom_branch===c.branches.hom&&row.prod_branch===c.branches.prod&&
+    (row.remote_url===null||row.remote_url===c.remote),'workspace-conflict-'+c.id);
+  return row.remote_url!==null;
+}
+
+const repositoryPath='/environment-management/repositories';
+export function checkCatalog(components,catalog){
+  const {supervisor,repositories}=catalog??{};
+  ensure(supervisor?.repository==='orbit'&&supervisor.branch==='main'&&supervisor.remote==='origin'&&
+    Array.isArray(repositories)&&repositories.length===components.length,'unexpected-workspace-catalog');
+  for(const component of components){
+    const configured=workspaceState(component,repositories);
+    ensure(configured===Boolean(component.remote),'workspace-remote-drift-'+component.id);
+  }
+}
+
+// Probe the shared controller with no commit. Neither a checkout path nor a
+// usable registration can be sent here. A 400 only proves input rejection.
+export async function checkRegistration(components,request){
+  checkCatalog(components,await request(repositoryPath,undefined,'GET'));
+  const status=await request(repositoryPath+'/workspace/project',{},'POST',true);
+  const route=({400:'invalid-input-rejected',401:'unauthorized',403:'forbidden',404:'route-not-found'})[status]??'unexpected-response';
+  return {catalog:components.length,route,status};
 }
 
 export async function workspaceRepositories(){
   const workspace=host('prod',4000,layout(root).composition.dispatch.hostStage);
   const {owner}=await workspace.inspect();
   const request=await workspace.authorize(owner);
-  const url='/environment-management/repositories';
+  const url=repositoryPath;
   return {list:async()=>(await request(url,undefined,'GET')).repositories,
     update:(id,settings)=>request(url+'/'+id,settings,'PUT')};
 }
@@ -101,7 +131,7 @@ export function linkProjects(storage,plans,map,path,original,recheck){
 }
 
 export async function bindings(operation='--inspect'){
-  ensure(['--forge','--workspace','--inspect','--preflight','--link'].includes(operation),'invalid-operation');
+  ensure(['--forge','--workspace','--inspect','--preflight','--check-registration','--link'].includes(operation),'invalid-operation');
   verifyInitialComposition(root);
   const {composition,storage}=layout(root),before=repositoryMatrix(root);
   const {dispatch}=composition;
@@ -119,11 +149,20 @@ export async function bindings(operation='--inspect'){
     return {id:c.id,dev,internal,path,context,name,sourceName,sourceId,targetId};
   });
   let authorize;
-  if(['--workspace','--link','--preflight'].includes(operation)){
+  if(['--workspace','--link','--preflight','--check-registration'].includes(operation)){
     verifyDispatchInputs(root,before);
     ensure(plans.every(p=>p.targetId),'missing-forge-project');
     const index=exportContexts(false,true);
     ensure(plans.every(p=>index.some(row=>row.component===p.id&&row.commit===p.dev.commit)),'unpublished-context');
+  }
+  if(operation==='--check-registration'||operation==='--workspace'||operation==='--link'){
+    authorize=await workspace.authorize(source.owner);
+    if(operation==='--check-registration'){
+      const result=await checkRegistration(composition.components,authorize);
+      verifyDispatchInputs(root,before);
+      return result;
+    }
+    checkCatalog(composition.components,await authorize(repositoryPath,undefined,'GET'));
   }
   for(const plan of plans){
     if(operation==='--forge'&&!plan.targetId){
@@ -133,8 +172,7 @@ export async function bindings(operation='--inspect'){
       plan.targetId=created.id;
     }
     if(operation==='--workspace'&&!plan.sourceId){
-      authorize??=await workspace.authorize(source.owner);
-      const created=await authorize('/environment-management/repositories/'+plan.id+'/project',{commit:plan.dev.commit});
+      const created=await authorize(repositoryPath+'/'+plan.id+'/project',{commit:plan.dev.commit});
       ensure(created.component===plan.id&&created.branch===plan.dev.branch&&created.commit===plan.dev.commit&&idPattern.test(created.projectId),'invalid-workspace-response');
       plan.sourceId=created.projectId;
     }
@@ -147,6 +185,10 @@ export async function bindings(operation='--inspect'){
         matchBinding(fresh.projects,p.context,p.sourceName,p.internal)===p.sourceId,'project-drift');
     }
     ensure(JSON.stringify(before)===JSON.stringify(repositoryMatrix(root)),'ref-drift');
+  }
+  if(operation==='--workspace'||operation==='--link'){
+    checkCatalog(composition.components,await authorize(repositoryPath,undefined,'GET'));
+    verifyDispatchInputs(root,before);
   }
   if(operation==='--link'){
     const path=runtimeEnvironmentPath(root,forge.runtime),original=readFileSync(path,'utf8');
@@ -182,6 +224,6 @@ export function developmentPolicy({dispatch,components},matrix,id){
 }
 
 if(process.argv[1]===import.meta.filename){
-  if(process.argv.length>3)throw Error('Use --inspect, --preflight, --forge, --workspace or --link');
+  if(process.argv.length>3)throw Error('Use --inspect, --preflight, --check-registration, --forge, --workspace or --link');
   console.log(JSON.stringify(await bindings(process.argv[2]),null,2));
 }

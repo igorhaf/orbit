@@ -14,7 +14,7 @@ import {exportContexts} from './context-export.mjs';
 import {plans,stageEnvironment} from './stage-layout.mjs';
 import {stageVersions} from './stage-versions.mjs';
 import {promotionStatus,writeProjection} from './board-promotions.mjs';
-import {workspaceState} from './product-remotes.mjs';
+import {checkRegistration,workspaceState} from './project-bindings.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const workspace=join(root,'products/dev/workspace'),api=join(workspace,'apps/api');
@@ -74,6 +74,7 @@ async function serve(home,stage,pool,run){
           headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},
           signal:AbortSignal.timeout(8000),redirect:'error'});
         const result=await response.json();
+        if(status==='status-only')return response.status;
         assert.equal(response.status,status,method+' '+path+' HTTP '+response.status);
         return result;
       });
@@ -116,13 +117,20 @@ async function checkApi(request,account,pool,components,matrix){
   const results=[];
   for(const c of components){
     assert.equal(workspaceState(c,initial),false);
-    const row=matrix.find(r=>r.component===c.id&&r.stage==='dev');
-    const url=path+'/'+c.id,project=url+'/project';
+    const url=path+'/'+c.id;
     const settings={remoteUrl:c.remote,devBranch:c.branches.dev,homBranch:c.branches.hom,prodBranch:c.branches.prod};
     await request('PUT',url,settings,member.token,403);
     await request('PUT',url,{...settings,devBranch:c.branches.prod},admin.token,400);
     await request('PUT',url,{...settings,remoteUrl:'https://user:password@example.test/private.git'},admin.token,400);
     await request('PUT',url,settings,admin.token,200);
+  }
+  const registration=await checkRegistration(components,(route,body,method,statusOnly)=>
+    request(method,route,body,admin.token,statusOnly?'status-only':200));
+  assert.deepEqual(registration,{catalog:components.length,route:'invalid-input-rejected',status:400});
+  assert.equal((await pool.query('SELECT count(*)::int AS count FROM ai_projects')).rows[0].count,0);
+  for(const c of components){
+    const row=matrix.find(r=>r.component===c.id&&r.stage==='dev');
+    const project=path+'/'+c.id+'/project';
     const commit=row.commit;
     await request('POST',project,{commit},member.token,403);
     await request('POST',project,{commit:'0'.repeat(40)},admin.token,409);
@@ -190,7 +198,7 @@ async function verify(){
     });
     verifyDispatchInputs(root,matrix);
     assert.deepEqual(repositoryMatrix(),matrix);
-    return {supervisor:matrix[0].commit,results,isolatedReport:true,maintenanceVerified:true,activated:false};
+    return {supervisor:matrix[0].commit,results,registrationChecked:true,isolatedReport:true,maintenanceVerified:true,activated:false};
   }finally{rmSync(base,{recursive:true,force:true})}
 }
 if(process.argv[1]===import.meta.filename){
