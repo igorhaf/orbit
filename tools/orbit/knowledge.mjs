@@ -16,9 +16,11 @@ const extensions = new Set(['.md', '.mdx', '.ts', '.tsx', '.js', '.jsx', '.mjs',
 const excluded = /(?:^|\/)(?:node_modules|data|backups?|sessions?|credentials?|secrets?|\.git|\.next|dist|build|coverage|cache|state|snapshots)(?:\/|$)|(?:^|\/)\.env(?:\.|$)|(?:^|\/)\.orbit\/(?:cache|local|validations)(?:\/|$)|\.(?:pem|key|p12|pfx|enc|backup|map)$/i;
 const phases = new Set(['setup', 'implementation', 'integration', 'validation', 'coordination', 'rework']);
 const isLockfile = (path) => /(?:^|\/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock)$/.test(path);
-const isKnowledgeRecord = path => path === recordRoot || path.startsWith(`${recordRoot}/`);
+const isKnowledgeRecord = path => path.startsWith('Data Doc/Knowledge Records/') || path === recordRoot || path.startsWith(`${recordRoot}/`);
 const snapshotExcluded = (path) => excluded.test(path) || isKnowledgeRecord(path);
-const knowledgeExcluded = (path) => snapshotExcluded(path) || isLockfile(path);
+const knowledgeExcluded = (path) => snapshotExcluded(path) || isLockfile(path) ||
+  /(?:^|\/)\.orbit\/cards\/local(?:\/|$)/.test(path);
+const informationalArchive = path=>path.startsWith('Data Doc/')&&knowledgeContract.functionalCatalogScope(path)===undefined;
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 const slash = (value) => value.split(sep).join('/');
 
@@ -226,7 +228,7 @@ function indexKnowledge(options, { root, config }) {
   const documents = [];
   let reused = 0, skipped = 0;
   for (const path of [...candidates].sort()) {
-    if (knowledgeExcluded(path) || !extensions.has(extname(path))) { skipped++; continue; }
+    if (informationalArchive(path) || knowledgeExcluded(path) || !extensions.has(extname(path))) { skipped++; continue; }
     let text;
     try {
       const target = safePath(root, path), stat = lstatSync(target);
@@ -335,7 +337,7 @@ function queryHistoricalKnowledge(options, { root, config }) {
   for(const source of [...record.record.sources,...record.record.context]){
     if(knowledgeExcluded(source.path)||!['shared',scope].includes(runtimeFor(source.path,config)))throw new Error('Historical record contains a source outside its authorized scope.');
   }
-  const raw = readFileSync(safePath(root, record.path), 'utf8');
+  const raw = record.archived?record.raw:readFileSync(safePath(root, record.path), 'utf8');
   if (hash(raw) !== record.hash) throw new Error('Historical record changed during retrieval.');
   const {start,text}=knowledgeContract.reviewedStatementLines(raw,record.record);
   const documents = chunksFor(record.path,text).map(chunk => ({
@@ -405,6 +407,7 @@ function queryKnowledge(options, { root, config }) {
     const results = [];
     for (const item of ranked) {
       if (results.length >= limit || remaining < 64) break;
+      if (informationalArchive(item.path)||knowledgeExcluded(item.path)&&item.authority!=='delivery-review-receipt')continue;
       if (item.recordReferences?.some(source => observeKnowledgeSource(root, config, item.runtime, source.path) !== source.hash)) continue;
       const functionalScope=knowledgeContract.functionalCatalogScope(item.path);
       let functionalAuthority;

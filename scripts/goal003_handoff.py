@@ -35,14 +35,14 @@ def receipt_paths(checkpoint):
             text = "Data Doc/" + text.split("/Data Doc/", 1)[1]
         if text.startswith("Data Doc/Backup de Documentos/") or "[" in text and "]" in text and text.endswith(".tsx"):
             rel, problem = roadmap._repo_path(text)
-            require(not problem and (ROOT / rel).is_file(), text)
+            require(not problem and roadmap.evidence_exists(ROOT / rel), text)
             paths.add(rel)
         else:
             for ref in roadmap._path_candidates(text):
                 if "/" not in ref:
                     continue
                 rel, problem = roadmap._repo_path(ref)
-                require(not problem and ((ROOT / rel).is_file() or ROOT / rel in GENERATED), ref)
+                require(not problem and (roadmap.evidence_exists(ROOT / rel) or ROOT / rel in GENERATED), ref)
                 paths.add(rel)
     return paths
 
@@ -133,7 +133,7 @@ def architecture(state):
 def validate_links(path, body):
     for ref in re.findall(r'\]\(([^)]+)\)', body):
         target = (path.parent / unquote(ref.strip("<>"))).resolve()
-        require(target.is_relative_to(ROOT) and (target.is_file() or target in GENERATED), f"{path.name} → {ref}")
+        require(target.is_relative_to(ROOT) and (roadmap.evidence_exists(target) or target in GENERATED), f"{path.name} → {ref}")
 
 
 def render(state):

@@ -22,7 +22,7 @@ STOP = "<!-- end:goal003:ledger -->"
 
 
 def sha(file):
-    return hashlib.sha256(file.read_bytes()).hexdigest()
+    return hashlib.sha256(roadmap.evidence_bytes(file)).hexdigest()
 
 
 def read(path):
@@ -39,9 +39,9 @@ def git(*args):
 
 def linked(receipt, name):
     path = Path(name)
-    if not path.is_file():
+    if not roadmap.evidence_exists(path):
         path = receipt.parent / path.name
-    if not path.is_file():
+    if not roadmap.evidence_exists(path):
         raise FileNotFoundError(path)
     return path
 
@@ -162,11 +162,11 @@ def main():
     state = inventory()
     outputs = {TARGET:json.dumps(state,ensure_ascii=False,indent=2,sort_keys=True)+"\n"}
     for path in OUTPUTS:
-        old = path.read_text(encoding="utf-8")
+        old = roadmap.evidence_bytes(path).decode("utf-8")
         if old.count(MARK)!=1 or old.count(STOP)!=1 or old.index(MARK)>=old.index(STOP):
             raise ValueError(f"Seção ausente ou repetida em {path.name}")
         outputs[path] = old[:old.index(MARK)] + tables(state, "TECNICO" in path.name) + old[old.index(STOP)+len(STOP):]
-    changed = [location(path) for path,body in outputs.items() if path.read_bytes()!=body.encode()]
+    changed = [location(path) for path,body in outputs.items() if roadmap.evidence_bytes(path)!=body.encode()]
     if args.write:
         for path,body in outputs.items():
             if location(path) in changed:

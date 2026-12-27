@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Consulta determinística offline. Nunca executa Goals, altera Git/modelo ou confirma operação real."""
 import argparse, hashlib, json, re, subprocess, sys
+from functools import lru_cache
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 M = json.loads((ROOT/'roadmap/manifest.json').read_text(encoding='utf-8'))
@@ -8,6 +9,38 @@ G = {r['id']: r for r in M['goals']}
 GOOD = {'validado','reutilizado_validado'}
 REVIEWED = GOOD | {'parcial','bloqueado'}
 IDS = set(G)
+# Read historical checkpoint citations only. Never substitute an archived
+# contract for a live one, or fall back when a working copy was modified.
+@lru_cache(maxsize=1)
+def _archive_tree():
+    marker=ROOT/'control/knowledge-history.json'
+    if not marker.is_file(): return None, set()
+    cutover=json.loads(marker.read_bytes())
+    commit=cutover['commit']
+    if not re.fullmatch('[a-f0-9]{40}',commit): raise ValueError('Revisão histórica inválida')
+    return commit,set(cutover['historicalPaths'])
+
+def archived_revision(path):
+    if path.exists() or path.is_symlink(): return None
+    absolute=path.absolute()
+    if not absolute.is_relative_to(ROOT) or absolute.resolve()!=absolute: return None
+    rel=absolute.relative_to(ROOT).as_posix()
+    commit,names=_archive_tree()
+    if rel in names or re.fullmatch(r'Data Doc/Knowledge Records/[a-z0-9_-]+/[a-z0-9_-]+/[a-f0-9]{64}\.json',rel):
+        result=subprocess.run(['git','--no-replace-objects','cat-file','-e',commit+':'+rel],cwd=ROOT,stderr=subprocess.DEVNULL)
+        if result.returncode==0: return commit
+    return None
+
+def evidence_bytes(path):
+    commit=archived_revision(path)
+    if commit:
+        rel=path.absolute().relative_to(ROOT).as_posix()
+        return subprocess.check_output(['git','--no-replace-objects','show',commit+':'+rel],cwd=ROOT)
+    return path.read_bytes()
+
+def evidence_exists(path):
+    return path.is_file() or bool(archived_revision(path))
+
 def digest(g): return hashlib.sha256((ROOT/g['file']).read_bytes()).hexdigest()
 def consolidated(path):
     return path.resolve()==(ROOT/M['policy']['checkpoint_path']).resolve()
@@ -210,8 +243,8 @@ def _checkpoint_references(checkpoint,checkpoint_dir):
             if '/' not in candidate:
                 local=ROOT/candidate
                 checkpoint_local=Path(checkpoint_dir)/candidate
-                if local.is_file(): candidate=local.relative_to(ROOT).as_posix()
-                elif checkpoint_local.is_file(): candidate=checkpoint_local.resolve().relative_to(ROOT.resolve()).as_posix()
+                if evidence_exists(local): candidate=local.relative_to(ROOT).as_posix()
+                elif evidence_exists(checkpoint_local): candidate=checkpoint_local.resolve().relative_to(ROOT.resolve()).as_posix()
                 else: continue
             refs.add(candidate)
     return sorted(refs)
@@ -250,11 +283,13 @@ def build_inventory(checkpoint_dir,baseline_ref='HEAD',previous=None):
             rel,problem=_repo_path(ref)
             key=rel if rel is not None else f'external:{Path(ref).name}'
             target=ROOT/rel if rel is not None else None
-            if problem or target is None or not target.is_file():
+            if problem or target is None or not evidence_exists(target):
                 row={'path':key,'sha256':None,'bytes':None,'status':problem or 'missing'}
             else:
-                row={'path':key,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),
-                     'bytes':target.stat().st_size,'status':'present'}
+                data=evidence_bytes(target)
+                row={'path':key,'sha256':hashlib.sha256(data).hexdigest(),
+                     'bytes':len(data),'status':'present'}
+                if not target.is_file(): row['archivedCommit']=archived_revision(target)
             ref_map[key]=row
     references=[ref_map[k] for k in sorted(ref_map)]
     summary={state:sum(1 for value in states.values() if value==state)

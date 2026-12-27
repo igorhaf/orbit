@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {architectureProjection} from '../host-sources.mjs';
+import {execFileSync} from 'node:child_process';
 import {existsSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
@@ -9,16 +10,30 @@ import {componentMetadata} from './component-metadata.mjs';
 import {reviewedSharedKnowledge} from '../knowledge-reconciliation.mjs';
 
 const root=resolve(fileURLToPath(new URL('../../../',import.meta.url)));
+// Historical citations retain their original path in the registry. Only the
+// four pinned reports may resolve from Git. Live sources must exist on disk.
+const archive=JSON.parse(readFileSync(resolve(root,'control/knowledge-history.json')));
+const verified=new Set();
+function evidenceExists(path){
+ if(existsSync(resolve(root,path)))return true;
+ if(!Object.hasOwn(archive.evidence,path)||!/^Data Doc\/[A-Z0-9_.-]+\.md$/.test(path)||!/^[0-9a-f]{40}$/.test(archive.commit))return false;
+ if(verified.has(path))return true;
+ const bytes=execFileSync('/usr/bin/git',['show',archive.commit+':'+path],{cwd:root,maxBuffer:2_000_000,
+   env:{PATH:'/usr/bin:/bin',GIT_NO_LAZY_FETCH:'1',GIT_NO_REPLACE_OBJECTS:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1'}});
+ if(createHash('sha256').update(bytes).digest('hex')!==archive.evidence[path])return false;
+ verified.add(path);
+ return true;
+}
 const seen=new Set();
 for(const node of registry.nodes){
  if(seen.has(node.id))throw new Error(`ID duplicado: ${node.id}`);
  seen.add(node.id);
  if(!node.responsibility||!node.interface?.input||!node.interface?.output||!node.ownership?.module)throw new Error(`Metadados incompletos: ${node.id}`);
- for(const reference of [node.ownership.source,...node.contracts,...node.validationEvidence])if(!existsSync(resolve(root,reference)))throw new Error(`Referência ausente: ${node.id} -> ${reference}`);
+ for(const reference of [node.ownership.source,...node.contracts,...node.validationEvidence])if(!evidenceExists(reference))throw new Error(`Referência ausente: ${node.id} -> ${reference}`);
  for(const reference of [...node.dependencies,...node.children,...(node.parent?[node.parent]:[])])if(!nodes[reference])throw new Error(`Componente referenciado não existe: ${node.id} -> ${reference}`);
  for(const child of node.children)if(nodes[child].parent!==node.id)throw new Error(`Hierarquia inconsistente: ${child}`);
  const ancestors=new Set([node.id]);let parent=node.parent;while(parent){if(ancestors.has(parent))throw new Error(`Ciclo na hierarquia: ${node.id}`);ancestors.add(parent);parent=nodes[parent].parent;}
- if(node.status!=='planned'&&(!node.evidence||!existsSync(resolve(root,node.evidence))))throw new Error(`Evidência ausente: ${node.id} -> ${node.evidence}`);
+ if(node.status!=='planned'&&(!node.evidence||!evidenceExists(node.evidence)))throw new Error(`Evidência ausente: ${node.id} -> ${node.evidence}`);
 }
 if(componentMetadata.length!==registry.nodes.length||new Set(componentMetadata.map(([id])=>id)).size!==registry.nodes.length)throw new Error('Metadados duplicados ou sem componente.');
 for(const view of registry.views)for(const path of view.paths)for(const id of path)if(!nodes[id])throw new Error(`Nó inexistente em ${view.id}: ${id}`);

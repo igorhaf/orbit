@@ -1,12 +1,18 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import {execFileSync} from 'node:child_process';
 import { safePath } from './shared.mjs';
 import {knowledgeContract as contractModule} from './core-knowledge.mjs';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const contract = contractModule.createKnowledgeRecordContract(value => digest(JSON.stringify(value)));
-const { recordRoot, recordDirectory, verifyKnowledgeRecord, verifyKnowledgeHistory, buildKnowledgeRecord } = contract;
+const {verifyKnowledgeRecord,verifyKnowledgeHistory,buildKnowledgeRecord}=contract;
+const recordRoot='.orbit/knowledge/wiki/records';
+function recordDirectory(runtime,key){
+  contract.recordDirectory(runtime,key);
+  return recordRoot+'/'+runtime+'/'+key;
+}
 export { recordRoot, recordDirectory, buildKnowledgeRecord };
 const identifier = /^[a-z0-9][a-z0-9_-]{0,79}$/;
 const sha = /^[a-f0-9]{64}$/;
@@ -28,13 +34,62 @@ function directoryEntries(root, path) {
   return readdirSync(target, { withFileTypes: true });
 }
 
-export function readRecordHistory(root, runtime, key) {
-  const directory = recordDirectory(runtime, key);
-  const history = directoryEntries(root, directory)
-    .filter(entry => /^[a-f0-9]{64}\.json$/.test(entry.name))
-    .map(entry => readRecord(root, `${directory}/${entry.name}`, runtime, key))
-    .sort((a, b) => a.record.revision - b.record.revision);
-  verifyKnowledgeHistory(history.map(item => item.record));
+// Only explicit history readers open Git objects from the pre-archive commit.
+// Neither the normal index nor the history reader scans the external backup.
+function migration(root){
+  const path=safePath(root,'control/knowledge-history.json');
+  if(!existsSync(path))return null;
+  const data=JSON.parse(readFileSync(path,'utf8'));
+  if(!/^[0-9a-f]{40}$/.test(data.commit)||!data.tips)throw Error('Invalid knowledge cutover');
+  return data;
+}
+
+function activeHistory(root,runtime,key,cutover){
+  const directory=recordDirectory(runtime,key);
+  const history=directoryEntries(root,directory).filter(e=>/^[a-f0-9]{64}\.json$/.test(e.name))
+    .map(e=>readRecord(root,directory+'/'+e.name,runtime,key)).sort((a,b)=>a.record.revision-b.record.revision);
+  const pin=cutover?.tips[runtime+'/'+key];
+  if(!pin)verifyKnowledgeHistory(history.map(item=>item.record));
+  else{
+    if(pin.retained&&history[0]?.record.digest!==pin.digest)throw Error('Missing retained knowledge receipt');
+    let previous=pin;
+    for(const {record} of history.slice(pin.retained?1:0)){
+      if(record.revision!==previous.revision+1||record.previousDigest!==previous.digest)
+        throw Error('Interrupted knowledge history');
+      previous=record;
+    }
+  }
+  return history;
+}
+
+export function readRecordHistory(root,runtime,key){
+  const cutover=migration(root),active=activeHistory(root,runtime,key,cutover);
+  const pin=cutover?.tips[runtime+'/'+key];
+  if(!pin)return active;
+  const directory=contract.recordDirectory(runtime,key);
+  const git=(args,input)=>execFileSync('/usr/bin/git',args,{cwd:root,stdio:'pipe',input,encoding:'utf8',
+    env:{PATH:'/usr/bin:/bin',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1',GIT_NO_REPLACE_OBJECTS:'1',GIT_NO_LAZY_FETCH:'1'},
+    maxBuffer:32*1024*1024,timeout:20000});
+  const files=git(['ls-tree','-r','--name-only','-z',cutover.commit,'--',directory]).split('\0').filter(Boolean);
+  if(files.length!==pin.revision||files.some(path=>!path.startsWith(directory+'/')||!/^[a-f0-9]{64}\.json$/.test(path.slice(directory.length+1))))
+    throw Error('Incomplete archived knowledge history');
+  const blobs=Buffer.from(git(['cat-file','--batch'],files.map(path=>cutover.commit+':'+path+'\n').join('')));
+  let offset=0;
+  const history=files.map(path=>{
+    const end=blobs.indexOf(10,offset);
+    const match=/^[a-f0-9]{40} blob ([0-9]+)$/.exec(blobs.toString('ascii',offset,end));
+    if(!match||Number(match[1])>1_000_000)throw Error('Invalid archived knowledge blob');
+    offset=end+1+Number(match[1])+1;
+    const raw=blobs.toString('utf8',end+1,offset-1);
+    const record=verifyKnowledgeRecord(JSON.parse(raw),runtime,key,path.slice(-69,-5));
+    const item={path,hash:digest(raw),record,archived:true};
+    Object.defineProperty(item,'raw',{value:raw});
+    return item;
+  }).sort((a,b)=>a.record.revision-b.record.revision);
+  if(history.at(-1)?.record.digest!==pin.digest)throw Error('Archived knowledge tip mismatch');
+  if(pin.retained)history.pop();
+  history.push(...active);
+  verifyKnowledgeHistory(history.map(item=>item.record));
   return history;
 }
 
@@ -61,12 +116,12 @@ export function reviewedSharedKnowledge(root, requiredPaths, requestedReference,
   const reference = requestedReference || defaultReference;
   if (!/^shared\/[a-z0-9][a-z0-9_-]{0,79}$/.test(reference)) throw new Error('Registro OKE revisado precisa ter escopo shared e uma chave válida.');
   const [, key] = reference.split('/');
-  const directory = `Data Doc/Knowledge Records/shared/${key}`;
+  const directory = recordDirectory('shared',key);
   if (!existsSync(safePath(root, directory))) {
     if (requestedReference) throw new Error(`Registro OKE solicitado indisponível: ${reference}.`);
     return { status: 'unavailable', reference, reason: 'record-missing' };
   }
-  const history = readRecordHistory(root, 'shared', key);
+  const history = activeHistory(root,'shared',key,migration(root));
   const item = history.at(-1);
   if (!item) {
     if (requestedReference) throw new Error(`Registro OKE solicitado indisponível: ${reference}.`);
@@ -92,14 +147,18 @@ export function reviewedSharedKnowledge(root, requiredPaths, requestedReference,
 }
 
 export function collectKnowledgeRecords(root, runtimes, observeSource, includeHistory = false) {
-  const records = [];
+  const records = [],cutover=migration(root);
   for (const runtime of [...new Set(runtimes)].sort()) {
     if (!identifier.test(runtime)) throw new Error('Invalid knowledge runtime.');
-    for (const entry of directoryEntries(root, `${recordRoot}/${runtime}`).sort((a, b) => a.name.localeCompare(b.name))) {
-      if (!entry.isDirectory() || !identifier.test(entry.name)) continue;
-      const history = readRecordHistory(root, runtime, entry.name);
+    const keys=new Set(directoryEntries(root,recordRoot+'/'+runtime).filter(e=>e.isDirectory()&&identifier.test(e.name)).map(e=>e.name));
+    for(const ref of Object.keys(cutover?.tips??{})){
+      const [scope,key]=ref.split('/');
+      if(scope===runtime&&(includeHistory||cutover.tips[ref].retained))keys.add(key);
+    }
+    for(const key of [...keys].sort()){
+      const history=includeHistory?readRecordHistory(root,runtime,key):activeHistory(root,runtime,key,cutover);
       for (const item of includeHistory ? history : history.slice(-1)) {
-        const latest = item === history.at(-1);
+        const latest = !item.archived && item === history.at(-1);
         const sourceObservations = latest ? [...item.record.sources, ...item.record.context].map(source => {
           const observedHash = observeSource(source.path, runtime);
           return { path: source.path, expectedHash: source.hash, observedHash,

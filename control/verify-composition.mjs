@@ -19,6 +19,12 @@ export function assemble(dir,root,storage,composition,matrix,stage){
   local('init','-q','-b','main');
   const supervisor=matrix.find(row=>row.component==='supervisor');
   fetch(root,supervisor.commit);
+  // A depth-one checkout otherwise omits the registry's historical citations.
+  if(local('ls-tree','--name-only',supervisor.commit,'--','control/knowledge-history.json')){
+    const history=JSON.parse(local('show',supervisor.commit+':control/knowledge-history.json'));
+    requireState(/^[0-9a-f]{40}$/.test(history.commit),'invalid-knowledge-history');
+    fetch(root,history.commit);
+  }
   local('update-ref','refs/heads/main',supervisor.commit);
   local('read-tree',supervisor.commit);
   const roots=stableRoots(JSON.parse(local('show',supervisor.commit+':orbit.workspace.json')));

@@ -138,10 +138,10 @@ export function portalPanel(portal,initial){
 // Only documents reviewed for this projection can contribute text. Paths and
 // section filters are host policy. Request fields never select a filesystem path.
 const guides=[
-  ['delivery','Entrega e reversão','Operação','docs/products/workspace/app/docs/delivery-release-and-rollback.md'],
+  ['delivery','Entrega e reversão','Operação','.orbit/knowledge/wiki/release.md','docs/products/workspace/app/docs/delivery-release-and-rollback.md'],
   ['inventory','Identidade de ambiente','Contratos e APIs','docs/architecture/ENVIRONMENT-INVENTORY-GATEWAY.md'],
   ['gateway','Workspace e Forge','Decisões e documentos','docs/architecture/WORKSPACE-FORGE-GATEWAY.md'],
-  ['storage','Verificação de migrações e isolamento','Operação','docs/reports/migrations/DATABASE_MIGRATION_REPORT.md'],
+  ['storage','Verificação de migrações e isolamento','Operação','.orbit/knowledge/wiki/isolation.md','docs/reports/migrations/DATABASE_MIGRATION_REPORT.md'],
   ['interface','Regras de experiência do produto','Negócio','docs/product-experience.md']
 ];
 export function handbook(){
@@ -153,8 +153,9 @@ export function handbook(){
     check(/^[a-f0-9]{40}$/.test(commit),'invalid-revision');
     if(cache.has(commit))return cache.get(commit);
     const records=[];
-    const index=git('ls-tree',commit,'--',...guides.map(row=>row[3]));
-    for(const [key,title,domain,path] of guides){
+    const index=git('ls-tree',commit,'--',...guides.flatMap(row=>row.slice(3)));
+    for(const [key,title,domain,...options] of guides){
+      const path=options.find(p=>index.split('\n').some(line=>line.startsWith('100644 blob ')&&line.endsWith('\t'+p)));
       const file=index.split('\n').find(line=>line.startsWith('100644 blob ')&&line.endsWith('\t'+path));
       if(!file)continue;
       const blob=file.split(' ')[2].split('\t')[0];

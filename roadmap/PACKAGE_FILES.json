@@ -123,7 +123,7 @@
     "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
     "scripts/bootstrap.py": "e46006b695238aea1d109cd94928a87acc7e6c60da137f244378b1b403939d9f",
     "scripts/dispatch.py": "09d3f4c406c9bbe2c29a88143dd89dfdb4a7bc3b4e53172609d8edd8d49aaaad",
-    "scripts/roadmap.py": "b7ef312d5aa7261969215226a38dc79e77170584221fe597106f5a2932a60a0e",
+    "scripts/roadmap.py": "cf588db27f7eac42b23f976326fe477296c3e6853d31a6f60a7d5a645bf84998",
     "scripts/test_dispatch.py": "f127b50797fcbdc25b0a5c658edd5b1e101304a028748b341f91b7ba7457a12b",
     "scripts/test_roadmap.py": "c1703a1b4978e8b43e3ccf2b15526abe42994c4ec2dc406bc9bb698e0412af7d",
     "skills/orbita-agents/SKILL.md": "cc64f90a99345945e9049ebd8622b376b7db27302dc694065a4d384bd324be90",
