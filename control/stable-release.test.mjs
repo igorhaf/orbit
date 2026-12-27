@@ -1,3 +1,4 @@
+import {authorizeBootstrap,delegation} from './handover.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
@@ -97,4 +98,28 @@ test('split sources verify six independent commits, both signatures, every tag a
   assert.equal(run({...proof,receipts:[receipt,alternate]}).reason,'ambiguous-composition');
   writeFileSync(join(root,'products/forge/source'),'local change');
   assert.throws(()=>stableSources(root),/unverified-stable-checkout/);
+});
+
+test('bootstrap needs explicit signed delegation and loses authority on withdrawal or a different baseline',t=>{
+  const snapshot=stableSources(fixture(t,false)),revision=snapshot.targets[0].commit;
+  const {keys,run,proof,body}=signed(snapshot);
+  const directory=mkdtempSync(join(tmpdir(),'orbit-handover-'));
+  t.after(()=>rmSync(directory,{recursive:true,force:true}));
+  const file=join(directory,'stable-release.json');
+  const permit=(release,at=now)=>authorizeBootstrap({...snapshot,release},revision,directory,at);
+  assert.throws(()=>permit(run()),/handover-required/);
+  const delegate={...body,supervisor:{...body.supervisor,handover:delegation}};
+  assert.equal(run({...proof,observation:{...proof.observation,body:delegate}}).status,'blocked');
+  const record={...proof,observation:{body:delegate,...keys.approve(delegate)}};
+  writeFileSync(file,JSON.stringify(record),{mode:0o600});
+  const release=run(record);
+  assert.throws(()=>permit(release,now+60000),/handover-required/);
+  assert.throws(()=>permit({...release,baseline:'other'}),/handover-required/);
+  const check=permit(release);
+  const observed={manifest:body.manifest,sequence:body.sequence,control:{handover:fingerprint(record.observation)}};
+  check(observed);
+  for(const patch of [{manifest:'other'},{sequence:1},{control:{}}])
+    assert.throws(()=>check({...observed,...patch}),/baseline-drift/);
+  writeFileSync(file,JSON.stringify(proof));
+  assert.throws(()=>check(observed),/withdrawn/);
 });

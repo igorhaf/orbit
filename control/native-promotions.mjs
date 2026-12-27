@@ -2,6 +2,8 @@ import {forgeApi} from '../tools/orbit/host-sources.mjs';
 // Native Control entry point. Read operator-provisioned public keys and
 // signed observations outside all Git trees. This process cannot sign.
 import {checkPrivateDirectory,forgePeer,readSettings,readPrivateJson} from './native-settings.mjs';
+import {inspectStableRelease} from './stable-release.mjs';
+import {authorizeBootstrap} from './handover.mjs';
 import {lstatSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {join,resolve} from 'node:path';
@@ -22,6 +24,14 @@ export function nativeSettings(root,directory){
   const keys={stage,...authorities};
   const {credentials,coordination,port}=config;
   const revision=head(root),composition=fingerprint(layout(root).composition);
+  let delegated;
+  async function bootstrap(){
+    requireState(stage==='prod','production-host-required');
+    const snapshot=await inspectStableRelease();
+    checkCurrent();
+    delegated=authorizeBootstrap(snapshot,revision,directory);
+    return snapshot.release.handover;
+  }
   const checkCurrent=()=>{
     requireState(fingerprint(config)===fingerprint(readPrivateJson(directory,'settings.json',8192))&&
       head(root)===revision&&fingerprint(layout(root).composition)===composition,'control-reload-required');
@@ -44,8 +54,12 @@ export function nativeSettings(root,directory){
     const {observed}=body.live;
     requireState(Number.isSafeInteger(observed.checkedAt)&&observed.checkedAt<=Date.now()&&
       observed.checkedAt>Date.now()-60000&&observed.control?.stage===stage&&observed.control.authority===true&&
-      observed.control.commit===revision&&observed.acm?.healthy===true&&observed.healthy===true,'inactive-control');
+      observed.control.commit===revision&&observed.healthy===true,'inactive-control');
     if(stage==='prod')requireState(!dirty(root),'dirty-supervisor');
+    if(stage==='prod'){
+      requireState(typeof delegated==='function','control-handover-required');
+      delegated(observed);
+    }
     return body.live;
   }
   const options={root,credentials,keys,pending,observe,checkCurrent};
@@ -82,7 +96,7 @@ export function nativeSettings(root,directory){
     const router=await openTraffic(select().operation);
     return superviseTraffic(router,select,signals,report);
   }
-  return {port,coordination,options,openTraffic,trafficService};
+  return {port,coordination,options,openTraffic,trafficService,bootstrap};
 }
 
 function localPool(coordination){
@@ -114,7 +128,7 @@ export async function verifyCoordination(pool,coordination){
 
 async function start(mode){
   requireState(mode==='--traffic'?process.argv.length===4:
-    ['--check','--check-peer','--serve'].includes(mode)&&process.argv.length===3,'invalid-command');
+    ['--check','--check-peer','--check-handover','--serve'].includes(mode)&&process.argv.length===3,'invalid-command');
   if(mode==='--check-peer'){
     const pool=localPool(forgePeer);
     try{
@@ -140,7 +154,15 @@ async function start(mode){
     console.log(JSON.stringify({settings:'valid',pending:pending.length,listening:false}));
     return;
   }
+  const grant=await settings.bootstrap();
   const coordinationPool=localPool(coordination);
+  if(mode==='--check-handover'){
+    try{
+      await verifyCoordination(coordinationPool,coordination);
+      console.log(JSON.stringify({handover:grant.observation,coordination:'verified',listening:false}));
+    }finally{await coordinationPool.end();}
+    return;
+  }
   if(mode==='--traffic'){
     try{await verifyCoordination(coordinationPool,coordination);}
     finally{await coordinationPool.end();}
@@ -159,7 +181,12 @@ async function start(mode){
   }finally{await server.close();await coordinationPool.end();}
 }
 
-if(process.argv[1]===import.meta.filename)start(process.argv[2]).catch(()=>{
+if(process.argv[1]===import.meta.filename)start(process.argv[2]).catch(error=>{
+  if(error.message==='control-handover-required'){
+    console.error('A transferência de autoridade exige uma versão estável certificada. Confira node control/bootstrap.mjs --request <backup> <sha256>.');
+    process.exitCode=1;
+    return;
+  }
   console.error('Control indisponível. Verifique os arquivos privados, a composição e a coordenação local.');
   process.exitCode=1;
 });

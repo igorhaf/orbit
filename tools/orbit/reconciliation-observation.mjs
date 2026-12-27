@@ -16,7 +16,7 @@ export function inventoryPreview(root){
   for(const issue of view.composition.differences)blockers.push('catalog:'+issue);
   if(validity.R10!=='resolved')blockers.push('P06-R10-partial-production-hold');
   if(plan.control.operationalAuthority!==true)blockers.push('control-handover-required');
-  if(plan.acm.status!=='active')blockers.push('acm-not-stable');
+  // Connectivity is evaluated against the signed release scope at each hop.
   for(const item of view.components){
     if(!item.source||!item.contract||!item.version)blockers.push('incomplete-source:'+item.id);
     for(const id of item.dependencies)if(!declared.has(id))blockers.push('unregistered-dependency:'+item.id+'->'+id);
@@ -27,6 +27,7 @@ export function inventoryPreview(root){
     grant:false,baseline:null,inventoryHash:fingerprint(facts),revision:view.composition.revision,
     catalog:view.registered,components:facts,blockers,policy:validity,authority:plan.control,
     stages:plan.targets.map(({id,component,stage,branch})=>({id,component,stage,branch,installed:null})),
+    connectivity:{status:plan.acm.status,decision:'requires-release-scope'},
     counters:{calls:null,tokens:null},observation:globalProjection([])};
 }
 

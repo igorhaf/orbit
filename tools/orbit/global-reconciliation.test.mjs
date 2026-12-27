@@ -194,3 +194,25 @@ test('T05 T44 | all configured consumers and the product registry must match the
   assert.equal(new Set(plan.targets.map(item=>item.id)).size,plan.targets.length);
   assert.equal(JSON.parse(readFileSync('orbit.workspace.json','utf8')).schemaVersion,1);
 });
+
+test('production permits provider-free deployment only for a signed and confirmed local scope',()=>{
+  const {manifest,observed,homolog,keys}=homologated();
+  function transition(files,classification,live){
+    const gate=createVersionManifest({...manifest.payload.reconciliation.body.payload,stage:'prod',
+      connectivity:classification,diff:fingerprint(files)});
+    const release=createVersionManifest({...manifest.payload,files,environment:'prod',
+      reconciliation:{body:gate,...keys.approve(gate)}});
+    return verifyTransition(release,{...keys,stage:'prod'},{...observed,...live},
+      {...homolog,manifest:release.manifestSha256},80);
+  }
+  const local={connectivity:'local-only'},files=['apps/web/Sidebar.tsx','src/plugins/ai/codex-provider.policy.spec.ts'];
+  assert.equal(transition(files,'local-only',local),true);
+  for(const live of [{},{...local,acm:{required:true}},{...local,acm:{healthy:false}}])
+    assert.throws(()=>transition(files,'local-only',live),/acm-required/);
+  assert.throws(()=>transition(files,'required',local),/acm-required/);
+  for(const file of ['src/plugins/ai/codex-provider.ts','services/acm/main.ts','providers/index.spec.ts',
+    'api/oauth/client.ts','../escape','api/provider-sessions.ts','cloudflare-tunnel/index.ts']){
+    assert.throws(()=>transition([file],'local-only',local),/acm-required/);
+    assert.equal(transition([file],'required',{acm:{healthy:true}}),true);
+  }
+});

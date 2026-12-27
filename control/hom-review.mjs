@@ -73,8 +73,10 @@ if(process.argv[1]===import.meta.filename){
     requireState(stable.targets[0].commit===review.supervisor&&
       isDeepStrictEqual(review.plan,planSet(root,'hom',(id,to)=>promotionPlan(root,id,to))),'hom-plan-drift');
     review.stable=stable;
-    if(stable.release.status==='resolved'&&Date.now()<stable.release.expires)
-      review.blockers=review.blockers.filter(reason=>reason!=='stable-release-and-supervisor-unobserved');
+    if(stable.release.status==='resolved'&&Date.now()<stable.release.expires){
+      review.blockers=review.blockers.filter(reason=>reason!=='stable-release-and-supervisor-unobserved'&&
+        !(reason==='control-handover-required'&&stable.release.handover));
+    }
   }
   console.log(JSON.stringify(review,null,2));
 }

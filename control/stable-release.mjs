@@ -6,6 +6,7 @@ import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {git,inspectTree,requireState,fingerprint,verifyProof,selectCertifiedRelease} from '../tools/orbit/generation-baseline.mjs';
 import {originalRoots,readStableRoots} from '../tools/orbit/stable-sources.mjs';
+import {handoverFromObservation} from './handover.mjs';
 import {layout,pendingSet,repositoryMatrix} from './inventory.mjs';
 import {inspectStableHosts} from './native-traffic.mjs';
 import {readPrivateJson,readSettings} from './native-settings.mjs';
@@ -73,6 +74,7 @@ export function resolveStableRelease(snapshot,hosts,proof,keys,confirmTag,now=Da
   if(body.manifest!==manifestSha256||body.sequence!==payload.sequence||
     Object.keys(body.artifacts).length!==targets.length)return blocked('stable-observation-drift');
   return {status:'resolved',baseline:targets[0].commit,manifest:manifestSha256,sequence:payload.sequence,
+    handover:handoverFromObservation(proof,manifestSha256),
     scopes:targets.map(({id,repository,branch,commit,tree})=>({id,repository,branch,commit,tree})),
     checkedAt:body.checkedAt,expires:body.checkedAt+60000};
 }

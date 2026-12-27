@@ -217,6 +217,10 @@ Desde 27/12/2026, use exclusivamente o checkout `devCheckout` de cada produto em
 
 Preserve as cópias operacionais do monorepo durante a transição. Não espelhe nelas alterações de DEV, mesmo quando o serviço ativo ainda usa essas cópias. Se o despacho não estiver vinculado, informe o estado real e mantenha as alterações no DEV do produto. Publicar DEV no GitHub não solicita promoção. A produção só avança mediante pedido explícito do operador para aquela versão, via Control e após os controles de homologação vigentes. Consulte `docs/architecture/product-repository-topology.md`.
 
+## Inicialização independente do Control
+
+A BIOS pode iniciar em consulta antes da certificação. O Control só assume operações reais mediante transferência explícita na observação estável assinada pelas duas autoridades. A delegação não aprova promoção. Verifique a conectividade por operação, conforme `docs/architecture/product-repository-topology.md`. Apenas releases locais com classificação explícita na conciliação assinada e no testemunho ao vivo podem dispensar o ACM. Operações que envolvem conectividade continuam exigindo ACM saudável. Preserve a revisão, os backups, o Integration Gate e a autorização de cada promoção.
+
 ## Quadros do Workspace e promoção por etapa
 
 No Workspace, quadros de projeto permanecem acessíveis. Não ofereça fechamento, arquivamento ou reabertura de quadros. Listas e cartões mantêm o arquivamento próprio. Um quadro travado sinaliza que a promoção do produto aguarda as revisões nativas da Orbita no destino. Para DEV → HOM, Core, Forge e Workspace devem estar em HOM nas revisões de DEV. Para HOM → PROD, os três devem estar em PROD nas revisões homologadas. Cada componente nativo avança de forma independente para evitar espera circular. O supervisor revalida a matriz Git antes da promoção. Igualdade de revisões não dispensa aprovação, compatibilidade ou homologação.

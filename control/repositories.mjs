@@ -4,6 +4,7 @@ import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {realpathSync,readFileSync,writeFileSync,existsSync,lstatSync,unlinkSync} from 'node:fs';
 import {git,head,dirty,requireState,fingerprint,verifyProof,verifyVersionManifest} from '../tools/orbit/generation-baseline.mjs';
+import {verifyLocalDelta} from './connectivity.mjs';
 import {verifyTransition} from '../tools/orbit/global-reconciliation.mjs';
 
 import {layout,repositoryMatrix,verifyInitialComposition,verifyDispatchInputs} from './inventory.mjs';
@@ -72,7 +73,7 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
   async function validateCandidate({intent,manifest},{component:id,to,source,destination,checkout},operation,final){
     const live=structuredClone(await observe(id,to,manifest.manifestSha256,operation));
     if(operational)requireState(live.observed?.control?.stage==='prod'&&live.observed.control.authority===true&&
-      live.observed.control.commit===head(root)&&live.observed.acm?.healthy===true,'missing-operational-authority');
+      live.observed.control.commit===head(root),'missing-operational-authority');
     const matrix=manifest.payload.reconciliation.body.payload.matrix;
     const refs=final??repositoryMatrix(root);
     const destinationSet=refs.filter(row=>row.stage===to);
@@ -92,6 +93,8 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
     }
     const homolog=to==='prod'?live.homolog:null;
     verifyTransition(manifest,keys,live.observed,homolog);
+    if(operational&&live.observed.acm?.healthy!==true)
+      verifyLocalDelta(git,join(storage,id+'.git'),destination.commit,source.commit,manifest.payload.files);
     return {live,homolog};
   }
   function checkStep(step){
@@ -171,6 +174,8 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       await lease.assertActive();
       requireState(isDeepStrictEqual(await observe(id,to,manifest.manifestSha256,operation),live),'observation-changed');
       verifyTransition(manifest,keys,live.observed,homolog);
+    if(operational&&live.observed.acm?.healthy!==true)
+      verifyLocalDelta(git,join(storage,id+'.git'),destination.commit,source.commit,manifest.payload.files);
       if(to==='prod')requireState(productionCheckout(root,component,repo,destination)===(current.checkout??null),'production-mount-drift');
       requireState(Date.now()<intent.expires,'plan-expired');
       const finalRefs=repositoryMatrix(root);

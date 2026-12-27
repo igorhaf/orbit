@@ -9,6 +9,7 @@ import {loadWorkspaceConfig} from './workspace-config.mjs';
 import {inspectImpactGraph} from './catalog.mjs';
 import {impactDigest,impactReviewReasons} from './impact-evidence.mjs';
 import {destination,valueInventory} from './architecture/value-gate.mjs';
+import {connectivityReady} from '../../control/connectivity.mjs';
 import {controlContract} from './control-registry.mjs';
 import {topology} from './topology.mjs';
 import {checkpointScript,replayFile} from './p06-snapshot.mjs';
@@ -288,6 +289,8 @@ export function verifyTransition(manifest,policy,observed,homolog,now=Date.now()
     observed.hash===accepted.previousSource && observed.live===accepted.observed && observed.policy===accepted.policy && observed.desired===accepted.desired &&
     observed.contract===accepted.contract && observed.impact===accepted.analysis.revision,
     'unreconciled-global-state');
+  if(policy.stage==='prod')requireState(connectivityReady(observed,accepted.connectivity,body.files),
+    'acm-required-for-connected-release');
   if(homolog){
     requireState(digest(homolog.digest) && digest(homolog.verification),'missing-approved-receipt');
     requireState(homolog.manifest===manifest.manifestSha256 && homolog.artifact===accepted.artifact &&
@@ -335,7 +338,7 @@ export function reconcileCandidate({baseline,prior,observed,desired,root,candida
   requireState(observed.healthy && observed.manifest===baseline.manifest && observed.baseline===baseline.baseline && observed.hash===prior.composition.hash &&
     observed.evidence && observed.checkedAt<=before && before-observed.checkedAt<=60000,'live-drift');
   if(policy.stage==='prod'){
-    requireState(policy.topology.control.operationalAuthority===true && policy.topology.acm.status==='active',
+    requireState(policy.topology.control.operationalAuthority===true,
       'production-handover-incomplete');
     requireState(analyzerPolicy().R10==='resolved' && policy.gate.globalGate?.localPreflight && policy.gate.scope==='promotion',
       'production-pending-historical-reconciliation');
@@ -343,7 +346,8 @@ export function reconcileCandidate({baseline,prior,observed,desired,root,candida
       policy.gate.desiredState.impactDigest===analysis.revision && policy.gate.desiredState.specHash===desired.specHash &&
       policy.gate.desiredState.independent && policy.gate.desiredState.authority==='approved' &&
       observed.control?.stage==='prod' && observed.control.authority===true && observed.control.commit &&
-      observed.acm?.healthy && policy.historicalReview==='resolved','live-global-approval-required');
+      connectivityReady(observed,policy.connectivity,delta,policy.topology.acm.status==='active') &&
+      policy.historicalReview==='resolved','live-global-approval-required');
   }else requireState(policy.stage==='laboratory','unapproved-supervisor');
   requireState(prior.matrix.length===policy.previousScope.length && equal(prior.matrix.map(row=>row.id),policy.previousScope) && new Set(prior.matrix.map(row=>row.id)).size===prior.matrix.length &&
     prior.matrix.every(item=>item.source && item.release && item.release.commit && item.release.tag && item.release.version &&
@@ -388,6 +392,7 @@ export function reconcileCandidate({baseline,prior,observed,desired,root,candida
   requireState(!dirty(root) && head(root)===body.commit && clock()>=before && clock()-observed.checkedAt<=60000,'changed-after-reconciliation');
   const payload={previousSource:prior.composition.hash,schema:'orbit.global-reconciliation/1',issuer:'forge',authority:'control',stage:policy.stage,
     decision:'approved',origin:body.origin,parent:baseline.baseline,sequence:baseline.sequence+1,
+    ...(policy.stage==='prod'?{connectivity:policy.connectivity==='local-only'?'local-only':'required'}:{}),
     revision:body.commit,tree:body.composition.tree,source:body.composition.hash,diff:fingerprint(delta),
     version:body.version,tag:body.tag,artifact:body.artifact,settings:body.configuration,gate:body.gate,
     policy:fingerprint(policy.validation),desired:fingerprint(desired),observed:observed.evidence,

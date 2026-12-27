@@ -2,7 +2,8 @@
 // switch never interprets a Git receipt alone as permission to cut over.
 import {join,resolve} from 'node:path';
 import {lstatSync,unlinkSync,writeFileSync} from 'node:fs';
-import {dirty,fingerprint,head,requireState,verifyProof} from '../tools/orbit/generation-baseline.mjs';
+import {git,dirty,fingerprint,head,requireState,verifyProof} from '../tools/orbit/generation-baseline.mjs';
+import {verifyLocalDelta} from './connectivity.mjs';
 import {verifyTransition} from '../tools/orbit/global-reconciliation.mjs';
 import {layout,repositoryMatrix} from './inventory.mjs';
 import {readPrivateJson} from './native-settings.mjs';
@@ -66,8 +67,10 @@ export function deploymentAuthorizer({root,keys,pending,observe}){
     requireState(live.homolog&&fingerprint(live.homolog)===intent.homolog&&
       live.integrationGate===manifest.payload.gate&&live.coexistence===intent.coexistence,'missing-deployment-evidence');
     if(operational)requireState(live.observed.control?.stage==='prod'&&live.observed.control.authority===true&&
-      live.observed.control.commit===head(root)&&live.observed.acm?.healthy===true&&!dirty(root),'inactive-control');
+      live.observed.control.commit===head(root)&&!dirty(root),'inactive-control');
     verifyTransition(manifest,keys,live.observed,live.homolog);
+    if(operational&&live.observed.acm?.healthy!==true)
+      verifyLocalDelta(git,repo,receipt.previous,receipt.commit,manifest.payload.files);
     const releases=manifest.payload.reconciliation.body.payload.matrix;
     const production=matrix.filter(r=>r.stage==='prod');
     requireState(production.length===releases.length&&production.every(r=>releases.some(item=>
