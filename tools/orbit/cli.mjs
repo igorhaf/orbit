@@ -9,6 +9,7 @@ const modules = {
   evolution: () => import('./evolution.mjs'),
   ucs: () => import('./ucs.mjs'),
   topology: () => import('./topology.mjs'), 'reverse-inventory': () => import('./reverse-inventory.mjs'),
+  'repository-mount': () => import('./repository-mount.mjs'),
   'repository-extraction': () => import('./repository-extraction.mjs'),
   catalog: () => import('./catalog.mjs'), impact: () => import('./catalog.mjs'),
   generate: () => import('./generate.mjs'), migrate: () => import('./generate.mjs'),
@@ -30,6 +31,7 @@ if (command === 'help' || command === '--help') {
   preflight --state --live-plugins            Read authenticated in-memory plugin and installation catalogs using configured test ROOT credentials
   reverse-inventory [--previous file] [--previous-sha256 hash] [--directory ../orbit-g02-<id>] [--observations file --sha256 hash] [--checked-at UTC] [--fixture-orphan]  Build deterministic environment inventory and dry-run delta
   topology [--baseline ref] [--directory ../orbit-g02-<id> [--apply]]  Plan, verify or prepare local repositories
+  repository-mount --directory ../orbit-repository-split-stage-<id> [--apply|--verify]  Mount independent DEV and HOM worktrees
   repository-extraction [--baseline ref] [--directory ../orbit-repository-split-stage-<id> [--reuse <verified-stage> --apply|--verify]]  Split product histories into isolated local candidates
   planning-map [--write]                Audit or reconcile explicit Workspace–Forge planning mappings
   preflight --state --live-health             Check local HTTP, plugin lifecycle, catalog identity, migration ledger and database isolation

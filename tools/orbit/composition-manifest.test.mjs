@@ -8,6 +8,8 @@ test('manifesto declara cinco checkouts separados com remotes vazios e branches 
   assert.deepEqual(manifest.components.map(component=>component.id),['workspace','forge','core','gastro-oceanica','rumo']);
   for (const component of manifest.components) {
     assert.equal(component.checkout,`products/${component.id}`);
+    assert.equal(component.devCheckout,`products/dev/${component.id}`);
+    assert.equal(component.homCheckout,`products/hom/${component.id}`);
     assert.equal(component.remote,null);
     assert.deepEqual(component.branches,{dev:`${component.id}-dev`,hom:`${component.id}-hom`,prod:component.id});
   }
@@ -34,4 +36,14 @@ test('migração do Workspace preserva o vínculo projeto de ambiente → reposi
   const migration=readFileSync(new URL('../../workspace/app/apps/api/sql/migrations/349_workspace_repository_environment_binding.sql',import.meta.url),'utf8');
   for(const component of loadComposition().components)
     assert.ok(migration.includes(`WHEN '${component.id}' THEN '${component.projectEnvironmentId}'`),component.id);
+});
+
+test('a composição recusa troca de projetos ou sobreposição física de estágios',()=>{
+  const base=loadComposition();
+  const [workspace,forge]=base.components;
+  [workspace.projectEnvironmentId,forge.projectEnvironmentId]=[forge.projectEnvironmentId,workspace.projectEnvironmentId];
+  assert.throws(()=>validateComposition(base),/Mapeamento/);
+  const overlap=loadComposition();
+  overlap.components[0].devCheckout=overlap.components[0].checkout;
+  assert.throws(()=>validateComposition(overlap),/checkout/);
 });

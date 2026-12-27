@@ -65,3 +65,7 @@ products/gastro-oceanica/data/*
 # Development tooling caches, private evidence, metrics and generated context
 .orbit/cache/
 .orbit/local/
+
+# Independent product worktrees. Their refs live outside the supervisor.
+/products/dev/
+/products/hom/

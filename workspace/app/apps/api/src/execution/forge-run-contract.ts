@@ -9,7 +9,7 @@ export type ForgeRunDispatch={
   title:string;prompt:string;workingDirectory:string;action:'analyze'|'implement-feature'|'review-code'|'execute';
   executor?:'codex'|'plugin';integrations?:Integration[];
   permissions:string[];writeScope?:string[];model?:string;agent?:string;contextDeliveryHash?:string;projectChecksHash?:string;recoveryEnabled?:true;
-  repositoryTarget?:{componentId:'workspace'|'forge'|'gastro-oceanica'|'rumo';projectEnvironmentId:string;checkoutPath:string;stage:'dev';branch:string};
+  repositoryTarget?:{componentId:string;projectEnvironmentId:string;checkoutPath:string;stage:'dev';branch:string};
 };
 
 /** The remote host only accepts plugin actions with a verified read-only implementation. */
@@ -45,18 +45,22 @@ export function forgeRunDispatchDigest(value:ForgeRunDispatch){
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const sha256=/^[0-9a-f]{64}$/;
-const repositoryEnvironment:Record<string,string>={workspace:'orbit',forge:'orbit-dev','gastro-oceanica':'gastro-oceanica',rumo:'rumo'};
+export function isDevRepositoryTarget(value:unknown):value is NonNullable<ForgeRunDispatch['repositoryTarget']>{
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join(',')!=='branch,checkoutPath,componentId,projectEnvironmentId,stage')return false;
+  const {componentId,projectEnvironmentId,stage,checkoutPath,branch}=value as Record<string,unknown>;
+  return typeof componentId==='string'&&/^[a-z][a-z0-9-]{0,63}$/.test(componentId)&&
+    typeof projectEnvironmentId==='string'&&/^[a-z][a-z0-9-]{0,63}$/.test(projectEnvironmentId)&&
+    stage==='dev'&&checkoutPath===`products/dev/${componentId}`&&
+    typeof branch==='string'&&/^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$/.test(branch)&&
+    !['main','HEAD',componentId,componentId+'-hom'].includes(branch)&&!branch.includes('..')&&!branch.endsWith('.')&&
+    branch.split('/').every(part=>part&&!part.startsWith('.')&&!part.toLowerCase().endsWith('.lock'));
+}
 const permissions=new Set(['ai.read','ai.write','filesystem.read','filesystem.write','process.execute']);
 export function validateWorkspaceRunInput(value:unknown):ForgeRunDispatch{
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Snapshot de execução inválido.');
   const input=value as Record<string,unknown>;
   const keys=['sourceRuntime','sourceRunId','sourceCardId','sourceProjectId','actorId','cardRevision','developmentFacetRevision','developmentFacetHash','contextManifestId','contextManifestHash','promptHash','dispatchDigest','title','prompt','workingDirectory','action','permissions','writeScope','model','agent','executor','integrations','contextDeliveryHash','projectChecksHash','recoveryEnabled','repositoryTarget'];
-  const target=input.repositoryTarget;
-  const targetValid=target===undefined||Boolean(target&&typeof target==='object'&&!Array.isArray(target)&&Object.keys(target).sort().join(',')==='branch,checkoutPath,componentId,projectEnvironmentId,stage'&&
-    ['workspace','forge','gastro-oceanica','rumo'].includes(String((target as Record<string,unknown>).componentId))&&
-    typeof (target as Record<string,unknown>).projectEnvironmentId==='string'&&(target as Record<string,unknown>).projectEnvironmentId===repositoryEnvironment[String((target as Record<string,unknown>).componentId)]&&
-    typeof (target as Record<string,unknown>).checkoutPath==='string'&&(target as Record<string,unknown>).checkoutPath===`products/${String((target as Record<string,unknown>).componentId)}`&&(target as Record<string,unknown>).stage==='dev'&&
-    typeof (target as Record<string,unknown>).branch==='string'&&/^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$/.test(String((target as Record<string,unknown>).branch))&&!String((target as Record<string,unknown>).branch).includes('..')&&!String((target as Record<string,unknown>).branch).includes('//'));
+  const targetValid=input.repositoryTarget===undefined||isDevRepositoryTarget(input.repositoryTarget);
   if(Object.keys(input).some(key=>!keys.includes(key))||input.sourceRuntime!=='prod'||
     ![input.sourceRunId,input.sourceCardId,input.sourceProjectId,input.actorId,input.contextManifestId].every(item=>typeof item==='string'&&uuid.test(item))||
     !Number.isSafeInteger(input.cardRevision)||Number(input.cardRevision)<1||

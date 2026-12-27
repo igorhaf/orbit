@@ -4,7 +4,7 @@ import type { PluginDefinition } from '../contract';
 export const platformOperationsPlugin: PluginDefinition = {
   id: 'platform-operations',
   name: 'Operações da plataforma',
-  version: '1.1.0',
+  version: '1.2.0',
   parentPlugin: 'environment-management',
   dependencies: ['environment-management'],
   description: 'Painéis administrativos nativos do Workspace para saúde, ambientes, RAG, economia de IA e publicação.',
@@ -15,9 +15,10 @@ export const platformOperationsPlugin: PluginDefinition = {
       { id: 'environment-provisioning', label: 'Provisionamento', href: '/provisioning', permission: 'environments.manage', group: { id: 'platform', label: 'Plataforma', order: 91 } },
       { id: 'rag-monitoring', label: 'Monitoramento RAG', href: '/rag-monitoring', permission: 'environments.read', group: { id: 'platform', label: 'Plataforma', order: 92 } },
       { id: 'production-pipeline', label: 'Pipeline Forge → Workspace', href: '/release-pipeline', permission: 'environments.manage', group: { id: 'platform', label: 'Plataforma', order: 93 } },
-      { id: 'ai-economy', label: 'Economia de IA', href: '/ai-economy', permission: 'environments.read', group: { id: 'platform', label: 'Plataforma', order: 94 } },
-      { id: 'spider-operations', label: 'Rastreios externos', href: '/spider-operations', permission: 'environments.read', group: { id: 'platform', label: 'Plataforma', order: 95 } },
-      { id: 'architecture', label: 'Arquitetura em tempo real', href: '/architecture', permission: 'environments.read', group: { id: 'platform', label: 'Plataforma', order: 96 } },
+      { id: 'product-repositories', label: 'Repositórios de produtos', href: '/repositories', permission: 'environments.read', group: { id: 'platform', label: 'Plataforma', order: 94 } },
+      { id: 'ai-economy', label: 'Economia de IA', href: '/ai-economy', permission: 'environments.read', group: { id: 'platform', label: 'Plataforma', order: 95 } },
+      { id: 'spider-operations', label: 'Rastreios externos', href: '/spider-operations', permission: 'environments.read', group: { id: 'platform', label: 'Plataforma', order: 96 } },
+      { id: 'architecture', label: 'Arquitetura em tempo real', href: '/architecture', permission: 'environments.read', group: { id: 'platform', label: 'Plataforma', order: 97 } },
     ],
   },
 };

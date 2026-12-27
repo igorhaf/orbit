@@ -40,14 +40,14 @@ test('aceita somente snapshot com fingerprint íntegro',()=>{
 });
 
 test('alvo do repositório é explícito, DEV e protegido pelo fingerprint da execução',()=>{
-  const repositoryTarget={componentId:'workspace' as const,projectEnvironmentId:'orbit',checkoutPath:'products/workspace',stage:'dev' as const,branch:'workspace-dev'};
+  const repositoryTarget={componentId:'workspace' as const,projectEnvironmentId:'orbit',checkoutPath:'products/dev/workspace',stage:'dev' as const,branch:'workspace-dev'};
   const input=snapshot({repositoryTarget});
   assert.deepEqual(validateWorkspaceRunInput(input).repositoryTarget,repositoryTarget);
   assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,checkoutPath:'../../forge/app'}})),/contrato/);
-  assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,checkoutPath:'products/forge'}})),/contrato/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,checkoutPath:'products/dev/forge'}})),/contrato/);
   assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,stage:'hom' as 'dev'}})),/contrato/);
-  assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,projectEnvironmentId:'orbit-dev'}})),/contrato/);
-  assert.throws(()=>validateWorkspaceRunInput({...input,repositoryTarget:{...repositoryTarget,branch:'workspace-hom'}}),/Fingerprint/);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({repositoryTarget:{...repositoryTarget,branch:'main'}})),/contrato/);
+  assert.throws(()=>validateWorkspaceRunInput({...input,repositoryTarget:{...repositoryTarget,branch:'workspace-dev2'}}),/Fingerprint/);
 });
 
 test('o modelo selecionado compõe o fingerprint remoto e não aceita valores de opção',()=>{

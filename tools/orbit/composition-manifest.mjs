@@ -9,14 +9,16 @@ export function validateComposition(manifest) {
       manifest.repository.branch !== 'main' || manifest.repository.remote !== 'origin' ||
       manifest.repository.role !== 'supervisor-and-bios') throw new Error('Contrato do repositório principal inválido');
   if (!Array.isArray(manifest.components) || manifest.components.length !== 5) throw new Error('Inventário de componentes incompleto');
+  const bindings = {workspace:'orbit',forge:'orbit-dev',core:'core','gastro-oceanica':'gastro-oceanica',rumo:'rumo'};
   const ids = new Set(),environments = new Set();
   for (const component of manifest.components) {
     if (!safeName.test(component.id) || ids.has(component.id)) throw new Error('Identidade de componente inválida ou duplicada');
     ids.add(component.id);
-    if (typeof component.projectEnvironmentId !== 'string' || !safeName.test(component.projectEnvironmentId) || environments.has(component.projectEnvironmentId))
+    if (bindings[component.id] !== component.projectEnvironmentId || typeof component.projectEnvironmentId !== 'string' || !safeName.test(component.projectEnvironmentId) || environments.has(component.projectEnvironmentId))
       throw new Error(`Mapeamento de projeto de ambiente inválido em ${component.id}`);
     environments.add(component.projectEnvironmentId);
     if (component.repository !== component.id || component.checkout !== `products/${component.id}` ||
+        component.devCheckout !== `products/dev/${component.id}` || component.homCheckout !== `products/hom/${component.id}` ||
         component.remote !== null || component.state !== 'planned' || !Array.isArray(component.sourceRoots) ||
         !component.sourceRoots.length || component.sourceRoots.some(path => !path || path.startsWith('/') || path.split('/').includes('..')))
       throw new Error(`Contrato de checkout inválido em ${component.id}`);

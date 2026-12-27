@@ -368,6 +368,13 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(!capturedFacet || remote.development_facet_revision!==capturedFacet.revision||remote.development_facet_hash!==capturedFacet.content_hash || hasFacetIdentity&&(capturedFacet.revision!==payload.developmentFacetRevision||capturedFacet.content_hash!==payload.developmentFacetHash))throw new HttpException('Snapshot de Desenvolvimento divergente.',409);
     await this.verifyExecutionSnapshots(sourceCardId,run.input?.execution_snapshots);
     const currentCard=await this.card(sourceCardId,actorId,true);
+    if(this.hostOperations.repositoryTarget||remote.repository_target!==undefined){
+      const client=await this.db.pool.connect();
+      try{
+        const target=await this.hostOperations.repositoryTarget?.(client,currentCard.board_id);
+        if(!target||!isDeepStrictEqual(target,remote.repository_target))throw new HttpException('O destino DEV mudou desde o despacho.',409);
+      }finally{client.release()}
+    }
     const facet=await this.hostOperations.readDevelopmentSnapshot(sourceCardId);
     this.hostOperations.assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);
     const card={...currentCard,title:this.hostOperations.resourceSecurity.redact(currentCard.title),description:developmentDemand(facet)};
@@ -659,19 +666,11 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       const previous=(await client.query<Parameters<typeof replay>[0]>(replaySql,[id,key])).rows[0];
       if(previous){const result=replay(previous);await client.query('COMMIT');committed=true;return result;}
       await client.query('SELECT id FROM boards WHERE id=$1 FOR UPDATE',[card.board_id]);
-      const current=(await client.query(`SELECT l.board_id,c.archived_at,l.archived_at AS list_archived_at,b.workspace_id,b.project_environment_id
+      const current=(await client.query(`SELECT l.board_id,c.archived_at,l.archived_at AS list_archived_at,b.workspace_id
         FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
         WHERE c.id=$1 AND NOT EXISTS(SELECT 1 FROM vault_items WHERE card_id=c.id) FOR UPDATE OF c FOR SHARE OF l`,[id])).rows[0];
       if(!current||current.board_id!==card.board_id||current.workspace_id!==card.workspace_id||current.archived_at||current.list_archived_at)throw new HttpException('O cartão, quadro ou Grupo mudou antes do enfileiramento.',409);
-      let repositoryTarget:ForgeRunDispatch['repositoryTarget'];
-      if(remote&&process.env.ORBIT_PRODUCT_REPOSITORY_DISPATCH==='enabled'){
-        const configured=(await client.query<{component_id:string;project_environment_id:string;checkout_path:string;dev_branch:string}>(
-          'SELECT component_id,project_environment_id,checkout_path,dev_branch FROM workspace_product_repositories WHERE project_environment_id=$1',[current.project_environment_id])).rows[0];
-        const environmentComponent=new Map([['orbit','workspace'],['orbit-dev','forge'],['gastro-oceanica','gastro-oceanica'],['rumo','rumo']]).get(String(current.project_environment_id));
-        if(!configured||!environmentComponent||configured.component_id!==environmentComponent||configured.checkout_path!==`products/${environmentComponent}`||!/^([A-Za-z0-9][A-Za-z0-9._/-]{0,127})$/.test(configured.dev_branch)||configured.dev_branch.includes('..')||configured.dev_branch.includes('//'))
-          throw new HttpException('O repositório DEV deste projeto de ambiente não está configurado com segurança.',409);
-        repositoryTarget={componentId:configured.component_id as NonNullable<ForgeRunDispatch['repositoryTarget']>['componentId'],projectEnvironmentId:configured.project_environment_id,checkoutPath:configured.checkout_path,stage:'dev',branch:configured.dev_branch};
-      }
+      const repositoryTarget=remote?await this.hostOperations.repositoryTarget?.(client,current.board_id):undefined;
       if(!isDeepStrictEqual(await this.config(id,client),initialConfig))throw new HttpException('A configuração de execução mudou antes do enfileiramento.',409);
       if(agentResolution.agentId&&!isDeepStrictEqual(await this.pinnedAgent(id,card.card_revision,client),pinnedAtPreparation))throw new HttpException('A escolha do agente principal mudou durante a preparação. Recarregue a demanda.',409);
       if(tokenBudget?.revision){
@@ -699,7 +698,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
           const dispatchBase:Omit<ForgeRunDispatch,'dispatchDigest'>={sourceRuntime:'prod',sourceRunId:inserted.id,sourceCardId:card.id,sourceProjectId:prepared.project.id,actorId:user,cardRevision:card.card_revision,developmentFacetRevision:facet.revision,developmentFacetHash:facet.content_hash,contextManifestId:record.id,contextManifestHash:record.manifest.integrityHash,promptHash:hashContextText(prepared.context.prompt),title:technicalCard.title,prompt:prepared.context.prompt,workingDirectory,action:config.action as ForgeRunDispatch['action'],permissions:config.permissions,...(repositoryTarget?{repositoryTarget}:{}),...(config.executor==='plugin'?{executor:'plugin' as const,integrations:config.integrations}:{}),...(config.agent?{agent:config.agent}:{}),...(selectedModel?{model:selectedModel}:{}),...(config.context.write_scope?{writeScope:config.context.write_scope}:{}),...(delivery?{contextDeliveryHash:hashContextValue(delivery)}:{}),projectChecksHash:hashContextValue(projectChecks),...(recoveryPolicy&&config.executor==='codex'?{recoveryEnabled:true as const}:{})};
           remoteDispatch={...dispatchBase,dispatchDigest:''};remoteDispatch.dispatchDigest=forgeRunDispatchDigest(remoteDispatch);
           validateWorkspaceRunInput(remoteDispatch);
-          await client.query("UPDATE card_runs SET metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote}',$2::jsonb,true) WHERE id=$1",[inserted.id,JSON.stringify({dispatch_digest:remoteDispatch.dispatchDigest,context_manifest_id:record.id,context_manifest_hash:record.manifest.integrityHash,prompt_hash:remoteDispatch.promptHash,development_facet_revision:facet.revision,development_facet_hash:facet.content_hash,state:'queued'})]);
+          await client.query("UPDATE card_runs SET metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote}',$2::jsonb,true) WHERE id=$1",[inserted.id,JSON.stringify({...(repositoryTarget?{repository_target:repositoryTarget}:{}),dispatch_digest:remoteDispatch.dispatchDigest,context_manifest_id:record.id,context_manifest_hash:record.manifest.integrityHash,prompt_hash:remoteDispatch.promptHash,development_facet_revision:facet.revision,development_facet_hash:facet.content_hash,state:'queued'})]);
         }
       });
       if(body.expected_card_revision!==undefined&&(run.user_id!==user||run.card_revision!==body.expected_card_revision))throw new HttpException('A chave de execução pertence a outra revisão ou ator.',409);
@@ -991,13 +990,20 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       const forgeActorId=await this.hostOperations.resolveForgeRunActor(run.actor_id,source.actorEmail);
       if(input.contextDeliveryHash&&(!source.contextDelivery||hashContextValue(source.contextDelivery)!==input.contextDeliveryHash)||input.projectChecksHash&&(!source.projectChecks||hashContextValue(source.projectChecks)!==input.projectChecksHash))throw new Error('Políticas remotas divergentes do snapshot autorizado.');
       if(source.contextDelivery&&(deterministic||source.contextDelivery.compiledHash!==input.promptHash))throw new Error('Entrega compilada remota incompatível.');
+      const project=await this.projects.get(run.forge_project_id,forgeActorId);
+      const verifyRepository=async(root:string)=>{
+        if(!input.repositoryTarget&&!this.hostOperations.verifyRepository)return;
+        if(!input.repositoryTarget||!this.hostOperations.verifyRepository||root!==project.root)throw new Error('Destino DEV incompatível com o projeto autorizado.');
+        return this.hostOperations.verifyRepository(input.repositoryTarget,root);
+      };
+      const initialHead=await verifyRepository(project.root);
       const reauthorize=async()=>{
         const current=await this.hostOperations.authorizeWorkspaceRun(authorization,id);
         if(await this.hostOperations.resolveForgeRunActor(run.actor_id,current.actorEmail)!==forgeActorId)throw new Error('Identidade do Forge mudou durante a execução.');
         if(!isDeepStrictEqual(current.contextDelivery,source.contextDelivery)||!isDeepStrictEqual(current.projectChecks,source.projectChecks))throw new Error('Políticas remotas mudaram durante a execução.');
-        await this.projects.get(run.forge_project_id,forgeActorId);
+        const authorized=await this.projects.get(run.forge_project_id,forgeActorId);
+        if(await verifyRepository(authorized.root)!==initialHead)throw new Error('O commit DEV mudou durante a execução.');
       };
-      const project=await this.projects.get(run.forge_project_id,forgeActorId);
       const workingDirectory=await this.hostOperations.resourceSecurity.safePath(project.root,input.workingDirectory,'directory');
       const executor=this.executors.get(input.executor??'codex');
       const targetChecks=validateProjectChecks(project.config.post_execution_checks);
@@ -1069,12 +1075,14 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
           if(receipts.length)output.outputs.push({type:'verification',label:'Recibos de ferramentas verificados',value:{kind:'local_tool_receipts',receipts}});
           if(Buffer.byteLength(JSON.stringify(output))>199744)throw new Error('Resultado verificado excede o limite.');
         }
+        if(initialHead&&!deterministic)await reauthorize();
         if(!deterministic&&targetChecks.length){if(verifyScope)await verifyScope();await this.workspaceRuns.stage(id,'verification','Executando verificações obrigatórias do projeto no Forge.');await this.hostOperations.runProjectChecks(project.root,targetChecks,90000,AbortSignal.any([controller.signal,lease.signal]));if(verifyScope)await verifyScope();}
         try{
           const budget=Math.min(64000,199744-Buffer.byteLength(JSON.stringify(output))-128);
           output.fileScopeEvidence=verifyScope&&budget>=512?await verifyScope.evidence(budget):{version:1,status:'unavailable',reason:deterministic?'read_only_action_no_diff_capture':verifyScope?'result_limit':'write_scope_missing'};
         }catch{output.fileScopeEvidence={version:1,status:'unavailable',reason:'capture_failed'}}
         if(verifyScope)await verifyScope();
+        if(initialHead&&targetChecks.length)await reauthorize();
         await lease.assertActive();
         }catch(error){
           if(recoveryEnabled&&verifyScope&&!controller.signal.aborted){const changed=await verifyScope();recoveryWorkspaceState=changed.length?'changed':'unchanged';}

@@ -1,3 +1,5 @@
+import type {ForgeRunDispatch} from './forge-run-contract';
+import type {PoolClient} from 'pg';
 import type {ExecutionResourceSecurity} from '../ports/execution-resource-security';
 import type {ExecutionWorkspaceHost} from '../ports/workspace-write-lease';
 import type {ExecutionContextHost} from '../ports/execution-context-host';
@@ -24,6 +26,8 @@ export type ExecutorComposition=(plugins:PluginRegistryPort,notifications:Plugin
 export type TechnicalCheckoutReference={baseCommit:string;reference:string;branch:string|null;sourceIdentity:{dev:number;ino:number}};
 export type TechnicalContextState={git:ContextObject|null;checkout:ContextObject};
 export interface ExecutionHostOperations {
+  repositoryTarget?(client:PoolClient,boardId:string):Promise<NonNullable<ForgeRunDispatch['repositoryTarget']>>;
+  verifyRepository?(target:NonNullable<ForgeRunDispatch['repositoryTarget']>,authorizedRoot:string):Promise<string>;
   composeExecutors:ExecutorComposition;
   notificationPublisher:PluginNotificationPublisher;
   resourceSecurity:ExecutionResourceSecurity;

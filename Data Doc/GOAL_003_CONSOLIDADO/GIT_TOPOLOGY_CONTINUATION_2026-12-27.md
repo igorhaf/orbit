@@ -38,3 +38,16 @@ No Workspace, enfileirar uma execução determinística de leitura para um cart�
 ## Estado de despacho
 
 Na leitura feita em 2026-12-27, `scripts/dispatch.py mode show` informou `manual`. `scripts/dispatch.py show` apontou G35 como `concluido_declarado`, com quatro impedimentos operacionais registrados anteriormente. Isso não completa a migração descrita pelo Goal externo. A política persistente exige um ticket autorizado para continuar um micro-Goal do pacote; não foi criado nem iniciado um novo ticket neste handoff.
+
+## Continuação do Goal Git após ea8bbbc0
+
+Esta migração foi solicitada separadamente e segue o Goal Git ativo. O ticket de G35 não controla trabalho fora daquele programa. A referência histórica acima a Core fora do despacho descrevia a limitação de 9e0ccf31. Core agora participa como fonte editável por Forge e continua sem runtime e banco.
+
+O verificador compartilhado encontrou seis projeções divergentes em ea8bbbc0. O Core 1.19.345 contém o contrato e reautoriza o alvo. Cada host injeta o adaptador próprio. A montagem mantém Git em ../orbit-repositories, DEV em products/dev/<id> e HOM em products/hom/<id>. A interface preserva rascunhos dos demais produtos. O catálogo do Forge foi reconciliado com platform-operations 1.2.0.
+
+O PostgreSQL local de desenvolvimento recebeu somente 348 e 349 em transação após backup criptografado no diretório externo ../backups-orbit/releases/workspace-dev-repositories-348-349. SHA256 ed527dbe10a5c5c76b262a9d1c6ac3202db231f14e71d2dfede85cd718889969. A verificação do arquivo incluiu descriptografia e leitura do índice com pg_restore. Foram lidos os cinco destinos por quadro. As cinco URLs continuam nulas. Nenhum projeto técnico estava vinculado à nova pasta DEV. A ativação exige resolver isso primeiro.
+
+Reprodução local com Node 22 e PostgreSQL instalado
+- node --test tools/orbit/repository-dispatch.postgres.test.mjs executou 16 casos Forge e 18 Workspace sem falhas nem omissões em socket privado, incluindo concorrência e migrações.
+- node --test tools/orbit/composition-manifest.test.mjs tools/orbit/repository-extraction.test.mjs tools/orbit/repository-mount.test.mjs cobre sete cenários de topologia, com ensaio Git real em diretório temporário.
+- A primeira verificação completa Forge → Core após conciliar o catálogo passou nos comandos individuais, mas o resultado conjunto ficou inválido por mudanças de ferramentas durante a execução. Exigir uma verificação com fontes fixas antes da montagem.
