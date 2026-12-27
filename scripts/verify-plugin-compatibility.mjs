@@ -1,3 +1,4 @@
+import {readStableRoots} from '../tools/orbit/stable-sources.mjs';
 import {architectureReviews} from '../tools/orbit/architecture/runtime-ownership.mjs';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -25,6 +26,7 @@ try {
 } catch (error) {
   errors.push(error.message);
 }
+const stable = readStableRoots(root);
 const persistedRuntimeIds = { forge: 'dev', workspace: 'prod' };
 const productsDirectory = workspaceManifest.productsDirectory || 'products';
 const environments = workspaceManifest.runtimes.map(({id}) => id === 'dev' ? 'forge' : id === 'prod' ? 'workspace' : id);
@@ -45,7 +47,7 @@ for (const environment of environments) {
     continue;
   }
   const expectedApp = ['forge', 'workspace'].includes(environment)
-    ? `${environment}/app`
+    ? stable[environment]
     : `${productsDirectory}/${environment}/app`;
   if (runtime.app !== expectedApp) {
     errors.push(`${environment}: caminho físico ${runtime.app} não corresponde ao runtime do produto`);
@@ -316,7 +318,7 @@ for (const environment of environments) {
   }
 }
 try {
-  const policyPath = resolve(root, 'packages/orbit-core/src/domain/runtime-capabilities.ts');
+  const policyPath = resolve(root, stable.core, 'src/domain/runtime-capabilities.ts');
   const policy = readFileSync(policyPath, 'utf8');
   const runtimeSet = policy.match(/const CODE_DEVELOPMENT_RUNTIME_IDS\s*=\s*new Set\(\[([^\]]*)\]\)/);
   const pluginSet = policy.match(/const CODE_DEVELOPMENT_PLUGIN_IDS\s*=\s*new Set\(\[([^\]]*)\]\)/);
@@ -453,7 +455,7 @@ for (const relativePath of sharedFiles) {
 }
 
 try {
-  const canonical = readFileSync(resolve(root, 'packages/orbit-core/src/plugins/notification-contract.ts'), 'utf8');
+  const canonical = readFileSync(resolve(root, stable.core, 'src/plugins/notification-contract.ts'), 'utf8');
   for (const field of ['kind: string', 'title: string', 'body?: string', 'boardId?: string | null', 'cardId?: string | null', 'targetUrl?: string | null']) {
     if (!canonical.includes(field)) errors.push(`Contrato comum de notificações sem o campo obrigatório: ${field}`);
   }

@@ -1,3 +1,4 @@
+import {stable} from './host-sources.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -92,7 +93,7 @@ test('approval binds source bytes, versions, commit and passed status', t => {
 });
 
 test('the canonical scaffold inventories its imported Core modules', () => {
-  const root = new URL('../../packages/orbit-core/', import.meta.url);
+  const root = new URL(`../../${stable.core}/`, import.meta.url);
   const directory = new URL('scaffold/', root);
   const manifest = JSON.parse(readFileSync(new URL('product-manifest.json', directory), 'utf8'));
   const api = JSON.parse(readFileSync(new URL('core-version.json', root), 'utf8'));
@@ -106,7 +107,7 @@ test('the canonical scaffold inventories its imported Core modules', () => {
 });
 
 test('product registry verifies physical metadata, dependencies and compatibility', async t => {
-  const { PluginRegistry } = await import('../../packages/orbit-core/scaffold/api/src/plugin-registry.ts');
+  const { PluginRegistry } = await import(`../../${stable.core}/scaffold/api/src/plugin-registry.ts`);
   const root = mkdtempSync(join(tmpdir(), 'orbit-host-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'plugins', 'example'), { recursive: true });
@@ -130,7 +131,7 @@ test('product registry verifies physical metadata, dependencies and compatibilit
 // modules relative to app/apps/api exactly as in a generated product.
 test('copied product host compiles with its inventoried Core modules', t => {
   const checkout = resolve(import.meta.dirname, '../..');
-  const source = join(checkout, 'packages/orbit-core');
+  const source = join(checkout, stable.core);
   const root = mkdtempSync(join(tmpdir(), 'orbit-host-layout-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const app = join(root, 'app');
@@ -141,7 +142,7 @@ test('copied product host compiles with its inventoried Core modules', t => {
     mkdirSync(join(app, path, '..'), { recursive: true });
     cpSync(join(source, path), join(app, path));
   }
-  const modules = join(checkout, 'forge/app/node_modules');
+  const modules = join(checkout, stable.forge, 'node_modules');
   execFileSync(process.execPath, [join(modules, 'typescript/bin/tsc'), '-p', join(app, 'apps/api/tsconfig.json'), '--baseUrl', modules, '--typeRoots', join(modules, '@types')], { stdio: 'pipe' });
   const compiled = join(app, 'apps/api/dist/apps/api/src/access.js');
   assert.match(readFileSync(compiled, 'utf8'), /privileges\.js/);
@@ -149,7 +150,7 @@ test('copied product host compiles with its inventoried Core modules', t => {
 });
 
 test('host bootstrap provisions one ROOT transactionally and does not promote an existing account', async () => {
-  const { bootstrapRoot } = await import('../../packages/orbit-core/scaffold/api/src/access.ts');
+  const { bootstrapRoot } = await import(`../../${stable.core}/scaffold/api/src/access.ts`);
   const calls = []; let root = false;
   const client = { async query(sql, args) { calls.push([sql, args]); if (sql.startsWith('SELECT 1')) return { rowCount: root ? 1 : 0 }; if (sql.startsWith('INSERT')) root = true; return { rowCount: 1 }; }, release() {} };
   const db = { async connect() { return client; } };
@@ -168,7 +169,7 @@ test('host bootstrap provisions one ROOT transactionally and does not promote an
 });
 
 test('host login, session simulation and logout preserve ROOT actor and restrict writes', async () => {
-  const { login, authenticate, allowed, logout } = await import('../../packages/orbit-core/scaffold/api/src/access.ts');
+  const { login, authenticate, allowed, logout } = await import(`../../${stable.core}/scaffold/api/src/access.ts`);
   const { scryptSync, createHash } = await import('node:crypto');
   const salt = '0123456789abcdef0123456789abcdef', hash = scryptSync('fixture-password', salt, 64).toString('hex');
   let digest = '', revoked = false;
@@ -196,7 +197,7 @@ test('host login, session simulation and logout preserve ROOT actor and restrict
 });
 
 test('home keeps the session in memory and displays collapsed demo context', () => {
-  const page = readFileSync(new URL('../../packages/orbit-core/scaffold/web/app/page.tsx', import.meta.url), 'utf8');
+  const page = readFileSync(new URL(`../../${stable.core}/scaffold/web/app/page.tsx`, import.meta.url), 'utf8');
   assert.match(page, /useState\(''\)/); assert.doesNotMatch(page, /localStorage|sessionStorage/);
   assert.match(page, /<details><summary>Contexto de demonstração/); assert.match(page, /\/auth\/logout/);
   assert.match(page, /roles\.map/); assert.doesNotMatch(page, /<footer|<dialog/);
