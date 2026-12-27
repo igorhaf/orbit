@@ -193,4 +193,9 @@ async function verify(){
     return {supervisor:matrix[0].commit,results,isolatedReport:true,maintenanceVerified:true,activated:false};
   }finally{rmSync(base,{recursive:true,force:true})}
 }
-if(process.argv[1]===import.meta.filename)console.log(JSON.stringify(await verify(),null,2));
+if(process.argv[1]===import.meta.filename){
+  // cpSync creates nested directories using the process mask. The API
+  // requires owner-only context trees, including every nested directory.
+  process.umask(0o077);
+  console.log(JSON.stringify(await verify(),null,2));
+}
