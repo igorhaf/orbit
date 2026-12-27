@@ -1,3 +1,4 @@
+import {currentSource,stableRoots} from '../stable-sources.mjs';
 import {readFileSync,statSync} from 'node:fs';
 import {componentMetadata,contractReferences,validationGroups,telemetryBindings,fundamentalRules} from './component-metadata.mjs';
 
@@ -180,6 +181,7 @@ export const views = [
 const root = new URL('../../../', import.meta.url);
 const readJson = path => JSON.parse(readFileSync(new URL(path,root),'utf8'));
 const workspace = readJson('orbit.workspace.json');
+const sources=stableRoots(workspace);
 const inventoryReference='Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json';
 const codeDependencies = readJson(inventoryReference);
 const metadata = new Map(componentMetadata.map(([id,parent,responsibility,input,output])=>[id,{parent,responsibility,interface:{input,output}}]));
@@ -228,13 +230,14 @@ for(const view of views)for(const path of view.paths)for(let index=1;index<path.
 }
 const relations=[...relationships.values()];
 
-export const nodes=Object.fromEntries(entries.map(([id,label,status,evidence])=>{
+export const nodes=Object.fromEntries(entries.map(([id,label,status,original])=>{
+ const evidence=currentSource(original,sources);
  const details=metadata.get(id);if(!details)throw new Error(`Metadados ausentes: ${id}`);
  const relatedEvidence=validationGroups.filter(([ids])=>ids.includes(id)).map(([,file])=>`Data Doc/${file}`);
  const incoming=relations.filter(item=>item.to===id).map(item=>item.from);
  const outgoing=relations.filter(item=>item.from===id).map(item=>item.to);
  const owner=ownership(evidence),observed=codeDependencies.components[id];
- const contracts=contractReferences[id]||(statSync(new URL(owner.source,root)).isFile()?[owner.source]:[]);
+ const contracts=contractReferences[id]?.map(path=>currentSource(path,sources))||(statSync(new URL(owner.source,root)).isFile()?[owner.source]:[]);
  const dependencyCoverage=Object.hasOwn(knownDependencies,id)?'declared-and-observed':'observed-static';
  return [id,{id,label,acronym:acronyms[id]||null,status,evidence:evidence||null,...details,
   children:componentMetadata.filter(([,parent])=>parent===id).map(([child])=>child),

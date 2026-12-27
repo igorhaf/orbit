@@ -22,6 +22,14 @@ export function stableRoots(config){
   throw Error('invalid-stable-layout');
 }
 
+// Rebase live paths only. Historical receipt contents remain untouched.
+export function currentSource(path,roots){
+  for(const [id,prefix] of Object.entries(originalRoots)){
+    if(path===prefix||path.startsWith(prefix+'/'))return roots[id]+path.slice(prefix.length);
+  }
+  return path;
+}
+
 export function readStableRoots(root){
   const paths=stableRoots(JSON.parse(readFileSync(safePath(root,'orbit.workspace.json'))));
   for(const dir of Object.values(paths)){
