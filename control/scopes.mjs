@@ -1,5 +1,8 @@
 // Read-only classification. Splitting paths never grants permission to dispatch
 // a card, move it to a different board, or drop its remaining dependencies.
+import {isDeepStrictEqual} from 'node:util';
+import {exportContexts} from './context-export.mjs';
+import {repositoryMatrix} from './inventory.mjs';
 import {createRequire} from 'node:module';
 import {readFileSync,realpathSync,lstatSync} from 'node:fs';
 import {resolve,join,relative,isAbsolute} from 'node:path';
@@ -55,20 +58,85 @@ export function partitionScope(root,composition,{environment,project,scope}){
   return {state,groups:Object.fromEntries(groups)};
 }
 
-export async function scopeInventory(){
+const {parseYaml}=require('./dist/execution/project-registry.js');
+const {validateProjectChecks}=require('./dist/domain/project-check-policy.js');
+
+function resource(base,path,limit=64000){
+  if(!safeFile(base,path))throw Error('unsafe-resource');
+  try{
+    const name=join(base,path),stat=lstatSync(name);
+    if(!stat.isFile()||stat.nlink!==1||stat.size>limit||realpathSync(name)!==name)throw Error('invalid-resource');
+    return {bytes:readFileSync(name),executable:Boolean(stat.mode&0o111)};
+  }catch(error){if(error.code==='ENOENT')return null;throw error;}
+}
+
+// Compare only syntax, policy and bytes. The host must rebuild and authorize
+// the actual context for each run, even if this report finds no differences.
+export function compareScope(root,component,row,paths,published){
+  const reasons=new Set();
+  const dest=join(root,component.devCheckout);
+  const original=join(root,component.sourceRoots[0]);
+  const project=row.project;
+  let equal=0,absent=0;
+  for(const path of paths){
+    try{
+      const a=resource(original,path,2097152),b=resource(dest,path,2097152);
+      if(!a&&!b)absent++;
+      else if(a&&b&&a.executable===b.executable&&a.bytes.equals(b.bytes))equal++;
+      else reasons.add('file-changed');
+    }catch{reasons.add('file-unverified');}
+  }
+  if(absent)reasons.add('new-path');
+  if(project!==original)reasons.add('project-root-changed');
+  if(row.working_directory!=='.'||project!==original)reasons.add('working-directory-review');
+  if(row.integrations)reasons.add('integration-review');
+  if(row.extra_context)reasons.add('additional-context');
+  try{
+    const yaml=base=>parseYaml(resource(base,'.orbit/orbit.yaml').bytes.toString());
+    const source=yaml(project),target=yaml(dest),delivered=yaml(published);
+    if(!isDeepStrictEqual(target,delivered))reasons.add('published-policy-changed');
+    if(!isDeepStrictEqual(validateProjectChecks(source.post_execution_checks),validateProjectChecks(target.post_execution_checks)))
+      reasons.add('checks-changed');
+    if(source.require_write_scope===true&&target.require_write_scope!==true)reasons.add('scope-setting-changed');
+    for(const key of ['token_budget','model_routing','agent_resolution','execution_recovery','knowledge_retrieval','project_context','permissions','skills','execution'])
+      if(!isDeepStrictEqual(source[key],target[key]))reasons.add(key+'-changed');
+    if(!isDeepStrictEqual(source,target))reasons.add('project-configuration-changed');
+    const allowed=target.permissions?.length?target.permissions:['filesystem.read','process.execute'];
+    if(!Array.isArray(allowed)||row.permissions.some(p=>!allowed.includes(p)))reasons.add('permission-mismatch');
+    const selected={agents:row.agent?[row.agent]:[],skills:row.skills,rules:row.rules??[],knowledge:row.knowledge??[]};
+    for(const [kind,ids] of Object.entries(selected)){
+      if(!Array.isArray(ids))throw Error('invalid-selection');
+      for(const id of ids){
+        if(typeof id!=='string'||!/^[a-z0-9-]+$/.test(id)){reasons.add(kind+'-unverified');continue;}
+        const path='.orbit/'+kind+'/'+id+'.md';
+        const a=resource(project,path),b=resource(dest,path),c=resource(published,path);
+        if(!a||!b||!c||!a.bytes.equals(b.bytes)||!b.bytes.equals(c.bytes))reasons.add(kind+'-changed-or-missing');
+      }
+    }
+  }catch{reasons.add('context-unverified');}
+  return {files:paths.length,equal,absent,reasons:[...reasons].sort()};
+}
+
+export async function scopeInventory(compare=false){
   const root=supervisor,composition=loadComposition(root);
   const runtime=JSON.parse(readFileSync(join(root,'orbit.workspace.json'))).runtimes.find(r=>r.id==='prod');
   const env=runtimeEnvironment(root,runtime);
   const url=new URL(env.DATABASE_URL);
   if(env.NODE_ENV!=='development'||!['localhost','127.0.0.1','[::1]'].includes(url.hostname)||url.searchParams.has('host'))
     throw Error('local-workspace-required');
+  const matrix=compare?repositoryMatrix(root):null;
+  if(compare)exportContexts(false,true);
+  const fields=compare?`, cfg.working_directory,cfg.agent,cfg.skills,cfg.permissions,
+      cfg.context->'rules' AS rules,cfg.context->'knowledge' AS knowledge,
+      cfg.integrations<>'[]'::jsonb AS integrations,
+      cfg.context - ARRAY['write_scope','rules','knowledge']::text[] <> '{}'::jsonb AS extra_context`:'';
   const {Client}=require('pg');
   const db=new Client({connectionString:env.DATABASE_URL,connectionTimeoutMillis:4000,statement_timeout:6000});
   try{
     await db.connect();
     await db.query('BEGIN READ ONLY');
     const {rows}=await db.query(`SELECT b.project_environment_id AS environment, p.local_path AS project,
-      cfg.context->'write_scope' AS scope
+      cfg.context->'write_scope' AS scope${fields}
       FROM boards b JOIN lists l ON l.board_id=b.id JOIN cards c ON c.list_id=l.id
       JOIN card_execution_configs cfg ON cfg.card_id=c.id LEFT JOIN ai_projects p ON p.id=cfg.project_id
       WHERE b.closed_at IS NULL AND NOT b.is_inbox AND NOT b.is_collection
@@ -79,11 +147,25 @@ export async function scopeInventory(){
       const {state,groups}=partitionScope(root,composition,row);
       const key=composition.components.find(c=>c.projectEnvironmentId===row.environment)?.id??'unknown';
       const entry=summary[key]??={active:0,classification:{},references:{}};
+      if(compare&&state==='same-product'){
+        const component=composition.components.find(c=>c.id===key);
+        const dev=matrix.find(r=>r.component===key&&r.stage==='dev');
+        const dir=join(root,'workspace/data/repository-context',key,dev.commit);
+        const result=compareScope(root,component,row,groups[key],dir);
+        const info=entry.comparison??={configs:0,files:0,equal:0,absent:0,reasons:{}};
+        info.configs++;
+        for(const field of ['files','equal','absent'])info[field]+=result[field];
+        for(const reason of result.reasons)info.reasons[reason]=(info.reasons[reason]??0)+1;
+      }
       entry.active++;
       entry.classification[state]=(entry.classification[state]??0)+1;
       for(const id of Object.keys(groups??{}))entry.references[id]=(entry.references[id]??0)+1;
     }
+    if(compare&&!isDeepStrictEqual(matrix,repositoryMatrix(root)))throw Error('refs-changed-during-comparison');
     return {active:rows.length,summary};
   }finally{await db.end();}
 }
-if(process.argv[1]===import.meta.filename)console.log(JSON.stringify(await scopeInventory(),null,2));
+if(process.argv[1]===import.meta.filename){
+  if(process.argv.length>3||process.argv[2]&&process.argv[2]!=='--compare')throw Error('Use --compare or omit to classify');
+  console.log(JSON.stringify(await scopeInventory(process.argv[2]==='--compare'),null,2));
+}

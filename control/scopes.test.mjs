@@ -2,9 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
-import {mkdirSync,mkdtempSync,rmSync,symlinkSync} from 'node:fs';
+import {mkdirSync,mkdtempSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
 import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
-import {partitionScope} from './scopes.mjs';
+import {partitionScope,compareScope} from './scopes.mjs';
 
 test('preserves every source path and refuses implicit reassignment or broadening',t=>{
   const root=mkdtempSync(join(tmpdir(),'orbit-scope-'));
@@ -27,4 +27,33 @@ test('preserves every source path and refuses implicit reassignment or broadenin
   for(const path of ['forge/app','forge/app/link/x','forge/app/apps/api/link/x','../other','a/./b','a/*','x/.env','data/a','products/hom/rumo/a','products/dev/core/b','a\0b'])
     assert.equal(classify([path]).state,'invalid-scope',path);
   assert.equal(classify(['a','a']).state,'invalid-scope');
+});
+
+test('identical files do not hide changed checks, resources, permissions or context',t=>{
+  const root=mkdtempSync(join(tmpdir(),'orbit-scope-compare-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const component={sourceRoots:['forge/app'],devCheckout:'products/dev/forge'};
+  const project=join(root,'forge/app'),dest=join(root,component.devCheckout),published=join(root,'published');
+  const policy='permissions: [filesystem.read, filesystem.write]\nrequire_write_scope: true\npost_execution_checks: [[npm, test]]\n';
+  for(const location of [project,dest,published]){
+    mkdirSync(join(location,'.orbit/agents'),{recursive:true});
+    writeFileSync(join(location,'.orbit/orbit.yaml'),policy);
+    writeFileSync(join(location,'.orbit/agents/developer.md'),'fixture');
+    writeFileSync(join(location,'same'),'identical');
+  }
+  const row={project,working_directory:'.',agent:'developer',skills:[],permissions:['filesystem.write']};
+  const inspect=(paths=['same'])=>compareScope(root,component,row,paths,published);
+  assert.deepEqual(inspect(),{files:1,equal:1,absent:0,reasons:[]});
+  writeFileSync(join(dest,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n');
+  writeFileSync(join(published,'.orbit/agents/developer.md'),'different');
+  const comparison=inspect();
+  assert.equal(comparison.equal,1);
+  for(const reason of ['published-policy-changed','checks-changed','scope-setting-changed','permission-mismatch',
+    'agents-changed-or-missing','project-configuration-changed'])assert.ok(comparison.reasons.includes(reason));
+  writeFileSync(join(dest,'same'),'changed');
+  symlinkSync(join(project,'same'),join(dest,'alias'));
+  const drift=inspect(['same','future','alias']);
+  assert.equal(drift.absent,1);
+  assert.equal(drift.equal,0);
+  for(const reason of ['file-changed','file-unverified','new-path'])assert.ok(drift.reasons.includes(reason));
 });
