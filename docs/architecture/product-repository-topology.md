@@ -47,6 +47,15 @@ Use o campo `digest` do plano autorizado no comando `node control/goal-branch.mj
 
 O comando atende ao operador local. Execuções automáticas por cartão continuam sujeitas ao vínculo Workspace → Forge, à revisão do cartão, às permissões e ao escopo de escrita. O recibo do comando não autoriza o executor da fila.
 
+### Escrita de um cartão pelo Forge
+
+Com o despacho de repositórios habilitado em uma versão aprovada do Forge, o worker valida o vínculo e a revisão DEV publicada. A ação `implement-feature` exige escopo explícito, permissões de leitura, escrita e execução e um DEV limpo. Antes de preparar a branch, o Forge pede nova autorização ao Workspace sob coordenação física. A criação e a execução usam duas reservas sucessivas que protegem o mesmo diretório Git compartilhado.
+
+A proposta fica em `../orbit-repositories/goal-runs/<id da execução>/checkout`, na branch `goal/<produto>/run-<id da execução>`. O recibo privado `goal.json`, ao lado de `checkout`, vincula a origem ao cartão, à revisão e ao manifesto. Confira o nome da branch no andamento e as mudanças dos arquivos no resultado. O executor recebe o diretório isolado e a política de isolamento do Core. A captura de alterações usa essa mesma raiz. Um novo envio com o mesmo identificador preserva a proposta existente. A integração em DEV depende da revisão da equipe. Não há commit, publicação ou promoção automática pelo executor.
+
+As leituras determinísticas permanecem no checkout DEV verificado. Os projetos com permissão exclusiva de leitura continuam restritos. A execução isolada recusa o Bridge dinâmico e verificações externas sem suporte no isolamento. Preserve as verificações obrigatórias e revise a política de execução antes de habilitar esses casos.
+
+
 Depois de integrar uma mudança nas fontes referenciadas pelos cartões, execute `node control/card-evidence.mjs --write` na raiz e confira o diff em `products/dev/workspace/apps/web/plugins/card-layouts/card-sources.json`. O gerador atualiza somente o catálogo do Workspace DEV e recusa sobrescrever edições locais divergentes. O comando sem argumentos confere o resultado. A versão operacional recebe o catálogo junto com o Workspace promovido.
 
 Promoções seguem DEV → HOMOLOG → produção. O Control na raiz prepara uma composição imutável com commit e árvore de cada repositório, versões, dependências, checks e recibos. Ele apresenta a ação de sincronizar os branches de produção dos produtos somente após homologação e autorização. Atualizações multi-repositório são retomáveis, registram sucesso ou falha por destino e preservam alterações concorrentes. Não fazem force-push nem movem branches silenciosamente.
@@ -302,6 +311,9 @@ Com as APIs de Workspace DEV e Forge DEV compiladas e os contextos publicados, e
 ### Teste dos gateways assinados
 
 Com as mesmas pré-condições de `--pinned`, execute `env -i PATH=/usr/bin:/bin HOME=/nonexistent nice -n 16 node control/verify-queue.mjs --signed`. Os clientes e manipuladores HTTP das duas APIs DEV usam duas portas efêmeras em 127.0.0.1, uma chave descartável e tabelas de nonces em bancos temporários. O teste exige HTTP 401 nos dois caminhos sem assinatura, 403 no envio de projeto não mapeado e recusa de um vínculo com projeto de destino incorreto. Cada linha deve indicar `verified`, `signedEnqueue` e `signedRead` verdadeiros e três autorizações do worker, além da autorização no envio. O hash da leitura deve coincidir com o da publicação de contexto. Os serviços de gateway, mapeamento de projetos, fila, coordenador e executor de leitura são reais. O teste fornece as permissões, a disponibilidade de IA e o snapshot autorizado do cartão por fixtures. Nenhum serviço instalado recebe requisições neste ensaio.
+
+Para conferir o isolamento, rode `env -i PATH=/usr/bin:/bin HOME=/nonexistent nice -n 16 node control/verify-queue.mjs --goals`. O ensaio usa PostgreSQL e repositórios descartáveis, os gateways assinados, a fila e a coordenação do Forge. As identidades e a autorização de origem são de teste. Uma função determinística substitui a chamada ao provedor e altera um único arquivo da proposta. Confira `isolatedWrite` e `devUnchanged` verdadeiros no Forge e no Workspace. As três outras linhas exercitam somente leitura. Esse ensaio não demonstra o comportamento do provedor real nem autoriza ativação.
+
 
 ### Teste com cartões e revisões do Workspace
 

@@ -22,7 +22,7 @@ function accessFor(actor){
   };
 }
 
-export async function withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map,cards=false},run){
+export async function withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map,cards=false,goals=false},run){
   const require=createRequire(join(forge,'package.json'));
   const plugin=(api,name)=>require(join(api,'dist/plugins/codex-ide',name+'.js'));
   const {forgeGatewayHandler}=plugin(forge,'forge-gateway.controller');
@@ -68,7 +68,9 @@ export async function withSignedGateways({workspace,forge,source,db,actor,owner,
     // stale facet adds two each per product. Envelope tests add one denial per side.
     const extra=cards?2*results.length:1;
     assert.equal(await count(db.pool,'workspace_codex_gateway_nonces'),2*results.length+extra);
-    assert.equal(await count(source,'forge_run_gateway_nonces'),4*results.length+extra);
+    // Each write is separately reauthorized before Git creates its branch.
+    if(goals)assert.deepEqual(results.filter(row=>row.isolatedWrite).map(row=>row.id).sort(),['forge','workspace']);
+    assert.equal(await count(source,'forge_run_gateway_nonces'),4*results.length+extra+(goals?2:0));
     return results;
   }finally{
     for(const [key,value] of saved)if(value===undefined)delete process.env[key];else process.env[key]=value;
