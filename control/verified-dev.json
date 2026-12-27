@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "741b2823be5837b868da97093b7cda95d860c749",
+  "supervisor": "2e1823dd3d9714747879eb952e2f355475e512ea",
   "verification": "disposable-postgresql-signed-dev-gateways-workspace-cards-and-pinned-checkouts",
   "components": [
     {
       "id": "workspace",
       "branch": "workspace-dev",
-      "commit": "7b445df9641eacfb5363666e37872c6175fe35ed",
-      "tree": "c30e29aedd7b0a576bdead83c8c8e21beaecc037",
+      "commit": "09ddaeb6022ce37c30bb56cd35d812d8c548dbb9",
+      "tree": "60a613b0f7dc24486ef76efb7d49de3d0e9b0066",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
       "contextResources": 31
@@ -51,9 +51,9 @@
     }
   ],
   "compatibility": {
-    "tree": "530d908ebd0dc99be15c127ddbb8dd0af6f4ae7e",
+    "tree": "f2d0a5cca1a3e4e86937543e71958090e35c7b48",
     "status": "passed",
-    "logSha256": "17c7f9d0dfe12c0f7a07b37ccdd772d3de71a8c217e63edc71be0a2b91e9c83d",
+    "logSha256": "c452b5cf72b5b1429cdb782aa3bc231e28d1157b782043f3c0341c36f3e639a7",
     "productionApproval": false
   },
   "evidence": {
@@ -62,10 +62,10 @@
     "gastro-unit.log": "e43b221d634dfa2fd6c64a9cb0ab7da402bd3c811ceab990c651dbb05e9f7111",
     "gastro-recheck.log": "cc811ff573c6f773f09dfe928e59e3870950de8aed9719f7527c99e7d1177d9e",
     "gastro-isolation-policy.log": "f3dca57b798881d0c2ca5c0f60deab02c54cac07d65897c7e1e706d63afdef8b",
-    "sync-composition.log": "17c7f9d0dfe12c0f7a07b37ccdd772d3de71a8c217e63edc71be0a2b91e9c83d",
+    "sync-composition.log": "c452b5cf72b5b1429cdb782aa3bc231e28d1157b782043f3c0341c36f3e639a7",
     "sync-dispatch.json": "e8282daec6a317d13eb766067381c86f1c1828964c7d2809ff82d1d4345e7eeb",
-    "sync-contexts.json": "08f83465f6729912940bffb79751e4a4bc6007097465c19407092ea3d7dd1104",
-    "sync-cards.json": "35bea3804749cb90b222cc7c11bf5bcf11d4e1e6f8ac5b24f3395bcd08de1fa2",
+    "sync-contexts.json": "56609b782f7e12dc838e2c32813cc527a8fd906dc9a939cf79e110fe615117c0",
+    "sync-cards.json": "1e3e11cc366d6cfe1ec1a1a10cd9c7478356e46d482d8fe7c3e728eadf22db55",
     "sync-evidence.log": "5b385501040163889bf640621964723b3d0498edecdf0421af6e8ade55bc2ae4",
     "sync-control.log": "b2f84a6a4e3311aa560f39971f6f36709e64e255bb88eaaacb8eb4e951b7d036",
     "sync-shared.log": "db04983b6bdae8a40d61ebfab120d6f090a26ac055f510c1e051d97be6fffb54",
@@ -92,7 +92,7 @@
     "interaction-tests.log": "5a9ae2aad68a994338fbc5e88e20d2691f78d39a6e91853157683388edce9f96",
     "versions-tests.log": "f3f09a0ce8411f77723f01ad2e9b79ecc2c4fb5f3219b36c81ae6728751fd8d6",
     "preview-tests.log": "6fe09974f19eae6f9b010b5f64a5795dd19e88050f066217b88f12d38960f649",
-    "review-overlap.json": "6598f9d3c29aa433e75bcf32359564e90b3c241e5c4c9cfe36119fa8840090bf",
+    "review-overlap.json": "f3495acbd1f47b28fa4f74168931baa7354e92013611a9b602c46a325af50e07",
     "goal-build.log": "fa5af50595a3b4fe8334e5bf41bec735c9c0e7bc56932305d62bd4d051352c6e",
     "goal-units.log": "05f8ca013babb8f07a3dbbd9686116c79e5682da902252fd18fedb1b1cf31994",
     "inventory-build.log": "62ba01e6254bf7fe1e51fcd48763b39f2d3b81b3c98266cc405130ae81e5b005",
@@ -120,6 +120,11 @@
     "inbox-post.log": "00a8f9fc2c3c034e31074606df95d2b0a4c59d5f6fe55be77b5d97c1cbb90b0c",
     "inbox-ssr.log": "d2db112ae43de05a10e4f07049fb4581b3df63eeb570581758f68fa74b95cb96",
     "inbox-interaction.log": "1ad543c2ee84d480232d1cba3e82ef8c76256b2901b50ed1906b257deefc93b7",
-    "inbox-with-card.log": "3fd5d659e6fce111817ecfc1b93befca7a0db94cef4f97c7b95452142a2f0c56"
+    "inbox-with-card.log": "3fd5d659e6fce111817ecfc1b93befca7a0db94cef4f97c7b95452142a2f0c56",
+    "goal-tests.log": "a157ff8f131cac3b8a86d85308fbfb1ff123bd6d9a3021e262a9c314e46f0911",
+    "title-units.log": "a40c115a61c1e4ad1a7bd9b9f4e2495c1d6454fe3174c01c06e69b15aaf24303",
+    "build.log": "ad045a878ee917384ec7bb9e888cc821581137619c34bd603684395c026cdb6a",
+    "title-post.log": "e628a5a2953d80e4089b10b063faf460db67643dbadf9a3fa00d76b20251a783",
+    "title-api.json": "8514c34fbcad8b490cc9cc88df0bc30016099a65a886beb283c164979af84b37"
   }
 }
