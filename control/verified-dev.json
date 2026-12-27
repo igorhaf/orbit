@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "b2f3b2c7133fe415f339b52ffea446a7d9b41842",
+  "supervisor": "741b2823be5837b868da97093b7cda95d860c749",
   "verification": "disposable-postgresql-signed-dev-gateways-workspace-cards-and-pinned-checkouts",
   "components": [
     {
       "id": "workspace",
       "branch": "workspace-dev",
-      "commit": "9294efe5b2d2561d3363ec2a3696238b8934e759",
-      "tree": "87a69383c0302cb538d9808e2f3bd1baf4678e17",
+      "commit": "7b445df9641eacfb5363666e37872c6175fe35ed",
+      "tree": "c30e29aedd7b0a576bdead83c8c8e21beaecc037",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
       "contextResources": 31
@@ -51,9 +51,9 @@
     }
   ],
   "compatibility": {
-    "tree": "2a25f0b2e38e3110070d4360c511fadb476b8f68",
+    "tree": "530d908ebd0dc99be15c127ddbb8dd0af6f4ae7e",
     "status": "passed",
-    "logSha256": "928356c936261fe4512af6b28dcc00827ebadf771dfbc035cec0d61921fa978e",
+    "logSha256": "17c7f9d0dfe12c0f7a07b37ccdd772d3de71a8c217e63edc71be0a2b91e9c83d",
     "productionApproval": false
   },
   "evidence": {
@@ -62,9 +62,9 @@
     "gastro-unit.log": "e43b221d634dfa2fd6c64a9cb0ab7da402bd3c811ceab990c651dbb05e9f7111",
     "gastro-recheck.log": "cc811ff573c6f773f09dfe928e59e3870950de8aed9719f7527c99e7d1177d9e",
     "gastro-isolation-policy.log": "f3dca57b798881d0c2ca5c0f60deab02c54cac07d65897c7e1e706d63afdef8b",
-    "sync-composition.log": "928356c936261fe4512af6b28dcc00827ebadf771dfbc035cec0d61921fa978e",
+    "sync-composition.log": "17c7f9d0dfe12c0f7a07b37ccdd772d3de71a8c217e63edc71be0a2b91e9c83d",
     "sync-dispatch.json": "e8282daec6a317d13eb766067381c86f1c1828964c7d2809ff82d1d4345e7eeb",
-    "sync-contexts.json": "42bba7b9eb2596dad7a2ee3424e2b4efda685b2d6ec3ad363e4745a3fe4b178c",
+    "sync-contexts.json": "08f83465f6729912940bffb79751e4a4bc6007097465c19407092ea3d7dd1104",
     "sync-cards.json": "35bea3804749cb90b222cc7c11bf5bcf11d4e1e6f8ac5b24f3395bcd08de1fa2",
     "sync-evidence.log": "5b385501040163889bf640621964723b3d0498edecdf0421af6e8ade55bc2ae4",
     "sync-control.log": "b2f84a6a4e3311aa560f39971f6f36709e64e255bb88eaaacb8eb4e951b7d036",
@@ -92,7 +92,7 @@
     "interaction-tests.log": "5a9ae2aad68a994338fbc5e88e20d2691f78d39a6e91853157683388edce9f96",
     "versions-tests.log": "f3f09a0ce8411f77723f01ad2e9b79ecc2c4fb5f3219b36c81ae6728751fd8d6",
     "preview-tests.log": "6fe09974f19eae6f9b010b5f64a5795dd19e88050f066217b88f12d38960f649",
-    "review-overlap.json": "c8840b6ed8c928257e9eac8b61cb0b5597c6ed21c2d37ade2fdb5bf7a9f25d90",
+    "review-overlap.json": "6598f9d3c29aa433e75bcf32359564e90b3c241e5c4c9cfe36119fa8840090bf",
     "goal-build.log": "fa5af50595a3b4fe8334e5bf41bec735c9c0e7bc56932305d62bd4d051352c6e",
     "goal-units.log": "05f8ca013babb8f07a3dbbd9686116c79e5682da902252fd18fedb1b1cf31994",
     "inventory-build.log": "62ba01e6254bf7fe1e51fcd48763b39f2d3b81b3c98266cc405130ae81e5b005",
@@ -111,6 +111,15 @@
     "board-ssr.log": "0494ac70fa2a7f8dee2b8d44f9f22a052a9087b2fccb17bd39929b27bf989013",
     "architecture-build.log": "b312fc44003050953d70e000567dcaf69e772f0e8efc76dc18aa3d834dc7a8c5",
     "architecture-post.log": "c6363d88b7197708a1b2af0df93f2268881fc6a60950273fd5f95bf73c8941ab",
-    "architecture-units.log": "5752bd742d2556d846a8da95c20a864ddda6c7ea34762e8eaac47b86d86d4601"
+    "architecture-units.log": "5752bd742d2556d846a8da95c20a864ddda6c7ea34762e8eaac47b86d86d4601",
+    "inbox-tests.log": "9a6cc8b2b2050d20c28703b8845e2b4c69359c027945f55c698c2317f6fb2ab1",
+    "inbox-first-units.log": "72907ddd7c232187ecf6b572f44ff98f9645f307331b1163daf3d7688999617f",
+    "inbox-units.log": "a96ce1ab9cc2b7b627288e11527c3937b9ac2c690c853327fdca81494ec62c3d",
+    "inbox-build.log": "b3d9a3057ccc144a1ccb4536e003e2b6a5d1599b044b9a4cb1900a37cba959c6",
+    "inbox-inventory-build.log": "f4dd6c7753ca8df3c970b1a21dda32bc7ca0b1a75d7e521f7ba58b4a84729739",
+    "inbox-post.log": "00a8f9fc2c3c034e31074606df95d2b0a4c59d5f6fe55be77b5d97c1cbb90b0c",
+    "inbox-ssr.log": "d2db112ae43de05a10e4f07049fb4581b3df63eeb570581758f68fa74b95cb96",
+    "inbox-interaction.log": "1ad543c2ee84d480232d1cba3e82ef8c76256b2901b50ed1906b257deefc93b7",
+    "inbox-with-card.log": "3fd5d659e6fce111817ecfc1b93befca7a0db94cef4f97c7b95452142a2f0c56"
   }
 }
