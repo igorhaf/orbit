@@ -92,7 +92,7 @@
     "interaction-tests.log": "5a9ae2aad68a994338fbc5e88e20d2691f78d39a6e91853157683388edce9f96",
     "versions-tests.log": "f3f09a0ce8411f77723f01ad2e9b79ecc2c4fb5f3219b36c81ae6728751fd8d6",
     "preview-tests.log": "6fe09974f19eae6f9b010b5f64a5795dd19e88050f066217b88f12d38960f649",
-    "review-overlap.json": "6768aff56301b47b9e50ad5b1667b538c419dd672bdb098e951a77ac52e47b35",
+    "review-overlap.json": "cf4eab73624140f7e1971cc0427fed81fd5d50d4c6915a289ada99daf72ee64f",
     "goal-build.log": "fa5af50595a3b4fe8334e5bf41bec735c9c0e7bc56932305d62bd4d051352c6e",
     "goal-units.log": "05f8ca013babb8f07a3dbbd9686116c79e5682da902252fd18fedb1b1cf31994",
     "inventory-build.log": "62ba01e6254bf7fe1e51fcd48763b39f2d3b81b3c98266cc405130ae81e5b005",
@@ -101,6 +101,8 @@
     "goal-focused.log": "b2a30363915e5b82636c2f559d37f9097814a2d375413c03784afe3d23dac77a",
     "goal-http.log": "a969da36e357726b1dfe727d2587e80708b699d128d007c6500abc23723f48f3",
     "goal-ssr.log": "84c7c07608947ec29f70f72df4f3e6d159bfa31dd5db6c24079419b68014dd2c",
-    "goal-control.log": "9ff0c7a798bb5e42f54dd9011b91f2d75b4830722495b62827d28fc9cead55a0"
+    "goal-control.log": "9ff0c7a798bb5e42f54dd9011b91f2d75b4830722495b62827d28fc9cead55a0",
+    "goal-review-tests.log": "cc9c10f511921d8a200fd55e35c0bfb7b358fe579318f5e896038afc31368ae3",
+    "goal-verified-http.json": "aed3ffedf2043146176027df3acfe9faa14f7c2770590dad75fe46bf972b374b"
   }
 }

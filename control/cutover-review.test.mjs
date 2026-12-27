@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {compareFiles,matchesWorkspaceReview,reconciledForPreview} from './cutover-review.mjs';
+import {compareFiles,matchesWorkspaceReview,matchesWorkspaceChain,reconciledForPreview} from './cutover-review.mjs';
 
 const files=entries=>new Map(Object.entries(entries));
 test('separates inherited edits, product additions and changes that only exist on main',()=>{
@@ -57,4 +57,27 @@ test('reviewed overlaps cannot excuse missing changes, removals or a second conf
   assert.ok(reconciledForPreview(reviewed));
   for(const extra of [{missing:1},{removed:1},{conflicts:2},{reviewed:0}])
     assert.equal(reconciledForPreview({...reviewed,...extra}),false);
+});
+
+test('successive DEV revisions must each prove the entire overlap against the common source',()=>{
+  const baseline='1'.repeat(40),stable='2'.repeat(40),path='card.tsx';
+  const blob=sha=>'100644 blob '+sha;
+  const initial={commit:baseline,files:files({[path]:blob(stable)}),differences:[]};
+  function report(commit,dev){
+    const data={baseline,workspaceDev:commit,files:[{path,stable,previous:stable,dev}]};
+    return {commit,files:files({[path]:blob(dev)}),
+      differences:[{path,action:'conflicts',stable:blob(stable),candidate:blob(dev)}],
+      expected:createHash('sha256').update(JSON.stringify(data,null,2)+'\n').digest('hex')};
+  }
+  const first=report('3'.repeat(40),'4'.repeat(40)),next=report('5'.repeat(40),'6'.repeat(40));
+  assert.ok(matchesWorkspaceChain(next,[first,initial]));
+  assert.ok(matchesWorkspaceChain(next,[next,first,initial]));
+  assert.ok(!matchesWorkspaceChain(next,[first]));
+  assert.ok(!matchesWorkspaceChain(next,[{...first,expected:null},initial]));
+  assert.ok(!matchesWorkspaceChain(next,[{...first,expected:next.expected},initial]));
+  assert.ok(!matchesWorkspaceChain({...next,expected:first.expected},[first,initial]));
+  for(const action of ['removed','missing','conflicts']){
+    const differences=[...first.differences,{...first.differences[0],action}];
+    assert.ok(!matchesWorkspaceChain(next,[{...first,differences},initial]));
+  }
 });

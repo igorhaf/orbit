@@ -61,19 +61,46 @@ export function matchesWorkspaceReview(previous,baseline,workspaceDev,difference
   return createHash('sha256').update(bytes).digest('hex')===expected;
 }
 
-function reviewedWorkspace(root,repo,main,commit,differences){
+// The same stable files may be edited across several DEV releases. Every
+// distinct intermediate tree needs its own complete, pinned overlap report.
+export function matchesWorkspaceChain(current,history){
+  const pending=[current];
+  for(const prior of history){
+    if(!prior)return false;
+    const latest=pending.at(-1);
+    if(prior.commit===latest.commit)continue;
+    const anchor=pending.every(entry=>entry.differences.every(d=>
+      d.action!=='conflicts'||prior.files.get(d.path)===d.stable));
+    if(anchor)return pending.every(entry=>matchesWorkspaceReview(
+      prior.files,prior.commit,entry.commit,entry.differences,entry.expected));
+    if(!prior.expected||!prior.differences.some(d=>d.action==='conflicts')||
+      prior.differences.some(d=>d.action==='removed'||d.action==='missing'))return false;
+    pending.push(prior);
+  }
+  return false;
+}
+
+function reviewedWorkspace(root,repo,main,commit,differences,base,stable){
   const record='control/verified-dev.json';
   const receipt=revision=>JSON.parse(git(root,'show',revision+':'+record));
   const expected=receipt(main).evidence?.['review-overlap.json'];
   if(!expected)return false;
-  const [,prior]=git(root,'log','--first-parent','-2','--format=%H',main,'--',record).split('\n');
-  if(!prior)return false;
-  const old=receipt(prior);
-  const pin=old.components.find(row=>row.id==='workspace');
-  if(old.stage!=='dev'||old.compatibility?.status!=='passed'||pin?.branch!=='workspace-dev'||
-    !/^[a-f0-9]{40}$/.test(pin.commit)||git(repo,'merge-base',pin.commit,commit)!==pin.commit||
-    git(repo,'rev-parse',pin.commit+'^{tree}')!==pin.tree)return false;
-  return matchesWorkspaceReview(files(repo,pin.tree),pin.commit,commit,differences,expected);
+  function* history(){
+    const revisions=git(root,'log','--first-parent','--format=%H',main,'--',record).split('\n');
+    let descendant=commit;
+    for(const revision of revisions.slice(1)){
+      const old=receipt(revision),pin=old.components.find(row=>row.id==='workspace');
+      if(old.stage!=='dev'||old.compatibility?.status!=='passed'||pin?.branch!=='workspace-dev'||
+        !/^[a-f0-9]{40}$/.test(pin.commit)||git(repo,'merge-base',pin.commit,descendant)!==pin.commit||
+        git(repo,'rev-parse',pin.commit+'^{tree}')!==pin.tree)return;
+      if(pin.commit===descendant)continue;
+      descendant=pin.commit;
+      const previous=files(repo,pin.tree);
+      yield {commit:pin.commit,files:previous,expected:old.evidence?.['review-overlap.json'],
+        differences:compareFiles(base,stable,previous).differences};
+    }
+  }
+  return matchesWorkspaceChain({commit,differences,expected},history());
 }
 
 export function reconciledForPreview(dev){
@@ -101,7 +128,7 @@ export function reviewCutover(root=supervisor,{details=false}={}){
       if(!cache.has(tree))cache.set(tree,compareFiles(base,stable,files(repo,tree)));
       const {differences,...summary}=cache.get(tree);
       const reviewed=name==='dev'&&c.id==='workspace'&&summary.conflicts&&
-        reviewedWorkspace(root,repo,main,commit,differences)?summary.conflicts:0;
+        reviewedWorkspace(root,repo,main,commit,differences,base,stable)?summary.conflicts:0;
       return {commit,tree,...summary,reviewed,unresolved:summary.conflicts-reviewed,...(details?{differences}:{})};
     }
     // Count ignored top-level entries without reading or publishing their names or contents.
