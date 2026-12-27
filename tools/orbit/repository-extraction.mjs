@@ -53,9 +53,9 @@ function prepareBare(path,component,split){
     throw new Error(`Histórico extraído divergente em ${component.id}`);
 }
 
-export function extractRepositories({directory,baseline='HEAD',apply=false}={}){
+export function extractRepositories({directory,baseline='HEAD',apply=false,reuse}={}){
   if(!directory){if(apply)throw new Error('Diretório externo obrigatório.');return {mode:'plan',manifest:'orbit.composition.json',components:loadComposition(root).components.map(({id,checkout,sourceRoots,branches,remote})=>({id,checkout,sourceRoots,branches,remote}))};}
-  const base=directoryFor(directory),composition=loadComposition(root);
+  const base=directoryFor(directory),composition=loadComposition(root),previous=reuse?verifyExtraction(reuse):null;
   const commit=git(root,'rev-parse','--verify','--end-of-options',baseline+'^{commit}');
   if(git(root,'rev-parse','--is-shallow-repository')!=='false')throw new Error('Histórico principal incompleto.');
   for(const component of composition.components)assertSource(commit,component);
@@ -64,9 +64,24 @@ export function extractRepositories({directory,baseline='HEAD',apply=false}={}){
   if((statSync(base).mode&0o077)||statSync(base).uid!==process.getuid())throw new Error('Candidato deve ser privado do operador.');
   const result={schemaVersion:1,mode:'verified-local',baseline:commit,directory:base,supervisor:composition.repository,components:[]};
   for(const component of composition.components){
-    const split=splitSource(commit,component),repository=join(base,'repositories',component.repository+'.git'),checkout=join(base,'checkouts',component.id);
+    const repository=join(base,'repositories',component.repository+'.git'),checkout=join(base,'checkouts',component.id);
     mkdirSync(dirname(repository),{recursive:true,mode:0o700});
-    prepareBare(repository,component,split);
+    const old=previous?.components.find(item=>item.id===component.id);
+    const sourceTree=git(root,'rev-parse',`${commit}:${component.sourceRoots[0]}`);
+    const sourceHistory=git(root,'log','--format=%an%x00%ae%x00%at%x00%s',commit,'--',component.sourceRoots[0]);
+    let split;
+    if(old&&old.sourceTree===sourceTree&&
+      git(old.repository,'log','--format=%an%x00%ae%x00%at%x00%s',component.branches.dev)===sourceHistory){
+      git(root,'clone','--quiet','--bare',old.repository,repository);
+      for(const remote of git(repository,'remote').split('\n').filter(Boolean))git(repository,'remote','remove',remote);
+      split={commit:old.commit,sourceTree,history:sourceHistory};
+    }else{
+      split=splitSource(commit,component);
+      prepareBare(repository,component,split);
+    }
+    for(const branch of Object.values(component.branches))
+      if(git(repository,'rev-parse',branch)!==split.commit||git(repository,'rev-parse',`${branch}^{tree}`)!==split.sourceTree)
+        throw new Error(`Branch ou árvore divergente em ${component.id}/${branch}`);
     mkdirSync(dirname(checkout),{recursive:true,mode:0o700});
     git(repository,'worktree','add','--quiet',checkout,component.branches.dev);
     if(git(checkout,'branch','--show-current')!==component.branches.dev||git(checkout,'rev-parse','HEAD')!==split.commit||
@@ -109,7 +124,7 @@ export function verifyExtraction(directory){
 }
 
 export function execute(_command,args){
-  const {values}=parseArgs({args,options:{directory:{type:'string'},baseline:{type:'string'},apply:{type:'boolean'},verify:{type:'boolean'}}});
+  const {values}=parseArgs({args,options:{directory:{type:'string'},baseline:{type:'string'},apply:{type:'boolean'},verify:{type:'boolean'},reuse:{type:'string'}}});
   if(values.verify){if(!values.directory)throw new Error('--verify exige --directory.');return verifyExtraction(values.directory)}
   return extractRepositories(values);
 }

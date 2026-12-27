@@ -11,6 +11,7 @@ test('manifesto declara cinco checkouts separados com remotes vazios e branches 
     assert.deepEqual(component.branches,{dev:`${component.id}-dev`,hom:`${component.id}-hom`,prod:component.id});
   }
   assert.equal(manifest.repository.branch,'main');
+  assert.equal(manifest.repository.remote,'origin');
   assert.equal(manifest.dispatch.executor,'forge');
   assert.equal(manifest.promotion.authority,'control');
 });

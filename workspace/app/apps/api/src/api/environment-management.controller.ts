@@ -38,7 +38,7 @@ export class EnvironmentManagementController {
   }
   @Get('repositories') async repositoriesList(@Req() req:AccessRequest){
     await this.access.require(this.user(req),'environments.read');
-    return {supervisor:{repository:'orbit',branch:'main',remote:null},repositories:await this.repositories.list()};
+    return {supervisor:{repository:'orbit',branch:'main',remote:'origin'},repositories:await this.repositories.list()};
   }
   @Put('repositories/:id') async updateRepository(@Req() req:AccessRequest,@Param('id') id:string,@Body() body:unknown){
     const actor=this.user(req);

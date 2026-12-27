@@ -6,7 +6,7 @@ const safeName = /^[a-z][a-z0-9-]*$/;
 
 export function validateComposition(manifest) {
   if (manifest?.schemaVersion !== 1 || manifest.repository?.id !== 'orbit' ||
-      manifest.repository.branch !== 'main' || manifest.repository.remote !== null ||
+      manifest.repository.branch !== 'main' || manifest.repository.remote !== 'origin' ||
       manifest.repository.role !== 'supervisor-and-bios') throw new Error('Contrato do repositório principal inválido');
   if (!Array.isArray(manifest.components) || manifest.components.length !== 5) throw new Error('Inventário de componentes incompleto');
   const ids = new Set();
