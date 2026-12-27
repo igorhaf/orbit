@@ -11,6 +11,7 @@ import {appendFileSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,r
 import {root,stageBase,plans,check,privateDirectory,inspectStage,stageEnvironment} from './stage-layout.mjs';
 import {repositoryMatrix,verifiedDev,verifyInitialComposition} from './inventory.mjs';
 import {compareMigrationLedger} from '../tools/orbit/runtime-health.mjs';
+import {pendingSet} from './promotion-set.mjs';
 
 const require=createRequire(forgeApi);
 const {Client}=require('pg');
@@ -35,6 +36,7 @@ function control(home){
 // Initial HOM is pinned by the immutable extraction receipt. A subsequent
 // HOM revision must have the matching completed Control transaction.
 export function approvedHom(repo,plan,initial){
+  if(pendingSet(root))return false;
   if(plan.stage!=='hom'||lstatSync(join(repo,'orbit-promotion.pending'),{throwIfNoEntry:false}))return false;
   if(plan.commit===initial)return true;
   return readdirSync(repo).some(name=>{

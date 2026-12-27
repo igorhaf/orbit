@@ -9,6 +9,7 @@ import {userInfo} from 'node:os';
 import {fingerprint,verifyProof,requireState,head,dirty} from '../tools/orbit/generation-baseline.mjs';
 import {layout,verifyInitialComposition} from './inventory.mjs';
 import {promotionApi} from './promotion-api.mjs';
+import {setSchema} from './promotion-set.mjs';
 
 const supervisorRoot=resolve(import.meta.dirname,'..');
 const privateEntry=info=>info.uid===process.getuid()&&!(info.mode&0o077);
@@ -49,7 +50,8 @@ export function nativeSettings(root,directory){
   function observe(component,to,release,operation){
     const candidates=pending().filter(row=>fingerprint(row.intent)===operation);
     requireState(candidates.length===1,'withdrawn-promotion');
-    const {body,approval,control}=candidates[0].witness;
+    const entry=candidates[0];
+    const {body,approval,control}=entry.intent.plan.schema===setSchema?entry.witnesses[component]:entry.witness;
     requireState(body.schema==='orbit.control-observation/1'&&body.stage===stage&&body.revision===revision&&
       body.composition===composition&&body.operation===operation&&body.component===component&&
       body.to===to&&body.release===release&&verifyProof(approval,keys.approver,body)&&

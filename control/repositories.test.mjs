@@ -41,9 +41,9 @@ function laboratory(t){
   return {root,dev,composition};
 }
 
-function candidate(root,dev,keys){
-  const now=Date.now(),commit=head(dev),tree=git(dev,'rev-parse','HEAD^{tree}'),artifact=fingerprint(tree);
-  const payload={operation:'candidate-only',environment:'laboratory',repositoryId:'rumo',origin:fingerprint('baseline'),
+function candidate(root,dev,keys,repositoryId='rumo',now=Date.now()){
+  const commit=head(dev),tree=git(dev,'rev-parse','HEAD^{tree}'),artifact=fingerprint(tree);
+  const payload={operation:'candidate-only',environment:'laboratory',repositoryId,origin:fingerprint('baseline'),
     commit,version:'2.0.0',tag:'rumo/2.0.0',artifact,configuration:fingerprint('settings'),files:['source'],
     composition:{tree,hash:fingerprint('image')},gate:fingerprint('integration-gate')};
   const matrix=repositoryMatrix(root).filter(row=>row.stage==='dev').map(row=>{
@@ -274,3 +274,136 @@ test('native prerequisites follow the specific destination without blocking one 
   assert.doesNotThrow(()=>requireNativeStages(refs,'gastro-oceanica','prod'));
   assert.throws(()=>requireNativeStages(refs.slice(1),'rumo','hom'),/missing-stage-core/);
 });
+
+function setFixture(t,coordinationPool){
+  const {root,composition}=laboratory(t);
+  const keys={...laboratoryAuthority(),stage:'laboratory'},entries=new Map(),live=new Map();
+  for(const c of composition.components){
+    if(c.id==='rumo')continue;
+    const path=join(root,c.devCheckout);
+    writeFileSync(join(path,'source'),c.id);
+    git(path,'add','source');
+    git(path,'commit','-m','next');
+  }
+  const now=Date.now();
+  for(const c of composition.components){
+    const {manifest,observed}=candidate(root,join(root,c.devCheckout),keys,c.id,now);
+    entries.set(c.id,manifest);
+    live.set(c.id,{observed,integrationGate:manifest.payload.gate});
+  }
+  const manager=productPromotions({root,keys,coordinationPool,observe:id=>live.get(id)});
+  function propose(to){
+    const plan=manager.planSet(to);
+    const manifests=plan.steps.map(s=>entries.get(s.component));
+    const releases=plan.steps.map(({component},index)=>({component,release:manifests[index].manifestSha256,
+      homolog:live.get(component).homolog?fingerprint(live.get(component).homolog):null}));
+    const intent={stage:keys.stage,plan,releases,expires:Date.now()+50000};
+    return {intent,manifests,...keys.approve(intent)};
+  }
+  return {root,manager,propose,live,keys,entries,composition};
+}
+
+test('coordinated changes require the complete signed matrix before the first write and move natives first',async t=>
+  withFixtureDatabases(async pool=>{
+    const {root,manager,propose,live,keys,entries}=setFixture(t,pool);
+    const before=repositoryMatrix(root),request=propose('hom');
+    const order=['core','forge','workspace','gastro-oceanica','rumo'];
+    const review=await manager.review(request);
+    assert.deepEqual(review.changes.map(change=>change.component),order);
+    const html=bios(root,[{...review,proof:'fixture'}]);
+    assert.match(html,/Promoção coordenada/);
+    for(const row of review.changes)assert.ok(html.includes(row.source.slice(0,12)));
+    await assert.rejects(manager.apply({...request,control:request.approval}),/unapproved-set/);
+    const expired={...request.intent,expires:Date.now()-1};
+    await assert.rejects(manager.apply({...request,intent:expired,...keys.approve(expired)}),/plan-expired/);
+    const incomplete={...request.intent,plan:{...request.intent.plan,steps:request.intent.plan.steps.slice(0,-1)}};
+    await assert.rejects(manager.apply({...request,intent:incomplete,...keys.approve(incomplete)}),/plan-expired/);
+    live.get('rumo').observed.healthy=false;
+    await assert.rejects(manager.apply(request),/expired-transition-observation/);
+    live.get('rumo').observed.healthy=true;
+    assert.deepEqual(repositoryMatrix(root),before);
+    const hom=await manager.apply(request);
+    assert.deepEqual(hom.results.map(r=>r.component),order);
+    assert.equal(hom.published,false);
+    await assert.rejects(manager.apply(request),/plan-expired/);
+    await assert.rejects(manager.apply(propose('prod')),/homolog-required/);
+    for(const receipt of hom.results){
+      const {component:id,commit,release}=receipt;
+      const {artifact,configuration}=entries.get(id).payload;
+      live.get(id).homolog={digest:fingerprint(receipt),verification:fingerprint('verified'),type:'healthy',target:'homolog',
+        health:{ok:true},artifact,configuration,manifest:release,commit};
+    }
+    const prod=await manager.apply(propose('prod'));
+    assert.deepEqual(prod.results.map(r=>r.component),order);
+    for(const id of order){
+      const commits=repositoryMatrix(root).filter(row=>row.component===id).map(row=>row.commit);
+      assert.equal(new Set(commits).size,1);
+    }
+  }));
+
+test('a lost observation after a coordinated write leaves the set blocked for manual reconciliation',async t=>
+  withFixtureDatabases(async pool=>{
+    const {root,manager,propose,live,keys}=setFixture(t,pool);
+    const request=propose('hom');
+    const aborting=productPromotions({root,keys,coordinationPool:pool,observe:id=>{
+      if(id==='forge'&&!manager.plan('core','hom').changed)throw Error('observation-lost');
+      return live.get(id);
+    }});
+    await assert.rejects(aborting.apply(request),/observation-lost/);
+    assert.equal(manager.plan('core','hom').changed,false);
+    assert.equal(manager.plan('forge','hom').changed,true);
+    assert.match(bios(root),/em andamento ou interrompida/);
+    await assert.rejects(manager.review(propose('hom')),/invalid-promotion-set/);
+    const plan=manager.plan('forge','hom');
+    const manifest=request.manifests[1];
+    const intent={plan,stage:keys.stage,release:manifest.manifestSha256,expires:Date.now()+30000};
+    await assert.rejects(manager.apply({manifest,intent,...keys.approve(intent)}),/promotion-review-required/);
+    assert.equal(manager.plan('forge','hom').changed,true);
+  }));
+
+test('native Control binds each coordinated witness to the signed operation and requires operator confirmation',async t=>
+  withFixtureDatabases(async coordinationPool=>{
+    const {promotionApi}=await import('./promotion-api.mjs');
+    const {root,propose,composition,live,keys}=setFixture(t,coordinationPool);
+    const request=propose('hom'),operation=fingerprint(request.intent);
+    const credentials={operator:'c'.repeat(64),observer:'d'.repeat(64)};
+    const directory=join(root,'../private');
+    mkdirSync(directory,{mode:0o700});
+    const write=(name,data)=>writeFileSync(join(directory,name+'.json'),JSON.stringify(data),{mode:0o600});
+    const pem=key=>key.export({type:'spki',format:'pem'});
+    write('settings',{credentials,port:19545,approver:pem(keys.approver),supervisor:pem(keys.supervisor),
+      coordination:{host:'/var/run/postgresql',database:'fixture',user:'fixture',port:5432}});
+    const witnesses={};
+    for(const {component,release} of request.intent.releases){
+      const state=live.get(component);
+      const body={schema:'orbit.control-observation/1',stage:keys.stage,revision:head(root),composition:fingerprint(composition),
+        operation,component,to:'hom',release,live:{...state,observed:{...state.observed,control:{stage:keys.stage,authority:true,
+          commit:head(root)},acm:{healthy:true}}}};
+      witnesses[component]={body,...keys.approve(body)};
+    }
+    const {options}=nativeSettings(root,directory);
+    const server=promotionApi({...options,coordinationPool});
+    const url=await server.open();
+    const headers={authorization:'Bearer '+credentials.operator};
+    const submit=async role=>fetch(url+'/v1/promotions',{method:'POST',
+      headers:{authorization:'Bearer '+credentials[role],'x-orbit-control':'1','content-type':'application/json'},
+      body:JSON.stringify({operation,confirm:true})});
+    try{
+      const before=repositoryMatrix(root);
+      write('pending',[{...request,witnesses:{...witnesses,rumo:witnesses.core}}]);
+      assert.equal((await submit('operator')).status,409);
+      write('pending',[{...request,witnesses}]);
+      assert.equal((await submit('observer')).status,403);
+      const html=await (await fetch(url+'/',{headers})).text();
+      assert.match(html,/Promoção coordenada/);
+      assert.doesNotMatch(html,/PRIVATE KEY|witnesses|coordinationPool/);
+      assert.deepEqual(repositoryMatrix(root),before);
+      const response=await submit('operator');
+      assert.equal(response.status,200);
+      const result=await response.json();
+      assert.equal(result.operation,operation);
+      assert.equal(result.results.length,5);
+      assert.ok(result.results.every(r=>!r.published));
+      assert.equal((await submit('operator')).status,409);
+    }finally{await server.close();}
+  }));

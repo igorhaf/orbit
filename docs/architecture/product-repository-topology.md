@@ -122,6 +122,23 @@ O ensaio cria repositórios e bancos efêmeros, abre uma porta local temporária
 - No endereço local informado pelo processo, autentique-se como `observer` para consultar as quinze referências ou como `operator` para conferir a origem, o destino e a validade. Confira os commits, marque a confirmação e aplique a promoção local. A confirmação do formulário vale por até um minuto. Recarregue a página se vencer. A API oferece `GET /v1/repositories` e `POST /v1/promotions`. A escrita exige Bearer do operador, cabeçalho `X-Orbit-Control: 1`, JSON com apenas `operation` e `confirm` igual a `true`, sem origem de navegador.
 - O recibo privado `orbit-promotion-<operação>.json` pertence ao repositório bare do produto. Repetir a mesma aplicação com recibo íntegro e destino inalterado devolve o recibo. Se houver `orbit-promotion.pending`, suspenda a promoção desse componente e confira propriedade, branches e árvore com o responsável antes de reconciliar. Não remova marcadores automaticamente. A operação não dispara push, implantação ou reinício.
 
+### Promoção coordenada de componentes
+
+Quando várias branches precisam avançar juntas para manter as versões compartilhadas compatíveis, execute `node control/repositories.mjs --set hom` para obter o plano DEV → HOM. Para HOM → produção use `--set prod`. A consulta só lê as referências. A promoção individual continua disponível para mudanças independentes.
+
+O plano `orbit.product-promotion-set/1` inclui todas as branches com alterações, suas árvores, a matriz inicial, os passos e a matriz final. Confira a ordem de avanço de Core, Forge e Workspace antes dos demais produtos. Um conjunto exige pelo menos dois avanços. Para HOM, a instalação operacional confere também os cinco commits de DEV com `control/verified-dev.json`.
+
+O emissor autorizado registra uma proposta em `pending.json` com os campos abaixo.
+
+- `intent` contém `stage`, `plan`, `expires` e `releases`. Cada entrada de `releases` segue a ordem de `plan.steps` e contém `component`, `release` com o hash do manifesto individual e `homolog` com o hash do recibo de homologação para produção ou `null` para HOM.
+- `approval` e `control` são as assinaturas independentes do `intent` completo.
+- `manifests` contém os manifestos individuais na mesma ordem. Todos os GRGs assinados devem atestar a mesma matriz final de commits, artefatos e evidências.
+- `witnesses` contém uma observação assinada por componente, indexada por seu identificador. Cada observação vincula o hash do mesmo `intent`, o componente, a versão, o destino e o estado vivo. As exigências de manutenção continuam valendo para cada checkout de produção montado.
+
+Na BIOS, confira os commits e a ordem antes de confirmar o conjunto. O Control valida todas as propostas antes da primeira escrita e volta a verificar a autorização, o estado observado, as branches e a coordenação física de cada passo. Cada repositório avança separadamente. Uma interrupção pode deixar parte das branches atualizada. Enquanto existir `.git/orbit-promotion-set.pending`, as promoções ficam suspensas para revisão. Confira o plano, os recibos de cada repositório e as árvores reais com o responsável. Preserve o marcador e os commits. No sucesso, o diário passa a `.git/orbit-promotion-set-<operação>.json`. A publicação remota e a implantação são operações separadas.
+
+Para testar sem alterar os repositórios reais, execute `node --test control/repositories.test.mjs`. Os ensaios usam bancos e repositórios descartáveis e verificam os dois saltos, assinaturas, expiração, interrupção parcial e confirmação pela API.
+
 ### Conferência dos Cards de um único produto
 
 Use `node control/scopes.mjs --compare` depois de verificar a publicação dos contextos. A consulta do Workspace é somente leitura. Para os Cards classificados como `same-product`, o comando compara a árvore de origem e a DEV, os bytes e a permissão de execução dos arquivos, o diretório de trabalho, os perfis, as políticas e as verificações obrigatórias. As contagens de arquivos são por configuração. Um arquivo ausente nas duas árvores requer revisão como novo caminho. Arquivos acima de 2 MiB, links e leituras incompletas não contam como equivalentes.

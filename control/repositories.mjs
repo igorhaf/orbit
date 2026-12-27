@@ -6,7 +6,8 @@ import {realpathSync,readFileSync,writeFileSync,existsSync,lstatSync,unlinkSync}
 import {git,head,dirty,requireState,fingerprint,verifyProof,verifyVersionManifest} from '../tools/orbit/generation-baseline.mjs';
 import {verifyTransition} from '../tools/orbit/global-reconciliation.mjs';
 
-import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+import {layout,repositoryMatrix,verifyInitialComposition,verifyDispatchInputs} from './inventory.mjs';
+import {pendingSet,planSet,promotionSets,setSchema} from './promotion-set.mjs';
 import {requireNativeStages,publishBoardPromotions} from './board-promotions.mjs';
 import {withPromotionLease} from './promotion-lease.mjs';
 export {repositoryMatrix};
@@ -65,12 +66,12 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       verifyProof(control,keys.supervisor,intent)&&!keys.approver.equals(keys.supervisor),'unapproved-promotion');
     return {component,id,to,operation:fingerprint(intent)};
   }
-  async function validateCandidate({intent,manifest},{component:id,to,source,destination,checkout},operation){
+  async function validateCandidate({intent,manifest},{component:id,to,source,destination,checkout},operation,final){
     const live=structuredClone(await observe(id,to,manifest.manifestSha256,operation));
     if(operational)requireState(live.observed?.control?.stage==='prod'&&live.observed.control.authority===true&&
       live.observed.control.commit===head(root)&&live.observed.acm?.healthy===true,'missing-operational-authority');
     const matrix=manifest.payload.reconciliation.body.payload.matrix;
-    const refs=repositoryMatrix(root);
+    const refs=final??repositoryMatrix(root);
     const destinationSet=refs.filter(row=>row.stage===to);
     requireState(matrix.length===destinationSet.length&&destinationSet.every(peer=>matrix.some(row=>
       row.id===peer.component&&row.release.commit===(peer.component===id?source.commit:peer.commit)))&&
@@ -90,7 +91,25 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
     verifyTransition(manifest,keys,live.observed,homolog);
     return {live,homolog};
   }
+  function checkStep(step){
+    const c=composition.components.find(item=>item.id===step.component);
+    const repo=join(storage,c.id+'.git');
+    requireState(!existsSync(join(repo,'orbit-promotion.pending')),'promotion-review-required');
+    assertBoundCheckout(root,c,step.from,step.source,repo);
+    if(step.to==='hom'||step.checkout)assertBoundCheckout(root,c,step.to,step.destination,repo);
+  }
+  const sets=promotionSets({root,keys,plan,validate:validateCandidate,applyOne,checkStep});
+  function coordinated(input){
+    if(input?.intent?.plan?.schema!==setSchema)return false;
+    if(operational){
+      verifyInitialComposition(root);
+      if(input.intent.plan.to==='hom')verifyDispatchInputs(root);
+    }
+    return true;
+  }
   async function review(request){
+    if(coordinated(request))return sets.review(request);
+    requireState(!pendingSet(root),'promotion-review-required');
     const {component,id,to,operation}=authorized(request);
     const {intent}=request;
     const current=plan(id,to);
@@ -101,9 +120,10 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
     return {operation,component:component.id,from:current.from,to,source:current.source.commit,mountedProduction:Boolean(current.checkout),
       previous:current.destination.commit,release:intent.release,expires:intent.expires};
   }
-  async function apply(input,{signal}={}){
+  async function applyOne(input,{signal}={},group){
     const request=structuredClone(input);
-    const {component,id,to,operation}=authorized(request);
+    const {component,id,to,operation}=group?{component:composition.components.find(c=>c.id===request.intent.plan.component),
+      id:request.intent.plan.component,to:request.intent.plan.to,operation:group.operation}:authorized(request);
     const {intent,manifest}=request;
     const repo=join(storage,id+'.git');
     const receipt=join(repo,'orbit-promotion-'+operation+'.json');
@@ -113,8 +133,11 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       signal:signal?AbortSignal.any([signal,deadline]):deadline},async lease=>{
       await lease.assertActive();
       if(operational)verifyInitialComposition(root);
+      if(group)group.check();
+      else requireState(!pendingSet(root),'promotion-review-required');
       requireState(!existsSync(pending),'promotion-review-required');
       if(existsSync(receipt)){
+        requireState(!group,'promotion-review-required');
         const info=lstatSync(receipt);
         requireState(info.isFile()&&info.nlink===1&&info.uid===process.getuid()&&!(info.mode&0o077)&&info.size<4096,'invalid-receipt');
         const result=JSON.parse(readFileSync(receipt,'utf8'));
@@ -131,7 +154,8 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       const current=plan(id,to);
       requireState(current.composition===fingerprint(composition)&&fingerprint(current)===fingerprint(intent.plan)&&current.changed,'plan-expired');
       const {source,destination,from}=current;
-      const {live,homolog}=await validateCandidate(request,current,operation);
+      const {live,homolog}=await validateCandidate(request,current,operation,group?.final);
+      if(group)requireState(isDeepStrictEqual(group.validated.live,live),'observation-changed');
       await lease.assertActive();
       requireState(fingerprint(plan(id,to))===fingerprint(current)&&Number.isSafeInteger(intent.expires)&&Date.now()<intent.expires&&
         intent.expires<=Date.now()+300000,'plan-expired');
@@ -150,6 +174,7 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       // attempt visible for reconciliation. Never retry or roll back blindly.
       const mount=current.checkout?{checkout:current.checkout,maintenance:fingerprint(live.maintenance)}:{};
       const attempt={operation,component:id,from,to,previous:destination.commit,commit:source.commit,release:intent.release,...mount};
+      group?.start();
       writeFileSync(pending,JSON.stringify(attempt)+'\n',{flag:'wx',mode:0o600,flush:true});
       await lease.mutate(path,mounted?['merge','--ff-only','--no-edit','--no-overwrite-ignore',source.commit]:
         ['update-ref',ref(destination.branch),source.commit,destination.commit]);
@@ -162,16 +187,20 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
       writeFileSync(receipt,JSON.stringify(result)+'\n',{flag:'wx',mode:0o600,flush:true});
       requireState(fingerprint(JSON.parse(readFileSync(pending,'utf8')))===fingerprint(attempt),'promotion-review-required');
       unlinkSync(pending);
-      if(operational){
+      group?.finish();
+      if(operational&&!pendingSet(root)){
         try{publishBoardPromotions()}catch{console.warn('board-promotion-projection-pending')}
       }
       return result;
     });
   }
-  return {plan,review,apply};
+  const apply=(input,options)=>coordinated(input)?sets.apply(input,options):applyOne(input,options);
+  return {plan,planSet:sets.planSet,review,apply};
 }
 
 if(process.argv[1]===import.meta.filename){
   const [id,to]=process.argv.slice(2);
-  console.log(JSON.stringify(id?promotionPlan(supervisorRoot,id,to):repositoryMatrix(),null,2));
+  const result=id==='--set'?planSet(supervisorRoot,to,(name,stage)=>promotionPlan(supervisorRoot,name,stage)):
+    id?promotionPlan(supervisorRoot,id,to):repositoryMatrix();
+  console.log(JSON.stringify(result,null,2));
 }

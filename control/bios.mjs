@@ -1,6 +1,7 @@
 import {plans,inspectStage,root as supervisorRoot} from './stage-layout.mjs';
 import {promotionStatus} from './board-promotions.mjs';
 import {repositoryMatrix} from './inventory.mjs';
+import {pendingSet} from './promotion-set.mjs';
 
 const names={workspace:'Workspace',forge:'Forge',core:'Core',rumo:'Rumo','gastro-oceanica':'Gastro Oceânica'};
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -23,15 +24,17 @@ export function bios(root,proposals=[]){
       ${['dev','hom','prod'].map(stage=>`<td>${cell(stages.find(row=>row.stage===stage))}</td>`).join('')}
       <td><span class="${same?'equal':'different'}">${same?'Mesmo commit':'Há diferenças'}</span>${waits}</td></tr>`;
   }).join('');
-  const forms=proposals.map(({operation,component,source,previous,from,to,proof,expires,mountedProduction})=>`
+  const interrupted=pendingSet(root??supervisorRoot);
+  const forms=(interrupted?[]:proposals).map(({operation,component,source,previous,from,to,proof,expires,mountedProduction,changes})=>`
     <form method="post" action="/promote">
-      <strong>${escape(names[component])} · ${from==='dev'?'DEV → Homologação':'Homologação → Produção'}</strong>
-      <p>Substituir <code>${escape(previous.slice(0,12))}</code> por <code>${escape(source.slice(0,12))}</code>
-      até ${escape(new Date(expires).toLocaleTimeString('pt-BR',{timeZone:'America/Recife'}))} (Recife).</p>
+      <strong>${changes?'Promoção coordenada':escape(names[component])} · ${from==='dev'?'DEV → Homologação':'Homologação → Produção'}</strong>
+      <ol>${(changes??[{component,source,previous}]).map(item=>`<li>${escape(names[item.component])} · <code>${escape(item.previous.slice(0,12))}</code> → <code>${escape(item.source.slice(0,12))}</code></li>`).join('')}</ol>
+      <p>Confirme até ${escape(new Date(expires).toLocaleTimeString('pt-BR',{timeZone:'America/Recife'}))} (Recife).</p>
+      ${changes?'<p>As branches avançam na ordem indicada. Se houver interrupção, revise os commits já aplicados antes de prosseguir.</p>':''}
       ${mountedProduction?'<p>A operação atualizará os arquivos locais de produção durante a manutenção aprovada.</p>':''}
       <input type="hidden" name="operation" value="${escape(operation)}">
       <input type="hidden" name="proof" value="${escape(proof)}">
-      <label><input type="checkbox" required name="confirm" value="yes"> Confirmo a atualização local de ${escape(names[component])}</label>
+      <label><input type="checkbox" required name="confirm" value="yes"> Confirmo a atualização local ${changes?'de todos os componentes listados':'de '+escape(names[component])}</label>
       <button>Aplicar promoção para ${to==='hom'?'homologação':'produção'}</button>
     </form>`).join('');
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -51,6 +54,7 @@ export function bios(root,proposals=[]){
   button{display:block;background:#2553b8;color:white;border:0;border-radius:8px;padding:12px 18px;margin-top:14px;cursor:pointer}
   </style><main><header><div><b>Orbita / BIOS</b><h1>Referências Git locais</h1></div>
   <aside>Supervisor ${revision(supervisor)}</aside></header>
+  ${interrupted?'<p role="alert">Promoção coordenada em andamento ou interrompida. Confira as branches e os recibos antes de qualquer outra promoção.</p>':''}
   <p>Leitura de ${escape(new Date().toLocaleString('pt-BR',{timeZone:'America/Recife'}))} · Recife</p>
   <section><table aria-label="Branches por produto"><thead><tr><th>Produto</th><th>DEV</th><th>Homologação</th><th>Produção</th><th>Comparação</th></tr></thead><tbody>${rows}</tbody></table></section>
   <p>As referências mostram o estado local do Git. Os bancos preparados têm recibo local. A versão em execução depende do recibo de implantação.</p>
