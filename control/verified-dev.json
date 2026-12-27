@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "c8958e187bc228ee7cb62a0996d13a5b14c2d9e2",
+  "supervisor": "329b67197091ef39c6b33aff5ecdc5d089505bb1",
   "verification": "disposable-postgresql-signed-dev-gateways-workspace-cards-and-pinned-checkouts",
   "components": [
     {
       "id": "workspace",
       "branch": "workspace-dev",
-      "commit": "48320267225f11004ff9b40c73a49e32a03edacb",
-      "tree": "d8796adb1e0e7cfdf35af6b9f5ef86875c4dbc42",
+      "commit": "c8085e5d7c4a25da8caa1f71fde20f58f833916e",
+      "tree": "b8ae56aec5675ae4ee67538ee3a35feede8bfd8b",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
       "contextResources": 31
@@ -51,9 +51,9 @@
     }
   ],
   "compatibility": {
-    "tree": "39c95443221aa7d3f7bb6bf43caf7650b186628c",
+    "tree": "ea89b6362d65196437a6aa7b426e579761699c4c",
     "status": "passed",
-    "logSha256": "e864c91798140dbba9ef63c4021471811294f2a50bc854aee95f2b26e9a9874b",
+    "logSha256": "eb3fc1246e55b0da37f5daa508cc610ce08b2d74263105461b193f0fd32b0ee6",
     "productionApproval": false
   },
   "evidence": {
@@ -62,12 +62,12 @@
     "gastro-unit.log": "e43b221d634dfa2fd6c64a9cb0ab7da402bd3c811ceab990c651dbb05e9f7111",
     "gastro-recheck.log": "cc811ff573c6f773f09dfe928e59e3870950de8aed9719f7527c99e7d1177d9e",
     "gastro-isolation-policy.log": "f3dca57b798881d0c2ca5c0f60deab02c54cac07d65897c7e1e706d63afdef8b",
-    "sync-composition.log": "e864c91798140dbba9ef63c4021471811294f2a50bc854aee95f2b26e9a9874b",
+    "sync-composition.log": "eb3fc1246e55b0da37f5daa508cc610ce08b2d74263105461b193f0fd32b0ee6",
     "sync-dispatch.json": "e8282daec6a317d13eb766067381c86f1c1828964c7d2809ff82d1d4345e7eeb",
-    "sync-contexts.json": "ba4b8a0be1fd03f2c1046927f421e8d634af24e90677832a94e8167d3a4d1cad",
+    "sync-contexts.json": "2e283b9d9eaaa25dba45a39bd59cf867dca2c7eeb439809a8dc9cfa791dc09b4",
     "sync-cards.json": "35bea3804749cb90b222cc7c11bf5bcf11d4e1e6f8ac5b24f3395bcd08de1fa2",
-    "sync-evidence.log": "cc3b0f3f07dbe653c4ba535f04275b9826ccc28430f420c8f551ade83cb985e0",
-    "sync-control.log": "29345b72c9df338ebb33377c6e8bc567fd212b8f02d57b7a904a10f01f4e932e",
+    "sync-evidence.log": "e611e29db042bb31d8b21f615242cc2e9d9880578f865e175b85caa0de9e2dae",
+    "sync-control.log": "b2f84a6a4e3311aa560f39971f6f36709e64e255bb88eaaacb8eb4e951b7d036",
     "sync-shared.log": "db04983b6bdae8a40d61ebfab120d6f090a26ac055f510c1e051d97be6fffb54",
     "sync-archive.json": "5d293f97aee02e6a232eaea1e05357c85fc560afa87d716d9d09baffb2793d3c",
     "sync-targeted-tests.log": "10bf65cf9333477de99200564a36c6f8b06af593f6c79dbf015ed92ced194bd4",
@@ -82,6 +82,16 @@
     "main-post.log": "777d7931d3736c1c34d2829a6302b3b431e228d80589a2f9f3f865136f61dfaf",
     "workspace-tab-tests.log": "c2f20fc34dfd286f9c202616e7626c8705fc5822a7a42ced69bf1518f9b6ac5a",
     "workspace-baseline-tests.log": "251201276161544971bae3bd66e56c51ddc8ba0782c2330d5a13bc0808557b5d",
-    "workspace-stable-tests.log": "9d4221fa67ed4a2dc79ced3ba84c0996498df85c2db6083b75103498687ace01"
+    "workspace-stable-tests.log": "9d4221fa67ed4a2dc79ced3ba84c0996498df85c2db6083b75103498687ace01",
+    "ui-build.log": "31a6de6676dfa6c9e6cebe2685570c04e62747f3b6c14e54ae5928d2a4389f66",
+    "ui-inventory-build.log": "ff0e80ac96bbaa48e7a33a9496652e16969615b2d07eec6ff2ff062b585be107",
+    "ui-post.log": "b0fa72f01fe53bcd7e164894696376ad6eb6bdee35f77e40b7e924a24f98ee51",
+    "workspace-guidance-units.log": "032df4ca643de708f031c9328959e0347650493f0de800382cc48a013a114e2a",
+    "workspace-guidance-post.log": "ab8241e343845a6dbc88d3f298972bafc9ac36b6884e0ab001c70da924cea281",
+    "guidance-tests.log": "2e1795bf03a8c19e3f758ec9de0c744b81bc85d68cb95769514c1ccc5e886720",
+    "interaction-tests.log": "5a9ae2aad68a994338fbc5e88e20d2691f78d39a6e91853157683388edce9f96",
+    "versions-tests.log": "f3f09a0ce8411f77723f01ad2e9b79ecc2c4fb5f3219b36c81ae6728751fd8d6",
+    "preview-tests.log": "6fe09974f19eae6f9b010b5f64a5795dd19e88050f066217b88f12d38960f649",
+    "review-overlap.json": "6768aff56301b47b9e50ad5b1667b538c419dd672bdb098e951a77ac52e47b35"
   }
 }
