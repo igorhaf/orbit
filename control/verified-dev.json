@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "492eddf9e3efdfd337ad8c91be3ec48df6135e92",
+  "supervisor": "3d83252d72e7e8669a8908f7b26019b76e3074f4",
   "verification": "disposable-postgresql-signed-dev-gateways-workspace-cards-and-pinned-checkouts",
   "components": [
     {
@@ -25,35 +25,35 @@
     {
       "id": "core",
       "branch": "core-dev",
-      "commit": "7f8fb4219814fd1572d8705119cb4a9237609ece",
-      "tree": "56e9275963e8bbe071568baaefa8c73ef910b0e7",
+      "commit": "551df292059363898252125d0dfec44f9ee202f9",
+      "tree": "a44825fb7ee4ddae47f9b18fc7051f249323b1d5",
       "read": "core-version.json",
       "sha256": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
-      "contextResources": 2
+      "contextResources": 4
     },
     {
       "id": "gastro-oceanica",
       "branch": "gastro-oceanica-dev",
-      "commit": "429475d49d4fb84f5003a4f0f22560e3be48f0f8",
-      "tree": "23f63876e896ecafe8023010e0f7e5dc6f18d7c2",
+      "commit": "e0998a7128bdcc0ff722e7c69418c756bb284b38",
+      "tree": "5fa7a3bd601c4c4d53c37ffd415e5084ff7c4e05",
       "read": "app/apps/api/src/runtime-identity.ts",
       "sha256": "056311ab38744dc734666c7888399d05496f9b0c8e83552d69a6a72a4151f1d4",
-      "contextResources": 3
+      "contextResources": 4
     },
     {
       "id": "rumo",
       "branch": "rumo-dev",
-      "commit": "a87cc7a2a7ca3ad8a97ee1dfd483a931f83b3241",
-      "tree": "62b6ea68bd8864596f9241c7c980ac5c2d63a6b4",
+      "commit": "c61f5c9076cb3d067a85b37edcd122ac9eb428a7",
+      "tree": "24f6ea794b13ec74b24dd3e8edc3180ddfc9b37e",
       "read": "app/apps/api/src/runtime-identity.ts",
       "sha256": "e5b6bada03c18701c7b7933ea222b7b793981abf51061ea0836149d8dd09b82d",
-      "contextResources": 3
+      "contextResources": 4
     }
   ],
   "compatibility": {
-    "tree": "f04b0dfd00c881c7a7522fb7aa6204c99ddc3dcd",
+    "tree": "d0d6bc55705b61f2bfce3d6ac1d1c78cd50ee0de",
     "status": "passed",
-    "logSha256": "ae2c07924737fd24d83bf402b8edbb1bdd72c3124312eece7d87a4f1bc698999",
+    "logSha256": "7b79991bbe2c76099969c16a49891271592fa20ad1b0d4b0896d39f421551618",
     "productionApproval": false
   },
   "evidence": {
@@ -62,9 +62,9 @@
     "gastro-unit.log": "e43b221d634dfa2fd6c64a9cb0ab7da402bd3c811ceab990c651dbb05e9f7111",
     "gastro-recheck.log": "cc811ff573c6f773f09dfe928e59e3870950de8aed9719f7527c99e7d1177d9e",
     "gastro-isolation-policy.log": "f3dca57b798881d0c2ca5c0f60deab02c54cac07d65897c7e1e706d63afdef8b",
-    "sync-composition.log": "ae2c07924737fd24d83bf402b8edbb1bdd72c3124312eece7d87a4f1bc698999",
+    "sync-composition.log": "7b79991bbe2c76099969c16a49891271592fa20ad1b0d4b0896d39f421551618",
     "sync-dispatch.json": "e8282daec6a317d13eb766067381c86f1c1828964c7d2809ff82d1d4345e7eeb",
-    "sync-contexts.json": "f465cd29db7408d45117c0cd49b2619b37e463ee4c551e810cfe7dd773935df1",
+    "sync-contexts.json": "708075ff89f08d8379d53eb1e2e35acd32be9f3b54a05dea31ba80978084aac3",
     "sync-cards.json": "1e3e11cc366d6cfe1ec1a1a10cd9c7478356e46d482d8fe7c3e728eadf22db55",
     "sync-evidence.log": "5b385501040163889bf640621964723b3d0498edecdf0421af6e8ade55bc2ae4",
     "sync-control.log": "b2f84a6a4e3311aa560f39971f6f36709e64e255bb88eaaacb8eb4e951b7d036",
@@ -126,10 +126,13 @@
     "build.log": "ad045a878ee917384ec7bb9e888cc821581137619c34bd603684395c026cdb6a",
     "title-post.log": "e628a5a2953d80e4089b10b063faf460db67643dbadf9a3fa00d76b20251a783",
     "title-api.json": "8514c34fbcad8b490cc9cc88df0bc30016099a65a886beb283c164979af84b37",
-    "isolated-queue.json": "435ee2354f2ae869591fda7fa8d5308ae1db1a0962fa2e3560536fe9dcc9e8a5",
+    "isolated-queue.json": "0ef538af30a525af278b30906cc16f4e68d3ff6d4c92c636cb65d6cef6046db0",
     "forge-goal.log": "0c48d1885cbe8833d1e67b074f20ab3d9025ca26b9ce1c4ea971ac06ccd8f13d",
     "forge-units.log": "d4dbc57bb6ba4dd2140714fb9f8098f8ca0a0adf5b7a0a6594ea5808b085be64",
     "forge-build.log": "0d8fd205b8e04c56915566642311940f1f77557b5c26d0b0dc56f8b660626308",
-    "forge-post.log": "2841f3b11cb02cd85ad0399c05c9474401c8bc26731225e9db17419885d1b7bb"
+    "forge-post.log": "2841f3b11cb02cd85ad0399c05c9474401c8bc26731225e9db17419885d1b7bb",
+    "agents.json": "03d4b8df9e033705d655d46cc97e62b3f4d62b33ee878f0c0d4782861a293ed8",
+    "fixture-tests.log": "a1c993edf2551d823eb69bf783e6d1c1a10de0bfa8fc1bd3a40c571908a1809a",
+    "signed-regression.json": "4526aec54fa6363e9a3ae798d0db1cebcfee82b0ae1789f36546ecf4f7858fbc"
   }
 }
