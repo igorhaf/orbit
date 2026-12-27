@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {cpSync,lstatSync,appendFileSync,readFileSync,writeFileSync,mkdtempSync,mkdirSync,realpathSync,rmSync,statfsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
-import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
+import {layout,repositoryMatrix,verifyDispatchInputs,verifyInitialComposition} from './inventory.mjs';
 import {loadWorkspaceConfig} from '../tools/orbit/workspace-config.mjs';
 import {inspectShared} from '../tools/orbit/shared.mjs';
 
@@ -60,8 +60,7 @@ function verifyPhysical(repo,tree){
 
 // Reuse only the installed dependency caches and the local compiled Workspace
 // API. The supervisor sources and product trees themselves come from Git.
-function compareHosts(candidate,stable,base){
-  const local=readStableRoots(root);
+function compareHosts(candidate,stable,base,local){
   const dist='apps/api/dist';
   cpSync(join(root,local.workspace,dist),join(candidate,stable.workspace,dist),{
     recursive:true,force:false,errorOnExist:true,filter:path=>{
@@ -84,10 +83,22 @@ function compareHosts(candidate,stable,base){
   return next;
 }
 
-export function rehearseSplit({hosts=false}={}){
+// Development trees can be rehearsed before promotion. They never stand in
+// for a missing production revision in the stable cutover check.
+export function rehearsalRevision(component,matrix,sourceStage,legacyTree){
+  check(sourceStage==='prod'||sourceStage==='dev','invalid-rehearsal-stage');
+  const revision=matrix.find(r=>r.component===component.id&&r.stage===sourceStage);
+  check(revision&&revision.branch===component.branches[sourceStage],'wrong-rehearsal-branch');
+  if(sourceStage==='prod')check(legacyTree===revision.tree,'unreconciled-stable-tree-'+component.id);
+  return revision;
+}
+
+export function rehearseSplit({hosts=false,sourceStage='prod'}={}){
   verifyInitialComposition(root);
   const {composition,storage}=layout(root);
   const matrix=repositoryMatrix(root);
+  const dev=sourceStage==='dev';
+  if(dev)verifyDispatchInputs(root,matrix);
   const head=matrix[0].commit;
   const clean=()=>!git(root,'status','--porcelain','--','.gitignore','orbit.workspace.json','orbit.composition.json',
     'orbit.composition.lock.json','packages',...Object.values(roots),...composition.components.map(c=>c.checkout));
@@ -110,15 +121,16 @@ export function rehearseSplit({hosts=false}={}){
     git(candidate,'add','--','.gitignore','orbit.workspace.json');
     const rows=[];
     for(const c of composition.components){
-      const revision=matrix.find(r=>r.component===c.id&&r.stage==='prod');
+      const legacyTree=git(root,'rev-parse',head+':'+roots[c.id]);
+      const revision=rehearsalRevision(c,matrix,sourceStage,legacyTree);
       const repo=join(base,c.id+'.git'),path=join(candidate,c.checkout);
-      const sourceTree=git(root,'rev-parse',head+':'+roots[c.id]);
-      check(sourceTree===revision.tree,'unreconciled-stable-tree-'+c.id);
+      const sourceTree=revision.tree;
       check(!git(candidate,'ls-files','--',c.checkout)&&git(candidate,'check-ignore','--',c.checkout+'/')===c.checkout+'/','tracked-destination');
       privateGit(repo,join(storage,c.id+'.git'),true);
+      verifyPhysical(repo,sourceTree);
       git(repo,'update-ref','refs/heads/'+revision.branch,revision.commit);
       git(repo,'worktree','add','--quiet',path,revision.branch);
-      check(git(path,'rev-parse','--git-common-dir')===repo&&git(path,'branch','--show-current')===c.id&&
+      check(git(path,'rev-parse','--git-common-dir')===repo&&git(path,'branch','--show-current')===revision.branch&&
         git(path,'rev-parse','HEAD^{tree}')===sourceTree&&!git(path,'status','--porcelain'),'invalid-stable-mount-'+c.id);
       rows.push({component:c.id,checkout:c.checkout,branch:revision.branch,commit:revision.commit,tree:sourceTree});
     }
@@ -129,14 +141,16 @@ export function rehearseSplit({hosts=false}={}){
     check(isDeepStrictEqual(config,projected),'unexpected-runtime-discovery');
     const audit=inspectShared({root:candidate,config});
     check(!audit.diagnostics.length&&!audit.projections.length&&!audit.locks.length,'incompatible-shared-packages');
-    const hostComparison=hosts?compareHosts(candidate,stable,base):undefined;
+    const local=dev?Object.fromEntries(composition.components.map(c=>[c.id,c.devCheckout])):readStableRoots(root);
+    const hostComparison=hosts?compareHosts(candidate,stable,base,local):undefined;
+    if(dev)verifyDispatchInputs(root,matrix);
     check(isDeepStrictEqual(matrix,repositoryMatrix(root))&&clean(),'rehearsal-drift');
-    return {supervisor:head,mode:'disposable',activated:false,hostComparison,components:rows,relocated:changed,
+    return {supervisor:head,mode:'disposable',sourceStage,activated:false,hostComparison,components:rows,relocated:changed,
       packages:audit.packages.length,projections:audit.projectionStates.length,runtimes:config.runtimes.map(r=>r.id)};
   }finally{rmSync(base,{recursive:true,force:true});}
 }
 if(process.argv[1]===import.meta.filename){
-  const hosts=process.argv[2]==='--hosts';
-  check(process.argv.length===(hosts?3:2),'rehearsal-only');
-  console.log(JSON.stringify(rehearseSplit({hosts}),null,2));
+  const args=process.argv.slice(2);
+  check(args.length===new Set(args).size&&args.every(a=>a==='--hosts'||a==='--dev'),'rehearsal-only');
+  console.log(JSON.stringify(rehearseSplit({hosts:args.includes('--hosts'),sourceStage:args.includes('--dev')?'dev':'prod'}),null,2));
 }

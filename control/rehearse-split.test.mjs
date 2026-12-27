@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {splitWorkspace} from './rehearse-split.mjs';
+import {splitWorkspace,rehearsalRevision} from './rehearse-split.mjs';
 
 const read=name=>JSON.parse(readFileSync(new URL('../'+name,import.meta.url)));
 const {components}=read('orbit.composition.json');
@@ -25,4 +25,16 @@ test('rehearsal refuses unknown origins, unrelated targets, missing products and
     assert.throws(()=>splitWorkspace(config,[{...components[0],...patch},...components.slice(1)]),/unexpected-source|wrong-app/);
   }
   assert.throws(()=>splitWorkspace({...config,runtimes:[...config.runtimes,{id:'core'}]},components),/invalid-core-source/);
+});
+
+test('a DEV rehearsal cannot substitute its tree for a missing or divergent production tree',()=>{
+  const c=components[0];
+  const row=stage=>({component:c.id,stage,branch:c.branches[stage],tree:stage+'-tree'});
+  const matrix=[row('dev'),row('prod')];
+  assert.deepEqual(rehearsalRevision(c,matrix,'dev','old'),row('dev'));
+  assert.deepEqual(rehearsalRevision(c,matrix,'prod','prod-tree'),row('prod'));
+  assert.throws(()=>rehearsalRevision(c,matrix,'prod','dev-tree'),/unreconciled-stable-tree/);
+  assert.throws(()=>rehearsalRevision(c,[row('dev')],'prod','dev-tree'),/wrong-rehearsal-branch/);
+  assert.throws(()=>rehearsalRevision(c,[{...row('dev'),branch:c.id}],'dev','old'),/wrong-rehearsal-branch/);
+  assert.throws(()=>rehearsalRevision(c,matrix,'hom','old'),/invalid-rehearsal-stage/);
 });
