@@ -1,3 +1,4 @@
+import {originalRoots} from './stable-sources.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {extname,resolve} from 'node:path';
@@ -646,6 +647,10 @@ reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts','ap
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-assistant.ts','api');
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts','adapters');
 export function responsibilityLayer(path){
+  // Roles were reviewed before the split. Only exact stable prefixes carry
+  // that identity. DEV, HOM and unrelated products have their own paths.
+  const moved=/^products\/(workspace|forge|core)(\/.*)$/.exec(path);
+  if(moved)path=originalRoots[moved[1]]+moved[2];
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};
   if(/(?:\.(?:spec|test)\.[cm]?[jt]sx?$|(?:^|\/)(?:__tests__|tests|test-support)\/)/.test(path))return {layer:'test',authority:'test-source-convention'};

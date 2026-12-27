@@ -5,7 +5,9 @@ import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
-import ts from '../forge/app/node_modules/typescript/lib/typescript.js';
+import {createRequire} from 'node:module';
+import {forgePackage} from '../tools/orbit/host-sources.mjs';
+const ts=createRequire(forgePackage)('typescript');
 
 const dir = 'Data Doc/GOAL_003_CONSOLIDADO';
 const json = path => JSON.parse(read(path));

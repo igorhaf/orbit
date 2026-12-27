@@ -1,19 +1,22 @@
 import {readFile} from 'node:fs/promises';
 import {isolatedPostgres} from './pg16-fixture.mjs';
 import {join} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {forgePackage,stable} from './host-sources.mjs';
+import {supervisor as root} from './stable-sources.mjs';
 import {randomUUID} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {retrieveOperationalMemory,newOperationalMemorySelection} from '../../forge/app/apps/api/src/execution/operational-memory.ts';
-import {createContextManifest,hashContextText} from '../../forge/app/apps/api/src/execution/context-manifest.ts';
-import {operationalMemoryEventsSql} from '../../forge/app/apps/api/src/product-observability-contract.ts';
-const root=fileURLToPath(new URL('../../',import.meta.url));
+const {require:load}=createRequire(forgePackage)('tsx/cjs/api');
+const forgeModule=name=>load(join(root,stable.forge,'apps/api/src',name),import.meta.url);
+const {retrieveOperationalMemory,newOperationalMemorySelection}=forgeModule('execution/operational-memory.ts');
+const {createContextManifest,hashContextText}=forgeModule('execution/context-manifest.ts');
+const {operationalMemoryEventsSql}=forgeModule('product-observability-contract.ts');
 const cleanup=[];
 try{
  const pool=await isolatedPostgres({after:callback=>cleanup.unshift(callback)});
  const db={query:async(sql,params)=> (await pool.query(sql,params)).rows};
  await pool.query(`CREATE TABLE cards(id uuid PRIMARY KEY,list_id uuid,archived_at timestamptz); CREATE TABLE lists(id uuid PRIMARY KEY,board_id uuid,archived_at timestamptz); CREATE TABLE boards(id uuid PRIMARY KEY,workspace_id uuid,closed_at timestamptz); CREATE TABLE authorized_board_members(board_id uuid,user_id uuid); CREATE TABLE vault_items(card_id uuid); CREATE TABLE card_runs(id uuid,card_id uuid,user_id uuid,project_id uuid,status text,finished_at timestamptz,card_revision int,input jsonb,agent text); CREATE TABLE card_ai_runs(id uuid,card_id uuid,user_id uuid,project_id uuid,status text,finished_at timestamptz,card_revision int,model text);`);
- await pool.query(await readFile(join(root,'packages/orbit-core/sql/migrations/160_context_manifests.sql'),'utf8'));
+ await pool.query(await readFile(join(root,stable.core,'sql/migrations/160_context_manifests.sql'),'utf8'));
  const scope={runtimeId:'dev',projectId:randomUUID(),workspaceId:randomUUID(),actorId:randomUUID(),queue:'card_runs',runId:'pending',cardId:randomUUID(),cardRevision:3,executor:'codex',executionType:'card_execution'},board=randomUUID(),list=randomUUID();
  await pool.query('INSERT INTO boards VALUES($1,$2,NULL)',[board,scope.workspaceId]);await pool.query('INSERT INTO lists VALUES($1,$2,NULL)',[list,board]);await pool.query('INSERT INTO cards VALUES($1,$2,NULL)',[scope.cardId,list]);await pool.query('INSERT INTO authorized_board_members VALUES($1,$2)',[board,scope.actorId]);
  const hash=hashContextText('fixture');
