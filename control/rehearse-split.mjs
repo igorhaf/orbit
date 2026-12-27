@@ -44,6 +44,10 @@ function renderProjection(cwd){
     {cwd,env,stdio:'pipe',encoding:'utf8',maxBuffer:8*1024*1024,timeout:30000});
 }
 
+export function stableIgnores(components){
+  return '\n# Stable product worktrees\n'+components.map(c=>'/'+c.checkout+'/\n').join('');
+}
+
 export function splitWorkspace(config,components){
   const moves=new Map();
   for(const c of components){
@@ -169,7 +173,7 @@ export function rehearseSplit({hosts=false,sourceStage='prod',gate=false,registr
     git(candidate,'checkout-index','--all');
     writeFileSync(join(candidate,'orbit.workspace.json'),JSON.stringify(projected,null,2)+'\n');
     const ignore=join(candidate,'.gitignore');
-    appendFileSync(ignore,'\n# Stable product worktrees\n'+composition.components.map(c=>'/'+c.checkout+'/\n').join(''));
+    appendFileSync(ignore,stableIgnores(composition.components));
     git(candidate,'add','--','.gitignore','orbit.workspace.json');
     const rows=[];
     for(const c of composition.components){
