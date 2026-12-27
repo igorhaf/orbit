@@ -11,7 +11,7 @@ import {reviewedSharedKnowledge} from '../knowledge-reconciliation.mjs';
 
 const root=resolve(fileURLToPath(new URL('../../../',import.meta.url)));
 // Historical citations retain their original path in the registry. Only the
-// four pinned reports may resolve from Git. Live sources must exist on disk.
+// pinned reports may resolve from Git. Live sources must exist on disk.
 const archive=JSON.parse(readFileSync(resolve(root,'control/knowledge-history.json')));
 const verified=new Set();
 function evidenceExists(path){
