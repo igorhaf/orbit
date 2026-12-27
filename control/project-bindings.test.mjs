@@ -6,8 +6,32 @@ import {join} from 'node:path';
 import {writeFileSync,readFileSync,mkdtempSync,rmSync,mkdirSync,symlinkSync} from 'node:fs';
 import {contextFiles,verifyPublished} from './context-export.mjs';
 import {execFileSync} from 'node:child_process';
-import {matchBinding,extendMap,linkProjects} from './project-bindings.mjs';
+import {matchBinding,extendMap,linkProjects,checkDispatchHost,developmentPolicy} from './project-bindings.mjs';
+import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
 import {publishPlanningMap,planningMapPlan} from '../tools/orbit/planning-map.mjs';
+
+test('stable platform hosts serve product Goals while HOM only validates',()=>{
+  const composition=loadComposition(join(import.meta.dirname,'..'));
+  for(const stage of ['dev','hom','other',''])assert.throws(()=>checkDispatchHost(stage,'prod'),/dispatch-stage/);
+  for(const stage of ['prod',undefined])assert.doesNotThrow(()=>checkDispatchHost(stage,'prod'));
+  assert.throws(()=>checkDispatchHost(undefined,'hom'),/dispatch-stage/);
+  const matrix=composition.components.flatMap(({id})=>['dev','hom','prod'].map(stage=>({
+    component:id,stage,commit:((id==='workspace'&&stage==='dev')||(id==='forge'&&stage!=='prod')?'b':'a').repeat(40)
+  })));
+  for(const id of ['gastro-oceanica','rumo']){
+    const policy=developmentPolicy(composition,matrix,id);
+    assert.equal(policy.hostStage,'prod');
+    assert.equal(policy.surface,'workspace');
+    assert.equal(policy.executor,'forge');
+    assert.deepEqual(policy.platformBranches,['core','forge','workspace']);
+    assert.equal(policy.writeScope,'goal-branch');
+    assert.deepEqual(policy.bases,[id+'-dev',id+'-hom']);
+    assert.equal(policy.integrateInto,id+'-dev');
+    assert.equal(policy.homologation,'validation-only');
+    assert.deepEqual(policy.promotions.map(p=>p.waiting),[['workspace'],['forge']]);
+  }
+  assert.throws(()=>developmentPolicy(composition,matrix,'unknown'),/unknown-development-target/);
+});
 
 test('staging preserves prior mappings, requires exact projects and refuses collisions',t=>{
   const base=mkdtempSync(join(tmpdir(),'orbit-map-'));

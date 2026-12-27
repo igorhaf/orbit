@@ -4,9 +4,9 @@ import {randomUUID} from 'node:crypto';
 import {privateDirectory,stageBase} from './stage-layout.mjs';
 import {stageVersions,checkSnapshot} from './stage-versions.mjs';
 import {layout,repositoryMatrix} from './inventory.mjs';
+import {nativeComponents as native} from '../tools/orbit/composition-manifest.mjs';
 
 const root=resolve(import.meta.dirname,'..');
-const native=['core','forge','workspace'];
 
 // A native component must be able to advance independently. Otherwise the
 // first native change in a coordinated release would wait on itself.

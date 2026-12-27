@@ -20,6 +20,19 @@ test('manifesto declara cinco checkouts separados com remotes opcionais e branch
   assert.equal(manifest.promotion.authority,'control');
 });
 
+test('somente a Orbita estável desenvolve produtos e apenas DEV integra um Goal',()=>{
+  const {dispatch}=loadComposition();
+  for(const patch of [
+    {hostStage:'dev'},{hostStage:'hom'},{targetStage:'hom'},{homologation:'development'},
+    {nativeComponents:[...dispatch.nativeComponents,'rumo']},
+    {goal:{...dispatch.goal,writeScope:'checkout'}},
+    {goal:{...dispatch.goal,baseStages:['dev','hom','prod']}},
+    {goal:{...dispatch.goal,integrationStage:'hom'}}
+  ]){
+    assert.throws(()=>validateComposition({...loadComposition(),dispatch:{...dispatch,...patch}}),/Roteamento/);
+  }
+});
+
 test('manifesto recusa branches, caminhos e remotes implícitos divergentes',()=>{
   const base=structuredClone(loadComposition());
   const badBranch=structuredClone(base);badBranch.components[0].branches.hom='workspace-homolog';

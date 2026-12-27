@@ -1,7 +1,9 @@
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {isDeepStrictEqual} from 'node:util';
 
 const expectedStages = ['dev','hom','prod'];
+export const nativeComponents=Object.freeze(['core','forge','workspace']);
 const safeName = /^[a-z][a-z0-9-]*$/;
 
 export function githubRemote(owner,id,protocol='ssh'){
@@ -41,7 +43,11 @@ export function validateComposition(manifest) {
   if (['workspace','forge','core','gastro-oceanica','rumo'].some(id => !ids.has(id))) throw new Error('Componentes exigidos ausentes');
   if (JSON.stringify([...environments].sort()) !== JSON.stringify(['core','gastro-oceanica','orbit','orbit-dev','rumo']))
     throw new Error('Mapeamento de projetos de ambiente divergente');
-  if (manifest.dispatch?.surface !== 'workspace' || manifest.dispatch.executor !== 'forge' || manifest.dispatch.targetStage !== 'dev')
+  const dispatch=manifest.dispatch;
+  if (dispatch?.surface !== 'workspace' || dispatch.executor !== 'forge' || dispatch.hostStage !== 'prod' ||
+      dispatch.targetStage !== 'dev' || dispatch.homologation !== 'validation-only' ||
+      !isDeepStrictEqual(dispatch.nativeComponents,nativeComponents) ||
+      !isDeepStrictEqual(dispatch.goal,{writeScope:'goal-branch',baseStages:['dev','hom'],integrationStage:'dev'}))
     throw new Error('Roteamento de desenvolvimento inválido');
   if (manifest.promotion?.authority !== 'control' || manifest.promotion.approvalRequired !== true ||
       JSON.stringify(manifest.promotion.path) !== JSON.stringify(expectedStages)) throw new Error('Promoção exige autorização do Control');

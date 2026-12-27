@@ -10,7 +10,7 @@ Cada componente versionado separadamente tem um checkout independente dentro de 
 
 | Branch | Uso |
 |---|---|
-| `<produto>-dev` | Desenvolvimento e testes do próprio produto no ambiente DEV isolado. |
+| `<produto>-dev` | Integração dos Goals e testes do próprio produto no ambiente DEV isolado. |
 | `<produto>-hom` | Validação do candidato em HOMOLOG. |
 | `<produto>` | Versão de produção. Equivale a `main` no repositório daquele produto. |
 
@@ -20,9 +20,24 @@ O Git principal não rastreia outro repositório como pasta comum. O manifesto p
 
 ## Fluxo de trabalho
 
-O Orbit operacional em `main` é a ferramenta estável usada para desenvolver e revisar os produtos. Execuções por Card escrevem no branch `<produto>-dev` por meio do Forge e usam o ambiente DEV isolado daquele produto. Uma Feature Goal pode criar branch filha temporária a partir de `<produto>-dev`. Trabalho direto em `<produto>` fica proibido.
+O estágio da ferramenta e o estágio do código são independentes. O supervisor continua na raiz em `main`. As branches de produção dos componentes usam os nomes sem sufixo.
 
-O mesmo destino vale para trabalho direto pelo editor. Confira com `git -C products/dev/workspace status -sb`, substituindo `workspace` pelo produto. Use o campo `devCheckout` do manifesto. Enquanto o serviço ainda usar as fontes legadas, elas permanecem estáveis. A publicação de DEV no GitHub não atualiza o serviço em uso. Somente um pedido explícito do operador para a versão homologada autoriza a promoção a produção.
+| Trabalho | Quem conduz | Onde validar |
+|---|---|---|
+| Evoluir a Orbita | Workspace e Forge estáveis, com o Core aprovado | DEV e depois HOM do componente nativo alterado |
+| Evoluir a Gastro Oceânica | Workspace e Forge de produção, com o Core de produção | `gastro-oceanica-dev` e depois `gastro-oceanica-hom` |
+| Evoluir o Rumo | Workspace e Forge de produção, com o Core de produção | `rumo-dev` e depois `rumo-hom` |
+
+Somente a própria Orbita usa as faixas DEV e HOM de Core, Forge e Workspace para seus testes. O identificador histórico de runtime `dev` do Forge estável é independente da branch `forge-dev`. O Workspace organiza os cartões, o Forge executa e o Core fornece a referência de compatibilidade. Os ambientes HOM validam candidatos e ficam fora da execução de desenvolvimento.
+
+### Do Goal à entrega
+
+1. Confira o projeto do quadro, o repositório e as referências no manifesto. Crie uma branch isolada para o Goal a partir do commit de DEV. Para reproduzir um problema encontrado em HOM, pode-se usar o commit homologado como base da branch filha. Registre a origem exata.
+2. Edite na branch do Goal. Preserve os checkouts permanentes. Se a base foi HOM, concilie a correção com o DEV atual, preservando os demais Goals. A integração sempre volta a DEV.
+3. Teste o resultado integrado em DEV. Para promover o produto a HOM, o Control confere se Core, Forge e Workspace em HOM contêm as revisões nativas de DEV. Para promover a produção, confere as revisões nativas homologadas em produção. O produto passa pelos testes de compatibilidade com a composição do destino. Cada repositório conserva a própria história.
+4. Se a homologação falhar, abra a correção em uma branch de Goal e repita o fluxo. Somente um pedido explícito do operador autoriza a promoção da versão homologada para produção.
+
+O comando `node control/project-bindings.mjs --preflight` mostra em `policy` a rota exigida, as bases permitidas, a integração e as pendências por destino. Os campos `forge`, `workspace`, `linked` e `pinned` refletem os vínculos observados. O comando consulta a configuração e os projetos sem criar branches ou ativar o despacho. Um vínculo técnico com o checkout DEV identifica o destino de integração. A escrita exige uma branch isolada autorizada para o Goal. Enquanto o serviço ativo usar as fontes legadas, preserve essas cópias. Publicar DEV no GitHub mantém a versão ativa inalterada.
 
 Depois de integrar uma mudança nas fontes referenciadas pelos cartões, execute `node control/card-evidence.mjs --write` na raiz e confira o diff em `products/dev/workspace/apps/web/plugins/card-layouts/card-sources.json`. O gerador atualiza somente o catálogo do Workspace DEV e recusa sobrescrever edições locais divergentes. O comando sem argumentos confere o resultado. A versão operacional recebe o catálogo junto com o Workspace promovido.
 

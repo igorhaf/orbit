@@ -213,7 +213,9 @@ Cada produto/runtime mantém Cofre, banco, identidade e arquivo `.env` próprios
 
 ## Destino das alterações de produto durante a transição
 
-Desde 27/12/2026, use exclusivamente o checkout `devCheckout` de cada produto em `orbit.composition.json` para desenvolvimento, inclusive no trabalho direto pelo editor. Confira a raiz Git e a branch `<produto>-dev` antes de editar. Branches de Feature Goal partem dessa base e retornam a DEV. A regra abrange Workspace, Forge, Core, Gastro Oceânica e Rumo. A raiz em `main` continua recebendo mudanças próprias do supervisor, BIOS, ferramentas e contratos comuns.
+O supervisor, a BIOS e os contratos comuns permanecem na raiz em `main`. Consulte `dispatch` e `components` em `orbit.composition.json`. Use o Workspace e o Forge de produção com o Core aprovado para desenvolver Rumo e Gastro Oceânica. Reserve as versões DEV e HOM de Workspace, Forge e Core para a evolução e a homologação da própria Orbita. Core é uma referência de código e validação, sem serviço próprio.
+
+Para os cinco componentes, inclusive em trabalho direto pelo editor, identifique o Goal e confirme o repositório, a branch e a revisão antes de editar. Trabalhe em uma branch filha isolada do Goal. Use como base a revisão de `<produto>-dev` ou, para uma correção identificada na homologação, a revisão de `<produto>-hom`. HOM serve apenas à validação. Mantenha os checkouts permanentes nas respectivas branches. Integre a mudança em DEV, teste no ambiente do produto e submeta novamente a HOM antes de promover para produção. O vínculo técnico ao `devCheckout` identifica o destino da integração e não autoriza escrita direta na branch permanente.
 
 Preserve as cópias operacionais do monorepo durante a transição. Não espelhe nelas alterações de DEV, mesmo quando o serviço ativo ainda usa essas cópias. Se o despacho não estiver vinculado, informe o estado real e mantenha as alterações no DEV do produto. Publicar DEV no GitHub não solicita promoção. A produção só avança mediante pedido explícito do operador para aquela versão, via Control e após os controles de homologação vigentes. Consulte `docs/architecture/product-repository-topology.md`.
 

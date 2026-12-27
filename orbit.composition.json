@@ -75,6 +75,14 @@
       "state": "planned"
     }
   ],
-  "dispatch": {"surface": "workspace", "executor": "forge", "targetStage": "dev"},
+  "dispatch": {
+    "surface": "workspace",
+    "executor": "forge",
+    "hostStage": "prod",
+    "targetStage": "dev",
+    "nativeComponents": ["core", "forge", "workspace"],
+    "goal": {"writeScope": "goal-branch", "baseStages": ["dev", "hom"], "integrationStage": "dev"},
+    "homologation": "validation-only"
+  },
   "promotion": {"authority": "control", "path": ["dev", "hom", "prod"], "approvalRequired": true}
 }

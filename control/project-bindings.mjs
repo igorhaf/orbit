@@ -9,15 +9,22 @@ import {parsePlanningMap,publishPlanningMap} from '../tools/orbit/planning-map.m
 import {layout,repositoryMatrix,verifyDispatchInputs,verifyInitialComposition} from './inventory.mjs';
 import {currentBindings,publishBindings} from './dispatch-bindings.mjs';
 import {exportContexts} from './context-export.mjs';
+import {promotionStatus} from './board-promotions.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const config=JSON.parse(readFileSync(join(root,'orbit.workspace.json')));
 const idPattern=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 function ensure(test,code){if(!test)throw Error(code);}
-function host(id,port){
+// The stable Forge uses the historical runtime id "dev". Only ORBIT_STAGE
+// distinguishes a staged instance from the original host at the same source.
+export function checkDispatchHost(stage,expected){
+  ensure(expected==='prod'&&(stage===undefined||stage===expected),'unexpected-dispatch-stage');
+}
+function host(id,port,stage){
   const runtime=config.runtimes.find(r=>r.id===id);
   ensure(runtime.apiPort===port&&runtime.app===(id==='dev'?stable.forge:stable.workspace),'unexpected-native-host');
   const env=runtimeEnvironment(root,runtime),url=new URL(env.DATABASE_URL);
+  checkDispatchHost(env.ORBIT_STAGE,stage);
   ensure(env.NODE_ENV==='development'&&env.ORBIT_ENV==='development'&&
     ['localhost','127.0.0.1','[::1]'].includes(url.hostname)&&!url.searchParams.has('host'),'local-development-only');
   const {Client}=createRequire(join(root,runtime.app,'apps/api/package.json'))('pg');
@@ -54,7 +61,7 @@ function host(id,port){
 }
 
 export async function workspaceRepositories(){
-  const workspace=host('prod',4000);
+  const workspace=host('prod',4000,layout(root).composition.dispatch.hostStage);
   const {owner}=await workspace.inspect();
   const request=await workspace.authorize(owner);
   const url='/environment-management/repositories';
@@ -97,12 +104,13 @@ export async function bindings(operation='--inspect'){
   ensure(['--forge','--workspace','--inspect','--preflight','--link'].includes(operation),'invalid-operation');
   verifyInitialComposition(root);
   const {composition,storage}=layout(root),before=repositoryMatrix(root);
-  const forge=host('dev',4001),workspace=host('prod',4000);
+  const {dispatch}=composition;
+  const forge=host('dev',4001,dispatch.hostStage),workspace=host('prod',4000,dispatch.hostStage);
   const target=await forge.inspect(),source=await workspace.inspect();
   ensure(forge.email===workspace.email&&source.identity!==target.identity,'runtime-or-owner-conflict');
   const plans=composition.components.map(c=>{
-    const dev=before.find(row=>row.component===c.id&&row.stage==='dev');
-    const internal=['workspace','forge','core'].includes(c.id);
+    const dev=before.find(row=>row.component===c.id&&row.stage===dispatch.targetStage);
+    const internal=dispatch.nativeComponents.includes(c.id);
     const path=join(root,c.devCheckout),context=join(root,'workspace/data/repository-context',c.id,dev.commit);
     ensure(realpathSync(path)===path,'noncanonical-dev-root');
     const name=c.id+' DEV',sourceName=name+' · '+dev.commit.slice(0,12);
@@ -151,7 +159,26 @@ export async function bindings(operation='--inspect'){
   }
   const pins=currentBindings(storage,plans);
   return plans.map((p,i)=>({component:p.id,pinned:pins[i],forge:Boolean(p.targetId),workspace:Boolean(p.sourceId),
+    ...(operation==='--preflight'?{policy:developmentPolicy(composition,before,p.id)}:{}),
     linked:Boolean(p.sourceId&&p.targetId&&forge.map[p.sourceId]===p.targetId)}));
+}
+
+// Report the required route separately from the live project bindings.
+export function developmentPolicy({dispatch,components},matrix,id){
+  const component=components.find(c=>c.id===id);
+  ensure(component,'unknown-development-target');
+  const {hostStage,goal}=dispatch;
+  return {
+    hostStage,
+    surface:dispatch.surface,
+    executor:dispatch.executor,
+    platformBranches:dispatch.nativeComponents.map(name=>components.find(c=>c.id===name).branches[hostStage]),
+    writeScope:goal.writeScope,
+    bases:goal.baseStages.map(stage=>component.branches[stage]),
+    integrateInto:component.branches[goal.integrationStage],
+    homologation:dispatch.homologation,
+    promotions:['hom','prod'].map(stage=>promotionStatus(matrix,id,stage))
+  };
 }
 
 if(process.argv[1]===import.meta.filename){

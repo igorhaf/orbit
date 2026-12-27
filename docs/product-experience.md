@@ -246,4 +246,6 @@ O contrato injetado de arquitetura usa a fonte pura `packages/orbit-core/src/orb
 
 ## Quadros do Workspace e promoção por etapa
 
+Para Rumo e Gastro Oceânica, o Workspace de produção organiza a demanda e o Forge de produção executa o trabalho com o Core aprovado. As versões DEV e HOM desses três componentes atendem somente à evolução da Orbita. O destino de integração do Goal é o DEV do produto. HOM valida a entrega. Uma correção pode partir da revisão de HOM em uma branch filha, voltar a DEV e passar por nova homologação.
+
 No Workspace, quadros de projeto permanecem acessíveis. Não ofereça fechamento, arquivamento ou reabertura de quadros. Listas e cartões mantêm o arquivamento próprio. Um quadro travado sinaliza que a promoção do produto aguarda as revisões nativas da Orbita no destino. Para DEV → HOM, Core, Forge e Workspace devem estar em HOM nas revisões de DEV. Para HOM → PROD, os três devem estar em PROD nas revisões homologadas. Cada componente nativo avança de forma independente para evitar espera circular. O supervisor revalida a matriz Git antes da promoção. Igualdade de revisões não dispensa aprovação, compatibilidade ou homologação.
