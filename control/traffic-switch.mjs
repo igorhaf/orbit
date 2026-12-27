@@ -1,10 +1,8 @@
 // Loopback data plane for a stable Control host. Only the supervisor supplies
 // slots and authorization. One pointer routes both listeners, per connection.
-import {createServer,createConnection} from 'node:net';
-import {once} from 'node:events';
+import {openForwarder} from './traffic-forwarder.mjs';
 
 const channels=['api','web'];
-const host='127.0.0.1';
 const check=(ok,error)=>{if(!ok)throw new Error(error);};
 const validPort=n=>Number.isInteger(n)&&n>=1024&&n<=65535;
 function slot({commit,artifact,api,web,listeners}){
@@ -23,40 +21,10 @@ export async function openTrafficSwitch({component,initial,listen,probe,authoriz
   check(['workspace','forge','gastro-oceanica','rumo'].includes(component)&&
     typeof probe==='function'&&typeof authorize==='function','invalid-traffic-host');
   const ports=channels.map(key=>listen[key]);
-  let active=slot(initial),busy=false,closed=false,draining=null;
+  let active=slot(initial),busy=false;
   check(ports.every(p=>p===0||validPort(p)&&p!==active.api&&p!==active.web)&&
     (!ports[0]||ports[0]!==ports[1]),'invalid-listeners');
-  const connections=new Map(),servers=[],attempted=new Set();
-  const status=()=>({component,active:active.commit,connections:connections.get(active)??0,
-    draining:draining?.commit??null,remaining:connections.get(draining)??0,busy,closed});
-  function select(next){
-    const previous=active;
-    active=next;
-    draining=connections.has(previous)?previous:null;
-  }
-  function forward(channel,client){
-    const selected=active;
-    connections.set(selected,(connections.get(selected)??0)+1);
-    const upstream=createConnection({host,port:selected[channel],allowHalfOpen:true});
-    const fail=()=>{client.destroy();upstream.destroy();};
-    client.on('error',fail);
-    upstream.on('error',fail);
-    upstream.setTimeout(3000,fail);
-    upstream.once('connect',()=>{upstream.setTimeout(0);});
-    let remaining=2;
-    function finish(){
-      if(--remaining)return;
-      const count=connections.get(selected)-1;
-      if(count)connections.set(selected,count);
-      else{
-        connections.delete(selected);
-        if(draining===selected)draining=null;
-      }
-    }
-    client.once('close',finish);
-    upstream.once('close',finish);
-    client.pipe(upstream).pipe(client);
-  }
+  const attempted=new Set();
   async function healthy(target){
     const signal=AbortSignal.timeout(3000);
     const timeout=new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(Error('health-timeout')),{once:true}));
@@ -67,25 +35,21 @@ export async function openTrafficSwitch({component,initial,listen,probe,authoriz
     });
     await Promise.race([Promise.all(checks),timeout]);
   }
+  await healthy(active);
+  const forwarder=await openForwarder(active,ports);
+  const {front,exited}=forwarder;
+  const status=()=>({component,active:active.commit,busy,...forwarder.status()});
+  function select(target){
+    forwarder.select(target);
+    active=target;
+  }
   async function close(){
     check(!busy,'switch-in-progress');
-    closed=true;
-    await Promise.all(servers.map(server=>new Promise(done=>server.close(done))));
+    await forwarder.close();
   }
-  const front={};
-  await healthy(active);
-  try{
-    for(const [i,channel] of channels.entries()){
-      const server=createServer({allowHalfOpen:true},client=>forward(channel,client));
-      server.listen({host,port:ports[i],exclusive:true});
-      await once(server,'listening');
-      servers.push(server);
-      front[channel]=server.address().port;
-    }
-  }catch(error){await close();throw error;}
-  Object.freeze(front);
   async function switchTo(candidate,operation){
-    check(!closed&&!busy&&!draining,'switch-not-ready');
+    const {closed,failed,draining}=status();
+    check(!closed&&!failed&&!busy&&!draining,'switch-not-ready');
     check(typeof operation==='string'&&/^[a-f0-9]{64}$/.test(operation)&&!attempted.has(operation),'invalid-switch-operation');
     const next=slot(candidate),previous=active;
     check(next.commit!==previous.commit&&new Set([front.api,front.web,previous.api,previous.web,next.api,next.web]).size===6,
@@ -107,6 +71,7 @@ export async function openTrafficSwitch({component,initial,listen,probe,authoriz
       let outcome='switched';
       try{
         await healthy(next);
+        check(!status().closed&&!status().failed,'traffic-worker-unavailable');
         confirm();
       }catch{
         select(previous);
@@ -118,5 +83,5 @@ export async function openTrafficSwitch({component,initial,listen,probe,authoriz
       return result;
     }finally{busy=false;}
   }
-  return {front,status,switchTo,close};
+  return {front,status,switchTo,close,exited};
 }

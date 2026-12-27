@@ -13,6 +13,7 @@ import {setSchema} from './promotion-set.mjs';
 import {deploymentAuthorizer,deploymentJournal} from './deployment-authorization.mjs';
 import {openTrafficSwitch} from './traffic-switch.mjs';
 import {nativeProbe} from './native-traffic.mjs';
+import {superviseTraffic} from './traffic-service.mjs';
 
 const supervisorRoot=resolve(import.meta.dirname,'..');
 export function nativeSettings(root,directory){
@@ -62,7 +63,23 @@ export function nativeSettings(root,directory){
     return openTrafficSwitch({component,initial:previous,listen:front,probe:nativeProbe,authorize,
       journal:deploymentJournal(root)});
   }
-  return {port,coordination,options,openTraffic};
+  async function trafficService(component,signals,report){
+    requireState(['workspace','forge','rumo','gastro-oceanica'].includes(component),'invalid-traffic-product');
+    function select(){
+      const entry=readPrivateJson(directory,'traffic-'+component+'.json',512);
+      requireState(Object.keys(entry).length===1&&typeof entry.operation==='string'&&
+        /^[a-f0-9]{64}$/.test(entry.operation),'invalid-traffic-selection');
+      const {operation}=entry;
+      const rows=pending().filter(row=>fingerprint(row.intent)===operation);
+      const intent=rows[0]?.intent;
+      requireState(rows.length===1&&intent.action==='deploy'&&intent.plan.component===component&&
+        intent.plan.schema==='orbit.traffic-switch/1','wrong-traffic-selection');
+      return {operation,next:intent.plan.next};
+    }
+    const router=await openTraffic(select().operation);
+    return superviseTraffic(router,select,signals,report);
+  }
+  return {port,coordination,options,openTraffic,trafficService};
 }
 
 function localPool(coordination){
@@ -93,7 +110,8 @@ export async function verifyCoordination(pool,coordination){
 }
 
 async function start(mode){
-  requireState(['--check','--check-peer','--serve'].includes(mode)&&process.argv.length===3,'invalid-command');
+  requireState(mode==='--traffic'?process.argv.length===4:
+    ['--check','--check-peer','--serve'].includes(mode)&&process.argv.length===3,'invalid-command');
   if(mode==='--check-peer'){
     const pool=localPool(forgePeer);
     try{
@@ -120,6 +138,12 @@ async function start(mode){
     return;
   }
   const coordinationPool=localPool(coordination);
+  if(mode==='--traffic'){
+    try{await verifyCoordination(coordinationPool,coordination);}
+    finally{await coordinationPool.end();}
+    await settings.trafficService(process.argv[3]);
+    return;
+  }
   const server=promotionApi({...options,coordinationPool});
   try{
     await verifyCoordination(coordinationPool,coordination);
