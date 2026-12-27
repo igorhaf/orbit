@@ -1,3 +1,4 @@
+import {originalRoots,stableRoots} from '../tools/orbit/stable-sources.mjs';
 // Materialize the five pinned trees privately for the existing two-stage gate.
 // Never install a candidate into a running product or issue a release receipt.
 import {execFileSync} from 'node:child_process';
@@ -20,14 +21,16 @@ export function assemble(dir,root,storage,composition,matrix,stage){
   fetch(root,supervisor.commit);
   local('update-ref','refs/heads/main',supervisor.commit);
   local('read-tree',supervisor.commit);
+  const roots=stableRoots(JSON.parse(local('show',supervisor.commit+':orbit.workspace.json')));
   const selected=[];
   for(const c of composition.components){
     const row=matrix.find(r=>r.component===c.id&&r.stage===stage);
-    const path=c.sourceRoots[0];
-    requireState(row&&c.sourceRoots.length===1&&/^(workspace\/app|forge\/app|packages\/orbit-core|products\/(rumo|gastro-oceanica))$/.test(path),'invalid-source-root');
+    const path=roots[c.id];
+    requireState(row&&path&&c.sourceRoots.length===1&&originalRoots[c.id]===c.sourceRoots[0],'invalid-source-root');
     fetch(join(storage,c.repository+'.git'),row.commit);
     requireState(local('rev-parse',row.commit+'^{tree}')===row.tree,'changed-component-tree');
-    local('rm','-q','-r','--cached','--',path);
+    if(roots===originalRoots)local('rm','-q','-r','--cached','--',path);
+    else requireState(!local('ls-files','--',path),'tracked-product-'+c.id);
     local('read-tree','--prefix='+path+'/',row.commit);
     selected.push({id:c.id,path,commit:row.commit,tree:row.tree});
   }
@@ -44,7 +47,8 @@ export function assemble(dir,root,storage,composition,matrix,stage){
 function provisionTools(dir){
   // Only these runtimes run scripts in the Forge -> Core gate. The source
   // packages and locks must match the already installed native toolchain.
-  for(const app of ['forge/app','products/gastro-oceanica/app']){
+  const roots=stableRoots(JSON.parse(readFileSync(join(dir,'orbit.workspace.json'))));
+  for(const app of [roots.forge,roots['gastro-oceanica']+'/app']){
     for(const name of ['package-lock.json','package.json','apps/api/package.json','apps/web/package.json']){
       requireState(readFileSync(join(root,app,name)).equals(readFileSync(join(dir,app,name))),'dependency-drift-'+app);
     }

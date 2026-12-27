@@ -1,3 +1,4 @@
+import {forgeApi} from '../tools/orbit/host-sources.mjs';
 // Native Control entry point. Read operator-provisioned public keys and
 // signed observations outside all Git trees. This process cannot sign.
 import {createPublicKey} from 'node:crypto';
@@ -74,7 +75,7 @@ async function start(mode){
     console.log(JSON.stringify({settings:'valid',pending:pending.length,listening:false}));
     return;
   }
-  const {Pool}=createRequire(new URL('../forge/app/apps/api/package.json',import.meta.url))('pg');
+  const {Pool}=createRequire(forgeApi)('pg');
   const coordinationPool=new Pool({host:coordination.host,user:coordination.user,port:coordination.port,
     database:coordination.database,ssl:false,connectionTimeoutMillis:3000,statement_timeout:5000,max:1});
   const server=promotionApi({...options,coordinationPool});

@@ -1,14 +1,15 @@
 import {createRequire} from 'node:module';
-import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {forgePackage,coreSource} from './host-sources.mjs';
+import {knowledgeContract} from './core-knowledge.mjs';
 
-const forge = createRequire(new URL('../../forge/app/package.json', import.meta.url));
+const forge = createRequire(forgePackage);
 const Ajv = forge('ajv');
 const {require:loadTS} = forge('tsx/cjs/api');
-const core = file => loadTS(fileURLToPath(new URL('../../packages/orbit-core/src/execution/'+file, import.meta.url)), import.meta.url);
+const core = file => loadTS(join(coreSource,'execution',file), import.meta.url);
 export const {canonicalContextJson:canonical, hashContextValue:digest, hashContextText:hashText} = core('context-manifest.ts');
 export const {compileContext,defaultContextCompilerPolicy} = core('context-compiler.ts');
 
-const knowledgeContract = forge('../../packages/orbit-core/src/execution/knowledge-record-contract.js');
 const knowledge = knowledgeContract.createKnowledgeRecordContract(value=>hashText(JSON.stringify(value)));
 const ajv = new Ajv({allErrors:false, ownProperties:true, strictKeywords:true});
 const id = {type:'string', pattern:'^[A-Za-z0-9][A-Za-z0-9._:-]{0,119}$'};

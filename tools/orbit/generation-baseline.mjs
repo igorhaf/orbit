@@ -1,3 +1,4 @@
+import {forgePackage,coreSource} from './host-sources.mjs';
 import {execFileSync} from 'node:child_process';
 import {createHash,verify} from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -9,9 +10,9 @@ import {loadWorkspaceConfig} from './workspace-config.mjs';
 import {validateTargets,topology} from './topology.mjs';
 import {scopedTargets} from './reverse-inventory.mjs';
 
-const require=createRequire(new URL('../../forge/app/package.json',import.meta.url));
+const require=createRequire(forgePackage);
 const {require:load}=require('tsx/cjs/api');
-const versioning=load(resolve(import.meta.dirname,'../../packages/orbit-core/src/git/versioning.ts'),import.meta.url);
+const versioning=load(join(coreSource,'git/versioning.ts'),import.meta.url);
 export const {createVersionManifest,verifyVersionManifest,formalTagName,formalVersionTagMessage,cardCommitMessage}=versioning;
 export const hash = bytes=>createHash('sha256').update(bytes).digest('hex');
 export const fingerprint = value=>createVersionManifest({value}).manifestSha256;

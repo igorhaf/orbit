@@ -1,6 +1,7 @@
+import {productDirectory} from './stable-sources.mjs';
 import { createRequire } from 'node:module';
-import { existsSync, readFileSync, realpathSync } from 'node:fs';
-import { dirname, relative, resolve, sep } from 'node:path';
+import { lstatSync, readFileSync, realpathSync } from 'node:fs';
+import { relative, resolve, sep } from 'node:path';
 import { safePath } from './shared.mjs';
 
 const knownErrorCode = value => typeof value === 'string' && /^[0-9A-Z]{5}$/.test(value) ? value : 'read-failed';
@@ -15,13 +16,15 @@ function runtimeIdentity(expected, value) {
 
 
 export function runtimeEnvironmentPath(root, runtime) {
-  const productRoot = safePath(root, dirname(runtime.app));
+  const productRoot = safePath(root, productDirectory(runtime));
   const apiDir = safePath(root, `${runtime.app}/apps/api`);
   const apiEnv = resolve(apiDir, '.env');
-  const realEnv = realpathSync(existsSync(apiEnv) ? apiEnv : resolve(productRoot, '.env'));
+  const realEnv = realpathSync(lstatSync(apiEnv,{throwIfNoEntry:false}) ? apiEnv : resolve(productRoot, '.env'));
   const configRoot = resolve(root, '../..', '.config/orbit/environments');
   const insideProduct = realEnv.startsWith(`${productRoot}${sep}`);
-  const insideConfig = realEnv.startsWith(`${configRoot}${sep}`);
+  const environment = runtime.id === 'prod' ? 'orbit' : runtime.id === 'dev' ? 'orbit-dev' : runtime.id;
+  const insideConfig = typeof environment === 'string' && /^[a-z][a-z0-9-]*$/.test(environment)
+    && realEnv === resolve(configRoot, environment, 'api.env');
   if (!insideProduct && !insideConfig) throw new Error('database-env-outside-approved-roots');
   return insideProduct ? safePath(root, relative(root, realEnv)) : realEnv;
 }

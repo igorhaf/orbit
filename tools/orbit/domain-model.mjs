@@ -1,3 +1,4 @@
+import {stable} from './host-sources.mjs';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {lstatSync,readFileSync,readdirSync} from 'node:fs';
@@ -23,7 +24,7 @@ export function readDomainModel(root,path,absolute,pluginId){
   const raw=readFileSync(absolute);let model;
   try{model=JSON.parse(raw.toString('utf8'));}catch{invalid('JSON ilegível.');}
   if(!exact(model,['schemaVersion','pluginId','version','name','records'])||model.schemaVersion!==1||model.pluginId!==pluginId||typeof model.version!=='string'||!/^\d+\.\d+\.\d+$/.test(model.version)||!string(model.name,150)||!object(model.records)||!Object.keys(model.records).length||Object.keys(model.records).length>16)invalid('identidade ou conjunto de registros.');
-  const require=createRequire(resolve(root,'forge/app/package.json'));
+  const require=createRequire(resolve(root,stable.forge,'package.json'));
   const Ajv=require('ajv');const validator=new Ajv({strict:true,allErrors:false});
   for(const [kind,record] of Object.entries(model.records)){
     if(!name(kind)||!exact(record,['label','schema','initial','transitions','example','immutable','uniqueFields','searchableFields','stateLabels','sensitiveFields'])||!string(record.label,150)||!name(record.initial)||!object(record.transitions)||!Object.hasOwn(record.transitions,record.initial)||Object.keys(record.transitions).length>32)invalid('registro '+kind+'.');

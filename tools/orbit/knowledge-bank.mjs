@@ -1,10 +1,9 @@
-import knowledgeContract from '../../packages/orbit-core/src/execution/knowledge-record-contract.js';
+import {knowledgeContract,lexical} from './core-knowledge.mjs';
 import { createHash } from 'node:crypto';
 import { closeSync, existsSync, lstatSync, mkdirSync, openSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { loadWorkspaceConfig } from './workspace-config.mjs';
 import { createRequire } from 'node:module';
-import lexical from '../../packages/orbit-core/src/execution/knowledge-lexical.js';
 
 const { lexicalWords, rankLexicalFrequencies, lexicalAlgorithm } = lexical;
 const require = createRequire(import.meta.url);

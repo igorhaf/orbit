@@ -1,3 +1,4 @@
+import {forgeApi} from '../tools/orbit/host-sources.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -7,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
 import {inspectStage,root,stageEnvironment,stagePlans} from './stage-layout.mjs';
 
-const {Client}=createRequire(join(root,'forge/app/apps/api/package.json'))('pg');
+const {Client}=createRequire(forgeApi)('pg');
 const {runtimes}=JSON.parse(readFileSync(join(root,'orbit.workspace.json')));
 const composition=loadComposition(root);
 const matrix=composition.components.flatMap(c=>['dev','hom'].map(stage=>({stage,component:c.id,branch:c.branches[stage],

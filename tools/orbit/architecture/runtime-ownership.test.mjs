@@ -49,3 +49,15 @@ test('explicit runtime ownership requires the exact reviewed copies and current 
   config.runtimeOwnershipReviews[0].evidence.push('missing-hash.json');
   assert.throws(() => classifyRuntimeOwnership(f.root,config,[{path,copies}]), /Malformed runtime ownership evidence/);
 });
+
+test('the independent layout keeps exact historical owners without accepting a different host or content',t=>{
+  const f=fixture(t);
+  const config={runtimes:[{id:'dev',app:'products/forge'},{id:'prod',app:'products/workspace'},runtimes[2]]};
+  const events=[f.lineage('prod','workspace','rumo'),f.lineage('dev','forge','rumo')];
+  f.writeLineage(events);
+  const inspect=versions=>classifyRuntimeOwnership(f.root,config,[{path,copies:versions}])[0].ownership.status;
+  assert.equal(inspect(copies),'reviewed');
+  assert.equal(inspect([{...copies[0],sha256:digest('new')},...copies.slice(1)]),'pending');
+  f.writeLineage([{...events[0],sourceApp:'forge/app'}]);
+  assert.throws(()=>inspect(copies),/Invalid lineage source identity/);
+});

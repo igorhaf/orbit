@@ -1,12 +1,13 @@
+import {forgePackage,coreSource} from '../tools/orbit/host-sources.mjs';
 import {createRequire} from 'node:module';
-import {resolve,join} from 'node:path';
+import {join} from 'node:path';
 import {realpathSync} from 'node:fs';
 import {cleanEnv,requireState} from '../tools/orbit/generation-baseline.mjs';
 
 // Load the same canonical coordinator and guardian used by the Forge queues.
 // No runtime or product database is started by Control.
-const {require:load}=createRequire(new URL('../forge/app/package.json',import.meta.url))('tsx/cjs/api');
-const core=name=>load(resolve(import.meta.dirname,'../packages/orbit-core/src/execution',name+'.ts'),import.meta.url);
+const {require:load}=createRequire(forgePackage)('tsx/cjs/api');
+const core=name=>load(join(coreSource,'execution',name+'.ts'),import.meta.url);
 const {withWorkspaceWriteLease,assertWorkspaceWriteCoverage}=core('workspace-coordinator');
 const {runManagedProcess}=core('managed-process');
 

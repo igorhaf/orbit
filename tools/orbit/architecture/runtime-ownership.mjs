@@ -1,6 +1,6 @@
+import {originalRoots,productDirectory} from '../stable-sources.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync } from 'node:fs';
-import { dirname } from 'node:path';
 import { safePath } from '../shared.mjs';
 
 const sha = /^[a-f0-9]{64}$/;
@@ -13,7 +13,7 @@ function productReviews(root, runtimes) {
   const byPath = new Map();
   const runtimeById = new Map(runtimes.map(runtime => [runtime.id, runtime]));
   for (const runtime of runtimes) {
-    const directory = dirname(runtime.app);
+    const directory = productDirectory(runtime);
     const manifestPath = `${directory}/generation.manifest.json`;
     const target = safePath(root, manifestPath);
     if (!existsSync(target)) continue;
@@ -28,7 +28,11 @@ function productReviews(root, runtimes) {
       if (fingerprint !== event.sourceSnapshotSha256) throw new Error(`Invalid lineage source snapshot in ${manifestPath}.`);
       const base = runtimeById.get(event.baseRuntime);
       if (!base) continue; // Preserved history for retired runtimes.
-      if (base.id === runtime.id || event.sourceApp !== base.app) throw new Error(`Invalid lineage source identity in ${manifestPath}.`);
+      // Historical records keep the original source identity. The exact
+      // source/target checksums are still compared below for every file.
+      const moved = (base.id === 'prod' && base.app === 'products/workspace' && event.sourceApp === originalRoots.workspace) ||
+        (base.id === 'dev' && base.app === 'products/forge' && event.sourceApp === originalRoots.forge);
+      if (base.id === runtime.id || (!moved && event.sourceApp !== base.app)) throw new Error(`Invalid lineage source identity in ${manifestPath}.`);
       for (const file of event.files) {
         if (typeof file.path !== 'string' || !sha.test(file.sourceSha256) || !sha.test(file.targetSha256)) throw new Error(`Invalid lineage file in ${manifestPath}.`);
         safePath(root, `${runtime.app}/${file.path}`);

@@ -1,3 +1,4 @@
+import {forgeApi} from '../tools/orbit/host-sources.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
@@ -11,7 +12,7 @@ import {repositoryMatrix,productPromotions} from './repositories.mjs';
 import {withFixtureDatabases} from './fixture-postgres.mjs';
 import {nativeSettings} from './native-promotions.mjs';
 import {createRequire} from 'node:module';
-const {withWorkspaceWriteLease}=createRequire(new URL('../forge/app/apps/api/package.json',import.meta.url))('./dist/execution/workspace-coordinator.js');
+const {withWorkspaceWriteLease}=createRequire(forgeApi)('./dist/execution/workspace-coordinator.js');
 
 function laboratory(t){
   const base=mkdtempSync(join(tmpdir(),'orbit-repository-control-'));

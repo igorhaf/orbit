@@ -1,3 +1,4 @@
+import {forgeApi,coreSource} from '../tools/orbit/host-sources.mjs';
 // Prepare dormant native databases. No running product, user database, remote
 // transport, or application credential is an input to this command.
 import {execFileSync} from 'node:child_process';
@@ -11,10 +12,10 @@ import {root,stageBase,plans,check,privateDirectory,inspectStage,stageEnvironmen
 import {repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 import {compareMigrationLedger} from '../tools/orbit/runtime-health.mjs';
 
-const require=createRequire(join(root,'forge/app/apps/api/package.json'));
+const require=createRequire(forgeApi);
 const {Client}=require('pg');
 const {require:load}=require('tsx/cjs/api');
-const {applyVersionedMigrations}=load(join(root,'packages/orbit-core/src/migrations.ts'),import.meta.url);
+const {applyVersionedMigrations}=load(join(coreSource,'migrations.ts'),import.meta.url);
 const env={PATH:'/usr/bin:/bin',LC_ALL:'C',HOME:'/nonexistent',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_NO_REPLACE_OBJECTS:'1'};
 const bin=execFileSync('/usr/bin/pg_config',['--bindir'],{encoding:'utf8',env}).trim();
 const hash=content=>createHash('sha256').update(content).digest('hex');
@@ -70,7 +71,7 @@ function source(plan,sqlDir,receipt){
   check(allowed&&text('rev-parse','refs/heads/'+plan.branch)===commit&&text('rev-parse',commit+'^{tree}')===plan.tree,'unverified-stage-revision');
   for(const name of ['migrations.ts','migration-equivalence.ts']){
     const bytes=git('show',commit+':'+path+'src/'+name);
-    check(bytes.equals(readFileSync(join(root,'packages/orbit-core/src',name))),'migration-runner-drift');
+    check(bytes.equals(readFileSync(join(coreSource,name))),'migration-runner-drift');
   }
   const sql=commit+':'+path+'sql';
   if(receipt){

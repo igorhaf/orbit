@@ -1,14 +1,15 @@
 import {createRequire} from 'node:module';
-import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {forgePackage,coreSource} from './host-sources.mjs';
 import {digest} from './ucs-contract.mjs';
 import {modelId,ProviderFault} from './acm-adapters.mjs';
 import {priceUsage} from './dmr-economics.mjs';
 
 // Same canonical source loader as the UCS host. The legacy router retains its
 // manual/tier/window constraints, APE compares the surviving full bindings.
-const host=createRequire(new URL('../../forge/app/package.json',import.meta.url));
+const host=createRequire(forgePackage);
 const {require:load}=host('tsx/cjs/api');
-const core=file=>load(fileURLToPath(new URL('../../packages/orbit-core/src/execution/'+file,import.meta.url)),import.meta.url);
+const core=file=>load(join(coreSource,'execution',file),import.meta.url);
 const {resolveExecutionModel,modelRoutingPolicy}=core('model-router.ts');
 const {planTokenBudget}=core('token-budget.ts');
 

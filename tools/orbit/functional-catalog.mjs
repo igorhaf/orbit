@@ -5,8 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { runtimeEnvironment } from './plugin-state.mjs';
 import { safePath } from './shared.mjs';
-import recordContract from '../../packages/orbit-core/src/execution/knowledge-record-contract.js';
-import lexical from '../../packages/orbit-core/src/execution/knowledge-lexical.js';
+import {knowledgeContract as recordContract,lexical} from './core-knowledge.mjs';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const stable = value => Array.isArray(value) ? value.map(stable) : value && typeof value === 'object'

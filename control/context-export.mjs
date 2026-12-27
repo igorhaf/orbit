@@ -1,3 +1,4 @@
+import {workspaceApi} from '../tools/orbit/host-sources.mjs';
 // Export only the committed, bounded project descriptors needed by Workspace.
 // No Git checkout, database, working copy changes or environment files are copied.
 import {createHash,randomUUID} from 'node:crypto';
@@ -8,7 +9,7 @@ import {createRequire} from 'node:module';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 
 const root=resolve(import.meta.dirname,'..');
-const require=createRequire(join(root,'workspace/app/apps/api/package.json'));
+const require=createRequire(workspaceApi);
 const {parseYaml}=require('./dist/execution/project-registry.js');
 const {redactContext,isReservedExecutionPath}=require('./dist/domain/execution-resource-policy.js');
 const digest=value=>createHash('sha256').update(value).digest('hex');

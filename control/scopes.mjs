@@ -1,3 +1,4 @@
+import {stable,workspaceApi} from '../tools/orbit/host-sources.mjs';
 // Read-only classification. Splitting paths never grants permission to dispatch
 // a card, move it to a different board, or drop its remaining dependencies.
 import {isDeepStrictEqual} from 'node:util';
@@ -10,7 +11,7 @@ import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
 import {runtimeEnvironment} from '../tools/orbit/plugin-state.mjs';
 
 const supervisor=resolve(import.meta.dirname,'..');
-const require=createRequire(join(supervisor,'workspace/app/apps/api/package.json'));
+const require=createRequire(workspaceApi);
 const {validateWriteScope}=require('./dist/domain/write-scope.js');
 
 function inTree(path){
@@ -119,6 +120,8 @@ export function compareScope(root,component,row,paths,published){
 
 export async function scopeInventory(compare=false){
   const root=supervisor,composition=loadComposition(root);
+  // Use the current source for classification, leaving the extraction receipt intact.
+  for(const c of composition.components)c.sourceRoots=[stable[c.id]];
   const runtime=JSON.parse(readFileSync(join(root,'orbit.workspace.json'))).runtimes.find(r=>r.id==='prod');
   const env=runtimeEnvironment(root,runtime);
   const url=new URL(env.DATABASE_URL);

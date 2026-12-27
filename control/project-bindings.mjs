@@ -1,3 +1,4 @@
+import {stable} from '../tools/orbit/host-sources.mjs';
 // Add technical projects without editing existing boards, cards or runs.
 // Authentication and mutations belong to each application's own API.
 import {createRequire} from 'node:module';
@@ -15,7 +16,7 @@ const idPattern=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 function ensure(test,code){if(!test)throw Error(code);}
 function host(id,port){
   const runtime=config.runtimes.find(r=>r.id===id);
-  ensure(runtime.apiPort===port&&runtime.app===(id==='dev'?'forge/app':'workspace/app'),'unexpected-native-host');
+  ensure(runtime.apiPort===port&&runtime.app===(id==='dev'?stable.forge:stable.workspace),'unexpected-native-host');
   const env=runtimeEnvironment(root,runtime),url=new URL(env.DATABASE_URL);
   ensure(env.NODE_ENV==='development'&&env.ORBIT_ENV==='development'&&
     ['localhost','127.0.0.1','[::1]'].includes(url.hostname)&&!url.searchParams.has('host'),'local-development-only');

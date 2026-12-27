@@ -1,4 +1,5 @@
 import {execFileSync} from 'node:child_process';
+import {coreSource} from './host-sources.mjs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {isolatedPostgres,createCardFixture} from './pg16-fixture.mjs';
@@ -9,7 +10,7 @@ import {localProjections} from './ucs-projections.mjs';
 export async function install(t){
   const pool=await isolatedPostgres(t);
   await createCardFixture(pool);
-  await pool.query(readFileSync(new URL('../../packages/orbit-core/sql/migrations/157_card_revisions.sql',import.meta.url),'utf8'));
+  await pool.query(readFileSync(join(coreSource,'../sql/migrations/157_card_revisions.sql'),'utf8'));
   await pool.query(ledgerDDL);
   const dir=mkdtempSync(join(tmpdir(),'orbit-ucs-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));

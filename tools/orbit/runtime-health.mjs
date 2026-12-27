@@ -107,10 +107,12 @@ export async function withRuntimeHealth(state, root, config) {
   const declared = new Map(config.runtimes.map(runtime => [runtime.id, runtime]));
   let productRegistry;
   try {
-    const require = createRequire(safePath(root, 'workspace/app/package.json'));
+    const workspace = declared.get('prod');
+    if (!workspace || !['workspace/app','products/workspace'].includes(workspace.app)) throw Error('invalid-workspace');
+    const require = createRequire(safePath(root, workspace.app + '/package.json'));
     require('tsx/cjs');
-    const { readRegistry } = require(safePath(root, runtimeModulePath('workspace-registry')));
-    const catalog = readRegistry(root, safePath(root, 'workspace/app/apps/api/config/environment-catalog.json'));
+    const { readRegistry } = require(safePath(root, runtimeModulePath('workspace-registry',workspace)));
+    const catalog = readRegistry(root, safePath(root, workspace.app + '/apps/api/config/environment-catalog.json'));
     if (!Array.isArray(catalog.applications)) throw new Error('invalid-product-registry');
     productRegistry = compareProductRegistry(config.runtimes, catalog.applications);
   } catch { productRegistry = { status: 'unavailable', entries: [] }; }

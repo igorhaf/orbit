@@ -5,11 +5,10 @@ import { existsSync, mkdtempSync, mkdirSync, realpathSync, rmSync } from 'node:f
 import { randomInt } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {forgePackage} from './host-sources.mjs';
 import {assertPostgres16TestBin,pg16TestBin} from './pg16-test-bin.mjs';
 
-const root = fileURLToPath(new URL('../..', import.meta.url));
-const require = createRequire(join(root, 'forge/app/package.json'));
+const require = createRequire(forgePackage);
 const { Pool } = require('pg');
 const pgBin = pg16TestBin();
 const quote = value => `'${value.replaceAll("'", "'\\''")}'`;

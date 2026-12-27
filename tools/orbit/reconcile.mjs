@@ -1,6 +1,7 @@
+import {productDirectory} from './stable-sources.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { chmodSync, existsSync, lstatSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
-import { dirname, relative, resolve, sep } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
 import { isReusableFile } from './generate.mjs';
 
 const ignoredDirectories = new Set(['node_modules', '.next', '.next-dev', '.next-native-dev', '.next-native-build', 'dist', 'coverage', '.git', 'data', 'backups', 'sessions', 'validations', 'secrets', 'credentials', 'cache']);
@@ -97,7 +98,7 @@ function pushSample(samples, status, path) {
 
 export function auditProductReconciliation({ root, runtime, baseRuntime, integrationRuntime }) {
   if (!runtime || !baseRuntime || runtime.id === baseRuntime.id) throw new Error('A target runtime and a distinct base runtime are required.');
-  const productRoot = dirname(safePath(root, runtime.app));
+  const productRoot = safePath(root, productDirectory(runtime));
   const profilePath = resolve(productRoot, 'product.profile.json');
   const manifestPath = resolve(productRoot, 'generation.manifest.json');
   if (!existsSync(profilePath) || !existsSync(manifestPath)) throw new Error(`Generated product profile and lineage manifest are required for ${runtime.id}.`);
@@ -208,7 +209,7 @@ export function recordIntentionalProductDivergences({ root, runtime, baseRuntime
   if (typeof reason !== 'string' || !reason.trim() || reason.trim().length > 1000)
     throw new Error('An intentional divergence reason of 1–1000 characters is required.');
 
-  const productRoot = dirname(safePath(root, runtime.app));
+  const productRoot = safePath(root, productDirectory(runtime));
   const profilePath = safePath(root, `${relative(root, productRoot).split(sep).join('/')}/product.profile.json`);
   const manifestPath = safePath(root, `${relative(root, productRoot).split(sep).join('/')}/generation.manifest.json`);
   const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
@@ -281,7 +282,7 @@ export function applySafeProductReconciliation({ root, runtime, baseRuntime, int
   const eligible = new Map(plan.safeUpdates.map(item => [item.path, item]));
   const unknown = paths.filter(path => !eligible.has(path));
   if (unknown.length) throw new Error(`Paths are not unchanged upstream updates: ${unknown.join(', ')}`);
-  const productRoot = dirname(safePath(root, runtime.app));
+  const productRoot = safePath(root, productDirectory(runtime));
   const manifestPath = safePath(root, `${relative(root, productRoot).split(sep).join('/')}/generation.manifest.json`);
   const originalManifestText = readFileSync(manifestPath, 'utf8');
   const manifest = JSON.parse(originalManifestText);
@@ -373,7 +374,7 @@ export async function execute(_command, args, context) {
   }
   const target = context.config.runtimes.find(item => item.id === flags.runtime);
   if (!target) throw new Error(`Unknown target runtime: ${flags.runtime}.`);
-  const baseId = flags.base || JSON.parse(readFileSync(safePath(context.root, `${dirname(target.app)}/product.profile.json`), 'utf8')).basedOn;
+  const baseId = flags.base || JSON.parse(readFileSync(safePath(context.root, `${productDirectory(target)}/product.profile.json`), 'utf8')).basedOn;
   const base = context.config.runtimes.find(item => item.id === baseId);
   if (!base) throw new Error(`Unknown base runtime: ${baseId}.`);
   const integration = context.config.runtimes.find(item => item.id === 'dev');

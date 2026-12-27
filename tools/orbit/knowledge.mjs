@@ -1,9 +1,8 @@
 import {assertRunId,inspectArchitectureRun,linkArchitectureRun} from './architecture-run.mjs';
 import { knowledgeObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
 import { createHash, randomUUID } from 'node:crypto';
-import lexical from '../../packages/orbit-core/src/execution/knowledge-lexical.js';
 const {lexicalWords: words, rankLexical} = lexical;
-import knowledgeContract from '../../packages/orbit-core/src/execution/knowledge-record-contract.js';
+import {knowledgeContract,lexical} from './core-knowledge.mjs';
 import { execFileSync, spawn } from 'node:child_process';
 import { accessSync, constants, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import { delimiter, dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';

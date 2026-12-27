@@ -1,3 +1,4 @@
+import {forgeApi} from '../tools/orbit/host-sources.mjs';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {mkdtempSync,rmSync} from 'node:fs';
@@ -5,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomInt} from 'node:crypto';
 
-const {Pool}=createRequire(join(import.meta.dirname,'../forge/app/apps/api/package.json'))('pg');
+const {Pool}=createRequire(forgeApi)('pg');
 
 // Private Unix socket. Never select a host database from the environment.
 export async function withFixtureDatabases(run){

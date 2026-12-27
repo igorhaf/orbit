@@ -1,3 +1,4 @@
+import {stable} from '../tools/orbit/host-sources.mjs';
 // Local rehearsal only. Separate disposable databases, synthetic identities,
 // actual Forge queue/worker/coordinator, no real card, external gateway or AI.
 import assert from 'node:assert/strict';
@@ -15,8 +16,8 @@ import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs'
 const root=resolve(import.meta.dirname,'..');
 const signed=process.argv[2]==='--signed';
 const pinned=signed||process.argv[2]==='--pinned';
-const forge=join(root,pinned?'products/dev/forge/apps/api':'forge/app/apps/api');
-const workspace=join(root,pinned?'products/dev/workspace/apps/api':'workspace/app/apps/api');
+const forge=join(root,pinned?'products/dev/forge':stable.forge,'apps/api');
+const workspace=join(root,pinned?'products/dev/workspace':stable.workspace,'apps/api');
 const require=createRequire(join(forge,'package.json'));
 const {repositoryTarget}=require(join(workspace,'dist/plugins/environment-management/runtime/product-repository-settings.js'));
 const {forgeRunDispatchDigest}=require(join(workspace,'dist/execution/forge-run-contract.js'));

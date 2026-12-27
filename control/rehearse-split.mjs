@@ -1,7 +1,8 @@
+import {originalRoots as roots,readStableRoots} from '../tools/orbit/stable-sources.mjs';
 // Rehearse the production layout using private Git indexes and read-only
 // access to existing object stores. There is deliberately no live apply mode.
 import {execFileSync} from 'node:child_process';
-import {appendFileSync,readFileSync,writeFileSync,mkdtempSync,mkdirSync,realpathSync,rmSync,statfsSync} from 'node:fs';
+import {cpSync,lstatSync,appendFileSync,readFileSync,writeFileSync,mkdtempSync,mkdirSync,realpathSync,rmSync,statfsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
@@ -14,8 +15,7 @@ const env={PATH:'/usr/bin:/bin',HOME:'/nonexistent',LC_ALL:'C',GIT_ALLOW_PROTOCO
 const git=(cwd,...args)=>execFileSync('/usr/bin/git',['-c','core.hooksPath=/dev/null','-c','core.fsmonitor=false',
   '-c','gc.auto=0',...args],{cwd,env,stdio:'pipe',timeout:30000,maxBuffer:8388608,encoding:'utf8'}).trimEnd();
 function check(value,reason){if(!value)throw Error(reason);}
-const roots={workspace:'workspace/app',forge:'forge/app',core:'packages/orbit-core',
-  rumo:'products/rumo','gastro-oceanica':'products/gastro-oceanica'};
+
 
 export function splitWorkspace(config,components){
   const moves=new Map();
@@ -58,7 +58,33 @@ function verifyPhysical(repo,tree){
   check(!/^(120000|160000) /m.test(git(repo,'ls-tree','-r',tree)),'link-in-candidate');
 }
 
-export function rehearseSplit(){
+// Reuse only the installed dependency caches and the local compiled Workspace
+// API. The supervisor sources and product trees themselves come from Git.
+function compareHosts(candidate,stable,base){
+  const local=readStableRoots(root);
+  const dist='apps/api/dist';
+  cpSync(join(root,local.workspace,dist),join(candidate,stable.workspace,dist),{
+    recursive:true,force:false,errorOnExist:true,filter:path=>{
+      const stat=lstatSync(path);
+      check(stat.isDirectory()||stat.isFile(),'unexpected-dist-entry');
+      return stat.isDirectory()||/\.(js|json)$/.test(path);
+    }
+  });
+  const modules=[local.forge,local.workspace].flatMap(app=>['node_modules','apps/api/node_modules'].map(dir=>{
+    const path=join(root,app,dir);
+    check(realpathSync(path)===path,'unexpected-host-dependencies');
+    return path;
+  }));
+  const load=cwd=>JSON.parse(execFileSync(process.execPath,['control/verify-stable-hosts.mjs'],{
+    cwd,env:{...env,HOME:base,TMPDIR:base,NODE_PATH:modules.join(':'),TSX_DISABLE_CACHE:'1'},
+    timeout:30000,stdio:'pipe',encoding:'utf8'
+  }));
+  const current=load(root),next=load(candidate);
+  check(isDeepStrictEqual(current,next),'host-comparison-drift');
+  return next;
+}
+
+export function rehearseSplit({hosts=false}={}){
   verifyInitialComposition(root);
   const {composition,storage}=layout(root);
   const matrix=repositoryMatrix(root);
@@ -97,16 +123,20 @@ export function rehearseSplit(){
       rows.push({component:c.id,checkout:c.checkout,branch:revision.branch,commit:revision.commit,tree:sourceTree});
     }
     check(!git(candidate,'status','--porcelain','--untracked-files=normal').split('\n').some(line=>line.startsWith('??')),'untracked-product');
+    const stable=readStableRoots(candidate);
+    check(rows.every(r=>stable[r.component]===r.checkout),'invalid-stable-layout');
     const config=loadWorkspaceConfig(candidate);
     check(isDeepStrictEqual(config,projected),'unexpected-runtime-discovery');
     const audit=inspectShared({root:candidate,config});
     check(!audit.diagnostics.length&&!audit.projections.length&&!audit.locks.length,'incompatible-shared-packages');
+    const hostComparison=hosts?compareHosts(candidate,stable,base):undefined;
     check(isDeepStrictEqual(matrix,repositoryMatrix(root))&&clean(),'rehearsal-drift');
-    return {supervisor:head,mode:'disposable',activated:false,components:rows,relocated:changed,
+    return {supervisor:head,mode:'disposable',activated:false,hostComparison,components:rows,relocated:changed,
       packages:audit.packages.length,projections:audit.projectionStates.length,runtimes:config.runtimes.map(r=>r.id)};
   }finally{rmSync(base,{recursive:true,force:true});}
 }
 if(process.argv[1]===import.meta.filename){
-  check(process.argv.length===2,'rehearsal-only');
-  console.log(JSON.stringify(rehearseSplit(),null,2));
+  const hosts=process.argv[2]==='--hosts';
+  check(process.argv.length===(hosts?3:2),'rehearsal-only');
+  console.log(JSON.stringify(rehearseSplit({hosts}),null,2));
 }

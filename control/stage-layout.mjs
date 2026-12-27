@@ -1,3 +1,4 @@
+import {originalRoots,stableRoots} from '../tools/orbit/stable-sources.mjs';
 // Git stages and the legacy runtime identifiers are independent. In particular,
 // the stable Forge runtime is called "dev", even for the Forge HOM checkout.
 import {execFileSync} from 'node:child_process';
@@ -13,7 +14,7 @@ export function privateDirectory(path){
   const info=lstatSync(path);
   check(info.isDirectory()&&realpathSync(path)===path&&info.uid===process.getuid()&&!(info.mode&0o077),'unsafe-stage-directory');
 }
-export function stagePlans(composition,runtimes,matrix){
+export function stagePlans(composition,runtimes,matrix,roots=originalRoots){
   const ports=new Set();
   function reserve(value){
     check(Number.isInteger(value)&&value>1023&&value<=65535&&!ports.has(value),'conflicting-stage-port');
@@ -32,7 +33,7 @@ export function stagePlans(composition,runtimes,matrix){
     check(expected&&r&&r.id===expected&&!ids.has(r.id),'invalid-stage-runtime');
     ids.add(r.id);
     const suffix=['workspace','forge'].includes(c.id)?'':'/app';
-    check(r.app===c.sourceRoots[0]+suffix,'runtime-path-drift');
+    check(c.sourceRoots.length===1&&c.sourceRoots[0]===originalRoots[c.id]&&r.app===roots[c.id]+suffix,'runtime-path-drift');
     for(const [stage,offset] of [['dev',10000],['hom',20000]]){
       const ref=matrix.find(row=>row.component===c.id&&row.stage===stage);
       const checkout='products/'+stage+'/'+c.id;
@@ -50,8 +51,8 @@ export function stagePlans(composition,runtimes,matrix){
 }
 export function plans(matrix=repositoryMatrix(root)){
   const {composition}=layout(root);
-  const {runtimes}=JSON.parse(readFileSync(join(root,'orbit.workspace.json')));
-  return stagePlans(composition,runtimes,matrix);
+  const config=JSON.parse(readFileSync(join(root,'orbit.workspace.json')));
+  return stagePlans(composition,config.runtimes,matrix,stableRoots(config));
 }
 export function inspectStage(plan,base=stageBase){
   const home=join(base,plan.slot);

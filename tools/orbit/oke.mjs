@@ -4,7 +4,7 @@ import {changeSet,reconcileEvent} from './ucs-ledger.mjs';
 import {contextCapabilities} from './historical-context.mjs';
 import {buildKnowledgeRecord} from './knowledge-reconciliation.mjs';
 import {registryRules,capture,requireFact as check,hash,key,sources} from './oke-sources.mjs';
-import lexical from '../../packages/orbit-core/src/execution/knowledge-lexical.js';
+import {lexical} from './core-knowledge.mjs';
 
 export const knowledgeDDL=readFileSync(new URL('./oke.sql',import.meta.url),'utf8');
 const pin=item=>({id:item.id,version:item.version,hash:item.hash});

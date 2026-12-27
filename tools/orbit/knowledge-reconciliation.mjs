@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { safePath } from './shared.mjs';
-import contractModule from '../../packages/orbit-core/src/execution/knowledge-record-contract.js';
+import {knowledgeContract as contractModule} from './core-knowledge.mjs';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const contract = contractModule.createKnowledgeRecordContract(value => digest(JSON.stringify(value)));
