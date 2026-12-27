@@ -64,6 +64,17 @@ export function homReview(directory,pin){
 }
 
 if(process.argv[1]===import.meta.filename){
-  requireState(process.argv.length===4,'expected-recovery-directory-and-pin');
-  console.log(JSON.stringify(homReview(resolve(process.argv[2]),process.argv[3]),null,2));
+  const observe=process.argv[4]==='--stable';
+  requireState(process.argv.length===(observe?5:4),'expected-recovery-directory-and-pin');
+  const review=homReview(resolve(process.argv[2]),process.argv[3]);
+  if(observe){
+    const {inspectStableRelease}=await import('./stable-release.mjs');
+    const stable=await inspectStableRelease();
+    requireState(stable.targets[0].commit===review.supervisor&&
+      isDeepStrictEqual(review.plan,planSet(root,'hom',(id,to)=>promotionPlan(root,id,to))),'hom-plan-drift');
+    review.stable=stable;
+    if(stable.release.status==='resolved'&&Date.now()<stable.release.expires)
+      review.blockers=review.blockers.filter(reason=>reason!=='stable-release-and-supervisor-unobserved');
+  }
+  console.log(JSON.stringify(review,null,2));
 }

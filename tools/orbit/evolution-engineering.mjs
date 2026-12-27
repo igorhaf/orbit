@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync,symlinkSync} from 'node:fs';
 import {resolve,join,dirname} from 'node:path';
 import {randomUUID} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {execute as workflow} from './workflow.mjs';
 import {execute as integration} from './integration-gate.mjs';
 import {execute as verify} from './verify.mjs';
@@ -8,7 +9,9 @@ import {execute as delivery} from './knowledge.mjs';
 import {inspectShared,reconcileShared} from './shared.mjs';
 import {analyzeImpact} from './catalog.mjs';
 import {loadWorkspaceConfig} from './workspace-config.mjs';
-import {git,head,requireState,stamp,cardCommitMessage,fingerprint} from './generation-baseline.mjs';
+import {git,head,requireState,stamp,cardCommitMessage,fingerprint,cleanEnv} from './generation-baseline.mjs';
+import {supervisorInputs} from './global-reconciliation.mjs';
+import {recordDirectory} from './knowledge-reconciliation.mjs';
 
 export function writeFixture(root,path,bytes) {
   mkdirSync(dirname(join(root,path)),{recursive:true});
@@ -31,6 +34,21 @@ export async function seedEngineeringFixture(root,plan) {
     sharedPackages:[{id:'core',version:'1.0.0',path:'packages/orbit-core',files:[{source:'src/domain/card-revision.ts',target}]}]};
   const write=(path,body)=>writeFixture(root,path,body);
   git(root,'init','-q','--initial-branch=main');
+  // Include the supervisor as inventory only. No local settings or private
+  // state are copied, and no supervisor code in the mirror is run.
+  const revision=head(orbitRoot);
+  const {tips}=JSON.parse(git(orbitRoot,'show',revision+':control/knowledge-history.json'));
+  const receipts=Object.entries(tips).filter(([,pin])=>pin.retained).map(([key,pin])=>{
+    requireState(key.split('/').length===2&&/^[a-f0-9]{64}$/.test(pin.digest),'invalid-history-anchor');
+    return recordDirectory(...key.split('/'))+'/'+pin.digest+'.json';
+  });
+  const sources=[...supervisorInputs,...receipts];
+  const inventory=git(orbitRoot,'ls-tree','-r',revision,'--',...sources);
+  requireState(inventory.split('\n').every(row=>/^100(?:644|755) blob /.test(row)),'unsafe-supervisor-inventory');
+  const options={env:cleanEnv,stdio:'pipe',timeout:10000,maxBuffer:8388608};
+  const archive=execFileSync('/usr/bin/git',['archive','--format=tar',revision,'--',...sources],
+    {...options,cwd:orbitRoot});
+  execFileSync('/usr/bin/tar',['-x','--no-same-owner','--no-same-permissions'],{...options,cwd:root,input:archive});
   write('.gitignore','.orbit/\nnode_modules/\n');
   write('orbit.workspace.json',JSON.stringify(config));
   // Keep the pre-G18 DEV provider under the real Forge ownership path.
@@ -59,8 +77,10 @@ export async function seedEngineeringFixture(root,plan) {
   }
   const result=await reconcileShared({root,config},{changedFiles:[template],projectRoot:root,allowWrite:true});
   requireState(result.ok,'scaffold-projection:'+JSON.stringify(result.diagnostics));
+  if(receipts.length)git(root,'add','--force','--',...receipts);
   git(root,'add','.');
   git(root,'commit','-qm','Laboratory fixture with canonical Core contract');
+  requireState(git(root,'ls-tree','-r','HEAD','--',...sources)===inventory,'supervisor-inventory-drift');
   return head(root);
 }
 

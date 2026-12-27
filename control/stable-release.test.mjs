@@ -1,0 +1,100 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {git,createVersionManifest,fingerprint} from '../tools/orbit/generation-baseline.mjs';
+import {originalRoots} from '../tools/orbit/stable-sources.mjs';
+import {laboratoryAuthority} from '../tools/orbit/evolution-laboratory.mjs';
+import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
+import {resolveStableRelease,stableSources} from './stable-release.mjs';
+
+function fixture(t,split){
+  const base=mkdtempSync(join(tmpdir(),'orbit-stable-'));
+  t.after(()=>rmSync(base,{recursive:true,force:true}));
+  const root=join(base,'orbit'),storage=join(base,'orbit-repositories');
+  mkdirSync(storage,{mode:0o700});mkdirSync(root);
+  git(root,'init','-q','-b','main');
+  const composition=loadComposition(join(import.meta.dirname,'..'));
+  writeFileSync(join(root,'orbit.composition.json'),JSON.stringify(composition));
+  writeFileSync(join(root,'.gitignore'),split?'/products/\n':'');
+  const runtimes=[],sharedPackages=[];
+  for(const c of composition.components){
+    const path=split?c.checkout:originalRoots[c.id],repo=join(storage,c.id+'.git');
+    if(c.id==='core')sharedPackages.push({id:'@orbit/core-source',path});
+    else runtimes.push({id:c.runtime,app:path+(['workspace','forge'].includes(c.id)?'':'/app')});
+    const prod=split?join(root,path):join(base,c.id);
+    git(root,'init','--bare','-b',c.branches.prod,repo);
+    git(repo,'worktree','add','--orphan','-b',c.branches.prod,prod);
+    writeFileSync(join(prod,'source'),c.id);
+    git(prod,'add','source');git(prod,'commit','-m','stable');
+    git(prod,'branch',c.branches.dev);git(prod,'branch',c.branches.hom);
+    if(!split){
+      mkdirSync(join(root,path),{recursive:true});
+      writeFileSync(join(root,path,'source'),c.id==='workspace'?'new host':c.id);
+    }
+  }
+  writeFileSync(join(root,'orbit.workspace.json'),JSON.stringify({runtimes,sharedPackages}));
+  git(root,'add','.');git(root,'commit','-m','fixture');
+  return root;
+}
+
+const now=200000;
+function signed(snapshot){
+  const keys=laboratoryAuthority(),{targets,registry}=snapshot;
+  const hosts=targets.slice(1).filter(t=>t.id!=='core').flatMap(t=>['api','web'].map(channel=>
+    ({component:t.id,channel,identity:fingerprint([t.id,channel])})));
+  const releases=targets.map(row=>({...row,tag:row.id+'/v1.0.0',version:'1.0.0',health:'verified',
+    artifact:fingerprint(row.tree),contract:fingerprint(row.id),migrations:fingerprint(row.commit),scaffold:fingerprint(row)}));
+  const manifest=createVersionManifest({stage:'prod',operation:'global-reconciled',registry,sequence:2,releases});
+  const receipt={manifest,...keys.approve(manifest)};
+  const body={schema:'orbit.stable-observation/1',stage:'prod',registry,sequence:2,manifest:manifest.manifestSha256,
+    checkedAt:now,supervisor:{commit:targets[0].commit,healthy:true},hosts:fingerprint(hosts),
+    artifacts:Object.fromEntries(releases.map(r=>[r.id,r.artifact]))};
+  const observation={body,...keys.approve(body)};
+  const proof={receipts:[receipt],observation};
+  const run=(value=proof,options={})=>resolveStableRelease(snapshot,options.hosts??hosts,value,keys,
+    row=>row.id!==options.wrongTag,options.now??now);
+  return {keys,hosts,run,receipt,body,proof};
+}
+
+test('monorepo sources remain distinct from bare product tips, even at identical trees',t=>{
+  const snapshot=stableSources(fixture(t,false));
+  assert.equal(snapshot.mode,'monorepo');
+  assert.ok(snapshot.targets.every(row=>row.repository==='orbit'&&row.branch==='main'));
+  assert.equal(snapshot.production.filter(row=>row.sameSourceTree).length,4);
+  assert.ok(snapshot.production.every(row=>!row.mounted));
+  const {run}=signed(snapshot);
+  assert.equal(run(null).status,'unproven');
+  assert.equal(run().status,'resolved');
+});
+
+test('split sources verify six independent commits, both signatures, every tag and eight unchanged listeners',t=>{
+  const root=fixture(t,true),snapshot=stableSources(root);
+  const {keys,hosts,run,receipt,body,proof}=signed(snapshot);
+  assert.equal(snapshot.mode,'separate');
+  const accepted=run();
+  assert.equal(accepted.status,'resolved');
+  assert.equal(accepted.baseline,snapshot.targets[0].commit);
+  assert.equal(new Set(accepted.scopes.map(row=>row.commit)).size,6);
+  assert.equal(run(proof,{now:now+60000}).status,'blocked');
+  assert.equal(run(proof,{wrongTag:'forge'}).status,'blocked');
+  const rotated=structuredClone(hosts);
+  rotated[0].identity=fingerprint('restarted');
+  assert.equal(run(proof,{hosts:rotated}).status,'blocked');
+  assert.throws(()=>run(proof,{hosts:hosts.slice(1)}),/incomplete-live/);
+  assert.notEqual(run({...proof,receipts:[{...receipt,control:receipt.approval}]}).status,'resolved');
+  assert.equal(run({...proof,observation:{...proof.observation,control:proof.observation.approval}}).status,'blocked');
+  for(const patch of [{checkedAt:now+1},{supervisor:{...body.supervisor,healthy:false}},
+    {artifacts:{...body.artifacts,core:fingerprint('stale')}},{manifest:fingerprint('other')}]){
+    const changed={...body,...patch};
+    assert.equal(run({...proof,observation:{body:changed,...keys.approve(changed)}}).status,'blocked');
+  }
+  const stale=structuredClone(receipt.manifest.payload);
+  stale.releases[1].tree=stale.releases[0].tree;
+  const manifest=createVersionManifest(stale),alternate={manifest,...keys.approve(manifest)};
+  assert.equal(run({...proof,receipts:[alternate]}).reason,'observed-release-drift');
+  assert.equal(run({...proof,receipts:[receipt,alternate]}).reason,'ambiguous-composition');
+  writeFileSync(join(root,'products/forge/source'),'local change');
+  assert.throws(()=>stableSources(root),/unverified-stable-checkout/);
+});

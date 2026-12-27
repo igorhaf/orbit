@@ -97,6 +97,19 @@ export function resolveBaseline(catalog,receipts,policy){
   const targets=catalog.targets.filter(t=>t.stage==='prod' && (policy?.stage==='prod' || t.repository!=='orbit-control'));
   if(!policy || !receipts.length)return {status:'unproven',reason:'global-release-evidence-required',baseline:null};
   requireState(policy.registry===fingerprint({targets:catalog.targets,registry:policy.registryHash}),'inventory-not-pinned');
+  const selected=selectCertifiedRelease(targets,receipts,policy);
+  if(!selected.manifest)return selected;
+  const {manifest}=selected;
+  const refs=manifest.payload.releases;
+  const monorepo=new Set(refs.filter(item=>item.repository==='orbit').map(item=>item.commit));
+  if(monorepo.size!==1)return {status:'blocked',reason:'whole-tree-divergence',baseline:null};
+  return {status:'resolved',sequence:manifest.payload.sequence,baseline:[...monorepo][0],manifest:manifest.manifestSha256,
+    scopes:refs.map(({id,repository,commit,tag,version})=>({id,repository,commit,tag,version}))};
+}
+
+// Callers supply an independently pinned registry and check their own physical
+// layout. A certified set alone is not a monorepo or multi-repository baseline.
+export function selectCertifiedRelease(targets,receipts,policy){
   const releases=receipts.filter(item=>certified(item,{...policy,confirm:()=>true},targets))
     .sort((a,b)=>b.manifest.payload.sequence-a.manifest.payload.sequence);
   if(!releases.length)return {status:'unproven',reason:'no-certified-composition',baseline:null};
@@ -109,10 +122,7 @@ export function resolveBaseline(catalog,receipts,policy){
     return {status:'blocked',reason:'stale-release-history',baseline:null};
   if(typeof policy.confirm!=='function' || !refs.every(row=>policy.confirm(row)===true))
     return {status:'blocked',reason:'observed-release-drift',baseline:null};
-  const monorepo=new Set(refs.filter(item=>item.repository==='orbit').map(item=>item.commit));
-  if(monorepo.size!==1)return {status:'blocked',reason:'whole-tree-divergence',baseline:null};
-  return {status:'resolved',sequence:manifest.payload.sequence,baseline:[...monorepo][0],manifest:manifest.manifestSha256,
-    scopes:refs.map(({id,repository,commit,tag,version})=>({id,repository,commit,tag,version}))};
+  return {manifest};
 }
 
 // Read G02 repositories without applying its original seed or discarding WIP.

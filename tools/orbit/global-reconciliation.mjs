@@ -122,14 +122,15 @@ const headTree=root=>git(root,'rev-parse','HEAD^{tree}');
 // The independent supervisor is versioned on main, outside the 15 product
 // targets. Its live source must participate in proof invalidation alongside
 // the historical Control candidate without inheriting its deployment status.
+export const supervisorInputs=Object.freeze(['control','scripts/control-observe.sh','scripts/provision-control-git.mjs',
+  'tools/orbit/control-registry.mjs','tools/orbit/control','orbit.composition.json']);
 export function supervisorInventory(root,revision,plan){
   const control=controlContract(),{supervisor}=plan;
   requireState(supervisor?.repository==='orbit'&&supervisor.branch==='main'&&equal(supervisor.stages,['main'])&&
     supervisor.path==='control'&&supervisor.bios==='control/bios.mjs'&&control.repository===supervisor.repository&&
     control.stages.length===1&&control.stages[0].branch===supervisor.branch&&
     !plan.targets.some(target=>target.component==='control'),'invalid-supervisor-placement');
-  const files=git(root,'ls-tree','-r',revision,'--','control','scripts/control-observe.sh',
-    'scripts/provision-control-git.mjs','tools/orbit/control-registry.mjs','tools/orbit/control','orbit.composition.json');
+  const files=git(root,'ls-tree','-r',revision,'--',...supervisorInputs);
   const paths=new Set(files.split('\n').map(row=>row.split('\t')[1]));
   requireState([supervisor.bios,'control/native-promotions.mjs','control/observe.mjs','control/traffic-service.mjs',
     'scripts/control-observe.sh',control.evidence].every(file=>paths.has(file)),'missing-supervisor-source');

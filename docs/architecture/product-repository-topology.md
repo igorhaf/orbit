@@ -165,6 +165,16 @@ Com a árvore limpa, use `node control/hom-review.mjs <pasta-do-pacote> <sha256-
 
 Confira `compatibility.sameSupervisor` e `compatibility.sameTree`. Se algum valor for falso, o recibo atesta a composição anterior. É preciso comparar as entradas afetadas e renovar os testes pertinentes antes de atribuir o resultado à nova composição. O relatório sai sem assinaturas, com `approved: false` e `activated: false`. O procedimento não move branches, não atribui saúde ao ACM e não entrega a autoridade de produção ao supervisor.
 
+### Identificação da versão estável
+
+Execute `node control/stable-release.mjs` com a árvore limpa. O campo `targets` identifica o supervisor e as cinco fontes selecionadas pelo catálogo ativo. Em `monorepo`, os produtos ainda usam subárvores de `orbit/main`. Em `separate`, cada checkout precisa pertencer ao Git externo do produto e à branch de produção prevista. A lista `production` compara as referências de produção com os arquivos versionados em uso. `sameSourceTree` indica igualdade entre árvores Git. A identificação do artefato carregado exige evidência independente.
+
+Para incluir essa conferência na revisão de HOM, acrescente `--stable` após a pasta e o SHA-256 em `node control/hom-review.mjs`. Sem essa opção o ensaio continua offline. A verificação online consulta oito portas locais, confere as identidades dos processos e retorna o resumo `hosts`. Uma troca de processo invalida a observação anterior. Core permanece uma referência de código.
+
+O emissor autorizado pode fornecer `~/.config/orbit/control-git/stable-release.json`, privado, com permissão 0600. O campo `receipts` recebe os manifestos globais `global-reconciled` com assinaturas separadas de aprovação e Control. O registro `registry` deve coincidir com o calculado pelo supervisor. Cada uma das seis entradas de `releases` usa `id`, `repository`, `branch`, `commit` e `tree` de seu alvo, com versão, tag anotada local, artefato, contratos, migrações, scaffold e saúde verificada. Não use uma tag de backup como prova de implantação.
+
+O campo `observation` contém `body`, `approval` e `control`. Os dois responsáveis assinam o mesmo corpo após conferir os artefatos carregados. O corpo usa o esquema `orbit.stable-observation/1`, estágio `prod`, `registry`, `hosts`, hash do manifesto em `manifest`, sequência em `sequence`, horário em milissegundos em `checkedAt`, `supervisor` com `commit` e `healthy`, e `artifacts` com o SHA-256 de cada artefato por identificador. A observação vence em 60 segundos. Sem evidência válida, a revisão mantém a pendência. Mesmo quando a versão é identificada, a autoridade operacional, o ACM e a autorização de promoção seguem independentes.
+
 ### Promoção coordenada de componentes
 
 Quando várias branches precisam avançar juntas para manter as versões compartilhadas compatíveis, execute `node control/repositories.mjs --set hom` para obter o plano DEV → HOM. Para HOM → produção use `--set prod`. A consulta só lê as referências. A promoção individual continua disponível para mudanças independentes.
