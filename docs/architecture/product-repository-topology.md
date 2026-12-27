@@ -263,6 +263,14 @@ As portas são previstas. O comando de preparação não abre portas TCP nem ini
 
 A migração `348_workspace_repository_catalog.sql` fica entre a criação das configurações e a migração 349 na ordem por nome completo. Também é aplicada a instalações que já registraram a 349. A chave composta vincula cada configuração à identidade do catálogo, preservando remotes, branches e auditoria. A existência de um projeto operacional continua dependendo de um quadro, e o despacho exige o vínculo explícito desse quadro. O SQL original sem essa correção falha em instalação vazia após a migração 246. O supervisor identifica essa árvore como `migration-required`. Não criar quadros fictícios para contornar a falha.
 
+### Banco candidato para o Workspace HOM
+
+Se o perfil HOM ainda não existe e o SQL corrigido está no DEV verificado, execute `node control/prepare-stages.mjs --stage-hom workspace-hom` uma única vez. O supervisor compara o plano coordenado com as referências de origem e destino, inicializa um cluster vazio em pasta privada e aplica apenas o SQL do commit candidato. Usa o papel, o banco e o prefixo HOMOLOG do destino. O processo encerra o PostgreSQL e registra o hash dos arquivos, permissões e diretórios. Guarde o valor de `sha256` no pacote de recuperação externo. O banco fica fora da pasta do perfil HOM.
+
+Para conferir o candidato, execute `node control/prepare-stages.mjs --verify-candidate workspace-hom "$SHA256"` com o valor guardado. Confira `candidate-offline`, o commit, a árvore, o total de migrações e `activated: false`. A BIOS continua exibindo o estado da branch efetiva. Alterar os arquivos, iniciar o cluster ou trocar de revisão invalida a conferência. Preserve o candidato para revisão se houver divergência.
+
+Somente após a promoção aprovada pelo Control para o mesmo commit e a mesma árvore, execute `node control/prepare-stages.mjs --adopt-hom workspace-hom "$SHA256"`. O comando exige o recibo de conclusão, recusa transações pendentes e transfere o diretório desligado sem substituir um destino existente. Confira os oito perfis com `node control/prepare-stages.mjs --verify`. A adoção não inicia o serviço, não movimenta branches e não concede aprovação para produção.
+
 ## Ensaio do layout de produção
 
 ### Inicialização nativa de Workspace e Forge

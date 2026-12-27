@@ -8,10 +8,11 @@ import {userInfo} from 'node:os';
 import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {appendFileSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,renameSync,lstatSync,readdirSync,statfsSync} from 'node:fs';
-import {root,stageBase,plans,check,privateDirectory,inspectStage,stageEnvironment} from './stage-layout.mjs';
-import {repositoryMatrix,verifiedDev,verifyInitialComposition} from './inventory.mjs';
+import {root,stageBase,plans,check,privateDirectory,inspectStage,stageEnvironment,requiresCatalogMigration} from './stage-layout.mjs';
+import {repositoryMatrix,verifiedDev,verifyInitialComposition,verifyDispatchInputs,layout} from './inventory.mjs';
 import {compareMigrationLedger} from '../tools/orbit/runtime-health.mjs';
-import {pendingSet} from './promotion-set.mjs';
+import {pendingSet,planSet} from './promotion-set.mjs';
+import {candidatePlan,clusterDigest,installAbsent,verifyCandidate} from './hom-database.mjs';
 
 const require=createRequire(forgeApi);
 const {Client}=require('pg');
@@ -35,8 +36,8 @@ function control(home){
 }
 // Initial HOM is pinned by the immutable extraction receipt. A subsequent
 // HOM revision must have the matching completed Control transaction.
-export function approvedHom(repo,plan,initial){
-  if(pendingSet(root))return false;
+export function approvedHom(repo,plan,initial,supervisor=root){
+  if(pendingSet(supervisor))return false;
   if(plan.stage!=='hom'||lstatSync(join(repo,'orbit-promotion.pending'),{throwIfNoEntry:false}))return false;
   if(plan.commit===initial)return true;
   return readdirSync(repo).some(name=>{
@@ -96,12 +97,12 @@ async function deny(home,plan,user,database){
     throw Error('unexpected-cross-stage-access');
   }finally{await probe.end();}
 }
-async function provision(home,plan,peer){
+async function provision(home,plan,peer,sqlPlan=plan){
   const {role,database,namespace,pgPort}=plan;
   check(/^[a-z_][a-z0-9_]*$/.test(admin)&&admin!==role,'invalid-local-owner');
   for(const part of ['home','socket','data','backups','tmp','sql'])mkdirSync(join(home,part),{mode:0o700});
   const sqlDir=join(home,'sql');
-  const {tree,expected,migrations}=source(plan,sqlDir);
+  const {tree,expected,migrations}=source(sqlPlan,sqlDir);
   pg(home,'initdb','-D','pgdata','--auth-local=peer','--auth-host=scram-sha-256','--locale=C','--encoding=UTF8','-U',admin);
   const cfg=name=>join(home,'pgdata',name);
   appendFileSync(cfg('postgresql.conf'),"\nlisten_addresses = ''\nunix_socket_directories = '../socket'\nunix_socket_permissions = 0700\n"+
@@ -158,24 +159,90 @@ export function verifyRevision(plan,record){
   source(plan,null,record);
 }
 export function verifyOffline(plan){
-  const state=inspectStage(plan);
+  return inspectOffline(plan,stageBase,record=>verifyRevision(plan,record));
+}
+function inspectOffline(plan,base,validate){
+  const state=inspectStage(plan,base);
   check(['prepared','stale'].includes(state),'stage-unavailable-'+plan.slot);
-  const home=join(stageBase,plan.slot);
+  const home=join(base,plan.slot);
   const record=JSON.parse(readFileSync(join(home,'receipt.json')));
-  check(record.plan.slot===plan.slot&&inspectStage(record.plan)==='prepared','stage-not-offline');
-  verifyRevision(plan,record);
-  const api=stageEnvironment(plan,'api'),web=stageEnvironment(plan,'web');
+  check(record.plan.slot===plan.slot&&inspectStage(record.plan,base)==='prepared','stage-not-offline');
+  validate(record);
+  const api=stageEnvironment(plan,'api',base),web=stageEnvironment(plan,'web',base);
   const parsed=new Client({connectionString:api.DATABASE_URL});
   check(parsed.host===join(home,'socket')&&parsed.user===plan.role&&parsed.database===plan.database&&parsed.port===plan.pgPort&&
     !web.DATABASE_URL&&web.ORBIT_API_PROXY_URL==='http://127.0.0.1:'+api.API_PORT,'invalid-stage-host');
   check(control(home)===record.cluster&&record.config===configHash(home),'offline-config-drift');
   return record;
 }
+async function homDatabase(mode,args,entries){
+  const [slot,pin]=args,create=mode==='--stage-hom',adopt=mode==='--adopt-hom';
+  check(args.length===(create?1:2)&&(create||/^[a-f0-9]{64}$/.test(pin)),'invalid-candidate-arguments');
+  const hom=entries.find(p=>p.slot===slot&&p.stage==='hom');
+  check(hom&&!pendingSet(root),'hom-review-required');
+  privateDirectory(stageBase);
+  const dev=entries.find(p=>p.component===hom.component&&p.stage==='dev');
+  const {storage}=layout(root),repo=join(storage,hom.component+'.git');
+  const matrix=repositoryMatrix();
+  const promoted=()=>approvedHom(repo,hom,null);
+  const assertCurrent=()=>{
+    check(!pendingSet(root)&&!lstatSync(join(repo,'orbit-promotion.pending'),{throwIfNoEntry:false})&&
+      isDeepStrictEqual(matrix,repositoryMatrix())&&isDeepStrictEqual(entries,plans()),'candidate-ref-drift');
+    check(!lstatSync(join(stageBase,slot),{throwIfNoEntry:false}),'stage-already-exists');
+  };
+  assertCurrent();
+  const location=plan=>join(stageBase,'.candidate-'+slot+'-'+plan.commit);
+  const atDestination=adopt||(!create&&lstatSync(join(location(hom),slot),{throwIfNoEntry:false}));
+  let target=hom;
+  if(atDestination){
+    check(promoted(),'completed-control-promotion-required');
+  }else{
+    verifyDispatchInputs(root,matrix);
+    const {promotionPlan}=await import('./repositories.mjs');
+    const set=planSet(root,'hom',(id,to)=>promotionPlan(root,id,to));
+    target=candidatePlan(hom,dev,set.steps.find(step=>step.component===hom.component));
+  }
+  check(!requiresCatalogMigration(target),'candidate-migration-required');
+  const base=location(target);
+  const home=join(base,slot);
+  const inspect=dir=>inspectOffline(target,dir,record=>{
+    check(isDeepStrictEqual(target,record.plan),'candidate-profile-drift');
+    if(atDestination)verifyRevision(hom,record);
+    else source(dev,null,record);
+  });
+  let digest=pin;
+  if(create){
+    check(!lstatSync(base,{throwIfNoEntry:false}),'candidate-already-exists');
+    const fs=statfsSync(stageBase);
+    check(fs.bavail*fs.bsize>2*1024**3,'insufficient-stage-space');
+    const temp=mkdtempSync(join(stageBase,'.seed-'));
+    const scratch=join(temp,slot);
+    mkdirSync(scratch,{mode:0o700});
+    await provision(scratch,target,dev,dev);
+    const candidate=inspect(temp),current=verifyOffline(dev);
+    check(candidate.cluster!==current.cluster&&(!candidate.prefix||candidate.prefix!==current.prefix),'duplicate-candidate');
+    digest=clusterDigest(scratch);
+    assertCurrent();
+    installAbsent(temp,base);
+  }
+  privateDirectory(base);
+  const record=inspect(base);
+  verifyCandidate(home,digest,target,record);
+  assertCurrent();
+  if(adopt){
+    check(promoted(),'completed-control-promotion-required');
+    installAbsent(home,join(stageBase,slot));
+    verifyOffline(hom);
+  }
+  return [{slot,status:adopt?'prepared-offline':'candidate-offline',commit:target.commit,tree:target.tree,
+    sqlTree:record.sqlTree,migrations:record.migrations,namespace:target.namespace,sha256:digest,activated:false}];
+}
 async function main(mode,slots){
-  check(['--plan','--prepare','--verify'].includes(mode),'use --plan, --prepare or --verify');
+  check(['--plan','--prepare','--verify','--stage-hom','--verify-candidate','--adopt-hom'].includes(mode),'invalid-stage-operation');
 
   verifyInitialComposition();
   const entries=plans();
+  if(['--stage-hom','--verify-candidate','--adopt-hom'].includes(mode))return homDatabase(mode,slots,entries);
   const selected=slots.length?entries.filter(p=>slots.includes(p.slot)):entries;
   check(!slots.length||slots.length===selected.length,'unknown-stage');
   if(mode==='--plan')return selected.map(plan=>({...plan,status:inspectStage(plan)}));

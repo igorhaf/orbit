@@ -456,7 +456,14 @@ test('coordinated changes require the complete signed matrix before the first wr
     await assert.rejects(manager.apply(request),/expired-transition-observation/);
     live.get('rumo').observed.healthy=true;
     assert.deepEqual(repositoryMatrix(root),before);
+    const {approvedHom}=await import('./prepare-stages.mjs');
+    const workspaceRepo=join(root,'../orbit-repositories/workspace.git');
+    const workspaceStep=request.intent.plan.steps.find(step=>step.component==='workspace');
+    const candidate={...workspaceStep.destination,commit:workspaceStep.source.commit,tree:workspaceStep.source.tree};
+    assert.equal(approvedHom(workspaceRepo,candidate,null,root),false);
     const hom=await manager.apply(request);
+    assert.equal(approvedHom(workspaceRepo,candidate,null,root),true);
+    assert.equal(approvedHom(workspaceRepo,{...candidate,tree:workspaceStep.destination.tree},null,root),false);
     assert.deepEqual(hom.results.map(r=>r.component),order);
     assert.equal(hom.published,false);
     await assert.rejects(manager.apply(request),/plan-expired/);
