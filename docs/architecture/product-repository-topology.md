@@ -22,6 +22,10 @@ O Git principal não rastreia outro repositório como pasta comum. O manifesto p
 
 O Orbit operacional em `main` é a ferramenta estável usada para desenvolver e revisar os produtos. Execuções por Card escrevem no branch `<produto>-dev` por meio do Forge e usam o ambiente DEV isolado daquele produto. Uma Feature Goal pode criar branch filha temporária a partir de `<produto>-dev`. Trabalho direto em `<produto>` fica proibido.
 
+O mesmo destino vale para trabalho direto pelo editor. Confira com `git -C products/dev/workspace status -sb`, substituindo `workspace` pelo produto. Use o campo `devCheckout` do manifesto. Enquanto o serviço ainda usar as fontes legadas, elas permanecem estáveis. A publicação de DEV no GitHub não atualiza o serviço em uso. Somente um pedido explícito do operador para a versão homologada autoriza a promoção a produção.
+
+Depois de integrar uma mudança nas fontes referenciadas pelos cartões, execute `node control/card-evidence.mjs --write` na raiz e confira o diff em `products/dev/workspace/apps/web/plugins/card-layouts/card-sources.json`. O gerador atualiza somente o catálogo do Workspace DEV e recusa sobrescrever edições locais divergentes. O comando sem argumentos confere o resultado. A versão operacional recebe o catálogo junto com o Workspace promovido.
+
 Promoções seguem DEV → HOMOLOG → produção. O Control na raiz prepara uma composição imutável com commit e árvore de cada repositório, versões, dependências, checks e recibos. Ele apresenta a ação de sincronizar os branches de produção dos produtos somente após homologação e autorização. Atualizações multi-repositório são retomáveis, registram sucesso ou falha por destino e preservam alterações concorrentes. Não fazem force-push nem movem branches silenciosamente.
 
 Branches podem iniciar no mesmo commit-base. Após desenvolvimento, os commits divergem. Igualdade entre ambientes significa correspondência com os candidatos aprovados para cada estágio, não identidade permanente dos três branches.

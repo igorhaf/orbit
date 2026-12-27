@@ -1,10 +1,9 @@
 // Generate a product-scoped inventory from committed DEV sources. Nothing from
 // a board (including its existence) goes into the browser bundle.
 import {execFileSync} from 'node:child_process';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {lstatSync,readFileSync,realpathSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
-import {stable} from '../tools/orbit/host-sources.mjs';
 import {root} from './stage-layout.mjs';
 
 const {components}=loadComposition(root);
@@ -86,10 +85,23 @@ const catalog=components.map(component=>{
   });
   return {environment:component.projectEnvironmentId,prefix:component.sourceRoots[0],revision,entries};
 });
-const target=join(root,stable.workspace,'apps/web/plugins/card-layouts/card-sources.json');
+// The catalog ships with the Workspace that was tested. Never update the
+// running shell just because a product changed in DEV.
+const workspace=components.find(component=>component.id==='workspace');
+const checkout=join(root,workspace.devCheckout);
+const relative='apps/web/plugins/card-layouts/card-sources.json';
+const target=join(checkout,relative);
+const info=lstatSync(target);
+if(realpathSync(target)!==target||!info.isFile()||info.nlink!==1)
+  throw Error('Unsafe DEV catalog destination');
 const json=JSON.stringify(catalog,null,2)+'\n';
-if(process.argv.includes('--write'))writeFileSync(target,json);
-else if(readFileSync(target,'utf8')!==json)throw Error('Stale card inventory');
+if(readFileSync(target,'utf8')!==json){
+  if(!process.argv.includes('--write'))throw Error('Stale card inventory');
+  const git=(...args)=>execFileSync('git',['-C',checkout,...args],{encoding:'utf8'}).trimEnd();
+  if(git('rev-parse','--show-toplevel')!==checkout||git('branch','--show-current')!==workspace.branches.dev||
+     git('status','--porcelain','--',relative))throw Error('Review local DEV catalog before regeneration');
+  writeFileSync(target,json);
+}
 console.log(catalog.map(c=>[c.environment,c.revision.slice(0,10),c.entries.length]));
 
 if(process.argv.includes('--cards')){

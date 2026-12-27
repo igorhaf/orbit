@@ -87,6 +87,13 @@ export function CodexIdeSidebar(){
   const write=availability.enabled('codex-ide','codex.ide.write');
   const canObserve=availability.enabled('platform-operations','environments.read')&&availability.enabled('platform-operations','monitoring.read');
   const [open,setOpen]=useState(false),[wide,setWide]=useState(false);
+  const restoreTabFocus=useRef(false);
+  const attachTab=(tab:HTMLButtonElement|null)=>{
+    if(tab&&restoreTabFocus.current){
+      restoreTabFocus.current=false;
+      tab.focus({preventScroll:true});
+    }
+  };
   useEffect(()=>{
     if(!allowed)return;
     const show=()=>{if(getToken())setOpen(true)};
@@ -330,7 +337,7 @@ export function CodexIdeSidebar(){
   if(!allowed||!getToken())return null;
 
   return createPortal(<div className="codex-ide-root">
-    {!open?<button className="ci-ear" onClick={()=>setOpen(true)} aria-label="Abrir atividade de IA"><Terminal size={18}/><span>IA</span></button>:
+    {!open?<button ref={attachTab} type="button" className="ci-ear" onClick={()=>setOpen(true)} aria-label="Abrir atividade de IA" title="Atividade de IA e Codex"><Terminal size={18}/><span>IA</span></button>:
     <aside className={`ci-panel ${wide?'ci-wide':''}`} aria-label="Assistente e atividade de IA">
       <header className="ci-header">
         <button className="ci-icon" aria-label="Atividade" onClick={()=>{setExistingRunId(null);setError('');clearReconciliationOptions();setView('activity');}}><Activity size={18}/></button>
@@ -338,7 +345,7 @@ export function CodexIdeSidebar(){
         <button className="ci-icon" aria-label="Conversar com Codex no Forge" onClick={()=>{setExistingRunId(null);setError('');clearReconciliationOptions();setView('planning');}}><span aria-hidden>◌</span></button>
         <strong>{existingRunId?'Execução registrada':view==='codex'?'Contexto das demandas':view==='planning'?'Conversa Codex no Forge':'Atividade de IA'}</strong>
         <button className="ci-icon" aria-label={wide?'Reduzir painel':'Ampliar painel'} onClick={()=>setWide(!wide)}>{wide?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
-        <button className="ci-icon" aria-label="Fechar" onClick={()=>{clearReconciliationOptions();setOpen(false);document.querySelector<HTMLButtonElement>('[data-codex-trigger]')?.focus()}}><X size={18}/></button>
+        <button className="ci-icon" aria-label="Fechar" onClick={()=>{clearReconciliationOptions();restoreTabFocus.current=true;setOpen(false);}}><X size={18}/></button>
       </header>
       {!existingRunId&&(view==='codex'||view==='planning')&&<div className="ci-context">
         <label className="ci-target-label" htmlFor="codex-context-environment">Ambiente e quadro</label>
