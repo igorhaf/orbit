@@ -103,7 +103,7 @@ export function topology({baseline='HEAD', directory, apply=false}={}) {
     if (registryId && component!=='core' && app?.path!==(product?product.source+'/app':path))
       throw new Error('Registro divergente em '+component);
     return stages.map((stage,i)=>{
-      const id = component+(stage==='prod'?'':'-'+stage);
+      const id = component+(stage==='prod'?'':stage==='homolog'?'-hom':'-'+stage);
       const core = component==='core';
       const ports = core ? [] : i===2 && app ? [app.webPort,app.apiPort] : [16000+index*10+i*2,16001+index*10+i*2];
       return {id,component,repository,registryId,stage,branch:id,worktree:'trees/'+id,path,

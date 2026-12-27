@@ -20,7 +20,7 @@ test('T10 — scopes registrados, versões e capacidades por produto',()=>{
 test('18 faixas únicas, Core só valida, estado implantado exige prova',()=>{
   assert.equal(targets.length,18);
   for (const target of targets) {
-    assert.equal(target.branch,target.component+({dev:'-dev',homolog:'-homolog',prod:''}[target.stage]));
+    assert.equal(target.branch,target.component+({dev:'-dev',homolog:'-hom',prod:''}[target.stage]));
     assert.equal(target.deployed,null);
     assert.equal(target.mounted,null);
     if (target.component==='core') assert.deepEqual(target.ports,[]);
