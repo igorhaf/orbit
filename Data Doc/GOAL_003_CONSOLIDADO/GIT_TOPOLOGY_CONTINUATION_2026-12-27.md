@@ -51,3 +51,13 @@ Reprodução local com Node 22 e PostgreSQL instalado
 - node --test tools/orbit/repository-dispatch.postgres.test.mjs executou 16 casos Forge e 18 Workspace sem falhas nem omissões em socket privado, incluindo concorrência e migrações.
 - node --test tools/orbit/composition-manifest.test.mjs tools/orbit/repository-extraction.test.mjs tools/orbit/repository-mount.test.mjs cobre sete cenários de topologia, com ensaio Git real em diretório temporário.
 - A primeira verificação completa Forge → Core após conciliar o catálogo passou nos comandos individuais, mas o resultado conjunto ficou inválido por mudanças de ferramentas durante a execução. Exigir uma verificação com fontes fixas antes da montagem.
+
+## Corte 9f828ace e montagem r4
+
+O backup verificável anterior à extração foi mantido em ../backups-orbit/releases/orbita-monorepo-pre-split-2026-12-26-r8. Os builds de Workspace e Forge passaram em diretórios de saída separados. A repetição com fontes fixas em 9f828ace passou nos sete comandos de Forge → Core, incluindo 609 testes aprovados de 613, quatro omitidos e zero falhas. Evidência local em .orbit/local/topology-9f828ace.log. A execução foi sem emissão de recibo de produção.
+
+A montagem r4 foi aplicada e verificada. Os históricos locais preservam 103 commits de Workspace, 90 de Forge, 79 de Core e 71 de cada um dos produtos Gastro Oceânica e Rumo. As quinze branches começaram nos cinco commits do orbit.composition.lock.json. Há dez checkouts DEV e HOM em products e nenhum remote de produto. O ensaio de leitura usou bindings do banco local, identidade sintética e raiz autorizada fornecida ao adaptador do Forge. Os cinco alvos DEV foram reconhecidos e HOM foi recusada. O ensaio não percorreu a fila operacional.
+
+Verificação do supervisor com node control/inventory.mjs e node --test control/repositories.test.mjs. O teste usa Git temporário, recusa assinatura duplicada, plano alterado, composição incompatível, observação inválida e falta de homologação. Exercita as duas transições, repetição do recibo e preservação de main. Roteiro de consulta na seção de montagem de docs/architecture/product-repository-topology.md.
+
+Pendências operacionais incluem habilitar projetos técnicos e despacho, validar o isolamento dos ambientes extraídos, conectar o supervisor à autoridade real e substituir as origens anteriores apenas depois de validar os consumidores. Não houve mudança de serviços nem promoção real.
