@@ -53,7 +53,7 @@ Com o despacho de repositórios habilitado em uma versão aprovada do Forge, o w
 
 A proposta fica em `../orbit-repositories/goal-runs/<id da execução>/checkout`, na branch `goal/<produto>/run-<id da execução>`. O recibo privado `goal.json`, ao lado de `checkout`, vincula a origem ao cartão, à revisão e ao manifesto. Confira o nome da branch no andamento e as mudanças dos arquivos no resultado. O executor recebe o diretório isolado e a política de isolamento do Core. A captura de alterações usa essa mesma raiz. Um novo envio com o mesmo identificador preserva a proposta existente. A integração em DEV depende da revisão da equipe. Não há commit, publicação ou promoção automática pelo executor.
 
-As leituras determinísticas permanecem no checkout DEV verificado. Os projetos com permissão exclusiva de leitura continuam restritos. A execução isolada recusa o Bridge dinâmico e verificações externas sem suporte no isolamento. Preserve as verificações obrigatórias e revise a política de execução antes de habilitar esses casos.
+As leituras determinísticas permanecem no checkout DEV verificado. O limite de permissões do projeto técnico é conferido junto com as permissões do ator, do agente e da tarefa. Uma tarefa autorizada somente para leitura continua restrita a essa operação. A execução isolada recusa o Bridge dinâmico e verificações externas sem suporte no isolamento. Preserve as verificações obrigatórias e revise a política de execução antes de habilitar esses casos.
 
 
 Depois de integrar uma mudança nas fontes referenciadas pelos cartões, execute `node control/card-evidence.mjs --write` na raiz e confira o diff em `products/dev/workspace/apps/web/plugins/card-layouts/card-sources.json`. O gerador atualiza somente o catálogo do Workspace DEV e recusa sobrescrever edições locais divergentes. O comando sem argumentos confere o resultado. A versão operacional recebe o catálogo junto com o Workspace promovido.
@@ -130,7 +130,17 @@ A aplicação pelo adaptador `productPromotions` exige coordenação física do 
 
 Para reproduzir com as APIs de Workspace e Forge compiladas e o PostgreSQL instalado, execute `env -i PATH=/usr/bin:/bin HOME=/nonexistent node control/verify-queue.mjs` na raiz. O teste requer os cinco DEV limpos. Os dois bancos temporários usam um socket Unix privado. O ensaio usa a seleção por quadro, o mapeamento de projeto, a fila, o coordenador físico, o executor de leitura e a verificação de hash do Forge. O transporte de autorização e as identidades de projeto são sintéticos. A saída deve conter cinco leituras verificadas, três autorizações por execução e cinco hashes distintos. HOM e o diretório DEV de outro produto devem ser recusados.
 
-O arquivo `control/verified-dev.json` registra exclusivamente o conjunto ensaiado. Na primeira leitura, Core, Gastro Oceânica e Rumo não tinham configuração de projeto técnico na raiz. A branch filha `feature/git-topology-dev-read` de cada repositório introduziu apenas `.orbit/orbit.yaml` com o plugin filesystem e permissão de leitura. Os três DEV avançaram por fast-forward. Os perfis das aplicações permanecem intactos. O Core é identificado por core-version.json, já que o catálogo de arquivos em package.json excede o limite de 64 KiB. O ensaio usa identidades distintas para os quatro runtimes. O cadastro de projetos reais, a permissão de escrita e a ativação dos serviços continuam separados desta prova.
+O arquivo `control/verified-dev.json` identifica as revisões testadas. Os primeiros perfis de Core, Gastro Oceânica e Rumo permitiam apenas leitura. Agora os perfis técnicos da raiz DEV permitem solicitar uma implementação com escopo obrigatório. As permissões de leitura, escrita e execução definem o limite do projeto. O cartão deve solicitar as permissões necessárias, e o ator e o agente precisam ter autorização. Os perfis em `app/.orbit/orbit.yaml` do Rumo e da Gastro Oceânica continuam em leitura. O desenvolvimento ocorre no Forge.
+
+| Projeto técnico | Agente de implementação | Exemplo de caminho relativo ao projeto |
+| --- | --- | --- |
+| Workspace | `workspace-orchestrator` | `apps/api/src/runtime-identity.ts` |
+| Forge | `forge-reconciler` | `apps/api/src/runtime-identity.ts` |
+| Core | `core-maintainer` | `core-version.json` |
+| Gastro Oceânica | `gastro-oceanica-developer` | `app/apps/api/src/runtime-identity.ts` |
+| Rumo | `rumo-developer` | `app/apps/api/src/runtime-identity.ts` |
+
+O exemplo indica a raiz de cada repositório. Para uma demanda real, selecione somente os arquivos que pertencem ao escopo do cartão. A criação desses perfis mantém os cartões existentes, os projetos em uso e as permissões de cada pessoa.
 
 ## Preparação dos projetos técnicos DEV
 
@@ -312,7 +322,9 @@ Com as APIs de Workspace DEV e Forge DEV compiladas e os contextos publicados, e
 
 Com as mesmas pré-condições de `--pinned`, execute `env -i PATH=/usr/bin:/bin HOME=/nonexistent nice -n 16 node control/verify-queue.mjs --signed`. Os clientes e manipuladores HTTP das duas APIs DEV usam duas portas efêmeras em 127.0.0.1, uma chave descartável e tabelas de nonces em bancos temporários. O teste exige HTTP 401 nos dois caminhos sem assinatura, 403 no envio de projeto não mapeado e recusa de um vínculo com projeto de destino incorreto. Cada linha deve indicar `verified`, `signedEnqueue` e `signedRead` verdadeiros e três autorizações do worker, além da autorização no envio. O hash da leitura deve coincidir com o da publicação de contexto. Os serviços de gateway, mapeamento de projetos, fila, coordenador e executor de leitura são reais. O teste fornece as permissões, a disponibilidade de IA e o snapshot autorizado do cartão por fixtures. Nenhum serviço instalado recebe requisições neste ensaio.
 
-Para conferir o isolamento, rode `env -i PATH=/usr/bin:/bin HOME=/nonexistent nice -n 16 node control/verify-queue.mjs --goals`. O ensaio usa PostgreSQL e repositórios descartáveis, os gateways assinados, a fila e a coordenação do Forge. As identidades e a autorização de origem são de teste. Uma função determinística substitui a chamada ao provedor e altera um único arquivo da proposta. Confira `isolatedWrite` e `devUnchanged` verdadeiros no Forge e no Workspace. As três outras linhas exercitam somente leitura. Esse ensaio não demonstra o comportamento do provedor real nem autoriza ativação.
+Para conferir o isolamento, rode `env -i PATH=/usr/bin:/bin HOME=/nonexistent nice -n 16 node control/verify-queue.mjs --goals`. O ensaio cria um cartão por componente em PostgreSQL descartável e passa pelo Workspace, pelos gateways assinados e pelo worker do Forge. Uma função determinística substitui a chamada ao provedor. Cada proposta altera um arquivo em uma branch privada. O teste confere o recibo do Goal, o manifesto, a revisão e o escopo, além da integridade do DEV.
+
+Confira cinco resultados com o agente do quadro, cinco autorizações cada e `isolatedWrite` e `devUnchanged` verdadeiros. Confira também `missingPermissionRejected`, `emptyScopeRejected` e `staleFacetRejected`. Esses campos registram a recusa do pedido sem permissão de escrita, do escopo vazio e da revisão de Desenvolvimento alterada durante a espera. O ensaio usa uma conta local de teste, sem consultar o provedor ou ativar o despacho operacional.
 
 
 ### Teste com cartões e revisões do Workspace

@@ -16,9 +16,9 @@ import {resolve,join} from 'node:path';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 
 const root=resolve(import.meta.dirname,'..');
-const cards=process.argv[2]==='--cards';
 const goals=process.argv[2]==='--goals';
-const signed=goals||cards||process.argv[2]==='--signed';
+const cards=goals||process.argv[2]==='--cards';
+const signed=cards||process.argv[2]==='--signed';
 const pinned=signed||process.argv[2]==='--pinned';
 const forge=join(root,pinned?'products/dev/forge':stable.forge,'apps/api');
 const workspace=join(root,pinned?'products/dev/workspace':stable.workspace,'apps/api');
@@ -74,7 +74,7 @@ function installGoalFixture(host,fixture){
     const executor=registry.get('codex');
     executor.execute=async input=>{
       const plan=fixture.plans.find(item=>item.targetId===input.projectId);
-      assert.ok(plan&&['workspace','forge'].includes(plan.id));
+      assert.ok(plan);
       assert.match(input.runId,/^[a-f0-9-]{36}$/);
       const checkout=join(fixture.storage,'goal-runs',input.runId,'checkout');
       assert.equal(input.action,'implement-feature');
@@ -85,12 +85,13 @@ function installGoalFixture(host,fixture){
       assert.equal(isolated?.baseCommit,plan.dev.commit);
       assert.equal(isolated?.root,checkout);
       await execution('workspace-coordinator').assertWorkspaceWriteCoverage(checkout);
-      const file='apps/api/src/runtime-identity.ts';
+      const file=plan.id==='core'?'core-version.json':
+        (['forge','workspace'].includes(plan.id)?'':'app/')+'apps/api/src/runtime-identity.ts';
       assert.deepEqual(input.writeScope,[file]);
       const path=join(checkout,file);
       assert.equal(realpathSync(path),path);
       const original=readFileSync(path,'utf8');
-      writeFileSync(path,original+'\n// isolated Goal fixture\n');
+      writeFileSync(path,original+(plan.id==='core'?'\n':'\n// isolated Goal fixture\n'));
       return {summary:'Proposta local',outputs:[]};
     };
     return registry;
@@ -105,6 +106,9 @@ function checkGoal(fixture,c,input,path,file,detail){
   assert.equal(receipt.dispatchDigest,input.dispatchDigest);
   assert.equal(receipt.commit,fixture.plans.find(item=>item.id===c.id).dev.commit);
   assert.equal(receipt.sourceCardId,input.sourceCardId);
+  assert.equal(receipt.sourceProjectId,input.sourceProjectId);
+  assert.equal(receipt.contextManifestId,input.contextManifestId);
+  assert.equal(receipt.contextManifestHash,input.contextManifestHash);
   assert.equal(receipt.cardRevision,input.cardRevision);
   assert.equal(git(checkout,'branch','--show-current'),'goal/'+c.id+'/run-'+input.sourceRunId);
   assert.equal(git(checkout,'rev-parse','HEAD'),receipt.commit);
@@ -186,7 +190,9 @@ async function rehearse(source,pool,components,fixture,matrix){
     assert.deepEqual(map,fixture.map);
     assert.equal(readFileSync(path,'utf8').trim(),'ORBIT_FORGE_CODEX_PROJECT_MAP='+JSON.stringify(map));
     await pool.query(migration(forge,'227_workspace_dispatch'));
-    return withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map,cards},gateway=>exercise(gateway,pending,worker));
+    const verifyGoal=goals?(c,input,path,file,detail)=>checkGoal(fixture,c,input,path,file,detail):undefined;
+    return withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map,cards,goals},
+      gateway=>exercise(gateway,pending,worker,verifyGoal));
   }
   if(fixture){
     const current=fixture.plans.map(p=>({...p,targetId:randomUUID()}));
@@ -196,7 +202,7 @@ async function rehearse(source,pool,components,fixture,matrix){
   if(signed){
     await source.query(migration(workspace,'228_forge_run_authorization'));
     await pool.query(migration(forge,'227_workspace_dispatch'));
-    return withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map:fixture.map,goals},execute);
+    return withSignedGateways({workspace,forge,source,db,actor,owner,projects,worker,map:fixture.map},execute);
   }
   return execute();
 
@@ -204,19 +210,12 @@ async function rehearse(source,pool,components,fixture,matrix){
     for(const {c,path,sourceId,target} of pending){
       const file=c.id==='core'?'core-version.json':
         (['forge','workspace'].includes(c.id)?'':'app/')+'apps/api/src/runtime-identity.ts';
-      const write=goals&&['workspace','forge'].includes(c.id);
-      const prompt=write?'Verificar a escrita isolada da proposta':'Leitura da identidade do componente';
+      const prompt='Leitura da identidade do componente';
       const input={sourceRuntime:'prod',sourceProjectId:sourceId,sourceRunId:randomUUID(),sourceCardId:randomUUID(),actorId:actor,
         cardRevision:1,developmentFacetRevision:1,developmentFacetHash:hash(c.id),contextManifestId:randomUUID(),
         contextManifestHash:hash(sourceId),promptHash:hash(prompt),title:prompt,prompt,workingDirectory:'.',
         action:'execute',executor:'plugin',writeScope:[file],permissions:['filesystem.read'],repositoryTarget:await repositoryTarget(source,c.id),
         integrations:[{plugin:'filesystem',action:'read',config:{path:file}}]};
-      if(write){
-        input.executor='codex';
-        input.action='implement-feature';
-        input.permissions=['filesystem.read','filesystem.write','process.execute'];
-        delete input.integrations;
-      }
       input.dispatchDigest=forgeRunDispatchDigest(input);
       let authorizations=0;
       const auth=Object.fromEntries(['actorId','sourceRunId','sourceCardId','sourceProjectId','cardRevision','developmentFacetRevision',
@@ -260,15 +259,14 @@ async function rehearse(source,pool,components,fixture,matrix){
         results.push({id:c.id,status:detail.status,reason:detail.error?.slice(0,140)});
         continue;
       }
-      assert.equal(authorizations,write?4:3);
+      assert.equal(authorizations,3);
       const fileHash=hash(readFileSync(join(path,file)));
       if(prepare){
         const {local_path:context}=(await source.query('SELECT local_path FROM ai_projects WHERE id=$1',[sourceId])).rows[0];
         assert.equal(hash(readFileSync(join(context,file))),fileHash);
       }
-      if(write)checkGoal(fixture,c,input,path,file,detail);
-      else assert.equal(detail.output.outputs[1].value.reads[0].sha256,fileHash);
-      results.push({id:c.id,status:'verified',authorizations,file,fileHash,...(write?{isolatedWrite:true,devUnchanged:true}:{}),...(gateway?{signedEnqueue:true,signedRead:true}:{})});
+      assert.equal(detail.output.outputs[1].value.reads[0].sha256,fileHash);
+      results.push({id:c.id,status:'verified',authorizations,file,fileHash,...(gateway?{signedEnqueue:true,signedRead:true}:{})});
     }
     if(prepare)assert.equal((await source.query('SELECT count(*) FROM ai_projects')).rows[0].count,String(components.length));
     return results;
