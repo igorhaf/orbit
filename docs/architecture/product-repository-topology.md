@@ -39,6 +39,14 @@ Somente a própria Orbita usa as faixas DEV e HOM de Core, Forge e Workspace par
 
 O comando `node control/project-bindings.mjs --preflight` mostra em `policy` a rota exigida, as bases permitidas, a integração e as pendências por destino. Os campos `forge`, `workspace`, `linked` e `pinned` refletem os vínculos observados. O comando consulta a configuração e os projetos sem criar branches ou ativar o despacho. Um vínculo técnico com o checkout DEV identifica o destino de integração. A escrita exige uma branch isolada autorizada para o Goal. Enquanto o serviço ativo usar as fontes legadas, preserve essas cópias. Publicar DEV no GitHub mantém a versão ativa inalterada.
 
+### Abrir uma branch de Goal pelo editor
+
+Para um Goal autorizado, execute na raiz `node control/goal-branch.mjs --plan rumo dev revisar-agenda`. Substitua `rumo` pelo componente, `dev` pela base e `revisar-agenda` por um nome curto em minúsculas com hífens. Use `hom` somente para partir de uma revisão homologada em uma correção. Confira `source`, `integration` e `checkout`. O plano identifica a árvore e o commit de origem e o DEV que receberá a integração.
+
+Use o campo `digest` do plano autorizado no comando `node control/goal-branch.mjs --prepare rumo dev revisar-agenda "$DIGEST"`. O supervisor verifica novamente as referências sob a coordenação física do Forge e cria `goal/rumo/revisar-agenda` em `.orbit/local/goal-worktrees/rumo/revisar-agenda`. A worktree pertence ao repositório do produto e compartilha seu histórico. Abra esse caminho no editor. A criação termina antes de qualquer edição, integração, publicação ou promoção. Uma mudança de referência exige novo plano. Se o caminho ou a branch já existe, confira a autoria e o trabalho pendente antes de prosseguir.
+
+O comando atende ao operador local. Execuções automáticas por cartão continuam sujeitas ao vínculo Workspace → Forge, à revisão do cartão, às permissões e ao escopo de escrita. O recibo do comando não autoriza o executor da fila.
+
 Depois de integrar uma mudança nas fontes referenciadas pelos cartões, execute `node control/card-evidence.mjs --write` na raiz e confira o diff em `products/dev/workspace/apps/web/plugins/card-layouts/card-sources.json`. O gerador atualiza somente o catálogo do Workspace DEV e recusa sobrescrever edições locais divergentes. O comando sem argumentos confere o resultado. A versão operacional recebe o catálogo junto com o Workspace promovido.
 
 Promoções seguem DEV → HOMOLOG → produção. O Control na raiz prepara uma composição imutável com commit e árvore de cada repositório, versões, dependências, checks e recibos. Ele apresenta a ação de sincronizar os branches de produção dos produtos somente após homologação e autorização. Atualizações multi-repositório são retomáveis, registram sucesso ou falha por destino e preservam alterações concorrentes. Não fazem force-push nem movem branches silenciosamente.
@@ -317,6 +325,12 @@ As portas são previstas. O comando de preparação não abre portas TCP nem ini
    Se o plano ou a BIOS indicar revisão diferente, use `--verify` para distinguir mudança de código compatível de migração necessária. O resultado `compatible-offline` identifica a revisão de preparação e a nova revisão verificada. O histórico precisa avançar em linha direta, mantendo perfil e árvore SQL completos. O código de migração precisa coincidir com a fonte compartilhada. A evidência DEV versionada deve cobrir os cinco commits e árvores presentes, inclusive Core. HOM continua exigindo a referência inicial ou recibo do Control. SQL diferente exige manutenção separada. O recibo original permanece imutável. Essa verificação offline não consulta o conteúdo atual das tabelas.
 5. Execute `node --test control/stage-layout.test.mjs` para conferir portas, isolamento dos parâmetros, recibos e recusa de um alvo Core. Para conferir o catálogo no Workspace DEV, execute `./node_modules/.bin/tsx --test src/plugins/environment-management/runtime/product-repository-settings.spec.ts` em `products/dev/workspace/apps/api` com `DATABASE_URL` apontando exclusivamente para PostgreSQL descartável.
 
+### Conferir DEV com os serviços em uso
+
+Execute `node control/prepare-stages.mjs --verify-dev` para verificar os quatro perfis DEV ou acrescente o nome de um perfil, como `workspace-dev`. O estado `verified-live-dev` identifica uma verificação do banco local em transação somente de leitura. Ela confere o socket privado, o processo do PostgreSQL, a identidade do cluster, o papel, o namespace, a configuração e as migrações da revisão DEV. No Workspace também verifica o prefixo dos códigos nativos. O resultado informa as revisões de preparação e de verificação. A versão do código carregado na API exige observação separada.
+
+O modo `--verify` continua exclusivo para bancos desligados. A criação do candidato HOM aceita DEV verificado em uso e mantém o candidato desligado. A origem do schema é o Git, sem cópia dos dados de DEV.
+
 ### Instalação vazia do Workspace
 
 A migração `348_workspace_repository_catalog.sql` fica entre a criação das configurações e a migração 349 na ordem por nome completo. Também é aplicada a instalações que já registraram a 349. A chave composta vincula cada configuração à identidade do catálogo, preservando remotes, branches e auditoria. A existência de um projeto operacional continua dependendo de um quadro, e o despacho exige o vínculo explícito desse quadro. O SQL original sem essa correção falha em instalação vazia após a migração 246. O supervisor identifica essa árvore como `migration-required`. Não criar quadros fictícios para contornar a falha.
@@ -327,7 +341,7 @@ Se o perfil HOM ainda não existe e o SQL corrigido está no DEV verificado, exe
 
 Para conferir o candidato, execute `node control/prepare-stages.mjs --verify-candidate workspace-hom "$SHA256"` com o valor guardado. Confira `candidate-offline`, o commit, a árvore, o total de migrações e `activated: false`. A BIOS continua exibindo o estado da branch efetiva. Alterar os arquivos, iniciar o cluster ou trocar de revisão invalida a conferência. Preserve o candidato para revisão se houver divergência.
 
-Somente após a promoção aprovada pelo Control para o mesmo commit e a mesma árvore, execute `node control/prepare-stages.mjs --adopt-hom workspace-hom "$SHA256"`. O comando exige o recibo de conclusão, recusa transações pendentes e transfere o diretório desligado sem substituir um destino existente. Confira os oito perfis com `node control/prepare-stages.mjs --verify`. A adoção não inicia o serviço, não movimenta branches e não concede aprovação para produção.
+Somente após a promoção aprovada pelo Control para o mesmo commit e a mesma árvore, execute `node control/prepare-stages.mjs --adopt-hom workspace-hom "$SHA256"`. O comando exige o recibo de conclusão, recusa transações pendentes e transfere o diretório desligado sem substituir um destino existente. Com os quatro DEV em uso, confira-os com `node control/prepare-stages.mjs --verify-dev` e execute `node control/prepare-stages.mjs --verify workspace-hom forge-hom gastro-oceanica-hom rumo-hom` para os quatro HOM desligados. A adoção não inicia o serviço, não movimenta branches e não concede aprovação para produção.
 
 ## Ensaio do layout de produção
 

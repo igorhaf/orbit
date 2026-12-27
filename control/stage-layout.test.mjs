@@ -117,3 +117,15 @@ test('a newer revision cannot borrow a different host or stage',async()=>{
     assert.throws(()=>verifyRevision(plan,{plan:old}),/stage-profile-drift/);
   }
 });
+
+test('an active DEV peer must be local, read-only and bound to the exact database and role',async()=>{
+  const {checkLiveIdentity}=await import('./prepare-stages.mjs');
+  const dev=stages.find(p=>p.slot==='workspace-dev');
+  const state={db:dev.database,role:dev.role,port:dev.pgPort,network:'',local:true,restricted:true,
+    namespace:'DEV',readonly:'on',recovery:false};
+  checkLiveIdentity(dev,state);
+  for(const patch of [{db:'another'},{role:'postgres'},{port:5432},{network:'localhost'},
+    {local:false},{restricted:false},{namespace:'HOMOLOG'},{readonly:'off'},{recovery:true}])
+    assert.throws(()=>checkLiveIdentity(dev,{...state,...patch}),/wrong-live-dev-identity/);
+  assert.throws(()=>checkLiveIdentity({...dev,stage:'hom'},state),/wrong-live-dev-identity/);
+});

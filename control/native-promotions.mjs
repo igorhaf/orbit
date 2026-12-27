@@ -126,15 +126,19 @@ export async function verifyCoordination(pool,coordination){
     row.local&&row.restricted&&row.isolated&&row.locked,'unsafe-coordination-pool');
 }
 
+export async function withForgePeer(callback){
+  const pool=localPool(forgePeer);
+  try{
+    await verifyCoordination(pool,forgePeer);
+    return await callback(pool);
+  }finally{await pool.end();}
+}
+
 async function start(mode){
   requireState(mode==='--traffic'?process.argv.length===4:
     ['--check','--check-peer','--check-handover','--serve'].includes(mode)&&process.argv.length===3,'invalid-command');
   if(mode==='--check-peer'){
-    const pool=localPool(forgePeer);
-    try{
-      await verifyCoordination(pool,forgePeer);
-      console.log(JSON.stringify({coordination:'verified',productTableAccess:false,listening:false}));
-    }finally{await pool.end();}
+    await withForgePeer(()=>console.log(JSON.stringify({coordination:'verified',productTableAccess:false,listening:false})));
     return;
   }
   const directory=join(userInfo().homedir,'.config/orbit/control-git');

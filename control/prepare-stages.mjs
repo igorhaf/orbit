@@ -1,13 +1,13 @@
 import {forgeApi,coreSource} from '../tools/orbit/host-sources.mjs';
-// Prepare dormant native databases. No running product, user database, remote
-// transport, or application credential is an input to this command.
+// Provision offline candidates from Git only. An already running DEV peer
+// can be checked in a read-only transaction on its private Unix socket.
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {userInfo} from 'node:os';
 import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
-import {appendFileSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,renameSync,lstatSync,readdirSync,statfsSync} from 'node:fs';
+import {appendFileSync,realpathSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,renameSync,lstatSync,readdirSync,statfsSync} from 'node:fs';
 import {root,stageBase,plans,check,privateDirectory,inspectStage,stageEnvironment,requiresCatalogMigration} from './stage-layout.mjs';
 import {repositoryMatrix,verifiedDev,verifyInitialComposition,verifyDispatchInputs,layout} from './inventory.mjs';
 import {compareMigrationLedger} from '../tools/orbit/runtime-health.mjs';
@@ -28,10 +28,11 @@ const configHash=home=>hash(configFiles.map(name=>hash(readFileSync(join(home,'p
 function pg(home,command,...args){
   return execFileSync(join(bin,command),args,{...quiet,cwd:home,encoding:'utf8'});
 }
-function control(home){
+function control(home,online=false){
   const text=pg(home,'pg_controldata','pgdata');
   const system=text.match(/^Database system identifier:\s+(\d+)$/m)?.[1];
-  check(system&&/^Database cluster state:\s+shut down\s*$/m.test(text),'database-not-offline');
+  check(system&&(online?/^Database cluster state:\s+in production\s*$/m:
+    /^Database cluster state:\s+shut down\s*$/m).test(text),online?'database-not-running':'database-not-offline');
   return system;
 }
 // Initial HOM is pinned by the immutable extraction receipt. A subsequent
@@ -86,9 +87,9 @@ function source(plan,sqlDir,receipt){
   return {tree:text('rev-parse',sql),expected,migrations};
 }
 
-function client(home,plan,user=plan.role,database=plan.database){
+function client(home,plan,user=plan.role,database=plan.database,options){
   return new Client({host:join(home,'socket'),port:plan.pgPort,user,database,ssl:false,
-    statement_timeout:25000,connectionTimeoutMillis:5000,application_name:'orbit-stage-preparation'});
+    options,statement_timeout:25000,connectionTimeoutMillis:5000,application_name:'orbit-stage-preparation'});
 }
 async function deny(home,plan,user,database){
   const probe=client(home,plan,user,database);
@@ -161,6 +162,57 @@ export function verifyRevision(plan,record){
 export function verifyOffline(plan){
   return inspectOffline(plan,stageBase,record=>verifyRevision(plan,record));
 }
+
+export function checkLiveIdentity(plan,state){
+  check(plan.stage==='dev'&&plan.namespace==='DEV'&&state.db===plan.database&&state.role===plan.role&&
+    state.port===plan.pgPort&&state.network===''&&state.local===true&&state.restricted===true&&
+    state.namespace===plan.namespace&&state.readonly==='on'&&!state.recovery,'wrong-live-dev-identity');
+}
+
+async function verifyDev(plan){
+  check(plan.stage==='dev'&&plan.namespace==='DEV','expected-dev-profile');
+  const home=join(stageBase,plan.slot);
+  if(!lstatSync(join(home,'pgdata','postmaster.pid'),{throwIfNoEntry:false}))
+    return {record:verifyOffline(plan),online:false};
+  const inspect=()=>{
+    check(['in-use','stale'].includes(inspectStage(plan)),'invalid-live-profile');
+    const record=JSON.parse(readFileSync(join(home,'receipt.json')));
+    check(record.schema==='orbit.native-stage/1'&&record.isolationVerified===true&&
+      record.plan.slot===plan.slot&&inspectStage(record.plan)==='in-use','invalid-live-receipt');
+    verifyRevision(plan,record);
+    check(control(home,true)===record.cluster&&configHash(home)===record.config,'live-config-drift');
+    const socket=lstatSync(join(home,'socket','.s.PGSQL.'+plan.pgPort));
+    check(socket.isSocket()&&socket.uid===process.getuid()&&!(socket.mode&0o077),'invalid-live-socket');
+    return {record,inode:socket.ino,device:socket.dev};
+  };
+  const before=inspect(),{record}=before;
+  const dir=mkdtempSync(join(stageBase,'.check-sql-'));
+  const db=client(home,plan,plan.role,plan.database,'-c default_transaction_read_only=on -c search_path=pg_catalog');
+  try{
+    const {expected}=source(plan,dir);
+    await db.connect();
+    await db.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    const state=(await db.query(`SELECT current_database() AS db,current_user AS role,
+      current_setting('port')::int AS port,current_setting('listen_addresses') AS network,
+      inet_server_addr() IS NULL AS local,current_setting('orbit.identity_namespace') AS namespace,
+      current_setting('transaction_read_only') AS readonly,pg_is_in_recovery() AS recovery,
+      session_user=current_user AND NOT (rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
+        AS restricted FROM pg_roles WHERE rolname=current_user`)).rows[0];
+    checkLiveIdentity(plan,state);
+    check(realpathSync('/proc/'+db.processID+'/cwd')===join(home,'pgdata'),'wrong-dev-cluster');
+    const ledger=compareMigrationLedger(expected,(await db.query('SELECT version,checksum FROM public.schema_migrations')).rows);
+    check(expected.size===record.migrations&&ledger.status==='aligned'&&!ledger.extraApplied.length,'stage-ledger-drift');
+    if(plan.component==='workspace'){
+      const values=(await db.query('SELECT DISTINCT prefix FROM public.workspace_identity_clock')).rows;
+      check(values.length===1&&hash(values[0].prefix)===record.prefix,'invalid-stage-card-namespace');
+    }
+    check(isDeepStrictEqual(before,inspect()),'live-stage-drift');
+    await db.query('ROLLBACK');
+    return {record,online:true};
+  }finally{
+    try{await db.end();}finally{rmSync(dir,{recursive:true,force:true});}
+  }
+}
 function inspectOffline(plan,base,validate){
   const state=inspectStage(plan,base);
   check(['prepared','stale'].includes(state),'stage-unavailable-'+plan.slot);
@@ -219,7 +271,7 @@ async function homDatabase(mode,args,entries){
     const scratch=join(temp,slot);
     mkdirSync(scratch,{mode:0o700});
     await provision(scratch,target,dev,dev);
-    const candidate=inspect(temp),current=verifyOffline(dev);
+    const candidate=inspect(temp),{record:current}=await verifyDev(dev);
     check(candidate.cluster!==current.cluster&&(!candidate.prefix||candidate.prefix!==current.prefix),'duplicate-candidate');
     digest=clusterDigest(scratch);
     assertCurrent();
@@ -238,12 +290,13 @@ async function homDatabase(mode,args,entries){
     sqlTree:record.sqlTree,migrations:record.migrations,namespace:target.namespace,sha256:digest,activated:false}];
 }
 async function main(mode,slots){
-  check(['--plan','--prepare','--verify','--stage-hom','--verify-candidate','--adopt-hom'].includes(mode),'invalid-stage-operation');
+  check(['--plan','--prepare','--verify','--verify-dev','--stage-hom','--verify-candidate','--adopt-hom'].includes(mode),'invalid-stage-operation');
 
   verifyInitialComposition();
   const entries=plans();
   if(['--stage-hom','--verify-candidate','--adopt-hom'].includes(mode))return homDatabase(mode,slots,entries);
-  const selected=slots.length?entries.filter(p=>slots.includes(p.slot)):entries;
+  const available=mode==='--verify-dev'?entries.filter(p=>p.stage==='dev'):entries;
+  const selected=slots.length?available.filter(p=>slots.includes(p.slot)):available;
   check(!slots.length||slots.length===selected.length,'unknown-stage');
   if(mode==='--plan')return selected.map(plan=>({...plan,status:inspectStage(plan)}));
   if(mode==='--prepare'){
@@ -268,11 +321,19 @@ async function main(mode,slots){
     }
     check(!failed.length,'stage-not-published '+failed.join(','));
   }
-  const records=selected.map(verifyOffline);
+  const records=[],active=new Set();
+  for(const plan of selected){
+    if(mode==='--verify-dev'){
+      const {record,online}=await verifyDev(plan);
+      if(online)active.add(plan.slot);
+      records.push(record);
+    }else records.push(verifyOffline(plan));
+  }
   check(new Set(records.map(row=>row.cluster)).size===records.length,'duplicate-stage-cluster');
   check(new Set(records.map(row=>row.prefix).filter(Boolean)).size===selected.filter(p=>p.component==='workspace').length,'duplicate-card-namespace');
   check(isDeepStrictEqual(entries,plans()),'stage-drift');
-  return records.map(({plan,migrations},i)=>({slot:plan.slot,migrations,...(plan.commit===selected[i].commit?
+  return records.map(({plan,migrations},i)=>({slot:plan.slot,migrations,...(active.has(plan.slot)?
+    {status:'verified-live-dev',preparedAt:plan.commit,verifiedFor:selected[i].commit}:plan.commit===selected[i].commit?
     {status:'prepared-offline'}:{status:'compatible-offline',preparedAt:plan.commit,verifiedFor:selected[i].commit})}));
 }
 if(process.argv[1]===import.meta.filename)main(process.argv[2],process.argv.slice(3)).then(rows=>console.log(JSON.stringify(rows,null,2))).catch(error=>{
