@@ -1,3 +1,4 @@
+import {nativeComponents} from '../tools/orbit/composition-manifest.mjs';
 import {originalRoots,stableRoots} from '../tools/orbit/stable-sources.mjs';
 // Materialize the five pinned trees privately for the existing two-stage gate.
 // Never install a candidate into a running product or issue a release receipt.
@@ -76,7 +77,7 @@ export function runCompatibilityGate(dir,{output='inherit'}={}){
     {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:['ignore',output,'inherit'],timeout:1800000});
 }
 
-export function verifyComposition(stage,{registry=false}={}){
+export function verifyComposition(stage,{registry=false,nativeTarget}={}){
   requireState(['dev','hom','prod'].includes(stage),'select-dev-hom-or-prod');
   verifyInitialComposition(root);
   const {storage,composition}=layout(root);
@@ -85,7 +86,14 @@ export function verifyComposition(stage,{registry=false}={}){
   requireState(disk.bavail*disk.bsize>4*1024**3,'insufficient-validation-space');
   const dir=mkdtempSync(join(dirname(root),'orbit-verification-'));
   try{
-    const receipt=assemble(dir,root,storage,composition,before,stage);
+    // Keep independent products on their actual destination revisions.
+    requireState(nativeTarget===undefined||(stage==='dev'&&nativeTarget==='hom')||
+      (stage==='hom'&&nativeTarget==='prod'),'invalid-native-transition');
+    const source=nativeTarget?before.filter(row=>row.component==='supervisor'||
+      row.stage===(nativeComponents.includes(row.component)?stage:nativeTarget))
+      .map(row=>row.component==='supervisor'?row:{...row,stage}):before;
+    const receipt=assemble(dir,root,storage,composition,source,stage);
+    if(nativeTarget)Object.assign(receipt,{scope:'orbita',target:nativeTarget});
     console.log(JSON.stringify(receipt));
     if(registry)execFileSync(process.execPath,['tools/orbit/architecture/generate-diagrams.mjs','--check-projection'],
       {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:'inherit',timeout:30000});

@@ -8,9 +8,9 @@ Compare o commit de origem com a composição aprovada e confirme o ambiente de 
 
 **Controle local** indica que o proprietário habilitou a operação na própria máquina. A versão estável pode continuar em uso sem certificado. O Control confere a revisão Git e a resposta dos serviços. A aprovação de cada mudança continua separada. O observador tem acesso somente para leitura.
 
-Para levar as mudanças de DEV a HOM, entre como operador e use **Preparar homologação**. O Control reúne os produtos na ordem de promoção. Se houver alterações sem commit no supervisor ou nos produtos, o painel indica onde revisar antes de prosseguir.
+Para levar as mudanças de DEV a HOM, entre como operador e use **Preparar homologação**. Quando a Orbita tem mudanças, o Control reúne primeiro Core, Forge e Workspace. Rumo e Gastro Oceânica mantêm suas versões até sua própria promoção. Se houver alterações sem commit no supervisor ou nos produtos, o painel indica onde revisar antes de prosseguir.
 
-O pedido fica salvo no computador. **Verificar aprovação** consulta a fila local. Se precisar entregar uma cópia aos responsáveis pela aprovação, abra **Referências Git e bancos** e use **Baixar pedido**. A preparação mantém as branches intactas.
+O pedido fica salvo no computador. **Verificar aprovação** consulta a entrega do Forge e a fila local. Quando a composição passa na verificação, o painel indica a compatibilidade. A ação de promover aparece quando o Control valida a proposta completa. A preparação mantém as branches intactas.
 
 Em **Promoções**, confira a linha do produto e a coluna de destino. **DEV → HOM** leva a revisão de desenvolvimento para homologação. **HOM → PROD** leva a revisão homologada para produção. **Em dia** significa que os dois commits locais são iguais. Expanda **Aguarda Orbita** para identificar as dependências. Em **Referências Git e bancos**, confira branches, commits e a preparação dos bancos.
 

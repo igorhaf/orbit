@@ -9,7 +9,7 @@ import {tmpdir} from 'node:os';
 import {chmodSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {createVersionManifest,fingerprint,git,head} from '../tools/orbit/generation-baseline.mjs';
 import {laboratoryAuthority} from '../tools/orbit/evolution-laboratory.mjs';
-import {loadComposition} from '../tools/orbit/composition-manifest.mjs';
+import {nativeComponents,loadComposition} from '../tools/orbit/composition-manifest.mjs';
 import {requireNativeStages} from './board-promotions.mjs';
 import {bios} from './bios.mjs';
 import {repositoryMatrix,productPromotions} from './repositories.mjs';
@@ -45,12 +45,12 @@ function laboratory(t){
   return {root,dev,composition};
 }
 
-function candidate(root,dev,keys,repositoryId='rumo',now=Date.now()){
+function candidate(root,dev,keys,repositoryId='rumo',now=Date.now(),native=false){
   const commit=head(dev),tree=git(dev,'rev-parse','HEAD^{tree}'),artifact=fingerprint(tree);
   const payload={operation:'candidate-only',environment:'laboratory',repositoryId,origin:fingerprint('baseline'),
     commit,version:'2.0.0',tag:'rumo/2.0.0',artifact,configuration:fingerprint('settings'),files:['source'],
     composition:{tree,hash:fingerprint('image')},gate:fingerprint('integration-gate')};
-  const matrix=repositoryMatrix(root).filter(row=>row.stage==='dev').map(row=>{
+  const matrix=repositoryMatrix(root).filter(row=>row.stage===(native&&!nativeComponents.includes(row.component)?'hom':'dev')).map(row=>{
     const key=fingerprint(row),tests=[{id:'fixture',status:'passed',evidenceHash:key}];
     return {id:row.component,version:'2.0.0',contract:key,dependencies:[],key,release:{commit:row.commit,artifact:fingerprint(row.tree)},
       proof:{status:'passed',key,tests,evidence:fingerprint({key,tests}),testedAt:now,expires:now+60000}};
@@ -426,7 +426,7 @@ test('native prerequisites follow the specific destination without blocking one 
   assert.throws(()=>requireNativeStages(refs.slice(1),'rumo','hom'),/missing-stage-core/);
 });
 
-function setFixture(t,coordinationPool){
+function setFixture(t,coordinationPool,native=false){
   const {root,composition}=laboratory(t);
   const keys={...laboratoryAuthority(),stage:'laboratory'},entries=new Map(),live=new Map();
   for(const c of composition.components){
@@ -438,13 +438,13 @@ function setFixture(t,coordinationPool){
   }
   const now=Date.now();
   for(const c of composition.components){
-    const {manifest,observed}=candidate(root,join(root,c.devCheckout),keys,c.id,now);
+    const {manifest,observed}=candidate(root,join(root,c.devCheckout),keys,c.id,now,native);
     entries.set(c.id,manifest);
     live.set(c.id,{observed,integrationGate:manifest.payload.gate});
   }
   const manager=productPromotions({root,keys,coordinationPool,observe:id=>live.get(id)});
   function propose(to){
-    const plan=manager.planSet(to);
+    const plan=manager.planSet(to,native?'orbita':undefined);
     const manifests=plan.steps.map(s=>entries.get(s.component));
     const releases=plan.steps.map(({component},index)=>({component,release:manifests[index].manifestSha256,
       homolog:live.get(component).homolog?fingerprint(live.get(component).homolog):null}));
@@ -532,13 +532,17 @@ test('a lost observation after a coordinated write leaves the set blocked for ma
     assert.equal(manager.plan('forge','hom').changed,true);
   }));
 
-for(const channel of ['api','form'])test('native Control binds each coordinated witness to the signed operation and requires operator confirmation via '+channel,async t=>
+for(const channel of ['api','form','forge'])test('native Control binds each coordinated witness to the signed operation and requires operator confirmation via '+channel,async t=>
   withFixtureDatabases(async coordinationPool=>{
     const {promotionApi}=await import('./promotion-api.mjs');
     const {homRequests}=await import('./hom-request.mjs');
-    const {root,propose,composition,live,keys}=setFixture(t,coordinationPool);
+    const {deliverProposal}=await import('../tools/orbit/forge-delivery.mjs');
+    const {forgeDelivery}=await import('./forge-delivery.mjs');
+    const native=channel==='forge';
+    const {root,propose,composition,live,keys}=setFixture(t,coordinationPool,native);
     writeFileSync(join(root,'.git/info/exclude'),'products/dev/\nproducts/hom/\n');
     const request=propose('hom'),operation=fingerprint(request.intent);
+    if(native)assert.deepEqual(request.intent.plan.steps.map(s=>s.component),nativeComponents);
     const credentials={operator:'c'.repeat(64),observer:'d'.repeat(64)};
     const directory=join(root,'../private');
     mkdirSync(directory,{mode:0o700});
@@ -555,7 +559,9 @@ for(const channel of ['api','form'])test('native Control binds each coordinated 
       witnesses[component]={body,...keys.approve(body)};
     }
     const {options}=nativeSettings(root,directory);
-    const exchange=homRequests({root,directory,keys,observation:fingerprint('test-host'),checkCurrent:options.checkCurrent});
+    const outbox=join(root,'../forge-releases');
+    const delivery=forgeDelivery(outbox);
+    const exchange=homRequests({root,directory,keys,observation:fingerprint('test-host'),checkCurrent:options.checkCurrent,delivery});
     const server=promotionApi({...options,coordinationPool,localOwner:true,homRequests:exchange});
     const url=await server.open();
     const headers={authorization:'Bearer '+credentials.operator};
@@ -564,12 +570,33 @@ for(const channel of ['api','form'])test('native Control binds each coordinated 
       body:JSON.stringify({operation,confirm:true})});
     try{
       const before=repositoryMatrix(root);
-      write('pending',[{...request,witnesses:{...witnesses,rumo:witnesses.core}}]);
+      const deliver=value=>{
+        if(!native)return write('pending',[value]);
+        assert.equal(deliverProposal(value,root,outbox).operation,operation);
+      };
+      if(native){
+        write('pending',[]);
+        mkdirSync(outbox,{mode:0o700});
+        const selected=before.filter(row=>row.stage===(nativeComponents.includes(row.component)?'dev':'hom'))
+          .map(({component:id,commit,tree})=>({id,commit,tree}));
+        const report={scope:'orbita',stage:'dev',target:'hom',verification:'passed',activated:false,selected,
+          supervisor:head(root),matrix:fingerprint(before),plan:fingerprint(request.intent.plan)};
+        const store=data=>writeFileSync(join(outbox,'compatibility-hom.json'),JSON.stringify(data),{mode:0o600});
+        store({...report,matrix:fingerprint('stale')});
+        assert.equal(delivery.compatibility(before,'hom'),undefined);
+        store({...report,selected:selected.slice(1)});
+        assert.throws(()=>delivery.compatibility(before,'hom'),/wrong-forge-composition/);
+        store(report);
+        assert.deepEqual(options.pending(),[]);
+        assert.throws(()=>deliverProposal(request,root,outbox),/incomplete-forge-proposal/);
+        assert.match(await (await fetch(url+'/',{headers})).text(),/Forge e Core verificaram/);
+      }
+      deliver({...request,witnesses:{...witnesses,forge:witnesses.core}});
       assert.equal((await submit('operator')).status,409);
       const rejected=await (await fetch(url+'/',{headers})).text();
       assert.match(rejected,/Preparar homologação/);
       assert.doesNotMatch(rejected,/action="\/promote"/);
-      write('pending',[{...request,witnesses}]);
+      deliver({...request,witnesses});
       assert.equal((await submit('observer')).status,403);
       const html=await (await fetch(url+'/',{headers})).text();
       assert.match(html,/Promoção coordenada/);
@@ -595,6 +622,13 @@ for(const channel of ['api','form'])test('native Control binds each coordinated 
         assert.equal(response.status,303);
         assert.equal(response.headers.get('location'),'/');
         assert.equal((await click(true)).status,403);
+      }
+      if(native){
+        const outside=rows=>rows.filter(r=>!nativeComponents.includes(r.component));
+        assert.deepEqual(outside(repositoryMatrix(root)),outside(before));
+        assert.equal(delivery.compatibility(repositoryMatrix(root),'hom'),undefined);
+        assert.deepEqual(propose('prod').intent.plan.steps.map(s=>s.component),nativeComponents);
+        assert.deepEqual(JSON.parse(readFileSync(join(directory,'pending.json'))),[]);
       }
       assert.equal(fingerprint(repositoryMatrix(root)),request.intent.plan.finalMatrix);
       assert.equal((await submit('operator')).status,409);
@@ -687,8 +721,10 @@ test('operator prepares one private HOM request, detects drift, and rejects an u
     assert.equal(next.prepared,false);
     assert.equal((await prepare(next.id)).status,303);
     const changed=await (await get('/v1/hom-requests/'+next.id)).json();
-    assert.deepEqual(changed.request.plan.steps.map(row=>row.component),['core','rumo']);
-    assert.equal(changed.request.plan.steps[1].source.commit,head(dev));
+    assert.equal(changed.request.scope,'orbita');
+    assert.equal(changed.request.plan.component,'core');
+    assert.equal(changed.request.plan.source.commit,head(core));
+    assert.match(await (await get()).text(),/Aguarda Orbita/);
     const file=join(directory,'hom-requests',next.id+'.json');
     chmodSync(file,0o644);
     assert.equal((await get('/v1/hom-requests/'+next.id)).status,409);

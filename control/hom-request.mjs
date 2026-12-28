@@ -7,14 +7,17 @@ import {dirty,fingerprint,git,hash,requireState} from '../tools/orbit/generation
 import {layout,pendingSet,repositoryMatrix,verifyDispatchInputs,verifyInitialComposition} from './inventory.mjs';
 import {checkPrivateDirectory,readPrivateJson} from './native-settings.mjs';
 import {changeFiles,localRelease} from './connectivity.mjs';
-
+import {nativeComponents} from '../tools/orbit/composition-manifest.mjs';
 const maxBytes=2097152;
 const keyId=key=>hash(key.export({type:'spki',format:'der'}));
-export function homRequests({root,directory,keys,observation,checkCurrent}){
+export function homRequests({root,directory,keys,observation,checkCurrent,delivery}){
   const outbox=join(directory,'hom-requests');
   const authorities={approver:keyId(keys.approver),supervisor:keyId(keys.supervisor)};
   const schema='orbit.control/hom-request/1';
-  const identity=matrix=>({schema,stage:keys.stage,supervisor:matrix[0].commit,matrix:fingerprint(matrix),
+  const changesFor=matrix=>matrix.filter(r=>r.stage==='dev'&&matrix.some(other=>other.component===r.component&&
+    other.stage==='hom'&&other.commit!==r.commit));
+  const identity=matrix=>({schema,stage:keys.stage,
+    ...(changesFor(matrix).some(r=>nativeComponents.includes(r.component))?{scope:'orbita'}:{}),supervisor:matrix[0].commit,matrix:fingerprint(matrix),
     observation,authorities});
   const filename=id=>id+'.json';
   function read(id){
@@ -28,21 +31,23 @@ export function homRequests({root,directory,keys,observation,checkCurrent}){
     return record;
   }
   function status(matrix){
-    const id=fingerprint(identity(matrix));
-    const changed=matrix.filter(r=>r.stage==='dev'&&matrix.some(other=>other.component===r.component&&
-      other.stage==='hom'&&other.commit!==r.commit));
+    const scope=identity(matrix),id=fingerprint(scope);
+    const changed=changesFor(matrix).filter(r=>!scope.scope||nativeComponents.includes(r.component));
+    const members=changed.map(r=>r.component);
     if(!changed.length)return null;
-    if(dirty(root))return {id,count:changed.length,blocked:'supervisor'};
+    if(dirty(root))return {id,members,count:changed.length,blocked:'supervisor'};
     const {composition}=layout(root);
     for(const row of changed){
       const component=composition.components.find(c=>c.id===row.component);
       for(const stage of ['dev','hom']){
         const checkout=join(root,component[stage+'Checkout']);
-        if(dirty(checkout))return {id,count:changed.length,blocked:stage,component:row.component};
+        if(dirty(checkout))return {id,members,count:changed.length,blocked:stage,component:row.component};
       }
     }
     const stored=read(id);
-    return {id,count:changed.length,prepared:Boolean(stored)};
+    const report=scope.scope&&delivery?.compatibility(matrix,'hom');
+    const verified=Boolean(report&&(!stored||report.plan===fingerprint(stored.request.plan)));
+    return {id,members,scope:scope.scope,count:changed.length,prepared:Boolean(stored),verified};
   }
   function build(id,manager){
     checkCurrent();
@@ -52,7 +57,7 @@ export function homRequests({root,directory,keys,observation,checkCurrent}){
       verifyInitialComposition(root);
       verifyDispatchInputs(root,matrix);
     }
-    const set=manager.planSet('hom');
+    const set=manager.planSet('hom',scope.scope);
     requireState(set.steps.length&&set.matrix===scope.matrix,'no-hom-changes');
     const {storage,composition}=layout(root);
     const changes=set.steps.map(({component,source,destination})=>{

@@ -9,14 +9,14 @@ import {openTrafficSwitch} from './traffic-switch.mjs';
 
 const operation='a'.repeat(64);
 const channels=['web','api'];
-async function fixture(t){
+async function fixture(t,component='rumo'){
   const servers=[],blocked=[],events=[];
   async function create(name,char){
     const slot={commit:char.repeat(40),artifact:char.repeat(64)};
     for(const channel of channels){
       const server=createServer((req,res)=>{
         if(req.url==='/health'){
-          res.end(JSON.stringify({component:'rumo',channel,commit:slot.commit,artifact:slot.artifact,healthy:true}));
+          res.end(JSON.stringify({component,channel,commit:slot.commit,artifact:slot.artifact,healthy:true}));
           return;
         }
         const tag=name+'-'+channel;
@@ -50,7 +50,7 @@ async function fixture(t){
   const probe=async({slot,channel})=>JSON.parse(await read(slot[channel],'/health'));
   let router;
   const start=async(options={})=>{
-    router=await openTrafficSwitch({component:'rumo',initial,listen:{web:0,api:0},probe,
+    router=await openTrafficSwitch({component,initial,listen:{web:0,api:0},probe,
       authorize:(_,id)=>id===operation?id:null,...options});
     return router;
   };
@@ -62,8 +62,8 @@ async function fixture(t){
   return {start,initial,candidate,blocked,events,read,probe};
 }
 
-test('web and API keep streaming across a joint cutover and drain without dropping or replaying requests',async t=>{
-  const {start,read,candidate,blocked,events}=await fixture(t);
+for(const component of ['rumo','forge','workspace'])test(component+' keeps web and API streams during cutover without dropping or replaying requests',async t=>{
+  const {start,read,candidate,blocked,events}=await fixture(t,component);
   const router=await start();
   const streams=[];
   for(const channel of channels){

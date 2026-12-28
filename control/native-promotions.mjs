@@ -4,6 +4,7 @@ import {forgeApi} from '../tools/orbit/host-sources.mjs';
 import {checkPrivateDirectory,forgePeer,readSettings,readPrivateJson} from './native-settings.mjs';
 import {inspectControlBase} from './stable-release.mjs';
 import {authorizeBootstrap,authorizeLocalOwner} from './handover.mjs';
+import {forgeDelivery} from './forge-delivery.mjs';
 import {homRequests} from './hom-request.mjs';
 import {lstatSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -24,6 +25,7 @@ export function nativeSettings(root,directory){
   const {config,keys:authorities}=readSettings(directory);
   const keys={stage,...authorities};
   const {credentials,coordination,port}=config;
+  const delivery=forgeDelivery(join(directory,'../forge-releases'));
   const revision=head(root),composition=fingerprint(layout(root).composition);
   let delegated;
   async function bootstrap(){
@@ -33,7 +35,7 @@ export function nativeSettings(root,directory){
     if(config.authority==='local-owner'){
       requireState(snapshot.localOwner?.commit===revision,'control-reload-required');
       delegated=authorizeLocalOwner(snapshot.localOwner,directory);
-      options.homRequests=homRequests({root,directory,keys,checkCurrent,observation:snapshot.localOwner.observation});
+      options.homRequests=homRequests({root,directory,keys,checkCurrent,delivery,observation:snapshot.localOwner.observation});
       return snapshot.localOwner;
     }
     delegated=authorizeBootstrap(snapshot,revision,directory);
@@ -43,14 +45,15 @@ export function nativeSettings(root,directory){
     requireState(fingerprint(config)===fingerprint(readPrivateJson(directory,'settings.json',8192))&&
       head(root)===revision&&fingerprint(layout(root).composition)===composition,'control-reload-required');
   };
-  const pending=()=>{
+  const localQueue=()=>{
     checkCurrent();
     const entries=readPrivateJson(directory,'pending.json',2097152);
     requireState(Array.isArray(entries)&&entries.length<=10,'invalid-inbox');
     return entries;
   };
-  function observe(component,to,release,operation){
-    const candidates=pending().filter(row=>fingerprint(row.intent)===operation);
+  const pending=()=>delivery.pending(localQueue());
+  function observe(component,to,release,operation,source=pending){
+    const candidates=source().filter(row=>fingerprint(row.intent)===operation);
     requireState(candidates.length===1,'withdrawn-promotion');
     const entry=candidates[0];
     const {body,approval,control}=entry.intent.plan.schema===setSchema?entry.witnesses[component]:entry.witness;
@@ -73,8 +76,9 @@ export function nativeSettings(root,directory){
   // Host-only adapter. The promotion API cannot bind a listener or select
   // a deployment target. The private, signed inbox is consulted on each check.
   async function openTraffic(operation){
-    const authorize=deploymentAuthorizer(options);
-    const plan=pending().find(row=>fingerprint(row.intent)===operation)?.intent.plan;
+    const authorize=deploymentAuthorizer({...options,pending:localQueue,
+      observe:(id,to,release,operation)=>observe(id,to,release,operation,localQueue)});
+    const plan=localQueue().find(row=>fingerprint(row.intent)===operation)?.intent.plan;
     requireState(plan?.schema==='orbit.traffic-switch/1','withdrawn-deployment');
     authorize(plan,operation);
     const {component,previous,next,front}=plan;
@@ -94,7 +98,7 @@ export function nativeSettings(root,directory){
       requireState(Object.keys(entry).length===1&&typeof entry.operation==='string'&&
         /^[a-f0-9]{64}$/.test(entry.operation),'invalid-traffic-selection');
       const {operation}=entry;
-      const rows=pending().filter(row=>fingerprint(row.intent)===operation);
+      const rows=localQueue().filter(row=>fingerprint(row.intent)===operation);
       const intent=rows[0]?.intent;
       requireState(rows.length===1&&intent.action==='deploy'&&intent.plan.component===component&&
         intent.plan.schema==='orbit.traffic-switch/1','wrong-traffic-selection');

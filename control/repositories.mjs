@@ -212,7 +212,8 @@ export function productPromotions({root=supervisorRoot,keys,observe,coordination
 
 if(process.argv[1]===import.meta.filename){
   const [id,to]=process.argv.slice(2);
-  const result=id==='--set'?planSet(supervisorRoot,to,(name,stage)=>promotionPlan(supervisorRoot,name,stage)):
+  const result=['--set','--orbita'].includes(id)?planSet(supervisorRoot,to,(name,stage)=>promotionPlan(supervisorRoot,name,stage),
+    id==='--orbita'?'orbita':undefined):
     id?promotionPlan(supervisorRoot,id,to):repositoryMatrix();
   console.log(JSON.stringify(result,null,2));
 }

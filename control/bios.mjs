@@ -65,7 +65,7 @@ function technicalDetails(supervisor,matrix,statuses,request){
 function homPanel(request,issue){
   if(!request)return '';
   if(request.unavailable)return '<p role="alert" class="warning">Não foi possível conferir o pedido local. Verifique as permissões e a integridade do arquivo de homologação.</p>';
-  const title=request.count===1?'1 produto para homologar':request.count+' produtos para homologar';
+  const title=request.scope==='orbita'?'Orbita · '+request.members.map(id=>names[id]).join(', '):request.count===1?'1 produto para homologar':request.count+' produtos para homologar';
   if(request.blocked){
     const area=request.blocked==='supervisor'?'no supervisor':'em '+names[request.component]+' · '+request.blocked.toUpperCase();
     return `<section id="hom-request" class="blocked" role="status"><div>
@@ -77,6 +77,7 @@ function homPanel(request,issue){
     issue==='invalid'?'O Control não validou a proposta. A homologação continua pendente.':'';
   return `<section id="hom-request" aria-labelledby="hom-title">
     <div><h2 id="hom-title">${title}</h2>
+      ${request.verified?'<p>Forge e Core verificaram a compatibilidade desta composição.</p>':''}
       ${problem?'':`<p>${request.prepared?'Pedido salvo no Control. A promoção ficará disponível após a aprovação técnica.':
         'Prepare a revisão das mudanças de DEV. A homologação só começa quando você confirmar.'}</p>`}
       ${problem?'<p role="alert" class="warning">'+problem+'</p>':''}</div>
@@ -112,7 +113,7 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,
       return entry.component===id&&!waiting.length?review(entry,index):'';
     }).join('');
     if(actions)return actions;
-    if(to==='hom'&&request&&!request.unavailable){
+    if(to==='hom'&&request&&!request.unavailable&&request.members.includes(id)){
       if(request.blocked)return '<span class="status hold">Aguarda revisão</span>';
       const label=request.prepared?'Aguarda aprovação':'Pronto para revisão';
       return `<span class="status pending">${label}</span>${waiting.length?'<small>Após '+waiting.map(key=>names[key]).join(', ')+'</small>':''}`;

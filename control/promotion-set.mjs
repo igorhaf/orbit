@@ -5,20 +5,22 @@ import {lstatSync,readFileSync,realpathSync,writeFileSync,renameSync} from 'node
 import {fingerprint,requireState,verifyProof,verifyVersionManifest} from '../tools/orbit/generation-baseline.mjs';
 import {repositoryMatrix,pendingSet,promotionJournal as journal} from './inventory.mjs';
 import {requireNativeStages} from './board-promotions.mjs';
+import {nativeComponents} from '../tools/orbit/composition-manifest.mjs';
 
 export const setSchema='orbit.product-promotion-set/1';
-const order=['core','forge','workspace','gastro-oceanica','rumo'];
+const order=[...nativeComponents,'gastro-oceanica','rumo'];
 export {pendingSet} from './inventory.mjs';
 function advance(matrix,{component,to,source}){
   return matrix.map(r=>r.component===component&&r.stage===to?{...r,commit:source.commit,tree:source.tree}:r);
 }
 
-export function planSet(root,to,plan){
+export function planSet(root,to,plan,scope){
+  requireState(scope===undefined||scope==='orbita','invalid-promotion-scope');
   requireState(['hom','prod'].includes(to),'invalid-transition');
   const before=repositoryMatrix(root);
   let after=before;
   const steps=[];
-  for(const id of order){
+  for(const id of scope==='orbita'?nativeComponents:order){
     const current=plan(id,to);
     requireState(current.matrix===fingerprint(before),'plan-expired');
     if(!current.changed)continue;
@@ -27,18 +29,18 @@ export function planSet(root,to,plan){
     after=advance(after,current);
   }
   requireState(fingerprint(repositoryMatrix(root))===fingerprint(before),'plan-expired');
-  return {schema:setSchema,from:to==='hom'?'dev':'hom',to,steps,matrix:fingerprint(before),finalMatrix:fingerprint(after)};
+  return {schema:setSchema,...(scope?{scope}:{}),from:to==='hom'?'dev':'hom',to,steps,matrix:fingerprint(before),finalMatrix:fingerprint(after)};
 }
 
 export function promotionSets({root,keys,plan,validate,applyOne,checkStep}){
-  const makePlan=to=>planSet(root,to,plan);
+  const makePlan=(to,scope)=>planSet(root,to,plan,scope);
   async function prepare(input){
     const {intent,approval,control,manifests}=structuredClone(input);
     requireState(intent?.plan?.schema===setSchema&&intent.stage===keys.stage&&
       !keys.approver.equals(keys.supervisor)&&verifyProof(approval,keys.approver,intent)&&
       verifyProof(control,keys.supervisor,intent),'unapproved-set');
     const operation=fingerprint(intent);
-    const expected=makePlan(intent.plan.to);
+    const expected=makePlan(intent.plan.to,intent.plan.scope);
     requireState(expected.steps.length>=2&&fingerprint(intent.plan)===fingerprint(expected)&&
       Number.isSafeInteger(intent.expires)&&Date.now()<intent.expires&&intent.expires<=Date.now()+300000,'plan-expired');
     const {steps,to,from}=expected;
