@@ -1,6 +1,6 @@
 import {architectureProjection} from './host-sources.mjs';
 import { impactDigest } from './impact-evidence.mjs';
-import { safePath } from './shared.mjs';
+import { inspectReleaseShared, safePath } from './shared.mjs';
 import { dependencyCycleObservation, impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
 import { analyzeStructuralDiff } from './diff-analysis.mjs';
 import { auditDependencyCycles,responsibilityLayer,explicitTypeOnlyModule,forwardingSpecifiers,resolveForwardingRoles,previewResponsibilityRoles } from './dependency-cycles.mjs';
@@ -933,19 +933,32 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
   }
   const computed=configuredModuleReview(root,config,scan.computedSites(),new Set(),projectRoot);
   for(const site of computed)for(const candidate of site.candidates)if(candidate.available)addEdge(site.from,candidate.path,'configured-module',site.declaredKey);
-  for(const pkg of config.sharedPackages||[])for(const mapping of pkg.files||[]){
+  function addProjection(source,target,runtimeId){
+    if(!within(resolve(root,source))||!within(resolve(root,target)))return;
+    if(!existsSync(resolve(root,source))||!existsSync(resolve(root,target)))return;
+    addEdge(target,source,'projection');
+    canonicalForTarget.set(target,source);
+    const copies=projections.get(source)||[];
+    copies.push({target,runtime:runtimeId});
+    projections.set(source,copies);
+  }
+  if(process.env.ORBIT_VALIDATION_EXTRACTION){
+    const shared=inspectReleaseShared({root,config});
+    if(shared.diagnostics.length||shared.projections.length||shared.locks.length)throw Error('Unverified release projections');
+    for(const copy of shared.projectionStates){
+      if(!selected.some(item=>item.id===copy.runtime))continue;
+      // Keep each physical import in the graph. A different historical copy
+      // cannot resolve an import introduced only by the newer package.
+      const historical=shared.extraction.products.includes(copy.runtime)&&
+        (!scan.digest(resolve(root,copy.path))||scan.digest(resolve(root,copy.path))!==scan.digest(resolve(root,copy.source)));
+      const source=historical?'.git/extracted-packages/'+copy.source:copy.source;
+      addProjection(source,copy.path,copy.runtime);
+    }
+  }else for(const pkg of config.sharedPackages||[])for(const mapping of pkg.files||[]){
     const source=slash(join(pkg.path,mapping.source));
     for(const item of selected){
       if(mapping.runtimes&&!mapping.runtimes.includes(item.id))continue;
-      const target=slash(join(item.app,mapping.target));
-      if(!within(resolve(root,source))||!within(resolve(root,target)))continue;
-      if(existsSync(resolve(root,source))&&existsSync(resolve(root,target))){
-        addEdge(target,source,'projection');
-        canonicalForTarget.set(target,source);
-        const copies=projections.get(source)||[];
-        copies.push({target,runtime:item.id});
-        projections.set(source,copies);
-      }
+      addProjection(source,slash(join(item.app,mapping.target)),item.id);
     }
   }
   const unresolvedAfterProjection=[];
