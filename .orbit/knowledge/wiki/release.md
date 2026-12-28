@@ -6,6 +6,8 @@ Compare o commit de origem com a composição aprovada e confirme o ambiente de 
 
 ## Promover no Control
 
+**Controle local** indica que o proprietário habilitou a operação na própria máquina. A versão estável pode continuar em uso sem certificado. O Control confere a revisão Git e a resposta dos serviços. A aprovação de cada mudança continua separada. O observador tem acesso somente para leitura.
+
 Em **Promoções**, confira a linha do produto e a coluna de destino. **DEV → HOM** leva a revisão de desenvolvimento para homologação. **HOM → PROD** leva a revisão homologada para produção. **Em dia** significa que os dois commits locais são iguais. Expanda **Aguarda Orbita** para identificar as dependências. Em **Referências Git e bancos**, confira branches, commits e a preparação dos bancos.
 
 No modo **Somente leitura**, o painel permite apenas consultar. Para promover, acesse o Control em modo de operação com perfil de operador. **Aguarda proposta** indica que nenhuma proposta válida está disponível para aquela passagem. As duas assinaturas, a compatibilidade e as provas da etapa continuam obrigatórias.

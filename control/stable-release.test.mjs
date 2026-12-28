@@ -1,5 +1,6 @@
 import {worksheet,unsignedManifest,unsignedObservation} from './release-exchange.mjs';
-import {authorizeBootstrap,delegation} from './handover.mjs';
+import {authorizeBootstrap,authorizeLocalOwner,localAuthority,delegation} from './handover.mjs';
+import {validateSettings} from './native-settings.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
@@ -122,6 +123,36 @@ test('bootstrap needs explicit signed delegation and loses authority on withdraw
   for(const patch of [{manifest:'other'},{sequence:1},{control:{}}])
     assert.throws(()=>check({...observed,...patch}),/baseline-drift/);
   writeFileSync(file,JSON.stringify(proof));
+  assert.throws(()=>check(observed),/withdrawn/);
+});
+
+test('local ownership is explicit, revocable and binds a witness to the observed host and Git baseline',t=>{
+  const snapshot=stableSources(fixture(t,false)),revision=snapshot.targets[0].commit;
+  const {keys,hosts}=signed(snapshot);
+  const source={...snapshot,channels:hosts.length,hosts:fingerprint(hosts)};
+  const grant=localAuthority(source,revision);
+  assert.throws(()=>localAuthority({...source,channels:7},revision),/invalid-local-observation/);
+  assert.throws(()=>localAuthority(source,'wrong'),/invalid-local-observation/);
+  const changed=localAuthority({...source,hosts:fingerprint('other')},revision);
+  const directory=mkdtempSync(join(tmpdir(),'orbit-local-owner-'));
+  t.after(()=>rmSync(directory,{recursive:true,force:true}));
+  const pem=key=>key.export({type:'spki',format:'pem'});
+  const base={credentials:{operator:'a'.repeat(64),observer:'b'.repeat(64)},port:19035,
+    approver:pem(keys.approver),supervisor:pem(keys.supervisor),
+    coordination:{host:'/var/run/postgresql',database:'fixture',user:'fixture',port:5432}};
+  const set=config=>writeFileSync(join(directory,'settings.json'),JSON.stringify(validateSettings(config).config),{mode:0o600});
+  set(base);
+  assert.throws(()=>authorizeLocalOwner(grant,directory),/withdrawn/);
+  assert.throws(()=>set({...base,authority:true}),/invalid-control-settings/);
+  assert.throws(()=>set({...base,authority:'local-owner',approver:base.supervisor}),/invalid-control-settings/);
+  set({...base,authority:'local-owner'});
+  const check=authorizeLocalOwner(grant,directory);
+  const observed={control:{commit:revision,handover:grant.observation},baseline:revision,sequence:1,manifest:fingerprint('candidate')};
+  check(observed);
+  for(const patch of [{control:{}},{control:{...observed.control,handover:changed.observation}},
+    {baseline:'wrong'},{sequence:0},{manifest:undefined}])
+    assert.throws(()=>check({...observed,...patch}),/baseline-drift/);
+  set(base);
   assert.throws(()=>check(observed),/withdrawn/);
 });
 

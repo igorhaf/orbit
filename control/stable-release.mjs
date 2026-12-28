@@ -6,7 +6,7 @@ import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {git,inspectTree,requireState,fingerprint,verifyProof,selectCertifiedRelease} from '../tools/orbit/generation-baseline.mjs';
 import {originalRoots,readStableRoots} from '../tools/orbit/stable-sources.mjs';
-import {handoverFromObservation} from './handover.mjs';
+import {handoverFromObservation,localAuthority} from './handover.mjs';
 import {layout,pendingSet,repositoryMatrix} from './inventory.mjs';
 import {inspectStableHosts} from './native-traffic.mjs';
 import {readPrivateJson,readSettings} from './native-settings.mjs';
@@ -90,10 +90,23 @@ export function stableTagVerifier(){
   };
 }
 
-export async function inspectStableRelease(){
-  const snapshot=stableSources(),directory=join(userInfo().homedir,'.config/orbit/control-git');
+const directory=join(userInfo().homedir,'.config/orbit/control-git');
+
+export async function inspectControlBase(){
+  const settings=join(directory,'settings.json');
+  if(!lstatSync(settings,{throwIfNoEntry:false}))return inspectStableRelease();
+  const {config}=readSettings(directory);
+  if(config.authority!=='local-owner')return inspectStableRelease();
+  const snapshot=await inspectSources(true);
+  requireState(isDeepStrictEqual(config,readSettings(directory).config),'stable-authority-drift');
+  return {...snapshot,localOwner:localAuthority(snapshot,snapshot.targets[0].commit)};
+}
+
+export function inspectStableRelease(){return inspectSources(false);}
+async function inspectSources(local){
+  const snapshot=stableSources();
   const name='stable-release.json';
-  const read=()=>lstatSync(join(directory,name),{throwIfNoEntry:false})?readPrivateJson(directory,name,1048576):null;
+  const read=()=>!local&&lstatSync(join(directory,name),{throwIfNoEntry:false})?readPrivateJson(directory,name,1048576):null;
   const proof=read();
   const keys=proof?readSettings(directory).keys:null;
   const {hosts}=await inspectStableHosts();
@@ -104,6 +117,7 @@ export async function inspectStableRelease(){
     requireState(keys.approver.equals(current.approver)&&keys.supervisor.equals(current.supervisor),'stable-authority-drift');
   }
   const release=resolveStableRelease(snapshot,hosts,proof,keys,confirmTag);
+  if(local)release.reason='local-owner-no-certification';
   return {...snapshot,hosts:fingerprint(hosts),channels:hosts.length,release,activated:false,approved:false};
 }
 

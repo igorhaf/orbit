@@ -59,7 +59,7 @@ function technicalDetails(supervisor,matrix,statuses){
   </details>`;
 }
 
-export function bios(root,proposals=[],readOnly=false){
+export function bios(root,proposals=[],readOnly=false,localOwner=false){
   const [supervisor,...matrix]=repositoryMatrix(root);
   const databaseLabels={prepared:'Banco preparado',absent:'Banco pendente',stale:'Revisão diferente',
     'in-use':'Verificar processo','migration-required':'Aguarda migração do catálogo',unverified:'Banco não verificado'};
@@ -95,7 +95,7 @@ export function bios(root,proposals=[],readOnly=false){
     :readOnly?'<p role="status">Somente leitura. Use o painel de operação do Control com perfil de operador para promover.</p>'
     :available.length?'<p>Revise a proposta e confirme o destino. O Control verifica novamente as duas assinaturas e a compatibilidade.</p>'
     :'<p role="status">Nenhuma proposta válida para confirmar. Quando houver mudanças, envie a proposta com as duas assinaturas e atualize o painel.</p>';
-  return page('Promoções',`<div class="bar"><span>Leitura às ${time(Date.now())} · Recife</span>
+  return page('Promoções',`<div class="bar"><span>${localOwner?'Controle local · ':''}Leitura às ${time(Date.now())} · Recife</span>
     ${root===undefined&&!available.length?'':'<a href="/">Atualizar painel</a>'}</div>
     ${guidance}${groups}
     <section><table class="overview" aria-label="Promoções por produto">

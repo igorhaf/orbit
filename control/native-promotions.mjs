@@ -2,8 +2,8 @@ import {forgeApi} from '../tools/orbit/host-sources.mjs';
 // Native Control entry point. Read operator-provisioned public keys and
 // signed observations outside all Git trees. This process cannot sign.
 import {checkPrivateDirectory,forgePeer,readSettings,readPrivateJson} from './native-settings.mjs';
-import {inspectStableRelease} from './stable-release.mjs';
-import {authorizeBootstrap} from './handover.mjs';
+import {inspectControlBase} from './stable-release.mjs';
+import {authorizeBootstrap,authorizeLocalOwner} from './handover.mjs';
 import {lstatSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {join,resolve} from 'node:path';
@@ -27,8 +27,13 @@ export function nativeSettings(root,directory){
   let delegated;
   async function bootstrap(){
     requireState(stage==='prod','production-host-required');
-    const snapshot=await inspectStableRelease();
+    const snapshot=await inspectControlBase();
     checkCurrent();
+    if(config.authority==='local-owner'){
+      requireState(snapshot.localOwner?.commit===revision,'control-reload-required');
+      delegated=authorizeLocalOwner(snapshot.localOwner,directory);
+      return snapshot.localOwner;
+    }
     delegated=authorizeBootstrap(snapshot,revision,directory);
     return snapshot.release.handover;
   }
@@ -62,7 +67,7 @@ export function nativeSettings(root,directory){
     }
     return body.live;
   }
-  const options={root,credentials,keys,pending,observe,checkCurrent};
+  const options={root,credentials,keys,pending,observe,checkCurrent,localOwner:config.authority==='local-owner'};
   // Host-only adapter. The promotion API cannot bind a listener or select
   // a deployment target. The private, signed inbox is consulted on each check.
   async function openTraffic(operation){
@@ -163,7 +168,7 @@ async function start(mode){
   if(mode==='--check-handover'){
     try{
       await verifyCoordination(coordinationPool,coordination);
-      console.log(JSON.stringify({handover:grant.observation,coordination:'verified',listening:false}));
+      console.log(JSON.stringify({authority:options.localOwner?'local-owner':'signed',handover:grant.observation,coordination:'verified',listening:false}));
     }finally{await coordinationPool.end();}
     return;
   }

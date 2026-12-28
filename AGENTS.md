@@ -221,7 +221,7 @@ Preserve as cópias operacionais do monorepo durante a transição. Não espelhe
 
 ## Inicialização independente do Control
 
-A BIOS pode iniciar em consulta antes da certificação. O Control só assume operações reais mediante transferência explícita na observação estável assinada pelas duas autoridades. A delegação não aprova promoção. Verifique a conectividade por operação, conforme `docs/architecture/product-repository-topology.md`. Apenas releases locais com classificação explícita na conciliação assinada e no testemunho ao vivo podem dispensar o ACM. Operações que envolvem conectividade continuam exigindo ACM saudável. Preserve a revisão, os backups, o Integration Gate e a autorização de cada promoção.
+A BIOS pode iniciar em consulta. Na instalação pessoal, o proprietário pode selecionar `authority` igual a `local-owner` na configuração privada do Control e operar em loopback sem certificar a versão estável. Verifique as fontes, os oito serviços e a coordenação local. A identificação local não atesta artefatos. Sem essa opção, o Control exige transferência explícita na observação estável assinada pelas duas autoridades. Em ambos os modos, preserve a autenticação e as aprovações de cada promoção. Verifique a conectividade por operação, conforme `docs/architecture/product-repository-topology.md`. Apenas releases locais com classificação explícita na conciliação assinada e no testemunho ao vivo podem dispensar o ACM. Operações que envolvem conectividade continuam exigindo ACM saudável. Preserve a revisão, os backups, o Integration Gate e a autorização de cada promoção.
 
 ## Quadros do Workspace e promoção por etapa
 

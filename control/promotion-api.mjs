@@ -28,7 +28,7 @@ async function readBody(req){
   }
   return Buffer.concat(parts).toString('utf8');
 }
-export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,readOnly=false,checkCurrent,...dependencies}){
+export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,readOnly=false,localOwner=false,checkCurrent,...dependencies}){
   check(['operator','observer'].every(role=>typeof credentials?.[role]==='string'&&hex.test(credentials[role]))&&
     credentials.operator!==credentials.observer&&typeof pending==='function',403);
   check(typeof readOnly==='boolean',403);
@@ -84,10 +84,11 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
       checkCurrent?.();
       const canPromote=!readOnly&&actor==='operator';
       if(req.method==='GET'&&req.url==='/'){
-        return reply(200,bios(root,canPromote?await proposals(true):[],!canPromote),true);
+        return reply(200,bios(root,canPromote?await proposals(true):[],!canPromote,localOwner),true);
       }
       if(req.method==='GET'&&req.url==='/v1/repositories'){
-        return reply(200,{matrix:repositoryMatrix(root),pending:canPromote?await proposals(false):[],readOnly});
+        return reply(200,{matrix:repositoryMatrix(root),pending:canPromote?await proposals(false):[],
+          readOnly:!canPromote,...(localOwner?{authority:'local-owner'}:{})});
       }
       check(req.method==='POST'&&['/promote','/v1/promotions'].includes(req.url),404);
       check(canPromote,403);

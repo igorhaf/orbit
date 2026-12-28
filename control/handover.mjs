@@ -5,6 +5,30 @@ import {readPrivateJson} from './native-settings.mjs';
 
 export const delegation='orbit.control/git-and-traffic/1';
 
+// The local owner selects the control plane only. The listener snapshot
+// identifies the starting installation, never a certified binary or release.
+export function localAuthority(snapshot,revision){
+  const {registry,hosts,channels,targets}=snapshot;
+  requireState(channels===8&&targets.length===6&&targets[0].id==='supervisor'&&
+    targets[0].commit===revision&&[registry,hosts].every(value=>/^[a-f0-9]{64}$/.test(value)),
+    'invalid-local-observation');
+  const scope={schema:'orbit.control/local-owner/1',commit:revision,registry,hosts};
+  return {...scope,observation:fingerprint(scope)};
+}
+
+export function authorizeLocalOwner(grant,directory){
+  const check=observed=>{
+    requireState(readPrivateJson(directory,'settings.json',8192).authority==='local-owner',
+      'control-handover-withdrawn');
+    if(observed)requireState(observed.control?.handover===grant.observation&&
+      observed.control.commit===grant.commit&&observed.baseline===grant.commit&&
+      /^[a-f0-9]{64}$/.test(observed.manifest)&&Number.isSafeInteger(observed.sequence)&&observed.sequence>=1,
+      'control-baseline-drift');
+  };
+  check();
+  return check;
+}
+
 export function handoverFromObservation(proof,manifest){
   const {observation}=proof;
   const body=observation.body;

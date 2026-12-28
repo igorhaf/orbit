@@ -1,0 +1,21 @@
+[Unit]
+Description=Orbita Control local
+ConditionPathExists=%h/.config/orbit/control-git/settings.json
+ConditionPathExists=%h/projetos/orbit/control/native-promotions.mjs
+After=native-orbit-api.service native-orbit-web.service native-orbit-dev-api.service native-orbit-dev-web.service
+StartLimitIntervalSec=300
+StartLimitBurst=8
+
+[Service]
+Type=exec
+WorkingDirectory=%h/projetos/orbit
+ExecStart=/usr/bin/node control/native-promotions.mjs --serve
+NoNewPrivileges=yes
+LimitCORE=0
+UMask=0077
+Restart=on-failure
+RestartSec=30
+Nice=10
+
+[Install]
+WantedBy=default.target

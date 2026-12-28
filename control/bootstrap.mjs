@@ -10,7 +10,7 @@ import {planSet} from './promotion-set.mjs';
 import {promotionPlan} from './repositories.mjs';
 import {readSettings} from './native-settings.mjs';
 import {delegation} from './handover.mjs';
-import {inspectStableRelease} from './stable-release.mjs';
+import {inspectControlBase} from './stable-release.mjs';
 import {changeFiles,localRelease} from './connectivity.mjs';
 import {fingerprint,requireState,hash,git} from '../tools/orbit/generation-baseline.mjs';
 
@@ -33,17 +33,18 @@ export async function requestBootstrap(directory,pin){
     return {component,commit,tree,previous,changes:files.length,diff:fingerprint(files),
       connectivity:localRelease(files)?'review-local-scope':'requires-acm-or-no-change'};
   });
-  const current=await inspectStableRelease();
+  const current=await inspectControlBase();
   const latest=readSettings(config).keys;
   requireState(keys.approver.equals(latest.approver)&&keys.supervisor.equals(latest.supervisor)&&
     isDeepStrictEqual(matrix,repositoryMatrix(root)),'bootstrap-drift');
   verifyDispatchInputs(root,matrix);
   return {schema:'orbit.control-bootstrap-request/1',stage:'prod',approved:false,activated:false,
-    requestedHandover:delegation,backup:pin,planHash:fingerprint(hom),
+    requestedHandover:current.localOwner?null:delegation,backup:pin,planHash:fingerprint(hom),
+    ...(current.localOwner?{authority:'local-owner',observation:current.localOwner.observation}:{}),
     authorities:{approver:keyId(keys.approver),supervisor:keyId(keys.supervisor)},
     mode:current.mode,registry:current.registry,targets:current.targets,hosts:current.hosts,channels:current.channels,
     stable:current.release.status,handoverVerified:Boolean(current.release.handover),
-    requiredReleaseFields:['artifact','version','tag','contract','migrations','scaffold','health'],
+    requiredReleaseFields:current.localOwner?[]:['artifact','version','tag','contract','migrations','scaffold','health'],
     dev};
 }
 

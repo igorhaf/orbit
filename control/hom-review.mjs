@@ -68,14 +68,14 @@ if(process.argv[1]===import.meta.filename){
   requireState(process.argv.length===(observe?5:4),'expected-recovery-directory-and-pin');
   const review=homReview(resolve(process.argv[2]),process.argv[3]);
   if(observe){
-    const {inspectStableRelease}=await import('./stable-release.mjs');
-    const stable=await inspectStableRelease();
+    const {inspectControlBase}=await import('./stable-release.mjs');
+    const stable=await inspectControlBase();
     requireState(stable.targets[0].commit===review.supervisor&&
       isDeepStrictEqual(review.plan,planSet(root,'hom',(id,to)=>promotionPlan(root,id,to))),'hom-plan-drift');
     review.stable=stable;
-    if(stable.release.status==='resolved'&&Date.now()<stable.release.expires){
+    if(stable.localOwner||stable.release.status==='resolved'&&Date.now()<stable.release.expires){
       review.blockers=review.blockers.filter(reason=>reason!=='stable-release-and-supervisor-unobserved'&&
-        !(reason==='control-handover-required'&&stable.release.handover));
+        !(reason==='control-handover-required'&&(stable.localOwner||stable.release.handover)));
     }
   }
   console.log(JSON.stringify(review,null,2));

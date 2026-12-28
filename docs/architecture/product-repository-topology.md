@@ -221,7 +221,16 @@ O emissor autorizado pode fornecer `~/.config/orbit/control-git/stable-release.j
 
 O campo `observation` contém `body`, `approval` e `control`. Os dois responsáveis assinam o mesmo corpo após conferir os artefatos carregados. O corpo usa o esquema `orbit.stable-observation/1`, estágio `prod`, `registry`, `hosts`, hash do manifesto em `manifest`, sequência em `sequence`, horário em milissegundos em `checkedAt`, `supervisor` com `commit` e `healthy`, e `artifacts` com o SHA-256 de cada artefato por identificador. A observação vence em 60 segundos. Sem evidência válida, a revisão mantém a pendência. Mesmo quando a versão é identificada, a autoridade operacional, o ACM e a autorização de promoção seguem independentes.
 
-### Inicialização do Control e transferência de autoridade
+### Control na máquina do proprietário
+
+Em uma instalação pessoal, o proprietário pode definir o campo opcional `authority` como `local-owner` em `~/.config/orbit/control-git/settings.json` (0600, diretório 0700). Preserve as demais configurações. Somente o arquivo privado do host seleciona esse modo. O Control atende em `127.0.0.1` e mantém os perfis de operador e observador. Não exige `stable-release.json` para iniciar ou revisar HOM. A conferência identifica a origem Git e os processos. A versão do artefato em execução permanece sem atestado.
+
+1. Com a árvore limpa e os serviços ativos, execute `node control/native-promotions.mjs --check-handover`. Confira `authority` igual a `local-owner` e `coordination` igual a `verified`. O identificador `handover` vincula a revisão, o catálogo e os oito processos. Uma mudança de revisão, configuração ou processo exige nova conferência e reinicialização do Control.
+2. Instale a unidade com `install -m 0644 control/orbit-control-local.service ~/.config/systemd/user/` e `systemctl --user daemon-reload`. Encerre a BIOS de consulta se ocupar a mesma porta. Execute `systemctl --user enable --now orbit-control-local.service`. Confira **Controle local** no painel autenticado. Mantenha uma única unidade habilitada para essa porta.
+3. A revisão de HOM com `--stable` usa a opção do proprietário. Para cada proposta, as duas autoridades continuam assinando a conciliação, a intenção e a observação da operação. Informe o identificador local em `live.observed.control.handover` e o commit do supervisor em `live.observed.baseline` e `live.observed.control.commit`. A origem e a sequência da conciliação continuam vinculadas à proposta. A promoção exige confirmação no Control.
+4. Para reverter, aguarde o fim de qualquer operação, execute `systemctl --user disable --now orbit-control-local.service`, remova somente `authority` e volte à BIOS de consulta ou ao fluxo assinado. O Control recusa novas operações se a configuração mudar durante a sessão.
+
+### Inicialização do Control e transferência de autoridade assinada
 
 A BIOS funciona antes de existir uma versão certificada. A unidade de usuário `control/orbit-control-bios.service` usa o checkout em `%h/projetos/orbit`. Ela inicia a consulta em cada sessão do usuário e limita as tentativas de reinício. A instalação de referência usa `install -m 0644 control/orbit-control-bios.service ~/.config/systemd/user/` e `systemctl --user enable orbit-control-bios.service`. Se a unidade transitória estiver ativa, use `--no-reload` no comando de habilitação e preserve a instância atual até a próxima sessão. O serviço de consulta não recebe chaves privadas, acesso à fila ou autorização de escrita.
 

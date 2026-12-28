@@ -37,7 +37,9 @@ export function readSettings(directory){
   return validateSettings(readPrivateJson(directory,'settings.json',8192));
 }
 export function validateSettings(config){
-  requireState(fields(config,['port','approver','supervisor','coordination','credentials'])&&
+  const names=['port','approver','supervisor','coordination','credentials'];
+  if(config?.authority==='local-owner')names.push('authority');
+  requireState(fields(config,names)&&
     fields(config.credentials,['operator','observer'])&&fields(config.coordination,['host','port','user','database']),
     'invalid-control-settings');
   const keys={approver:publicKey(config.approver),supervisor:publicKey(config.supervisor)};
