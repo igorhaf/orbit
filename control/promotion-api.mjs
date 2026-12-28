@@ -3,7 +3,7 @@
 import {createServer} from 'node:http';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {resolve} from 'node:path';
-import {bios,promotionError} from './bios.mjs';
+import {bios,promotionError,syncPage} from './bios.mjs';
 import {repositoryMatrix} from './inventory.mjs';
 
 const hex=/^[a-f0-9]{64}$/;
@@ -28,7 +28,7 @@ async function readBody(req){
   }
   return Buffer.concat(parts).toString('utf8');
 }
-export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,readOnly=false,localOwner=false,checkCurrent,homRequests,...dependencies}){
+export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,readOnly=false,localOwner=false,checkCurrent,homRequests,stageRefresh,...dependencies}){
   check(['operator','observer'].every(role=>typeof credentials?.[role]==='string'&&hex.test(credentials[role]))&&
     credentials.operator!==credentials.observer&&typeof pending==='function',403);
   check(typeof readOnly==='boolean',403);
@@ -91,10 +91,30 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
       checkCurrent?.();
       const canPromote=!readOnly&&actor==='operator';
       const requests=canPromote&&localOwner&&homRequests;
+      const canSync=canPromote&&localOwner&&typeof stageRefresh==='function';
       if(req.method==='GET'&&req.url==='/'){
         const feedback={};
         const available=canPromote?await proposals(true,feedback):[];
-        return reply(200,bios(root,available,!canPromote,localOwner,requests,feedback.issue),true);
+        return reply(200,bios(root,available,!canPromote,localOwner,requests,feedback.issue,canSync),true);
+      }
+      if(req.method==='POST'&&req.url==='/stage-sync'){
+        check(canSync&&req.headers.origin==='http://'+endpoint&&
+          /^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(req.headers['content-type']),403);
+        const form=new URLSearchParams(await readBody(req));
+        const slot=form.get('slot'),action=form.get('action'),pin=form.get('pin');
+        check(/^(workspace|forge|gastro-oceanica|rumo)-(dev|hom)$/.test(slot)&&
+          ['plan','prepare','apply'].includes(action)&&(action!=='prepare'||slot.startsWith('workspace-'))&&
+          (action==='plan'?form.size===2:form.size===3&&hex.test(pin)),400);
+        check(!busy,423);
+        busy=true;
+        try{
+          checkCurrent?.();
+          const result=await stageRefresh(['--'+action,slot,...(pin?[pin]:[])]);
+          return reply(200,syncPage(slot,result),true);
+        }catch(error){
+          const stale=error.message==='sample-plan-changed';
+          return reply(stale?409:503,syncPage(slot,null,stale),true);
+        }finally{busy=false;}
       }
       const download=req.method==='GET'&&/^\/v1\/hom-requests\/([a-f0-9]{64})$/.exec(req.url);
       if(download||req.method==='POST'&&req.url==='/prepare-hom'){

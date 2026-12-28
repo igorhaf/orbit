@@ -64,3 +64,10 @@ button{background:#2056b1;color:white;border:0;border-radius:8px;font-size:14px;
   .overview td:has(.review[open]){display:block}
   .review[open]{margin-top:8px}
 }
+.sync{padding:18px 20px}
+.sync h2{margin:0;font-size:18px}
+.sync p{font-size:14px}
+.sync form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sync select{max-width:100%;padding:10px;border:1px solid #8093ae;border-radius:8px;font:inherit;color:inherit;background:white}
+.sync button{margin:0}
+.sync-table{overflow-x:auto;margin-bottom:16px}

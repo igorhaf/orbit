@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "3d83252d72e7e8669a8908f7b26019b76e3074f4",
+  "supervisor": "8073efb33d51994ab39a4b1ae07ad8ec8562ed90",
   "verification": "disposable-postgresql-signed-dev-gateways-workspace-cards-and-pinned-checkouts",
   "components": [
     {
       "id": "workspace",
       "branch": "workspace-dev",
-      "commit": "09ddaeb6022ce37c30bb56cd35d812d8c548dbb9",
-      "tree": "60a613b0f7dc24486ef76efb7d49de3d0e9b0066",
+      "commit": "32354de1b6258a6f8738c79691afc0a1e38fe852",
+      "tree": "9188c85c2942cae490f26f462951a2a3926b55b0",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
       "contextResources": 31
@@ -51,9 +51,9 @@
     }
   ],
   "compatibility": {
-    "tree": "d0d6bc55705b61f2bfce3d6ac1d1c78cd50ee0de",
+    "tree": "27e10eec616e29a09e4249c8d020070223944b5b",
     "status": "passed",
-    "logSha256": "7b79991bbe2c76099969c16a49891271592fa20ad1b0d4b0896d39f421551618",
+    "logSha256": "808d31cdc14cd54a026bb1f6f0af20c4ba0699b890a42597bec0fe48cd91e5ee",
     "productionApproval": false
   },
   "evidence": {
@@ -62,9 +62,9 @@
     "gastro-unit.log": "e43b221d634dfa2fd6c64a9cb0ab7da402bd3c811ceab990c651dbb05e9f7111",
     "gastro-recheck.log": "cc811ff573c6f773f09dfe928e59e3870950de8aed9719f7527c99e7d1177d9e",
     "gastro-isolation-policy.log": "f3dca57b798881d0c2ca5c0f60deab02c54cac07d65897c7e1e706d63afdef8b",
-    "sync-composition.log": "7b79991bbe2c76099969c16a49891271592fa20ad1b0d4b0896d39f421551618",
+    "sync-composition.log": "808d31cdc14cd54a026bb1f6f0af20c4ba0699b890a42597bec0fe48cd91e5ee",
     "sync-dispatch.json": "e8282daec6a317d13eb766067381c86f1c1828964c7d2809ff82d1d4345e7eeb",
-    "sync-contexts.json": "708075ff89f08d8379d53eb1e2e35acd32be9f3b54a05dea31ba80978084aac3",
+    "sync-contexts.json": "5a6c5a7a8e98e23fddf79a1b4310ccf23f08fde09e5b9888248ad826148a3b43",
     "sync-cards.json": "1e3e11cc366d6cfe1ec1a1a10cd9c7478356e46d482d8fe7c3e728eadf22db55",
     "sync-evidence.log": "5b385501040163889bf640621964723b3d0498edecdf0421af6e8ade55bc2ae4",
     "sync-control.log": "b2f84a6a4e3311aa560f39971f6f36709e64e255bb88eaaacb8eb4e951b7d036",
@@ -92,7 +92,7 @@
     "interaction-tests.log": "5a9ae2aad68a994338fbc5e88e20d2691f78d39a6e91853157683388edce9f96",
     "versions-tests.log": "f3f09a0ce8411f77723f01ad2e9b79ecc2c4fb5f3219b36c81ae6728751fd8d6",
     "preview-tests.log": "6fe09974f19eae6f9b010b5f64a5795dd19e88050f066217b88f12d38960f649",
-    "review-overlap.json": "f3495acbd1f47b28fa4f74168931baa7354e92013611a9b602c46a325af50e07",
+    "review-overlap.json": "e48efbbc15c7e7520ff0b16a5c22812c747db60d71bc1b0fa4883a4cacd05f0f",
     "goal-build.log": "fa5af50595a3b4fe8334e5bf41bec735c9c0e7bc56932305d62bd4d051352c6e",
     "goal-units.log": "05f8ca013babb8f07a3dbbd9686116c79e5682da902252fd18fedb1b1cf31994",
     "inventory-build.log": "62ba01e6254bf7fe1e51fcd48763b39f2d3b81b3c98266cc405130ae81e5b005",
@@ -135,6 +135,11 @@
     "fixture-tests.log": "a1c993edf2551d823eb69bf783e6d1c1a10de0bfa8fc1bd3a40c571908a1809a",
     "signed-regression.json": "4526aec54fa6363e9a3ae798d0db1cebcfee82b0ae1789f36546ecf4f7858fbc",
     "review-overlap-rumo.json": "39ec143771c8154786d2d65ec0def13bccf86c5e9ceb96d2104efd7728097c5e",
-    "cutover-tests.log": "0145f1bb7dc8f2c2405a23bfdcf7a719b72e274b7c83d3fcced87bbec0c9cadd"
+    "cutover-tests.log": "0145f1bb7dc8f2c2405a23bfdcf7a719b72e274b7c83d3fcced87bbec0c9cadd",
+    "control-link-web.log": "a8b16f0b113d94063055c491ee5f120539f81944033b3a19e71cafe41a773db9",
+    "control-link-api.log": "d4aadf03f2ead6550b5fc397303fe490f7cb494603385357a0622174d3478b5d",
+    "control-link-pre.log": "814208bbae95ed8b899e9772345afee3c2c9573c2b7f6ed57470efc6d4ca0d4c",
+    "control-link-post.log": "fa645768a629c79c25c2823a15ac88bd3eb2b83bf8e0535c61b8f7fdbd537a40",
+    "control-link-behavior.json": "a68bc943657696c922b6cfe6de1fe54605de48864046a6f363b5ed1309631120"
   }
 }

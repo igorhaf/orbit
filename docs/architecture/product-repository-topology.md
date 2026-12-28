@@ -507,3 +507,7 @@ Para cada produto em operação, o comando `node control/native-promotions.mjs -
 5. Somente ao desativar o encaminhamento, depois de redirecionar a entrada de clientes, use `SIGTERM` ou `SIGINT`. O processo espera uma troca já iniciada e deixa as conexões existentes terminarem. Fluxos longos podem prolongar essa espera. Uma queda do próprio processo exige reconciliação operacional antes de reabrir o tráfego.
 
 O encaminhamento usa uma thread dedicada, sem credenciais repassadas pelo supervisor. A seleção de versão e a contagem de conexões compartilham uma palavra atômica. Cada versão aceita até 32.767 conexões simultâneas nesse contador, sujeitas também aos limites do sistema. O teste de concorrência mantém a thread de autorização bloqueada até que um cliente em outro processo receba respostas da web e da API. Os testes também cobrem a segunda porta ocupada, solicitações concorrentes e rollback com conexões nas duas versões.
+
+### Dados de teste pelo Control local
+
+O operador pode solicitar uma prévia por produto em **Sincronizar dados de produção**. O formulário local de `/stage-sync` usa as mesmas verificações de `control/refresh-stage.mjs` para DEV e HOM. A preparação de quadros do Workspace passa pela API do destino. Cada aplicação confere a prévia novamente e só escreve na base de teste selecionada. A amostra preserva códigos locais e exclui credenciais e prontuários. O Control autentica o operador separadamente do Workspace. O atalho local do Workspace abre `http://127.0.0.1:19035/` sem transferir sessão.

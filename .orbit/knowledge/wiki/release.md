@@ -23,3 +23,9 @@ A promoção atualiza o Git local. Para verificar a versão que está atendendo 
 ## Reversão (rollback)
 
 Se uma verificação falhar, mantenha a versão estável e registre a falha. Preserve os dados e o histórico de migrações. Antes de recuperar uma versão anterior, teste a compatibilidade com o schema atual em ambiente isolado e obtenha autorização para a manutenção.
+
+### Sincronizar quadros de teste
+
+No Workspace DEV local, quem pode consultar ambientes encontra **Control** na barra superior ou no menu compacto. O link abre o painel da máquina em uma nova aba. Use o acesso de operador do Control. Em **Sincronizar dados de produção**, escolha o produto e DEV ou HOM e clique em **Ver prévia**. O banco de destino deve estar ativo e compatível. Se houver quadros ausentes no Workspace, prepare-os e confira a nova prévia antes de aplicar.
+
+A operação lê produção e atualiza somente a amostra de quadros, listas e cartões com textos mascarados. Alterações locais em conflito suspendem a aplicação. A sincronização preserva os acessos de cada ambiente. Para entrar no Workspace DEV, use o e-mail e a senha locais de `acesso-dev.env` no diretório privado do ambiente.

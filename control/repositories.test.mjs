@@ -788,3 +788,46 @@ test('operator prepares one private HOM request, detects drift, and rejects an u
     assert.equal((await get('/')).status,200);
   }finally{await server.close()}
 });
+
+test('Control previews and confirms a bounded production sample on DEV or HOM only',async t=>{
+  const {promotionApi}=await import('./promotion-api.mjs');
+  const {root}=laboratory(t),keys={...laboratoryAuthority(),stage:'laboratory'};
+  const credentials={operator:'a'.repeat(64),observer:'b'.repeat(64)},pin='c'.repeat(64);
+  const calls=[],counts={boards:1,missingBoards:0,retained:0};
+  counts.cards=counts.lists={total:2,insert:1,update:0,conflicts:0};
+  const server=promotionApi({root,keys,credentials,localOwner:true,pending:()=>[],observe:()=>assert.fail(),
+    coordinationPool:{connect:()=>assert.fail()},stageRefresh:async args=>{
+      calls.push(args);
+      const [mode,slot,key]=args;
+      if(key&&key!==pin)throw Error('sample-plan-changed');
+      if(slot==='forge-hom')throw Error('private-database-error');
+      if(mode==='--prepare')return {prepared:1};
+      return {slot,action:slot==='rumo-dev'?'review':'apply',pin,counts,applied:mode==='--apply'};
+    }});
+  const url=await server.open();
+  t.after(()=>server.close());
+  const send=(body,role='operator',origin=url)=>fetch(url+'/stage-sync',{method:'POST',body,
+    headers:{authorization:'Bearer '+credentials[role],origin,'content-type':'application/x-www-form-urlencoded'}});
+  const preview='slot=workspace-hom&action=plan';
+  assert.equal((await send(preview,'observer')).status,403);
+  assert.equal((await send(preview,'operator','https://example.org')).status,403);
+  for(const invalid of ['slot=workspace-prod&action=plan',preview+'&slot=workspace-dev',
+    'slot=workspace-dev&action=apply','slot=rumo-dev&action=prepare&pin='+pin])
+    assert.equal((await send(invalid)).status,400);
+  assert.deepEqual(calls,[]);
+  const html=await (await send(preview)).text();
+  assert.match(html,/Aplicar alterações em Workspace · HOM/);
+  assert.ok(html.includes(pin));
+  assert.deepEqual(calls[0],['--plan','workspace-hom']);
+  const apply='slot=workspace-hom&action=apply&pin=';
+  assert.equal((await send(apply+'d'.repeat(64))).status,409);
+  const done=await (await send(apply+pin)).text();
+  assert.match(done,/Dados sincronizados e verificados/);
+  assert.doesNotMatch(done,/value="apply"/);
+  assert.deepEqual(calls.at(-1),['--apply','workspace-hom',pin]);
+  assert.match(await (await send('slot=workspace-dev&action=prepare&pin='+pin)).text(),/Quadros preparados/);
+  assert.doesNotMatch(await (await send('slot=rumo-dev&action=plan')).text(),/value="apply"/);
+  const offline=await send('slot=forge-hom&action=plan');
+  assert.equal(offline.status,503);
+  assert.doesNotMatch(await offline.text(),/private-database-error/);
+});

@@ -36,6 +36,7 @@ export function nativeSettings(root,directory){
       requireState(snapshot.localOwner?.commit===revision,'control-reload-required');
       delegated=authorizeLocalOwner(snapshot.localOwner,directory);
       options.homRequests=homRequests({root,directory,keys,checkCurrent,delivery,observation:snapshot.localOwner.observation});
+      options.stageRefresh=async args=>(await import('./refresh-stage.mjs')).refresh(args);
       return snapshot.localOwner;
     }
     delegated=authorizeBootstrap(snapshot,revision,directory);

@@ -86,7 +86,43 @@ function homPanel(request,issue){
   </section>`;
 }
 
-export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,issue){
+function syncForm(slot,statuses=new Map()){
+  const options=['dev','hom'].map(stage=>Object.entries(names).filter(([id])=>id!=='core').map(([id,name])=>{
+    const key=id+'-'+stage;
+    const migration=statuses.get(key)==='Aguarda migração do catálogo';
+    return `<option value="${key}"${key===slot?' selected':''}${migration?' disabled':''}>${name} · ${stage.toUpperCase()}${migration?' (aguarda migração)':''}</option>`;
+  }).join('')).join('');
+  return `<section class="sync"><h2>Sincronizar dados de produção</h2>
+    <p>Confira os quadros, listas e cartões antes de aplicar. Os textos são mascarados e as contas locais são preservadas. Produção fica em modo de leitura.</p>
+    <form method="post" action="/stage-sync"><label>Destino <select name="slot">${options}</select></label>
+    <button name="action" value="plan">Ver prévia</button></form></section>`;
+}
+
+export function syncPage(slot,result,stale=false){
+  const id=slot.slice(0,-4);
+  const name=names[id]+' · '+slot.slice(-3).toUpperCase();
+  const panel=content=>page('Produção → '+name,`<section class="sync">${content}</section>
+    ${syncForm(slot)}<a href="/">Voltar às promoções</a>`);
+  if(!result)return panel(`<p role="alert">${stale?'Os dados mudaram. Gere outra prévia antes de aplicar.':
+    'Sincronização sem confirmação. Verifique se o banco de destino está ativo e compatível e gere outra prévia.'}</p>`);
+  if(result.prepared)return panel(`<p>Quadros preparados pelo Workspace · ${result.prepared}. Gere outra prévia para conferir as listas e cartões.</p>`);
+  const {action,counts,pin,applied}=result;
+  const rows=[['Listas',counts.lists],['Cartões',counts.cards]].map(([label,c])=>
+    `<tr><th scope="row">${label}</th><td>${c.total}</td><td>${c.insert}</td><td>${c.update}</td><td>${c.conflicts}</td></tr>`).join('');
+  const message=applied?'Dados sincronizados e verificados.':{
+    current:'Dados em dia.',review:'Há mudanças locais em conflito. Revise o destino antes de sincronizar.',
+    prepare:'Prepare os quadros pelo Workspace e confira a nova prévia.',apply:'Confira as alterações antes de aplicar.'
+  }[action];
+  return panel(`<h2>${message}</h2><p>Quadros de origem · ${counts.boards} &nbsp; Ausentes no destino · ${counts.missingBoards} &nbsp; Registros mantidos fora da amostra · ${counts.retained}</p>
+    <div class="sync-table"><table aria-label="${applied?'Alterações aplicadas':'Prévia'}">
+      <thead><tr><th>Dados</th><th>Total</th><th>Inclusões</th><th>Atualizações</th><th>Conflitos</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    ${!applied&&['prepare','apply'].includes(action)?`<form method="post" action="/stage-sync">
+      <input type="hidden" name="slot" value="${escape(slot)}"><input type="hidden" name="pin" value="${escape(pin)}">
+      <button name="action" value="${action}">${action==='prepare'?'Preparar quadros':'Aplicar alterações'} em ${name}</button></form>`:''}`);
+}
+
+export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,issue,canSync=false){
   const [supervisor,...matrix]=repositoryMatrix(root);
   const databaseLabels={prepared:'Banco preparado',absent:'Banco pendente',stale:'Revisão diferente',
     'in-use':'Verificar processo','migration-required':'Aguarda migração do catálogo',unverified:'Banco não verificado'};
@@ -141,14 +177,14 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,
       <thead><tr><th scope="col">Produto</th><th scope="col">DEV → HOM</th><th scope="col">HOM → PROD</th></tr></thead>
       <tbody>${rows}</tbody></table></section>
     <p class="note">A promoção atualiza o Git local. A publicação e a troca da versão em execução são etapas separadas.</p>
-    <details class="technical"><summary>Dados de teste · Produção → DEV ou HOM</summary>
+    ${canSync&&!interrupted?syncForm("workspace-dev",statuses): `<details class="technical"><summary>Dados de teste · Produção → DEV ou HOM</summary>
       <p>O Control reproduz quadros, listas e cartões com textos mascarados. Mantém os códigos locais e preserva alterações feitas no destino. Não copia contas, credenciais ou prontuários.</p>
       <p>Para visualizar a carga, execute na raiz do supervisor o comando do destino. A prévia não grava dados.</p>
       ${Object.entries(names).filter(([id])=>id!=='core').map(([id,name])=>`<details><summary>${name}</summary>
         <p>DEV<br><code>node control/refresh-stage.mjs --plan ${id}-dev</code></p>
         <p>Homologação<br><code>node control/refresh-stage.mjs --plan ${id}-hom</code></p></details>`).join('')}
       <p>O banco de destino precisa estar ativo. A preparação de quadros e a aplicação são operações manuais do Control.</p>
-    </details>
+    </details>`}
     ${technicalDetails(supervisor,matrix,statuses,request)}`);
 }
 
