@@ -1,3 +1,5 @@
+import {nativeGoal} from './project-bindings.mjs';
+import {predictiveOnly} from './dispatch-bindings.mjs';
 // Local supervisor operation for an operator-authorized Goal. A plan digest
 // prevents a stale checkout. It is never an authorization for a card run.
 import {lstatSync,mkdirSync,realpathSync,readFileSync} from 'node:fs';
@@ -54,17 +56,24 @@ export function goalBranchPlan(root,id,base,slug){
     receipt:fingerprint(JSON.parse(readFileSync(join(root,'control/verified-dev.json'))))};
 }
 
+// Bind the supervisor plan and its recheck to the very same native board revision.
+async function checkedPlan(root,id,base,slug){
+  const plan=goalBranchPlan(root,id,base,slug);
+  if(predictiveOnly(id))plan.origin=await nativeGoal(id,slug);
+  return plan;
+}
+
 export async function prepareGoalBranch(root,id,base,slug,expected,pool){
-  const review=()=>{
-    const plan=goalBranchPlan(root,id,base,slug);
+  const review=async()=>{
+    const plan=await checkedPlan(root,id,base,slug);
     requireState(fingerprint(plan)===expected,'stale-goal-plan');
     return plan;
   };
-  review();
+  await review();
   const {composition,storage}=layout(root),repo=join(storage,id+'.git');
   const component=composition.components.find(row=>row.id===id);
   return withGoalLease({root,component,repo,operation:expected,pool,signal:AbortSignal.timeout(60000)},async lease=>{
-    const plan=review();
+    const plan=await review();
     await lease.assertActive();
     const path=join(root,destination(root,id,slug,true));
     await lease.mutate(repo,['worktree','add','--quiet','--no-track','-b',plan.branch,path,plan.source.commit]);
@@ -85,7 +94,7 @@ if(process.argv[1]===import.meta.filename){
   requireState(mode==='--plan'&&process.argv.length===6||
     mode==='--prepare'&&process.argv.length===7&&/^[a-f0-9]{64}$/.test(expected),'invalid-goal-command');
   if(mode==='--plan'){
-    const plan=goalBranchPlan(supervisor,id,base,slug);
+    const plan=await checkedPlan(supervisor,id,base,slug);
     console.log(JSON.stringify({plan,digest:fingerprint(plan),prepared:false},null,2));
   }else{
     const result=await withForgePeer(pool=>prepareGoalBranch(supervisor,id,base,slug,expected,pool));

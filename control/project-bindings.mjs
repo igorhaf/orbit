@@ -7,7 +7,7 @@ import {join,resolve} from 'node:path';
 import {runtimeEnvironment,runtimeEnvironmentPath} from '../tools/orbit/plugin-state.mjs';
 import {parsePlanningMap,publishPlanningMap} from '../tools/orbit/planning-map.mjs';
 import {layout,repositoryMatrix,verifyDispatchInputs,verifyInitialComposition} from './inventory.mjs';
-import {currentBindings,publishBindings} from './dispatch-bindings.mjs';
+import {currentBindings,publishBindings,predictiveOnly} from './dispatch-bindings.mjs';
 import {exportContexts} from './context-export.mjs';
 import {promotionStatus} from './board-promotions.mjs';
 
@@ -30,7 +30,7 @@ function host(id,port,stage){
   const {Client}=createRequire(join(root,runtime.app,'apps/api/package.json'))('pg');
   const email=env.ORBIT_BOOTSTRAP_ROOT_EMAIL?.trim().toLowerCase();
   ensure(email,'missing-owner');
-  async function inspect(){
+  async function inspect(native){
     const db=new Client({connectionString:env.DATABASE_URL,connectionTimeoutMillis:4000,statement_timeout:5000});
     try{
       await db.connect();
@@ -40,6 +40,21 @@ function host(id,port,stage){
       const owners=await db.query('SELECT id FROM users WHERE lower(email)=$1 AND email_verified AND NOT disabled AND is_root',[email]);
       ensure(owners.rows.length===1,'missing-verified-owner-'+id);
       const owner=owners.rows[0].id;
+      if(native){
+        const {rows}=await db.query(`SELECT c.id AS card,c.card_revision AS revision,b.id AS board
+          FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+          JOIN workspace_repository_catalog r USING(project_environment_id)
+          WHERE c.id=$1 AND r.component_id=$2 AND b.closed_at IS NULL AND NOT b.is_inbox AND NOT b.is_collection
+          AND NOT c.completed AND c.archived_at IS NULL AND l.archived_at IS NULL AND c.kind='normal'
+          AND c.mirror_source_id IS NULL AND NOT EXISTS(SELECT 1 FROM vault_items WHERE card_id=c.id)
+          AND EXISTS(SELECT 1 FROM card_facet_revisions f WHERE f.card_id=c.id AND f.facet='development'
+            AND f.revision=1 AND f.request_key='goal-'||c.id::text)
+          AND EXISTS(SELECT 1 FROM checklist_items i JOIN checklists k ON k.id=i.checklist_id
+            WHERE i.card_id=c.id AND k.title='Prompts do Goal' AND NOT i.completed)`,[native.card,native.component]);
+        ensure(rows.length===1,'missing-active-native-board-goal');
+        await db.query('ROLLBACK');
+        return rows[0];
+      }
       const projects=(await db.query('SELECT id,name,local_path,is_internal_orbit FROM ai_projects WHERE owner_id=$1',[owner])).rows;
       await db.query('ROLLBACK');
       return {owner,identity:JSON.stringify(identity),projects};
@@ -59,6 +74,13 @@ function host(id,port,stage){
     return (path,body,method,statusOnly)=>request(path,body,token,method,statusOnly);
   }
   return {inspect,authorize,email,runtime,map:parsePlanningMap(env.ORBIT_FORGE_CODEX_PROJECT_MAP)};
+}
+
+export async function nativeGoal(component,slug){
+  const card=slug.replace(/^predictive-/,'');
+  ensure(predictiveOnly(component)&&slug==='predictive-'+card&&idPattern.test(card),'expected-predictive-goal-card-uuid');
+  const workspace=host('prod',4000,layout(root).composition.dispatch.hostStage);
+  return workspace.inspect({component,card});
 }
 
 export function workspaceState(c,rows){
@@ -190,14 +212,16 @@ export async function bindings(operation='--inspect'){
     checkCatalog(composition.components,await authorize(repositoryPath,undefined,'GET'));
     verifyDispatchInputs(root,before);
   }
+  // The catalog remains complete. Only eligible targets get a writable dispatch binding.
+  const writable=plans.filter(p=>!predictiveOnly(p.id));
   if(operation==='--link'){
     const path=runtimeEnvironmentPath(root,forge.runtime),original=readFileSync(path,'utf8');
     const cfg=createRequire(join(root,forge.runtime.app,'package.json'))('dotenv').parse(original);
     ensure(JSON.stringify(parsePlanningMap(cfg.ORBIT_FORGE_CODEX_PROJECT_MAP))===JSON.stringify(forge.map),'host-map-changed');
-    const next=linkProjects(storage,plans,forge.map,path,original,()=>verifyDispatchInputs(root,before));
+    const next=linkProjects(storage,writable,forge.map,path,original,()=>verifyDispatchInputs(root,before));
     forge.map=parsePlanningMap(runtimeEnvironment(root,forge.runtime).ORBIT_FORGE_CODEX_PROJECT_MAP);
     ensure(JSON.stringify(next)===JSON.stringify(forge.map),'mapping-publication-failed');
-    ensure(currentBindings(storage,plans).every(Boolean),'binding-drift');
+    ensure(currentBindings(storage,writable).every(Boolean),'binding-drift');
   }
   const pins=currentBindings(storage,plans);
   return plans.map((p,i)=>({component:p.id,pinned:pins[i],forge:Boolean(p.targetId),workspace:Boolean(p.sourceId),
@@ -215,6 +239,7 @@ export function developmentPolicy({dispatch,components},matrix,id){
     surface:dispatch.surface,
     executor:dispatch.executor,
     platformBranches:dispatch.nativeComponents.map(name=>components.find(c=>c.id===name).branches[hostStage]),
+    generation:predictiveOnly(id)?'predictive-board-only':'goal',
     writeScope:goal.writeScope,
     bases:goal.baseStages.map(stage=>component.branches[stage]),
     integrateInto:component.branches[goal.integrationStage],

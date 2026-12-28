@@ -15,11 +15,13 @@ test('stable platform hosts serve product Goals while HOM only validates',()=>{
   for(const stage of ['dev','hom','other',''])assert.throws(()=>checkDispatchHost(stage,'prod'),/dispatch-stage/);
   for(const stage of ['prod',undefined])assert.doesNotThrow(()=>checkDispatchHost(stage,'prod'));
   assert.throws(()=>checkDispatchHost(undefined,'hom'),/dispatch-stage/);
+  for(const id of ['example-b','fixture'])composition.components.push({id,branches:{dev:id+'-dev',hom:id+'-hom',prod:id}});
   const matrix=composition.components.flatMap(({id})=>['dev','hom','prod'].map(stage=>({
     component:id,stage,commit:((id==='workspace'&&stage==='dev')||(id==='forge'&&stage!=='prod')?'b':'a').repeat(40)
   })));
   for(const id of ['example-b','fixture']){
     const policy=developmentPolicy(composition,matrix,id);
+    assert.equal(policy.generation,'goal');
     assert.equal(policy.hostStage,'prod');
     assert.equal(policy.surface,'workspace');
     assert.equal(policy.executor,'forge');
@@ -30,6 +32,7 @@ test('stable platform hosts serve product Goals while HOM only validates',()=>{
     assert.equal(policy.homologation,'validation-only');
     assert.deepEqual(policy.promotions.map(p=>p.waiting),[['workspace'],['forge']]);
   }
+  for(const id of ['core','forge'])assert.equal(developmentPolicy(composition,matrix,id).generation,'predictive-board-only');
   assert.throws(()=>developmentPolicy(composition,matrix,'unknown'),/unknown-development-target/);
 });
 
@@ -58,7 +61,7 @@ test('registration checks the entire catalog before probing a route without a us
   for(const [status,route] of [[400,'invalid-input-rejected'],[401,'unauthorized'],[403,'forbidden'],
     [404,'route-not-found'],[503,'unexpected-response'],[201,'unexpected-response']]){
     calls.length=0;
-    assert.deepEqual(await check({supervisor,repositories},status),{catalog:5,route,status});
+    assert.deepEqual(await check({supervisor,repositories},status),{catalog:components.length,route,status});
     assert.deepEqual(calls,[[url,undefined,'GET'],[url+'/workspace/project',{},'POST',true]]);
   }
 });
@@ -172,8 +175,8 @@ test('dispatch verifies restrictive pins before exposing a project and resumes a
   const prior={[randomUUID()]:randomUUID()};
   const original='KEEP=true\nORBIT_FORGE_CODEX_PROJECT_MAP='+JSON.stringify(prior)+'\n';
   writeFileSync(file,original,{mode:0o600});
-  const plans=[{id:'core',sourceId:randomUUID(),targetId:randomUUID(),
-    dev:{component:'core',stage:'dev',branch:'core-dev',commit:'a'.repeat(40)}}];
+  const plans=[{id:'workspace',sourceId:randomUUID(),targetId:randomUUID(),
+    dev:{component:'workspace',stage:'dev',branch:'workspace-dev',commit:'a'.repeat(40)}}];
   const link=(recheck,content=original)=>linkProjects(base,plans,prior,file,content,recheck);
   assert.throws(()=>link(()=>false),/invalid-dev-dispatch/);
   assert.throws(()=>readFileSync(pins),{code:'ENOENT'});

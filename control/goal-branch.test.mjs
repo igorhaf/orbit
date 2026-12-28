@@ -38,7 +38,7 @@ function fixture(t){
   const lock=JSON.stringify({schemaVersion:1,baseline:head(root),components:initial});
   writeFileSync(join(root,'orbit.composition.lock.json'),lock);
   writeFileSync(join(storage,'initial-composition.json'),lock);
-  const dev=join(root,'products/dev/fixture');
+  const dev=join(root,'products/dev/workspace');
   writeFileSync(join(dev,'file'),'next');
   git(dev,'commit','-am','next');
   mkdirSync(join(root,'control'));
@@ -51,22 +51,23 @@ function fixture(t){
 
 test('a Goal gets only its pinned DEV or HOM tree, never a permanent branch',async t=>{
   const root=fixture(t),before=repositoryMatrix(root);
-  for(const args of [['fixture','prod','review'],['other','dev','review'],['fixture','dev','../outside'],['fixture','dev','--detach']])
+  for(const args of [['workspace','prod','review'],['other','dev','review'],['workspace','dev','../outside'],['workspace','dev','--detach']])
     assert.throws(()=>goalBranchPlan(root,...args),/invalid-goal-target/);
-  const plan=base=>goalBranchPlan(root,'fixture',base,'review-'+base);
+  await assert.rejects(prepareGoalBranch(root,'core','dev','no-origin','0'.repeat(64),null),/expected-predictive-goal/);
+  const plan=base=>goalBranchPlan(root,'workspace',base,'review-'+base);
   await withFixtureDatabases(async (_,pool)=>{
     for(const stage of ['dev','hom']){
       const expected=plan(stage),slug='review-'+stage;
-      assert.equal(expected.integration.branch,'fixture-dev');
-      assert.equal(expected.source.branch,'fixture-'+stage);
+      assert.equal(expected.integration.branch,'workspace-dev');
+      assert.equal(expected.source.branch,'workspace-'+stage);
       const path=join(root,expected.checkout);
-      await assert.rejects(prepareGoalBranch(root,'fixture',stage,slug,'0'.repeat(64),pool),/stale-goal-plan/);
+      await assert.rejects(prepareGoalBranch(root,'workspace',stage,slug,'0'.repeat(64),pool),/stale-goal-plan/);
       assert.equal(existsSync(path),false);
-      const result=await prepareGoalBranch(root,'fixture',stage,slug,fingerprint(expected),pool);
+      const result=await prepareGoalBranch(root,'workspace',stage,slug,fingerprint(expected),pool);
       assert.ok(result.prepared&&!result.integrated&&!result.published);
       assert.equal(head(path),expected.source.commit);
       assert.equal(git(path,'branch','--show-current'),expected.branch);
-      assert.equal(readFileSync(join(path,'file'),'utf8'),stage==='dev'?'next':'fixture');
+      assert.equal(readFileSync(join(path,'file'),'utf8'),stage==='dev'?'next':'workspace');
       writeFileSync(join(path,'file'),'pending');
       assert.throws(()=>plan(stage),/goal-branch-exists/);
       assert.equal(readFileSync(join(path,'file'),'utf8'),'pending');
@@ -76,10 +77,10 @@ test('a Goal gets only its pinned DEV or HOM tree, never a permanent branch',asy
   const parent=join(root,'.orbit/local/goal-worktrees');
   symlinkSync(join(root,'products/hom/forge'),join(parent,'forge'));
   assert.throws(()=>goalBranchPlan(root,'forge','dev','review'),/unsafe-goal-directory/);
-  mkdirSync(join(parent,'fixture','other'));
-  assert.throws(()=>goalBranchPlan(root,'fixture','dev','other'),/goal-path-occupied/);
-  writeFileSync(join(root,'products/hom/fixture/file'),'local');
-  assert.throws(()=>goalBranchPlan(root,'fixture','hom','fix'),/unverified-hom-base/);
-  writeFileSync(join(root,'products/dev/fixture/file'),'local');
-  assert.throws(()=>goalBranchPlan(root,'fixture','dev','fix'),/unexpected-dev-checkout/);
+  mkdirSync(join(parent,'workspace','other'));
+  assert.throws(()=>goalBranchPlan(root,'workspace','dev','other'),/goal-path-occupied/);
+  writeFileSync(join(root,'products/hom/workspace/file'),'local');
+  assert.throws(()=>goalBranchPlan(root,'workspace','hom','fix'),/unverified-hom-base/);
+  writeFileSync(join(root,'products/dev/workspace/file'),'local');
+  assert.throws(()=>goalBranchPlan(root,'workspace','dev','fix'),/unexpected-dev-checkout/);
 });

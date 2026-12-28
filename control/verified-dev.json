@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "895761923f7d87d92a4c002da69620ee02658af7",
-  "verification": "dev-core-sidebar-health-plugin-exports-core-api-and-contexts",
+  "supervisor": "bc29c2ad1cb9c1451dca19f379bff97c041cc4e3",
+  "verification": "dev-predictive-policy-health-plugin-exports-core-api-and-contexts",
   "components": [
     {
       "id": "workspace",
-      "commit": "90102ac42f562f8a6f3916a3070802dc7442e43e",
-      "tree": "b1d30294c331e8eaf429fb999ef298b55d815112",
+      "commit": "4cf1c03410e99719b7063e75ed1f8391a37b6ef2",
+      "tree": "75e251bde5f09ef5172e53dca44b5e2f0bfb044c",
       "branch": "workspace-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",

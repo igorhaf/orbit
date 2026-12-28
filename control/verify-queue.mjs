@@ -8,7 +8,7 @@ import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
 import {cardFixture} from './fixture-cards.mjs';
 import {linkProjects} from './project-bindings.mjs';
-import {publishBindings} from './dispatch-bindings.mjs';
+import {publishBindings,predictiveOnly} from './dispatch-bindings.mjs';
 import {readFileSync,realpathSync,mkdtempSync,mkdirSync,rmSync,writeFileSync} from 'node:fs';
 import {withSignedGateways} from './fixture-gateways.mjs';
 import {withFixtureDatabases} from './fixture-postgres.mjs';
@@ -277,17 +277,18 @@ async function verifyQueue(){
   verifyInitialComposition(root);
   const before=repositoryMatrix(root);
   const {composition}=layout(root);
+  const writable=composition.components.filter(c=>!predictiveOnly(c.id));
   assertClean(composition.components);
   await withFixtureDatabases(async (source,forge)=>{
     const base=pinned?mkdtempSync(join(tmpdir(),'orbit-pinned-queue-')):null;
     let rows;
     try{
       const fixture=base?fixtureMount(base,composition,before):null;
-      rows=await rehearse(source,forge,composition.components,fixture,before);
+      rows=await rehearse(source,forge,writable,fixture,before);
     }finally{if(base)rmSync(base,{recursive:true,force:true});}
     assert.deepEqual(repositoryMatrix(root),before);
     assertClean(composition.components);
-    if(rows.every(row=>row.status==='verified'))assert.equal(new Set(rows.map(row=>row.fileHash)).size,composition.components.length);
+    if(rows.every(row=>row.status==='verified'))assert.equal(new Set(rows.map(row=>row.fileHash)).size,writable.length);
     console.log(JSON.stringify(rows,null,2));
     if(rows.some(row=>row.status!=='verified'))process.exitCode=1;
   });

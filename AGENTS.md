@@ -233,3 +233,11 @@ O diretório backup é privado e fica fora de Git, descoberta, indexação, cont
 ## Navegação lateral
 
 A barra lateral de navegação é um componente genérico do Core. Workspace e Forge usam a mesma projeção, sem painel, aba ou destino de arraste do Inbox. Cada aplicação fornece os modelos e os links autorizados dos seus plugins.
+
+## Melhorias preditivas do Core e do Forge
+
+Esta regra prevalece sobre instruções anteriores de geração automática. Core e Forge só recebem melhorias preditivas originadas em um Goal ativo do próprio quadro nativo da Orbita. Use contratos, scripts, geradores determinísticos, fixtures e stubs identificados para reproduzir e validar a necessidade. Não use IA para gerar ou aplicar alterações automáticas nesses repositórios. O Forge continua conciliando e executando demandas autorizadas dos demais produtos.
+
+Quando um produto precisar de uma capacidade ausente, interrompa o trabalho dependente e registre no cartão a capacidade e o componente responsável. Encaminhe um Goal ao quadro nativo correspondente, sem copiar contexto privado do produto ou abrir execução automática. Se faltar quadro, lista ou acesso, mantenha o bloqueio e tente encaminhar quando o destino estiver disponível. A liberação exige a conclusão do Goal e a confirmação de que o recurso está disponível no produto. Uma simulação ou stub não comprova disponibilidade.
+
+O Control usa `node control/goal-branch.mjs --plan <core|forge> dev predictive-<UUID-do-Goal>` para validar a origem no Workspace estável. A preparação revalida quadro e revisão. O catálogo permanece completo e os dois alvos ficam fora do despacho automático.

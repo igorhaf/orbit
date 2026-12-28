@@ -6,6 +6,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {join} from 'node:path';
 
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
+export const predictiveOnly=id=>id==='core'||id==='forge';
 const schema='orbit.dev-dispatch/1';
 function ensure(ok){if(!ok)throw Error('invalid-dev-dispatch');}
 function validate(document){
@@ -13,7 +14,7 @@ function validate(document){
   ensure(document.schema===schema&&Array.isArray(rows)&&rows.length>0&&rows.length<=32);
   for(const key of ['sourceId','targetId','component'])ensure(new Set(rows.map(row=>row[key])).size===rows.length);
   for(const {component,branch,commit,sourceId,targetId} of rows){
-    ensure(/^[a-z][a-z0-9-]{0,63}$/.test(component)&&branch===component+'-dev'&&
+    ensure(!predictiveOnly(component)&&/^[a-z][a-z0-9-]{0,63}$/.test(component)&&branch===component+'-dev'&&
       /^[a-f0-9]{40}$/.test(commit)&&uuid.test(sourceId)&&uuid.test(targetId));
   }
   return rows;
