@@ -10,6 +10,10 @@ As páginas de produto ficam na branch DEV do respectivo repositório. Os links 
 | Gastro Oceânica | [Abrir](../../../products/dev/gastro-oceanica/.orbit/knowledge/wiki/index.md) | [Schema](../../../products/dev/gastro-oceanica/.orbit/cards/schema.json) |
 | Rumo | [Abrir](../../../products/dev/rumo/.orbit/knowledge/wiki/index.md) | [Schema](../../../products/dev/rumo/.orbit/cards/schema.json) |
 
+## Integração dos produtos
+
+Consulte [Responsabilidades por produto](responsabilidades.md) para entender as diferenças de código e [Entrega de uma revisão](release.md) para conferir o fluxo de promoção.
+
 ## Consultar uma wiki
 
 Para pesquisar a página inicial de uma versão DEV verificada, execute `node control/product-knowledge.mjs --wiki workspace "repositórios"` na raiz. Substitua `workspace` por `forge`, `core`, `gastro-oceanica` ou `rumo` conforme o projeto. O resultado mostra a branch, o commit e as seções encontradas. A consulta é local e independente da pesquisa geral do OKE.

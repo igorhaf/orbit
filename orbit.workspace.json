@@ -16959,6 +16959,1396 @@
           "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
         }
       ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "A coleta das operações ocorre no Forge. O Workspace verifica acesso e solicita medições pelo gateway.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregação e filtros",
+          "sha256": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c"
+        },
+        {
+          "runtime": "prod",
+          "role": "Consulta autorizada",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/calendar/calendar.spec.ts",
+      "reason": "A suíte conjunta exercita Calendar e Trello apenas onde a integração de referência faz parte dos testes.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Compatibilidade do catálogo",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Calendário isolado",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "prod",
+          "role": "Calendário isolado",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Coexistência com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "A composição de módulos depende do domínio. Os controladores de execução, planejamento, prontuário e atividades pessoais têm registros diferentes.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução de engenharia",
+          "sha256": "f9c9698fc29d55a05d6b71d7a4b2e5dc3218a91d219f27598ece3d4002451e96"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Operações clínicas",
+          "sha256": "ab8cc428985c4409459ab4b4ba9a612f4a58d046d9467bc3610a1f8796f27280"
+        },
+        {
+          "runtime": "prod",
+          "role": "Quadros e planejamento",
+          "sha256": "5bad9f25e12a7b489cfeeee58d9c5a106eadbe0b13d51eab0211ed5a1e878fcd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização pessoal",
+          "sha256": "9d9ca45517218fa83b84416fc3647456732961075583727c02b3ee1dba8059e2"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "reason": "O Forge conduz o processo e associa o projeto de execução. O Workspace autoriza o ator e controla sessões e reconciliação de demandas.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Serviço de execução",
+          "sha256": "ce192727e079f65f5d1429cb1cc57ac4968dd31b47ce05e28e5a413433fb2c62"
+        },
+        {
+          "runtime": "prod",
+          "role": "Controlador de planejamento",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/transport.ts",
+      "reason": "O processo local usa o transporte do Forge. O cliente do Workspace valida a origem e assina o pedido para o gateway.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Transporte do processo",
+          "sha256": "1dae473e25468cfccfd1664f4b9de86742ab3e1bcc1beb1de9d60159a064bb28"
+        },
+        {
+          "runtime": "prod",
+          "role": "Cliente HTTP autenticado",
+          "sha256": "ffb0b20458828a0a81cb5e900324670fb620e453cfe38d07b358e3125f2deb2b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/contract.spec.ts",
+      "reason": "Os testes de catálogo do Forge e do Rumo verificam o contrato de Trello. Os demais preservam o contrato de plugins do próprio host.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Contrato com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato clínico",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato de engenharia",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Contrato com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/webhooks.spec.ts",
+      "reason": "O Workspace testa a distribuição do evento a várias inscrições, inclusive a exclusão de inscrições inativas. As demais suítes mantêm os casos comuns de entrega e idempotência.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Entrega comum",
+          "sha256": "aab294f9eabb9de387f2b02db4b4e636ef89dc6095cddc5169ce1af6df0b2016"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Entrega comum",
+          "sha256": "aab294f9eabb9de387f2b02db4b4e636ef89dc6095cddc5169ce1af6df0b2016"
+        },
+        {
+          "runtime": "prod",
+          "role": "Seleção de inscrições",
+          "sha256": "15deafed5d2c1798af0d43d32402064819994dc264d0b638afe41896e2ccd753"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Entrega comum",
+          "sha256": "aab294f9eabb9de387f2b02db4b4e636ef89dc6095cddc5169ce1af6df0b2016"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/board/[id]/page.tsx",
+      "reason": "A rota de quadro atende aos fluxos de engenharia e gestão. A Gastro Oceânica desativa a página genérica no fluxo clínico.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Quadro técnico",
+          "sha256": "6209941867e40efaf634c8b0a5648547abd45935f0b4925bde327461b581eb8d"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Rota clínica protegida",
+          "sha256": "5ffadf7c41b30da38cff92060333acaae77c6e19b3583bb6ea065eb542564372"
+        },
+        {
+          "runtime": "prod",
+          "role": "Quadro de desenvolvimento",
+          "sha256": "1ec82ebc5b5d022f60e1abed677d3e9961c81ed91e6e0c7682255db2b7403859"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Quadro de tarefas",
+          "sha256": "5e639ab3121dad7f6cb65b917143c788a6e11f7fcb18ebf28d1aef3acd04e94b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/boards/page.tsx",
+      "reason": "O diretório do Workspace leva o projeto de ambiente em conta. A Gastro Oceânica orienta a navegação para o atendimento.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Diretório técnico",
+          "sha256": "b702f651a6ae21e2b17497c708a077de48607e1f40a522fda59f34f4abf5acf0"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Rota de quadros desativada",
+          "sha256": "82a1d24fbf0aac25818a65c90cdc4517634c1814f2c87b4959b605bdcfbf09f4"
+        },
+        {
+          "runtime": "prod",
+          "role": "Diretório de projetos",
+          "sha256": "dc1cc7f039524274286c5598eb81894107f592cf012b61654e3fc9ea2c6f6a44"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Projetos pessoais",
+          "sha256": "b702f651a6ae21e2b17497c708a077de48607e1f40a522fda59f34f4abf5acf0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/globals.css",
+      "reason": "O tema, a tipografia e os seletores de composição são específicos da interface de cada produto.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Estilos do Forge",
+          "sha256": "0d892cb3e308884ed7367581c9ae04037203f5653539020df538749ea743d76b"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Tipografia clínica",
+          "sha256": "d725f8e71c3cb8485d19fddc9bc3fd7015ed341788821244bed65849ef8a56d7"
+        },
+        {
+          "runtime": "prod",
+          "role": "Estilos do Workspace",
+          "sha256": "666c15778be1f60015968c3af341152f8ee760face59389a0414ad9a0d5d9759"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Tema do Rumo",
+          "sha256": "70d2b4bead0310ce42507c7c8c91c62becdeccad224ba7cf7ff04a93acee8c1a"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/page.tsx",
+      "reason": "A página inicial apresenta o domínio local. A visão de operações clínicas e os diretórios de quadros têm ações e dados diferentes.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Início de engenharia",
+          "sha256": "16b3975a57d04d1e109db931d07ffad6e23ea8267928fba3091a9f6f83787afb"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Visão de operações",
+          "sha256": "1bd3619de5d8291e4d2ca9c690e4d3d234a9292471ad2ccc3527b502c86d20d6"
+        },
+        {
+          "runtime": "prod",
+          "role": "Busca e projetos",
+          "sha256": "e354c86e3c7d37a707750a161dd19c267b450f8e84851f192c12ce0ec238779e"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Início de gestão pessoal",
+          "sha256": "a11f381e9ab5f19cef689c8c05fc9a5245cbf2991414e15b6ea634dadf10ba3c"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/profile/page.tsx",
+      "reason": "As preferências comuns coexistem com painéis habilitados por produto, incluindo administração de unidades clínicas e segurança da conta.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Perfil de engenharia",
+          "sha256": "4c0e0c2789cf49fea4a43a89ae77d9a7fc211665f6f59fd6e462e469d34f5827"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Perfil e unidades",
+          "sha256": "f509a26fd7847baccc6f09d4f3f3235a02c8e69eba0b93a69c038c455efd1196"
+        },
+        {
+          "runtime": "prod",
+          "role": "Perfil do Workspace",
+          "sha256": "b993ba7c729e50d4af1e79c02fcfee71c6ea7ff55e458a60b4f50bfdbd62a100"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Perfil do Rumo",
+          "sha256": "40b62f2db97a47020ba88bdfb7b3061d59e7451e2f01db4755f565d263b95aea"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/board-list.tsx",
+      "reason": "A lista no Rumo trata mapeamento para Trello. As outras variantes compõem os controles de cartão de cada produto.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Lista técnica",
+          "sha256": "cc302e603b6f2198c57e7a4e17198ea2eb4fff87e8d2e0d595e590761174493f"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Lista local",
+          "sha256": "cc302e603b6f2198c57e7a4e17198ea2eb4fff87e8d2e0d595e590761174493f"
+        },
+        {
+          "runtime": "prod",
+          "role": "Lista de desenvolvimento",
+          "sha256": "ebfcaac26eafe21a123976213f58ba10fe69f7887bafadd16d2987d8c39a4e86"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Lista com mapeamento",
+          "sha256": "de6d13a44537a714e383bf52efaf8d63119c196f0ca9798ae3790e7fede9f302"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/board-tools.tsx",
+      "reason": "Os controles de quadro variam conforme as permissões e os conectores do host. As opções específicas de Trello ficam no Rumo.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Ferramentas de engenharia",
+          "sha256": "dcf3565ef02be2a18bb9399b31aa2464f67e650e32e96822dea4a59cebdd2c9a"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Ferramentas locais",
+          "sha256": "7dc76c86ff7d67e3fc215caccb602c4c8772aa9c5687f973b9bd4ebf4089cc2b"
+        },
+        {
+          "runtime": "prod",
+          "role": "Ferramentas de projeto",
+          "sha256": "5569b61ec76fe082faac2c59b136eab9134fa70c83cfd11a2feba89b6d1c2857"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Ferramentas de integração",
+          "sha256": "eb2afee35fb0d4066b26ae8e0c9dabad9d35fa49b81e13fecf38bd188e552a0f"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/card-dialog.tsx",
+      "reason": "O Workspace exibe a identidade nativa e os dados da demanda. O Rumo compõe o diálogo com seu ponto de extensão de cartões.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Cartão técnico",
+          "sha256": "3b4cb105030b102ddd3b58ee9d8603989f67d2f026c2de1284bed835ba820532"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Cartão de colaboração clínica",
+          "sha256": "690690d5f7936ec12c66a161c9c1fc9e278475440c8c432f0d869bed674ddf18"
+        },
+        {
+          "runtime": "prod",
+          "role": "Demanda identificada",
+          "sha256": "cb2649cc9c7c956ba59bdb020573c8c8ce7d268c232ac136741f9cb6a2c2a1b9"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Tarefas e marketplace",
+          "sha256": "04d1d3fa4cb39fea006fb794bc84fb363dffc3b9e16fd48a6983763df77eec2f"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/orbit-shell-ui.tsx",
+      "reason": "O shell monta a navegação do host, incluindo seleção de projetos no Workspace e painéis de atendimento na Gastro Oceânica.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Bancada de execução",
+          "sha256": "6c8d8c52133a64a47aa16818a33ca9d880eb9c3817dc21157e09bba7601a921f"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Prontuários e agenda",
+          "sha256": "4d4386d574696aa426d6b13f85d67f3ac8b4dce6c5a871d45fbfaeda612826dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Navegação de projetos",
+          "sha256": "a8abe6e9c10d4800e9c2c0924ff5a3823a86f58111a67dc99db30f6a5ebb84d0"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Navegação pessoal",
+          "sha256": "be731483af061797d89bd4403ffb76f20c063865b9d287a4b3e25eb855ced366"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/ui.tsx",
+      "reason": "A fachada de exportações acompanha os componentes disponíveis no shell, como criação de quadro e painéis clínicos.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Fachada técnica",
+          "sha256": "00ac933297e3da07c8213f82f4109191c9345b44b2b6daf395b901732bd1258b"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Fachada clínica",
+          "sha256": "f6d023158a1b440b945113336657a70bcc54f1bc9dda388440aca463e23e5ee4"
+        },
+        {
+          "runtime": "prod",
+          "role": "Fachada de projetos",
+          "sha256": "ffc7a94a86b742ddd4b79da197220dfc42612d14b53025302f036a2524fe3b7c"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Fachada pessoal",
+          "sha256": "00ac933297e3da07c8213f82f4109191c9345b44b2b6daf395b901732bd1258b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+      "reason": "O feed do Workspace consome entradas autorizadas. A variante do Forge trata o diagnóstico de execução. A existência do arquivo não atesta a montagem do painel.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Diagnóstico de execução",
+          "sha256": "4834ebf87f3c3d9cb3d91912708338eed090a8c20b73d4d0fc7cd2a729ae17d2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Atividade autorizada",
+          "sha256": "7970300506ed47bec63678841210497c03d68edca6b37a687b139d8218ecaebb"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/Sidebar.tsx",
+      "reason": "O painel do Workspace organiza seleção de alvo e reconciliação. A cópia do Forge mantém controles de contexto próprios, sem autorizar a exposição do painel.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Componente técnico local",
+          "sha256": "ad9b0d728464b942047fa384e517a0164b43a2126639d432a1537a21735e3f11"
+        },
+        {
+          "runtime": "prod",
+          "role": "Assistente do Workspace",
+          "sha256": "b94641e9da6301197861adf85b23219686bdd50f9e6affe10836b6fe808ea8e6"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/sidebar.css",
+      "reason": "Os seletores do painel acompanham seus componentes locais. O Workspace inclui controles de reconciliação e apresentação dos cartões.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Estilos de execução",
+          "sha256": "ccbea01e95fa6c44e3baa582edfedd6d4d68ed06f8e0d3897510d330c5bc2ae5"
+        },
+        {
+          "runtime": "prod",
+          "role": "Estilos de reconciliação",
+          "sha256": "44542a67c59393ee9be59a5f0249f5dd4ca81d037c636f8b9ab439c71272d3b4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/workspaces/WorkspacesPage.tsx",
+      "reason": "Ao criar quadros no Workspace, o Grupo permanece separado do projeto de ambiente. A Gastro Oceânica organiza unidades.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Grupos de engenharia",
+          "sha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Unidades clínicas",
+          "sha256": "cbec4e0d32fc62e10e3d413697f335819d150fcf334bc6b26c38564a091c0f53"
+        },
+        {
+          "runtime": "prod",
+          "role": "Grupos e projetos",
+          "sha256": "b5eeba4fcd8c9620b3b149a41770ae6845d758d8aced03ec43770f58c0bda505"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Grupos pessoais",
+          "sha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "A composição de módulos depende do domínio. Os controladores de execução, planejamento, prontuário e atividades pessoais têm registros diferentes.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução de engenharia",
+          "sha256": "c27d07492215e06b8c09990f52a15e539ff0f332bf9ba43207ccf36d350ac564"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Operações clínicas",
+          "sha256": "fc76f3a1f83f70ecb08129045c8ef1d78571acd986a17254868ffa5dbe2a9d06"
+        },
+        {
+          "runtime": "prod",
+          "role": "Quadros e planejamento",
+          "sha256": "6c0731cdc0e22aff2e3e4ec4d86ff48d4b555765b87dd732020269f74c7ab268"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização pessoal",
+          "sha256": "9d9ca45517218fa83b84416fc3647456732961075583727c02b3ee1dba8059e2"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "A resolução de projetos e a colaboração em prompts dependem do host. No Workspace DEV o vínculo de contexto é protegido pelo cadastro de repositórios.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução e contexto técnico",
+          "sha256": "c26bf8f4e731fb78170ff65f5702c16429dd8011a8ec592b90b7db0ec32c8e71"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Configuração local",
+          "sha256": "e03a61fe0b36ae05ece3d711093a5daf5db5fa09c531e6266821f387e024c884"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contexto de projeto publicado",
+          "sha256": "6dc32dcd08955444043187565a2ed809171c4345b35587c86971e35f542e16d0"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Assistência pessoal",
+          "sha256": "0066e515f2b686c4fc59d4864e71956354f8a3ba95d0e317da7d5960b3b71b55"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/board/[id]/page.tsx",
+      "reason": "A rota de quadro atende aos fluxos de engenharia e gestão. A Gastro Oceânica desativa a página genérica no fluxo clínico.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Quadro técnico",
+          "sha256": "6209941867e40efaf634c8b0a5648547abd45935f0b4925bde327461b581eb8d"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Rota clínica protegida",
+          "sha256": "5ffadf7c41b30da38cff92060333acaae77c6e19b3583bb6ea065eb542564372"
+        },
+        {
+          "runtime": "prod",
+          "role": "Quadro de desenvolvimento",
+          "sha256": "0707d9c751febde9b1218b7eefc6159e766601cc7160e39868cc38a7677bcdfb"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Quadro de tarefas",
+          "sha256": "5e639ab3121dad7f6cb65b917143c788a6e11f7fcb18ebf28d1aef3acd04e94b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/page.tsx",
+      "reason": "A página inicial apresenta o domínio local. A visão de operações clínicas e os diretórios de quadros têm ações e dados diferentes.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Início de engenharia",
+          "sha256": "16b3975a57d04d1e109db931d07ffad6e23ea8267928fba3091a9f6f83787afb"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Visão de operações",
+          "sha256": "1bd3619de5d8291e4d2ca9c690e4d3d234a9292471ad2ccc3527b502c86d20d6"
+        },
+        {
+          "runtime": "prod",
+          "role": "Busca e projetos",
+          "sha256": "076a4e124be738a3472ab2a4ba71d2d7f482cf0e9e36fa199e1cdeb1ec657684"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Início de gestão pessoal",
+          "sha256": "a11f381e9ab5f19cef689c8c05fc9a5245cbf2991414e15b6ea634dadf10ba3c"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/card-dialog.tsx",
+      "reason": "O Workspace exibe a identidade nativa e os dados da demanda. O Rumo compõe o diálogo com seu ponto de extensão de cartões.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Cartão técnico",
+          "sha256": "3b4cb105030b102ddd3b58ee9d8603989f67d2f026c2de1284bed835ba820532"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Cartão de colaboração clínica",
+          "sha256": "690690d5f7936ec12c66a161c9c1fc9e278475440c8c432f0d869bed674ddf18"
+        },
+        {
+          "runtime": "prod",
+          "role": "Demanda identificada",
+          "sha256": "fbc24e67384dc1603c6b9d67c2c14ef3093293dde12ac1e2817cb413078e7dd8"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Tarefas e marketplace",
+          "sha256": "04d1d3fa4cb39fea006fb794bc84fb363dffc3b9e16fd48a6983763df77eec2f"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/orbit-shell-ui.tsx",
+      "reason": "O shell monta a navegação do host, incluindo seleção de projetos no Workspace e painéis de atendimento na Gastro Oceânica.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Bancada de execução",
+          "sha256": "6c8d8c52133a64a47aa16818a33ca9d880eb9c3817dc21157e09bba7601a921f"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Prontuários e agenda",
+          "sha256": "4d4386d574696aa426d6b13f85d67f3ac8b4dce6c5a871d45fbfaeda612826dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Navegação de projetos",
+          "sha256": "3cee5a2b03347de1b3901f24e4f3e6ec156693efbc9acf7090cecc875422c613"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Navegação pessoal",
+          "sha256": "be731483af061797d89bd4403ffb76f20c063865b9d287a4b3e25eb855ced366"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/ui.tsx",
+      "reason": "A fachada de exportações acompanha os componentes disponíveis no shell, como criação de quadro e painéis clínicos.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Fachada técnica",
+          "sha256": "00ac933297e3da07c8213f82f4109191c9345b44b2b6daf395b901732bd1258b"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Fachada clínica",
+          "sha256": "f6d023158a1b440b945113336657a70bcc54f1bc9dda388440aca463e23e5ee4"
+        },
+        {
+          "runtime": "prod",
+          "role": "Fachada de projetos",
+          "sha256": "27963286600e203fa505ebe1a9bc508a5b9c7f239871b44eed9ecb10b5b6008d"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Fachada pessoal",
+          "sha256": "00ac933297e3da07c8213f82f4109191c9345b44b2b6daf395b901732bd1258b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "reason": "Cada proxy aponta à porta local da API do produto. Somente o Workspace DEV redireciona a antiga Inbox para os quadros nesta composição.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Proxy do Forge",
+          "sha256": "0a6f76ab83409755719f7f997fb6d60409c8448afc97fa4592bb7e3016200dff"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Proxy da Gastro Oceânica",
+          "sha256": "38036c305ec00ce6380f5cae621f58df1e5d205eeb108d3c82c4669a25c5d52a"
+        },
+        {
+          "runtime": "prod",
+          "role": "Proxy e redirecionamento de quadros",
+          "sha256": "d2230e5725a1b531e6229b43d18b05f1b2614ed14105e2ca300e1beaf0518a16"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Proxy do Rumo",
+          "sha256": "f6f062bfc49f0e7d890c0dd2c29931383c1f92d146243f2f685081ab31744059"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/Sidebar.tsx",
+      "reason": "O painel do Workspace organiza seleção de alvo e reconciliação. A cópia do Forge mantém controles de contexto próprios, sem autorizar a exposição do painel.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Componente técnico local",
+          "sha256": "ad9b0d728464b942047fa384e517a0164b43a2126639d432a1537a21735e3f11"
+        },
+        {
+          "runtime": "prod",
+          "role": "Assistente do Workspace",
+          "sha256": "d0efc32858a653de712855296068e964009a20223465646a096f3d6fffd0bae8"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "A composição de módulos depende do domínio. Os controladores de execução, planejamento, prontuário e atividades pessoais têm registros diferentes.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução de engenharia",
+          "sha256": "f9c9698fc29d55a05d6b71d7a4b2e5dc3218a91d219f27598ece3d4002451e96"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Operações clínicas",
+          "sha256": "ab8cc428985c4409459ab4b4ba9a612f4a58d046d9467bc3610a1f8796f27280"
+        },
+        {
+          "runtime": "prod",
+          "role": "Quadros e planejamento",
+          "sha256": "882272b87fa639a4c6b33bf98c6936b81f9cfd90d65c7c0060d594da73dcc4e0"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização pessoal",
+          "sha256": "9d9ca45517218fa83b84416fc3647456732961075583727c02b3ee1dba8059e2"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "reason": "O Forge conduz o processo e associa o projeto de execução. O Workspace autoriza o ator e controla sessões e reconciliação de demandas.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Serviço de execução",
+          "sha256": "19b73dfe05b21f99d32d03bb833cd61ecbeb8ab8f1a90f65a4a30bc8960a262d"
+        },
+        {
+          "runtime": "prod",
+          "role": "Controlador de planejamento",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/board/[id]/page.tsx",
+      "reason": "A rota de quadro atende aos fluxos de engenharia e gestão. A Gastro Oceânica desativa a página genérica no fluxo clínico.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Quadro técnico",
+          "sha256": "6209941867e40efaf634c8b0a5648547abd45935f0b4925bde327461b581eb8d"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Rota clínica protegida",
+          "sha256": "5ffadf7c41b30da38cff92060333acaae77c6e19b3583bb6ea065eb542564372"
+        },
+        {
+          "runtime": "prod",
+          "role": "Quadro de desenvolvimento",
+          "sha256": "41d6945684710d176a95b5e84747041de54fef2f69284275f8714292caeda34f"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Quadro de tarefas",
+          "sha256": "5e639ab3121dad7f6cb65b917143c788a6e11f7fcb18ebf28d1aef3acd04e94b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/app/boards/page.tsx",
+      "reason": "O diretório do Workspace leva o projeto de ambiente em conta. A Gastro Oceânica orienta a navegação para o atendimento.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Diretório técnico",
+          "sha256": "b702f651a6ae21e2b17497c708a077de48607e1f40a522fda59f34f4abf5acf0"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Rota de quadros desativada",
+          "sha256": "82a1d24fbf0aac25818a65c90cdc4517634c1814f2c87b4959b605bdcfbf09f4"
+        },
+        {
+          "runtime": "prod",
+          "role": "Diretório de projetos",
+          "sha256": "cdfd915b8a6fc532bd074b28efce07803a60b71fa90c40af310a12116755cc1b"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Projetos pessoais",
+          "sha256": "b702f651a6ae21e2b17497c708a077de48607e1f40a522fda59f34f4abf5acf0"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/board-list.tsx",
+      "reason": "A lista no Rumo trata mapeamento para Trello. As outras variantes compõem os controles de cartão de cada produto.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Lista técnica",
+          "sha256": "cc302e603b6f2198c57e7a4e17198ea2eb4fff87e8d2e0d595e590761174493f"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Lista local",
+          "sha256": "cc302e603b6f2198c57e7a4e17198ea2eb4fff87e8d2e0d595e590761174493f"
+        },
+        {
+          "runtime": "prod",
+          "role": "Lista de desenvolvimento",
+          "sha256": "e3b6cc63267d9078254b7efece906b1b3c5858d13f483d53d39283d11abb8a3e"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Lista com mapeamento",
+          "sha256": "de6d13a44537a714e383bf52efaf8d63119c196f0ca9798ae3790e7fede9f302"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/card-dialog.tsx",
+      "reason": "O Workspace exibe a identidade nativa e os dados da demanda. O Rumo compõe o diálogo com seu ponto de extensão de cartões.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Cartão técnico",
+          "sha256": "3b4cb105030b102ddd3b58ee9d8603989f67d2f026c2de1284bed835ba820532"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Cartão de colaboração clínica",
+          "sha256": "690690d5f7936ec12c66a161c9c1fc9e278475440c8c432f0d869bed674ddf18"
+        },
+        {
+          "runtime": "prod",
+          "role": "Demanda identificada",
+          "sha256": "e70767994d53b50e9b5427656b9559faf929f33353e8a3094bc0283e6a2f8c36"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Tarefas e marketplace",
+          "sha256": "04d1d3fa4cb39fea006fb794bc84fb363dffc3b9e16fd48a6983763df77eec2f"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/orbit-shell-ui.tsx",
+      "reason": "O shell monta a navegação do host, incluindo seleção de projetos no Workspace e painéis de atendimento na Gastro Oceânica.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Bancada de execução",
+          "sha256": "6c8d8c52133a64a47aa16818a33ca9d880eb9c3817dc21157e09bba7601a921f"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Prontuários e agenda",
+          "sha256": "4d4386d574696aa426d6b13f85d67f3ac8b4dce6c5a871d45fbfaeda612826dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Navegação de projetos",
+          "sha256": "339bc2c6b658ade41a17cc2a838e78780dce0ece5104c71146290048fd5f8930"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Navegação pessoal",
+          "sha256": "be731483af061797d89bd4403ffb76f20c063865b9d287a4b3e25eb855ced366"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/components/ui.tsx",
+      "reason": "A fachada de exportações acompanha os componentes disponíveis no shell, como criação de quadro e painéis clínicos.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Fachada técnica",
+          "sha256": "00ac933297e3da07c8213f82f4109191c9345b44b2b6daf395b901732bd1258b"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Fachada clínica",
+          "sha256": "f6d023158a1b440b945113336657a70bcc54f1bc9dda388440aca463e23e5ee4"
+        },
+        {
+          "runtime": "prod",
+          "role": "Fachada de projetos",
+          "sha256": "16882e3973787f2532e6118cffc99f41a103af9caa229fa0fd395b3037378013"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Fachada pessoal",
+          "sha256": "00ac933297e3da07c8213f82f4109191c9345b44b2b6daf395b901732bd1258b"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/Sidebar.tsx",
+      "reason": "O painel do Workspace organiza seleção de alvo e reconciliação. A cópia do Forge mantém controles de contexto próprios, sem autorizar a exposição do painel.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Componente técnico local",
+          "sha256": "ad9b0d728464b942047fa384e517a0164b43a2126639d432a1537a21735e3f11"
+        },
+        {
+          "runtime": "prod",
+          "role": "Assistente do Workspace",
+          "sha256": "8727503d9f886c684e1e0f53b88f0bb34bf98e1d49d641c61a4d692bbed16854"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/workspaces/WorkspacesPage.tsx",
+      "reason": "Ao criar quadros no Workspace, o Grupo permanece separado do projeto de ambiente. A Gastro Oceânica organiza unidades.",
+      "recordedAt": "2026-12-28T03:57:35.675Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Grupos de engenharia",
+          "sha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Unidades clínicas",
+          "sha256": "cbec4e0d32fc62e10e3d413697f335819d150fcf334bc6b26c38564a091c0f53"
+        },
+        {
+          "runtime": "prod",
+          "role": "Grupos e projetos",
+          "sha256": "c07724de2a145b26ee765c34381e9cb62570df8f2f994f1a27eb853902d98467"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Grupos pessoais",
+          "sha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "control/product-boundaries.test.mjs",
+          "sha256": "b96fcd58557578efdf5ecce52aa03cf19f4bc53282b0577db30d5d508017e55e"
+        },
+        {
+          "path": ".orbit/knowledge/wiki/responsabilidades.md",
+          "sha256": "9c5557371f695a14a44760810d98c00775999d2d03f94174f78d25eab9ab7e1e"
+        }
+      ]
     }
   ]
 }
