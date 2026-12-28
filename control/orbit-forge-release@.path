@@ -1,0 +1,12 @@
+[Unit]
+Description=Orbita Forge — entregas para %i
+
+[Path]
+PathChanged=%h/.config/orbit/forge-releases/compatibility-%i.json
+PathChanged=%h/.config/orbit/forge-releases/candidate-%i.json
+PathChanged=%h/.config/orbit/forge-releases/approver-%i.json
+PathChanged=%h/.config/orbit/forge-releases/supervisor-%i.json
+Unit=orbit-forge-release@%i.service
+
+[Install]
+WantedBy=default.target

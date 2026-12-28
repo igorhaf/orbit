@@ -596,7 +596,36 @@ for(const channel of ['api','form','forge'])test('native Control binds each coor
       const rejected=await (await fetch(url+'/',{headers})).text();
       assert.match(rejected,/Preparar homologação/);
       assert.doesNotMatch(rejected,/action="\/promote"/);
-      deliver({...request,witnesses});
+      if(native){
+        rmSync(join(outbox,'promotion-hom.json'));
+        const {assembleRelease}=await import('../tools/orbit/forge-release.mjs');
+        const run=()=>assembleRelease({root,directory:outbox,keys,to:'hom'});
+        const save=(name,data)=>writeFileSync(join(outbox,name+'-hom.json'),JSON.stringify(data),{mode:0o600});
+        const start=await run();
+        assert.equal(start.status,'awaiting-reconciled-components');
+        const members=request.manifests.map(manifest=>({manifest,live:witnesses[manifest.payload.repositoryId].body.live}));
+        const candidate={request:start.id,expires:request.intent.expires,members};
+        save('candidate',{...candidate,members:members.slice().reverse()});
+        await assert.rejects(run(),/wrong-release-component/);
+        save('candidate',candidate);
+        const review=await run();
+        assert.equal(review.status,'awaiting-decisions');
+        const challenge=JSON.parse(readFileSync(join(outbox,'review-hom.json')));
+        assert.deepEqual(challenge.intent,request.intent);
+        assert.equal(review.review,fingerprint(challenge));
+        const response=field=>({review:review.review,intent:keys.approve(challenge.intent)[field],
+          observations:Object.fromEntries(Object.entries(challenge.observations).map(([id,value])=>[id,keys.approve(value)[field]]))});
+        save('approver',response('approval'));
+        assert.equal((await run()).status,'awaiting-decisions');
+        save('supervisor',response('approval'));
+        await assert.rejects(run(),/invalid-release-decision/);
+        assert.deepEqual(options.pending(),[]);
+        save('supervisor',response('control'));
+        assert.equal((await run()).status,'delivered');
+        assert.equal((await run()).status,'already-delivered');
+        assert.deepEqual(options.pending(),[{...request,witnesses}]);
+        assert.deepEqual(repositoryMatrix(root),before);
+      }else deliver({...request,witnesses});
       assert.equal((await submit('observer')).status,403);
       const html=await (await fetch(url+'/',{headers})).text();
       assert.match(html,/Promoção coordenada/);

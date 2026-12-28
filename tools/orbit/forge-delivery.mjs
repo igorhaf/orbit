@@ -14,7 +14,7 @@ import {promotionPlan} from '../../control/repositories.mjs';
 
 const root=resolve(import.meta.dirname,'../..');
 const directory=join(userInfo().homedir,'.config/orbit/forge-releases');
-function publish(dir,name,data,current){
+export function publish(dir,name,data,current){
   checkPrivateDirectory(dir);
   const tmp=join(dir,'.'+randomUUID());
   const bytes=JSON.stringify(data)+'\n';

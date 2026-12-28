@@ -1,0 +1,15 @@
+[Unit]
+Description=Orbita Forge — montar proposta para %i
+ConditionPathExists=%h/.config/orbit/forge-releases/compatibility-%i.json
+ConditionPathExists=%h/projetos/orbit/tools/orbit/forge-release.mjs
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projetos/orbit
+ExecStart=/usr/bin/node tools/orbit/forge-release.mjs %i
+NoNewPrivileges=yes
+LimitCORE=0
+UMask=0077
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=55
