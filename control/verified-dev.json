@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "2cf139c2b49495e1d29202ddcb5e9ebd827db52c",
+  "supervisor": "f7fa422d502fb5ce0f810ffa1727d6d707c51b82",
   "verification": "factory-native-health-plugin-exports-core-api-and-contexts",
   "components": [
     {
       "id": "workspace",
-      "commit": "12ad5f7df37a8bdbff2b331ea8a17df2d2a96aa9",
-      "tree": "1524c4e905fe174819eb4a5141fe6c1bd35d0c56",
+      "commit": "9f6c81b23c4164cb70aba726626e95091bcf0085",
+      "tree": "2a0dab55440568d99061ab60a5b83a7171a0a874",
       "branch": "workspace-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
@@ -15,8 +15,8 @@
     },
     {
       "id": "forge",
-      "commit": "29f3f2efe1bbd5800c89f3097f897884b9e8780b",
-      "tree": "b0cfb9c04d2dfd222e5dcdbc3605d59af28f177d",
+      "commit": "5e144645e59e333039f0014cd791a0f410383848",
+      "tree": "05d933c398730dd7cd528d30df750d350b447c22",
       "branch": "forge-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
@@ -24,8 +24,8 @@
     },
     {
       "id": "core",
-      "commit": "04c8986864b7ad580f6129de0e2e80291c38ac0b",
-      "tree": "867225cd416b97eafdf987176ecc3ba5b805b8fc",
+      "commit": "83eae53235272df23117c39076aeba6b21b8c999",
+      "tree": "f18b29c755b98b49dfd6181e229b792ea295c8a8",
       "branch": "core-dev",
       "read": "core-version.json",
       "sha256": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",

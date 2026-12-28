@@ -91,7 +91,7 @@ export function dependencyClosure(selected, plugins) {
 
 export function isReusableFile(path) {
   const parts = path.split('/');
-  if (parts.some(part => ['node_modules', 'data', '.git', '.next', 'dist', 'backups', '__pycache__'].includes(part))) return false;
+  if (parts.some(part => ['node_modules', 'data', '.git', '.next', 'dist', 'backup', 'backups', '__pycache__'].includes(part))) return false;
   if (parts.some(part => /(?:safdoulas|suinda)/i.test(part))) return false;
   if (path.startsWith('.orbit/sessions/') || path.startsWith('.orbit/validations/') || path.startsWith('tools/dev-runtime/')) return false;
   if (path === 'orbit.shared-lock.json') return false;

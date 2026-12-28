@@ -37,7 +37,7 @@
     {
       "id": "@orbit/core-source",
       "path": "products/core",
-      "version": "1.19.355",
+      "version": "1.19.356",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -3025,8 +3025,7 @@
           "source": "sql/migrations/330_trello_sync.sql",
           "target": "apps/api/sql/migrations/330_trello_sync.sql",
           "runtimes": [
-            "dev",
-            "rumo"
+            "dev"
           ]
         }
       ]

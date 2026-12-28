@@ -4,7 +4,7 @@ import { chmodSync, existsSync, lstatSync, readFileSync, readdirSync, renameSync
 import { relative, resolve, sep } from 'node:path';
 import { isReusableFile } from './generate.mjs';
 
-const ignoredDirectories = new Set(['node_modules', '.next', '.next-dev', '.next-native-dev', '.next-native-build', 'dist', 'coverage', '.git', 'data', 'backups', 'sessions', 'validations', 'secrets', 'credentials', 'cache']);
+const ignoredDirectories = new Set(['node_modules', '.next', '.next-dev', '.next-native-dev', '.next-native-build', 'dist', 'coverage', '.git', 'data', 'backup', 'backups', 'sessions', 'validations', 'secrets', 'credentials', 'cache']);
 const hash = value => createHash('sha256').update(value).digest('hex');
 
 export function classifyReconciliationFile({ baselineHash = null, targetHash = null, sourceHash = null, transformed = false, productManaged = false, migration = false }) {

@@ -25,7 +25,7 @@
           "branch": "workspace-hom"
         }
       ],
-      "factoryCommit": "12ad5f7df37a8bdbff2b331ea8a17df2d2a96aa9"
+      "factoryCommit": "9f6c81b23c4164cb70aba726626e95091bcf0085"
     },
     {
       "id": "forge",
@@ -50,7 +50,7 @@
           "branch": "forge-hom"
         }
       ],
-      "factoryCommit": "29f3f2efe1bbd5800c89f3097f897884b9e8780b"
+      "factoryCommit": "5e144645e59e333039f0014cd791a0f410383848"
     },
     {
       "id": "core",
@@ -75,7 +75,7 @@
           "branch": "core-hom"
         }
       ],
-      "factoryCommit": "04c8986864b7ad580f6129de0e2e80291c38ac0b"
+      "factoryCommit": "83eae53235272df23117c39076aeba6b21b8c999"
     }
   ]
 }

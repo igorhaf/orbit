@@ -21,7 +21,7 @@ const unique = values => [...new Set(values)];
 const toolHash = createHash('sha256').update(readFileSync(new URL(import.meta.url)))
   .update(readFileSync(new URL('./product-contracts.mjs', import.meta.url)))
   .update(readFileSync(new URL('./source-parser.mjs', import.meta.url))).digest('hex');
-const excluded = new Set(['node_modules', '.git', '.next', 'dist', 'data', 'backups', '.cache', 'sessions']);
+const excluded = new Set(['node_modules', '.git', '.next', 'dist', 'data', 'backup', 'backups', '.cache', 'sessions']);
 
 function walk(root, accept, output = []) {
   if (!existsSync(root)) return output;
