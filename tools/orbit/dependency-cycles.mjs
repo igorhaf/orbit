@@ -200,7 +200,7 @@ reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-configuration.ts','infrastructure');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-store.ts','infrastructure');
 // Runtime adapters retain the host-specific policies for collaboration, remote execution and budgets.
-for (const host of ['forge','workspace','products/rumo','products/gastro-oceanica'])
+for (const host of ['forge','workspace'])
   reviewedRoles.set(host+'/app/apps/api/src/plugins/ai/prompt-sessions.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-policy.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-budget.ts','domain');
@@ -215,13 +215,9 @@ reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello-client.ts','ada
 reviewedRoles.set('packages/orbit-core/src/plugins/integration-observation.ts','adapters');
 reviewedRoles.set('packages/orbit-observability/src/integration-observation-collector.ts','infrastructure');
 reviewedRoles.set('packages/orbit-observability/src/browser-resource-meter.ts','application');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts','adapters');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts','adapters');
 reviewedRoles.set('packages/orbit-observability/src/integration-loss-journal.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello.plugin.ts','declarations');
 reviewedRoles.set('packages/orbit-core/src/plugins/ai/ai.plugin.ts','adapters');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-assistant-model.ts','domain');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts','application');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-lexical.js','domain');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-lexical-loader.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-retrieval.ts','adapters');
@@ -252,9 +248,6 @@ for(const path of [
   'workspace/app/apps/api/src/plugins/environment-management/ai-economy.plugin.ts',
 ])reviewedRoles.set(path,'declarations');
 for(const path of [
-  'products/rumo/app/apps/api/src/plugins/rumo-assistant.plugin.ts',
-  'products/rumo/app/apps/api/src/plugins/rumo-nutrition.plugin.ts',
-  'products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.plugin.ts',
 ])reviewedRoles.set(path,'adapters');
 for(const path of [
   'packages/orbit-core/src/cloudflare-tunnel/configuration.ts',
@@ -289,7 +282,6 @@ for(const path of [
   'packages/orbit-core/src/notebook-markdown.ts',
   'packages/orbit-core/src/notebook-sanitizer.ts',
   'packages/orbit-core/src/execution/plugin-action-executor.ts',
-  'packages/orbit-observability/src/product-native-observability.ts',
 ])reviewedRoles.set(path,'adapters');
 for(const path of [
   'packages/orbit-core/src/secrets.ts',
@@ -381,13 +373,6 @@ for(const path of [
   "packages/orbit-core/src/request-validation.ts",
   "packages/orbit-core/src/security/secure-https-target.ts",
   "packages/orbit-core/src/vault-crypto.ts",
-  "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
-  "products/rumo/app/apps/api/src/plugins/pluggy-webhooks.ts",
-  "products/rumo/app/apps/api/src/plugins/rumo-cards-host.adapter.ts",
-  "products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts",
-  "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
-  "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
-  "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
   "workspace/app/apps/api/src/plugins/codex-ide/forge-gateway.client.ts",
   "workspace/app/apps/api/src/plugins/codex-ide/transport.ts",
   "workspace/app/apps/api/src/plugins/environment-management/delivery-adapter.ts",
@@ -399,8 +384,6 @@ for(const path of [
   "packages/orbit-core/src/delivery/controller.ts",
   "packages/orbit-core/src/plugins/records/audit.ts",
   "packages/orbit-prompts/src/operational-agent-host.ts",
-  "products/gastro-oceanica/app/apps/api/src/access/access.ts",
-  "products/rumo/app/apps/api/src/access/access.ts",
   "workspace/app/apps/api/src/access/access.ts",
   "workspace/app/apps/api/src/architecture-observability.ts",
 ])reviewedRoles.set(path,'api');
@@ -419,14 +402,6 @@ for(const path of [
   "packages/orbit-core/src/plugins/board-views/board-view.plugins.ts",
   "packages/orbit-core/src/plugins/codex-ide/codex-ide.plugin.ts",
   "packages/orbit-core/src/plugins/environment-management/environment-management.plugin.ts",
-  "products/gastro-oceanica/app/apps/api/src/plugins/annotations/definition.ts",
-  "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/definition.ts",
-  "products/gastro-oceanica/app/apps/api/src/professional-profile-catalog.ts",
-  "products/gastro-oceanica/app/apps/api/src/runtime-identity.ts",
-  "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts",
-  "products/rumo/app/apps/api/src/plugins/rumo-cards.ts",
-  "products/rumo/app/apps/api/src/plugins/rumo-settings.ts",
-  "products/rumo/app/apps/api/src/runtime-identity.ts",
   "workspace/app/apps/api/src/plugins/environment-management/environment-management-config.ts",
   "workspace/app/apps/api/src/plugins/workspace-settings.ts",
   "workspace/app/apps/api/src/runtime-identity.ts",
@@ -436,15 +411,11 @@ for(const path of [
   "packages/orbit-core/src/cloudflare-tunnel/redaction.ts",
   "packages/orbit-core/src/orbit-architecture-prompt.ts",
   "packages/orbit-core/src/plugins/plugin-settings-policy.ts",
-  "products/gastro-oceanica/app/apps/api/src/gastro-ai-policy.ts",
-  "products/gastro-oceanica/app/apps/api/src/plugins/plugin-settings-policy.ts",
-  "products/rumo/app/apps/api/src/plugins/finance-engine.ts",
 ])reviewedRoles.set(path,'domain');
 for(const path of [
   "packages/orbit-core/src/dev-watch-core.mjs",
   "workspace/app/apps/api/src/card-facet-backfill.ts",
   "workspace/app/apps/api/src/card-facet-dual-backfill.ts",
-  "workspace/app/apps/api/src/gastro-impact-backfill.ts",
 ])reviewedRoles.set(path,'engineering');
 for(const path of [
   "forge/app/apps/api/src/plugins/codex-ide/undo.ts",
@@ -474,8 +445,6 @@ for(const path of [
   "packages/orbit-core/src/plugins/notebooks-service.ts",
   "packages/orbit-core/src/plugins/records/documents.ts",
   "packages/orbit-core/src/seed.ts",
-  "products/gastro-oceanica/app/apps/api/scripts/seed-gastro-demo.ts",
-  "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
   "workspace/app/apps/api/src/plugins/codex-ide/undo.ts",
   "workspace/app/apps/api/src/plugins/environment-management/runtime/host-monitor.ts",
 ])reviewedRoles.set(path,'infrastructure');
@@ -487,13 +456,6 @@ for(const path of [
   "forge/app/apps/web/components/branding-defaults.ts",
   "forge/app/apps/web/plugins/codex-ide/types.ts",
   "packages/orbit-ui/src/lib/execution.ts",
-  "products/gastro-oceanica/app/apps/web/components/branding-defaults.ts",
-  "products/gastro-oceanica/app/apps/web/components/clinical-template-validation.ts",
-  "products/gastro-oceanica/app/apps/web/lib/gastro-report-period.ts",
-  "products/gastro-oceanica/app/apps/web/lib/gastro-role-presets.ts",
-  "products/gastro-oceanica/app/apps/web/plugins/records/encounter-timer.ts",
-  "products/rumo/app/apps/web/app/assistant/session-state.ts",
-  "products/rumo/app/apps/web/components/branding-defaults.ts",
   "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.ts",
   "workspace/app/apps/web/plugins/environment-management/architecture-graph.ts",
   "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
@@ -537,16 +499,6 @@ for(const path of [
   'packages/orbit-core/src/plugins/sdk.ts',
   'packages/orbit-core/src/plugins/vault/vault.plugin.ts',
   'packages/orbit-core/src/vault-integration-credentials.ts',
-  'products/gastro-oceanica/app/apps/api/src/access/access-host-policy.ts',
-  'products/gastro-oceanica/app/apps/api/src/branding-defaults.ts',
-  'products/gastro-oceanica/app/apps/api/src/main.ts',
-  'products/gastro-oceanica/app/apps/api/src/plugins/card-impact-host-policy.ts',
-  'products/gastro-oceanica/app/apps/api/src/seed-host-policy.ts',
-  'products/rumo/app/apps/api/src/access/access-host-policy.ts',
-  'products/rumo/app/apps/api/src/branding-defaults.ts',
-  'products/rumo/app/apps/api/src/main.ts',
-  'products/rumo/app/apps/api/src/plugins/card-impact-host-policy.ts',
-  'products/rumo/app/apps/api/src/seed-host-policy.ts',
   'workspace/app/apps/api/src/access/access-host-policy.ts',
   'workspace/app/apps/api/src/access/login-flow.ts',
   'workspace/app/apps/api/src/main.ts',
@@ -579,19 +531,9 @@ reviewedRoles.set('packages/orbit-core/src/execution/discovery-editorial-observa
 reviewedRoles.set('packages/orbit-core/src/git/integration-gate.ts','adapters');
 reviewedRoles.set('forge/app/apps/api/src/architecture-observability.ts','adapters');
 reviewedRoles.set('workspace/app/apps/api/src/workspace-native-observability.ts','adapters');
-reviewedRoles.set('products/rumo/app/apps/api/src/rumo-marketplace-observability.ts','adapters');
 reviewedRoles.set('forge/app/apps/api/src/architecture-operations.ts','adapters');
 reviewedRoles.set('forge/app/apps/api/src/dsr-observability.ts','adapters');
 reviewedRoles.set('forge/app/apps/api/src/architecture-run-link.ts','adapters');
-reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-clinic-calendar.ts','adapters');
-reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts','api');
-reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts','api');
-reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts','api');
-reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts','api');
-reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts','api');
-reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts','api');
-reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts','api');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/context-bridge-host.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-record-host.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/config.ts','adapters');
@@ -605,12 +547,10 @@ reviewedRoles.set('packages/orbit-core/src/tool-diagnostics.ts','adapters');
 reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts','infrastructure');
 reviewedRoles.set('forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts','domain');
 reviewedRoles.set('workspace/app/apps/api/src/architecture-run-owner.ts','adapters');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/nutrition-engine.ts','adapters');
 reviewedRoles.set('packages/orbit-core/scaffold/api/src/plugin-registry.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/scaffold/api/src/access.ts','infrastructure');
 reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts','adapters');
 reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/runtime/release-operations.ts','adapters');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-task-reminders.ts','infrastructure');
 reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/runtime/rag-monitoring.ts','infrastructure');
 reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/environment-management.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/editorial-plugin-settings-recovery.ts','application');
@@ -638,14 +578,6 @@ reviewedRoles.set('forge/app/apps/api/src/plugins/crm/crm.plugin.ts','api');
 reviewedRoles.set('forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts','declarations');
 reviewedRoles.set('forge/app/apps/api/src/plugins/external-project-spider/spider.service.ts','adapters');
 reviewedRoles.set('workspace/app/apps/api/src/plugins/card-types.ts','api');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts','api');
-// Rumo Marketplace HTTP composition and OLX chat adapter. Rules and stores live in dedicated layers.
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts','api');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts','adapters');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-finance.ts','api');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts','api');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-assistant.ts','api');
-reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts','adapters');
 export function responsibilityLayer(path){
   // Roles were reviewed before the split. Only exact stable prefixes carry
   // that identity. DEV, HOM and unrelated products have their own paths.
@@ -660,7 +592,6 @@ export function responsibilityLayer(path){
   if(/(?:\/apps\/web\/|^packages\/orbit-ui\/|^packages\/orbit-core\/scaffold\/web\/).*\.css$/.test(path))return {layer:'presentation',authority:'stylesheet-source'};
   if(path==='packages/orbit-core/core-version.json'||/\/apps\/api\/core-version\.json$/.test(path))return {layer:'declarations',authority:'version-contract-metadata'};
   if(path==='workspace/app/apps/web/public/architecture-registry.json')return {layer:'declarations',authority:'architecture-registry-projection'};
-  if(path==='products/rumo/app/apps/api/src/plugins/nutrition-data/taco-4a-edicao.json')return {layer:'infrastructure',authority:'reviewed-data-source'};
   if(/(?:^packages\/orbit-core\/|\/apps\/api\/)src\/execution\/workspace-supervisor\.py$/.test(path))return {layer:'infrastructure',authority:'reviewed-host-process'};
   if(/(?:^packages\/orbit-core\/|\/apps\/api\/)src\/execution\/context-bridge-peer\.py$/.test(path))return {layer:'adapters',authority:'reviewed-host-process'};
   const declared=/(?:^|\/)src\/(domain|application|ports|adapters|infrastructure)\//.exec(path)?.[1];

@@ -10,11 +10,11 @@ import {setTimeout as delay} from 'node:timers/promises';
 import test from 'node:test';
 import {isolatedPostgres} from './pg16-fixture.mjs';
 
-test('T02 starts the Gastro API against a fresh database without contextual capabilities',{timeout:120000},async t=>{
+test('T02 starts the ExampleB API against a fresh database without contextual capabilities',{timeout:120000},async t=>{
   const pool=await isolatedPostgres(t);
   const folder=await mkdtemp(join(tmpdir(),'orbit-context-disabled-'));
   t.after(()=>rm(folder,{recursive:true,force:true}));
-  const app=join(import.meta.dirname,'../../products/gastro-oceanica/app');
+  const app=join(import.meta.dirname,'../../products/example-b/app');
   const tsx=join(app,'node_modules/tsx/dist/cli.mjs');
   const api=join(app,'apps/api');
   const {host,port,user}=pool.options;
@@ -32,7 +32,7 @@ test('T02 starts the Gastro API against a fresh database without contextual capa
   const httpPort=listener.address().port;
   await new Promise(resolve=>listener.close(resolve));
   const origin=`http://127.0.0.1:${httpPort}`;
-  const email='gastro-context-disabled@fixture.invalid',password=randomBytes(24).toString('hex');
+  const email='exampleB-context-disabled@fixture.invalid',password=randomBytes(24).toString('hex');
   Object.assign(env,{ORBIT_BOOTSTRAP_ROOT_NAME:'ROOT de ensaio',ORBIT_BOOTSTRAP_ROOT_EMAIL:email,
     ORBIT_BOOTSTRAP_ROOT_PASSWORD:password,ORBIT_SEED_DEFAULT_BOARDS:'false'});
   execFileSync(process.execPath,[...launch,join(api,'src/seed.ts')],{cwd:folder,env,timeout:30000,stdio:'pipe'});
@@ -53,12 +53,12 @@ test('T02 starts the Gastro API against a fresh database without contextual capa
   child.stderr.setEncoding('utf8').on('data',chunk=>{diagnostics=(diagnostics+chunk).slice(-1500);});
   let health;
   for(let i=0;i<80;i++){
-    if(child.exitCode!==null||child.signalCode!==null)assert.fail('Gastro API exited during startup: '+diagnostics);
+    if(child.exitCode!==null||child.signalCode!==null)assert.fail('ExampleB API exited during startup: '+diagnostics);
     health=await fetch(origin+'/health',{signal:AbortSignal.timeout(500)}).catch(()=>null);
     if(health?.ok)break;
     await delay(250);
   }
-  assert.equal(health?.status,200,'Gastro API health check');
+  assert.equal(health?.status,200,'ExampleB API health check');
   const login=await fetch(origin+'/auth/login',{method:'POST',headers:{'content-type':'application/json'},
     body:JSON.stringify({email,password})});
   assert.ok(login.ok,`Synthetic ROOT login returned ${login.status}`);

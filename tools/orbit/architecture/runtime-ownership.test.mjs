@@ -8,8 +8,8 @@ import { classifyRuntimeOwnership } from './runtime-ownership.mjs';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const path = 'apps/api/src/feature.ts';
-const runtimes = [{id:'dev',app:'forge/app'},{id:'prod',app:'workspace/app'},{id:'rumo',app:'products/rumo/app'}];
-const copies = [{runtime:'dev',sha256:digest('forge')},{runtime:'prod',sha256:digest('workspace')},{runtime:'rumo',sha256:digest('rumo')}];
+const runtimes = [{id:'dev',app:'forge/app'},{id:'prod',app:'workspace/app'},{id:'fixture',app:'products/fixture/app'}];
+const copies = [{runtime:'dev',sha256:digest('forge')},{runtime:'prod',sha256:digest('workspace')},{runtime:'fixture',sha256:digest('fixture')}];
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(),'orbit-ownership-'));
@@ -21,17 +21,17 @@ function fixture(t) {
       sourceSnapshotSha256:digest(JSON.stringify(files.map(file=>({path:file.path,sha256:file.sourceSha256})))),
       reason:'Reviewed product extension',recordedAt:'2026-12-18T03:00:00Z'};
   };
-  const writeLineage = events => put('products/rumo/generation.manifest.json',JSON.stringify({generator:'orbit.generate.product',intentionalDivergences:events}));
+  const writeLineage = events => put('products/fixture/generation.manifest.json',JSON.stringify({generator:'orbit.generate.product',intentionalDivergences:events}));
   return {root,put,lineage,writeLineage,config:{runtimes}};
 }
 
 test('current lineage reviews connect every distinct version without assuming unreviewed pairs are compatible',t=>{
   const f=fixture(t);
-  f.writeLineage([f.lineage('prod','workspace','rumo')]);
+  f.writeLineage([f.lineage('prod','workspace','fixture')]);
   assert.equal(classifyRuntimeOwnership(f.root,f.config,[{path,copies}])[0].ownership.status,'pending');
-  f.writeLineage([f.lineage('prod','workspace','rumo'),f.lineage('dev','forge','rumo')]);
+  f.writeLineage([f.lineage('prod','workspace','fixture'),f.lineage('dev','forge','fixture')]);
   assert.equal(classifyRuntimeOwnership(f.root,f.config,[{path,copies}])[0].ownership.basis,'product-lineage');
-  const changed=copies.map(copy=>copy.runtime==='rumo'?{...copy,sha256:digest('new')}:copy);
+  const changed=copies.map(copy=>copy.runtime==='fixture'?{...copy,sha256:digest('new')}:copy);
   assert.equal(classifyRuntimeOwnership(f.root,f.config,[{path,copies:changed}])[0].ownership.status,'pending');
 });
 
@@ -53,7 +53,7 @@ test('explicit runtime ownership requires the exact reviewed copies and current 
 test('the independent layout keeps exact historical owners without accepting a different host or content',t=>{
   const f=fixture(t);
   const config={runtimes:[{id:'dev',app:'products/forge'},{id:'prod',app:'products/workspace'},runtimes[2]]};
-  const events=[f.lineage('prod','workspace','rumo'),f.lineage('dev','forge','rumo')];
+  const events=[f.lineage('prod','workspace','fixture'),f.lineage('dev','forge','fixture')];
   f.writeLineage(events);
   const inspect=versions=>classifyRuntimeOwnership(f.root,config,[{path,copies:versions}])[0].ownership.status;
   assert.equal(inspect(copies),'reviewed');

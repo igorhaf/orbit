@@ -85,7 +85,7 @@ def table(headers, rows):
 
 def trees(state):
     initial = state["goals"][0]["baseline"][0]["commit"]
-    paths = ["forge/app", "workspace/app", "products/gastro-oceanica/app", "products/rumo/app"]
+    paths = ["forge/app", "workspace/app"]
     paths += sorted(str(p.relative_to(ROOT)) for p in (ROOT / "packages").glob("orbit-*") if p.is_dir())
     rows = []
     for path in paths:

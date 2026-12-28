@@ -38,17 +38,17 @@ function laboratory(t){
     git(dev,'branch',c.branches.prod);
     git(dev,'worktree','add','-b',c.branches.hom,join(root,c.homCheckout));
   }
-  const dev=join(root,'products/dev/rumo');
+  const dev=join(root,'products/dev/fixture');
   writeFileSync(join(dev,'source'),'next');
   git(dev,'add','source');
   git(dev,'commit','-m','next');
   return {root,dev,composition};
 }
 
-function candidate(root,dev,keys,repositoryId='rumo',now=Date.now(),native=false){
+function candidate(root,dev,keys,repositoryId='fixture',now=Date.now(),native=false){
   const commit=head(dev),tree=git(dev,'rev-parse','HEAD^{tree}'),artifact=fingerprint(tree);
   const payload={operation:'candidate-only',environment:'laboratory',repositoryId,origin:fingerprint('baseline'),
-    commit,version:'2.0.0',tag:'rumo/2.0.0',artifact,configuration:fingerprint('settings'),files:['source'],
+    commit,version:'2.0.0',tag:'fixture/2.0.0',artifact,configuration:fingerprint('settings'),files:['source'],
     composition:{tree,hash:fingerprint('image')},gate:fingerprint('integration-gate')};
   const matrix=repositoryMatrix(root).filter(row=>row.stage===(native&&!nativeComponents.includes(row.component)?'hom':'dev')).map(row=>{
     const key=fingerprint(row),tests=[{id:'fixture',status:'passed',evidenceHash:key}];
@@ -75,7 +75,7 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   let homolog;
   const manager=productPromotions({root,keys,coordinationPool,observe:()=>({observed,integrationGate:manifest.payload.gate,homolog})});
   const request=to=>{
-    const intent={plan:manager.plan('rumo',to),stage:keys.stage,release:manifest.manifestSha256,
+    const intent={plan:manager.plan('fixture',to),stage:keys.stage,release:manifest.manifestSha256,
       homolog:homolog?fingerprint(homolog):null,expires:Date.now()+30000};
     return {intent,manifest,...keys.approve(intent)};
   };
@@ -96,7 +96,7 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   assert.doesNotMatch(html,/<form|<script/);
   assert.ok(!html.includes(root));
 
-  assert.throws(()=>manager.plan('rumo','dev'),/transition/);
+  assert.throws(()=>manager.plan('fixture','dev'),/transition/);
   const hom=request('hom');
   await assert.rejects(manager.apply({...hom,control:hom.approval}),/unapproved/);
   const forge=join(root,'products/dev/forge');
@@ -115,12 +115,12 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   await assert.rejects(manager.apply(request('hom')),/observation/);
   observed.healthy=true;
   const updated=request('hom');
-  const before=head(join(root,'products/hom/rumo'));
+  const before=head(join(root,'products/hom/fixture'));
   await withWorkspaceWriteLease({pool:forgePool},{queue:'workspace_remote_runs',runId:'fixture',cardId:null,
-    projectId:'rumo',projectRoot:dev},async lease=>{
+    projectId:'fixture',projectRoot:dev},async lease=>{
     await lease.assertActive();
     await assert.rejects(manager.apply(updated,{signal:AbortSignal.timeout(450)}),/cancelada|autorização/);
-    assert.equal(head(join(root,'products/hom/rumo')),before);
+    assert.equal(head(join(root,'products/hom/fixture')),before);
   });
   const [receipt,duplicate]=await Promise.all([manager.apply(updated),manager.apply(updated)]);
   assert.deepEqual(duplicate,receipt);
@@ -132,10 +132,10 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   const prod=request('prod');
   const result=await manager.apply(prod);
   assert.equal(result.published,false);
-  assert.equal(git(dev,'rev-parse','refs/heads/rumo'),head(dev));
-  assert.equal(manager.plan('rumo','prod').changed,false);
+  assert.equal(git(dev,'rev-parse','refs/heads/fixture'),head(dev));
+  assert.equal(manager.plan('fixture','prod').changed,false);
   assert.equal(head(root),original);
-  const repo=join(root,'../orbit-repositories/rumo.git');
+  const repo=join(root,'../orbit-repositories/fixture.git');
   chmodSync(repo,0o700);
   const directory=join(root,'../private');
   mkdirSync(directory,{mode:0o700});
@@ -173,14 +173,14 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   const api=await service('api','reserve'),web=await service('web','reserve');
   const front={api:api.address().port,web:web.address().port};
   await Promise.all([api,web].map(server=>new Promise(done=>server.close(done))));
-  const plan={schema:'orbit.traffic-switch/1',component:'rumo',front,previous,next};
+  const plan={schema:'orbit.traffic-switch/1',component:'fixture',front,previous,next};
   const {openTraffic,trafficService}=nativeSettings(root,directory);
   const intent={action:'deploy',plan,stage:keys.stage,release:manifest.manifestSha256,expires:Date.now()+30000,
     promotion:result.operation,receipt:fingerprint(result),homolog:fingerprint(homolog),coexistence:fingerprint('compatible')};
   const operation=fingerprint(intent);
   const body={schema:'orbit.control-observation/1',stage:keys.stage,revision:head(root),operation,
     composition:fingerprint(JSON.parse(readFileSync(join(root,'orbit.composition.json')))),
-    component:'rumo',to:'prod',release:intent.release,live:{integrationGate:manifest.payload.gate,homolog,
+    component:'fixture',to:'prod',release:intent.release,live:{integrationGate:manifest.payload.gate,homolog,
       coexistence:intent.coexistence,observed:{...observed,control:{stage:keys.stage,authority:true,commit:head(root)},
         acm:{healthy:true}}}};
   const deployment={intent,manifest,...keys.approve(intent),witness:{body,...keys.approve(body)}};
@@ -203,15 +203,15 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
   assert.equal(router.status().active,previous.commit);
   await router.close();
   const signals=new EventEmitter(),events=new EventEmitter();
-  const selector='traffic-rumo.json';
+  const selector='traffic-fixture.json';
   write(selector,{operation,override:true});
-  await assert.rejects(trafficService('rumo',signals),/invalid-traffic-selection/);
+  await assert.rejects(trafficService('fixture',signals),/invalid-traffic-selection/);
   await assert.rejects(trafficService('core',signals),/invalid-traffic-product/);
   write('traffic-forge.json',{operation});
   await assert.rejects(trafficService('forge',signals),/wrong-traffic-selection/);
   write(selector,{operation});
   const ready=once(events,'listening');
-  const running=trafficService('rumo',signals,event=>events.emit(event.event,event));
+  const running=trafficService('fixture',signals,event=>events.emit(event.event,event));
   t.after(async()=>{signals.emit('SIGTERM');await running;});
   const wait=async event=>Promise.race([event,running.then(()=>{throw Error('unexpected-stop');})]);
   assert.equal((await wait(ready))[0].active,previous.commit);
@@ -278,7 +278,7 @@ test('native BIOS displays only signed proposals, applies by ID and rejects repl
     const {manifest,observed}=candidate(root,dev,keys);
     const trust={root,keys,coordinationPool,observe:()=>({observed,integrationGate:manifest.payload.gate})};
     const manager=productPromotions(trust);
-    const intent={plan:manager.plan('rumo','hom'),stage:keys.stage,release:manifest.manifestSha256,homolog:null,expires:Date.now()+30000};
+    const intent={plan:manager.plan('fixture','hom'),stage:keys.stage,release:manifest.manifestSha256,homolog:null,expires:Date.now()+30000};
     const request={intent,manifest,...keys.approve(intent)};
     const operation=fingerprint(intent);
     const credentials={operator:'a'.repeat(64),observer:'b'.repeat(64)};
@@ -292,7 +292,7 @@ test('native BIOS displays only signed proposals, applies by ID and rejects repl
     assert.throws(()=>nativeSettings(root,directory),/invalid-control-settings/);
     write('settings',settings);
     const body={schema:'orbit.control-observation/1',stage:keys.stage,revision:head(root),composition:fingerprint(composition),
-      operation,component:'rumo',to:'hom',release:intent.release,live:{integrationGate:manifest.payload.gate,observed:{
+      operation,component:'fixture',to:'hom',release:intent.release,live:{integrationGate:manifest.payload.gate,observed:{
         ...observed,control:{stage:keys.stage,authority:true,commit:head(root)},acm:{healthy:true}}}};
     const witness={body,...keys.approve(body)};
     const {options}=nativeSettings(root,directory);
@@ -334,7 +334,7 @@ test('native BIOS displays only signed proposals, applies by ID and rejects repl
       assert.equal((await api({operation:'0'.repeat(64),confirm:true})).status,404);
       const html=await (await fetch(url+'/',{headers:basic})).text();
       assert.match(html,/DEV → Homologação/);
-      assert.match(html,/Revisar Rumo → HOM/);
+      assert.match(html,/Revisar ExampleA → HOM/);
       assert.match(html,/Promover para homologação/);
       assert.doesNotMatch(html,/Promover para produção/);
       assert.equal(html.match(/<form /g)?.length,1);
@@ -348,9 +348,9 @@ test('native BIOS displays only signed proposals, applies by ID and rejects repl
       const explanation=await refused.text();
       assert.match(explanation,/Voltar às promoções/);
       assert.ok(!explanation.includes(proof)&&!explanation.includes(operation));
-      assert.notEqual(head(join(root,'products/hom/rumo')),head(dev));
+      assert.notEqual(head(join(root,'products/hom/fixture')),head(dev));
       assert.equal((await form(proof)).status,303);
-      assert.equal(head(join(root,'products/hom/rumo')),head(dev));
+      assert.equal(head(join(root,'products/hom/fixture')),head(dev));
       assert.equal((await form(proof)).status,403);
       const receipt=await (await api({operation,confirm:true})).json();
       assert.equal(receipt.commit,head(dev));
@@ -362,27 +362,27 @@ test('native BIOS displays only signed proposals, applies by ID and rejects repl
 test('mounted production requires a fresh plan and maintenance bound to the exact clean worktree',async t=>
   withFixtureDatabases(async coordinationPool=>{
     const {root,dev}=laboratory(t),keys={...laboratoryAuthority(),stage:'laboratory'};
-    writeFileSync(join(root,'.gitignore'),'/products/rumo/\n');
+    writeFileSync(join(root,'.gitignore'),'/products/fixture/\n');
     git(root,'add','.gitignore');
     git(root,'commit','-m','ignore independent production');
     const {manifest,observed}=candidate(root,dev,keys);
     let homolog,maintenance;
     const manager=productPromotions({root,keys,coordinationPool,observe:()=>({observed,homolog,maintenance,integrationGate:manifest.payload.gate})});
     const request=to=>{
-      const intent={plan:manager.plan('rumo',to),stage:keys.stage,release:manifest.manifestSha256,
+      const intent={plan:manager.plan('fixture',to),stage:keys.stage,release:manifest.manifestSha256,
         homolog:homolog?fingerprint(homolog):null,expires:Date.now()+30000};
       return {intent,manifest,...keys.approve(intent)};
     };
     const receipt=await manager.apply(request('hom'));
     homolog={digest:fingerprint(receipt),verification:fingerprint('verified'),type:'healthy',target:'homolog',health:{ok:true},
       artifact:manifest.payload.artifact,configuration:manifest.payload.configuration,manifest:manifest.manifestSha256,commit:receipt.commit};
-    const bare=request('prod'),path=join(root,'products/rumo');
-    git(dev,'worktree','add',path,'rumo');
+    const bare=request('prod'),path=join(root,'products/fixture');
+    git(dev,'worktree','add',path,'fixture');
     await assert.rejects(manager.apply(bare),/plan-expired/);
     const next=request('prod'),previous=head(path);
     await assert.rejects(manager.apply(next),/production-maintenance-required/);
-    maintenance={component:'rumo',checkout:'products/rumo',quiescent:true,previous,next:head(dev),verifiedBackup:fingerprint('backup')};
-    for(const patch of [{checkout:'products/dev/rumo'},{quiescent:false},{previous:head(dev)},{verifiedBackup:''}]){
+    maintenance={component:'fixture',checkout:'products/fixture',quiescent:true,previous,next:head(dev),verifiedBackup:fingerprint('backup')};
+    for(const patch of [{checkout:'products/dev/fixture'},{quiescent:false},{previous:head(dev)},{verifiedBackup:''}]){
       const saved=maintenance;
       maintenance={...saved,...patch};
       await assert.rejects(manager.review(next),/production-maintenance-required/);
@@ -407,30 +407,30 @@ test('mounted production requires a fresh plan and maintenance bound to the exac
   }));
 
 test('native prerequisites follow the specific destination without blocking one another',()=>{
-  const refs=['core','workspace','forge','rumo','gastro-oceanica'].flatMap(component=>
+  const refs=['core','workspace','forge','fixture','example-b'].flatMap(component=>
     ['dev','hom','prod'].map(stage=>({component,stage,commit:'a'.repeat(40)})));
   const set=(component,stage)=>{refs.find(r=>r.component===component&&r.stage===stage).commit='b'.repeat(40)};
   set('workspace','dev');
   set('core','dev');
-  set('rumo','dev');
-  assert.throws(()=>requireNativeStages(refs,'rumo','hom'),/hom-core-workspace/);
+  set('fixture','dev');
+  assert.throws(()=>requireNativeStages(refs,'fixture','hom'),/hom-core-workspace/);
   assert.doesNotThrow(()=>requireNativeStages(refs,'core','hom'));
-  assert.doesNotThrow(()=>requireNativeStages(refs,'rumo','prod'));
+  assert.doesNotThrow(()=>requireNativeStages(refs,'fixture','prod'));
   set('core','hom');
   set('workspace','hom');
-  assert.doesNotThrow(()=>requireNativeStages(refs,'rumo','hom'));
-  assert.throws(()=>requireNativeStages(refs,'gastro-oceanica','prod'),/prod-core-workspace/);
+  assert.doesNotThrow(()=>requireNativeStages(refs,'fixture','hom'));
+  assert.throws(()=>requireNativeStages(refs,'example-b','prod'),/prod-core-workspace/);
   set('workspace','prod');
   set('core','prod');
-  assert.doesNotThrow(()=>requireNativeStages(refs,'gastro-oceanica','prod'));
-  assert.throws(()=>requireNativeStages(refs.slice(1),'rumo','hom'),/missing-stage-core/);
+  assert.doesNotThrow(()=>requireNativeStages(refs,'example-b','prod'));
+  assert.throws(()=>requireNativeStages(refs.slice(1),'fixture','hom'),/missing-stage-core/);
 });
 
 function setFixture(t,coordinationPool,native=false){
   const {root,composition}=laboratory(t);
   const keys={...laboratoryAuthority(),stage:'laboratory'},entries=new Map(),live=new Map();
   for(const c of composition.components){
-    if(c.id==='rumo')continue;
+    if(c.id==='fixture')continue;
     const path=join(root,c.devCheckout);
     writeFileSync(join(path,'source'),c.id);
     git(path,'add','source');
@@ -458,7 +458,7 @@ test('coordinated changes require the complete signed matrix before the first wr
   withFixtureDatabases(async pool=>{
     const {root,manager,propose,live,keys,entries}=setFixture(t,pool);
     const before=repositoryMatrix(root),request=propose('hom');
-    const order=['core','forge','workspace','gastro-oceanica','rumo'];
+    const order=['core','forge','workspace','example-b','fixture'];
     const review=await manager.review(request);
     assert.deepEqual(review.changes.map(change=>change.component),order);
     const html=bios(root,[{...review,proof:'fixture'}]);
@@ -475,9 +475,9 @@ test('coordinated changes require the complete signed matrix before the first wr
     await assert.rejects(manager.apply({...request,intent:expired,...keys.approve(expired)}),/plan-expired/);
     const incomplete={...request.intent,plan:{...request.intent.plan,steps:request.intent.plan.steps.slice(0,-1)}};
     await assert.rejects(manager.apply({...request,intent:incomplete,...keys.approve(incomplete)}),/plan-expired/);
-    live.get('rumo').observed.healthy=false;
+    live.get('fixture').observed.healthy=false;
     await assert.rejects(manager.apply(request),/expired-transition-observation/);
-    live.get('rumo').observed.healthy=true;
+    live.get('fixture').observed.healthy=true;
     assert.deepEqual(repositoryMatrix(root),before);
     const {approvedHom}=await import('./prepare-stages.mjs');
     const workspaceRepo=join(root,'../orbit-repositories/workspace.git');
@@ -730,10 +730,10 @@ test('operator prepares one private HOM request, detects drift, and rejects an u
     assert.equal((await prepare('0'.repeat(64))).status,409);
     assert.equal((await get(download)).status,409);
     assert.equal(exchange.status(before).prepared,false);
-    const path=join(root,'products/hom/rumo/untracked');
+    const path=join(root,'products/hom/fixture/untracked');
     writeFileSync(path,'local');
     const blocked=await (await get()).text();
-    assert.match(blocked,/alterações sem commit em Rumo · HOM/);
+    assert.match(blocked,/alterações sem commit em ExampleA · HOM/);
     assert.doesNotMatch(blocked,/untracked|Preparar homologação|Baixar pedido/);
     assert.equal((await prepare(id)).status,409);
     rmSync(path);
@@ -746,7 +746,7 @@ test('operator prepares one private HOM request, detects drift, and rejects an u
     assert.match(response.headers.get('content-disposition'),/attachment/);
     const output=await response.text(),record=JSON.parse(output);
     assert(!output.includes(root)&&!output.includes(credentials.operator)&&!output.includes('PRIVATE KEY'));
-    assert.equal(record.request.plan.component,'rumo');
+    assert.equal(record.request.plan.component,'fixture');
     assert.equal(record.request.plan.to,'hom');
     assert.deepEqual(record.request.changes[0].files,['source']);
     assert.equal(record.digest,fingerprint(record.request));
@@ -802,7 +802,7 @@ test('Control previews and confirms a bounded production sample on DEV or HOM on
       if(key&&key!==pin)throw Error('sample-plan-changed');
       if(slot==='forge-hom')throw Error('private-database-error');
       if(mode==='--prepare')return {prepared:1};
-      return {slot,action:slot==='rumo-dev'?'review':'apply',pin,counts,applied:mode==='--apply'};
+      return {slot,action:slot==='fixture-dev'?'review':'apply',pin,counts,applied:mode==='--apply'};
     }});
   const url=await server.open();
   t.after(()=>server.close());
@@ -812,7 +812,7 @@ test('Control previews and confirms a bounded production sample on DEV or HOM on
   assert.equal((await send(preview,'observer')).status,403);
   assert.equal((await send(preview,'operator','https://example.org')).status,403);
   for(const invalid of ['slot=workspace-prod&action=plan',preview+'&slot=workspace-dev',
-    'slot=workspace-dev&action=apply','slot=rumo-dev&action=prepare&pin='+pin])
+    'slot=workspace-dev&action=apply','slot=fixture-dev&action=prepare&pin='+pin])
     assert.equal((await send(invalid)).status,400);
   assert.deepEqual(calls,[]);
   const html=await (await send(preview)).text();
@@ -826,7 +826,7 @@ test('Control previews and confirms a bounded production sample on DEV or HOM on
   assert.doesNotMatch(done,/value="apply"/);
   assert.deepEqual(calls.at(-1),['--apply','workspace-hom',pin]);
   assert.match(await (await send('slot=workspace-dev&action=prepare&pin='+pin)).text(),/Quadros preparados/);
-  assert.doesNotMatch(await (await send('slot=rumo-dev&action=plan')).text(),/value="apply"/);
+  assert.doesNotMatch(await (await send('slot=fixture-dev&action=plan')).text(),/value="apply"/);
   const offline=await send('slot=forge-hom&action=plan');
   assert.equal(offline.status,503);
   assert.doesNotMatch(await offline.text(),/private-database-error/);

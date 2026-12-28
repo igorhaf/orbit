@@ -239,7 +239,7 @@ export function projectState(result, config, root) {
   };
 }
 
-const telemetrySources = { dev: 'forge', prod: 'workspaceNative', rumo: 'rumoNative', 'gastro-oceanica': 'gastroNative' };
+const telemetrySources = { dev: 'forge', prod: 'workspaceNative' };
 /** Adds a time-bounded OAM observation without upgrading static or unobserved PSR claims. */
 export function withObservabilityReceipt(state, receipt) {
   if (receipt?.operation !== 'observability-verify') throw new Error('A sanitized OAM verification receipt is required.');

@@ -25,10 +25,10 @@ function safeClipboardHtml(html:string) {
 
 export default function NotebooksPage() {
   const router=useRouter();
-  const itemLabel=process.env.NEXT_PUBLIC_ORBIT_PRODUCT==='gastro-oceanica'?'anotação':'caderno';
-  const itemLabelPhrase=process.env.NEXT_PUBLIC_ORBIT_PRODUCT==='gastro-oceanica'?'da anotação':'do caderno';
-  const itemRetention=process.env.NEXT_PUBLIC_ORBIT_PRODUCT==='gastro-oceanica'?'A anotação original será mantida.':'O caderno original será mantido.';
-  const itemLabelTitle=process.env.NEXT_PUBLIC_ORBIT_PRODUCT==='gastro-oceanica'?'Anotações':'Cadernos';
+  const itemLabel='caderno';
+  const itemLabelPhrase='do caderno';
+  const itemRetention='O caderno original será mantido.';
+  const itemLabelTitle='Cadernos';
   const { confirm, confirmationModal } = useConfirmModal();
   const editor=useRef<HTMLDivElement>(null);
   const cancelRename=useRef<string|null>(null);

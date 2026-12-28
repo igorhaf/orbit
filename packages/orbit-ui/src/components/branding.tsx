@@ -23,8 +23,6 @@ export function BrandProvider({children}:{children:ReactNode}){
     if(!icon){icon=document.createElement('link');icon.rel='icon';document.head.appendChild(icon)}
     if(brand.icon_kind==='custom'&&brand.custom_icon_data)icon.href=brand.custom_icon_data;
     else if(brand.icon_kind==='tree_of_life')icon.href='/brand-tree-of-life.svg';
-    else if(brand.icon_kind==='orbit'&&document.documentElement.dataset.orbitProduct==='gastro-oceanica')icon.href='/brand-gastro-oceanica.svg';
-    else if(brand.icon_kind==='orbit'&&document.documentElement.dataset.orbitProduct==='rumo')icon.href='/brand-rumo.svg';
     else icon.href='/brand-orbit.svg';
   },[brand]);
   return <BrandContext.Provider value={brand}>{children}</BrandContext.Provider>;

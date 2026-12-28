@@ -17,8 +17,8 @@ test("selects relevant read tools deterministically and excludes unrelated modul
 
 test("uses the strongest read intent in one plugin and keeps equal cross-plugin intents for combined questions", () => {
   const candidates = [
-    tool("rumo-olx", "pending-contacts", ["olx", "contato", "pendente"]),
-    tool("rumo-olx", "listing-status", ["olx", "anúncio", "status"]),
+    tool("fixture-olx", "pending-contacts", ["olx", "contato", "pendente"]),
+    tool("fixture-olx", "listing-status", ["olx", "anúncio", "status"]),
     tool("tasks", "pending", ["tarefa", "pendente"]),
     tool("calendar", "events", ["compromisso", "agenda"]),
   ];

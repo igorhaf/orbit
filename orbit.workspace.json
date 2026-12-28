@@ -37,7 +37,7 @@
     {
       "id": "@orbit/core-source",
       "path": "products/core",
-      "version": "1.19.357",
+      "version": "1.19.359",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -2966,18 +2966,18 @@
         }
       ],
       "previousRelease": {
-        "version": "1.19.356",
-        "manifestSha256": "7ed5d42745a3f9513a3ec1238672a82afd1ff77b7adf7e0ccaf985f2d7b398ee",
+        "version": "1.19.358",
+        "manifestSha256": "b2dbfc50bbb8fb54f48c63e5bb32a5f2edc40783ec51d75ff5beffd1e51b3967",
         "ui": {
-          "version": "1.5.13",
-          "integrity": "73694442c1f6a9ef3b6a409efd842edfa4ade5d74b190c347c93d73d0ae3d76d"
+          "version": "1.5.15",
+          "integrity": "29f18df34d1b88e46eb573155778a616108ae30e9dcc9d5bb537ee1c3907addc"
         }
       }
     },
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.5.14",
+      "version": "1.5.16",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -3870,7 +3870,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.74",
+      "version": "1.0.75",
       "files": [
         {
           "source": "src/contract.ts",
@@ -4013,7 +4013,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.60",
+      "version": "1.0.61",
       "files": [
         {
           "source": "src/prompts.plugin.ts",

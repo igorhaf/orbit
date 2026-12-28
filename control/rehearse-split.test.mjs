@@ -51,7 +51,7 @@ test('only the stable product prefixes retain the previously reviewed source rol
     assert.ok(role);
     assert.deepEqual(responsibilityLayer('products/'+component+'/'+suffix),role);
   }
-  for(const prefix of ['dev/core','hom/core','core-extra','rumo/app']){
+  for(const prefix of ['dev/core','hom/core','core-extra','fixture/app']){
     assert.equal(responsibilityLayer('products/'+prefix+'/src/execution/workspace-coordinator.ts'),null);
   }
 });
@@ -62,7 +62,7 @@ test('project only paths with complete source prefixes, preserving the historica
   const {projected,changed}=splitWorkspace(original,components);
   assert.equal(original.sample.nested.path,'forge/app/one');
   assert.deepEqual(projected.sample,{...original.sample,nested:{path:'products/forge/one'}});
-  assert.deepEqual(projected.runtimes.map(r=>r.app),['products/forge','products/workspace','products/gastro-oceanica/app','products/rumo/app']);
+  assert.deepEqual(projected.runtimes.map(r=>r.app),['products/forge','products/workspace','products/example-b/app','products/fixture/app']);
   assert.equal(projected.runtimeOwnershipReviews.length,config.runtimeOwnershipReviews.length);
   assert.ok(changed>3);
   assert.deepEqual(splitWorkspace(projected,components),{projected,changed:0});

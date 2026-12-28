@@ -291,9 +291,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
           setUser(account);
           setSpaces(workspaces);
           const query = new URLSearchParams(window.location.search);
-          const requestedWorkspace = workspaceId || query.get("workspace") || (process.env.NEXT_PUBLIC_ORBIT_PRODUCT === "gastro-oceanica"
-            ? workspaces.find((space) => space.name === "Unidade Gastro Oceânica · Demonstração")?.id || workspaces[0]?.id
-            : null);
+          const requestedWorkspace = workspaceId || query.get("workspace");
           const requestedRecord = recordId || query.get("record");
           if (requestedWorkspace && workspaces.some((space) => space.id === requestedWorkspace)) {
             void Promise.all([
@@ -521,30 +519,6 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
           "POST",
           { kind, title, payload: payloadForWrite, operation_key: operationKey() },
         );
-  }
-  async function suggestNextFreeSlot() {
-    const patientId = typeof payload.patient_id === "string" ? payload.patient_id : "";
-    const professionalId = typeof payload.professional_id === "string" ? payload.professional_id : "";
-    const serviceId = typeof payload.service_id === "string" ? payload.service_id : "";
-    if (!patientId || !professionalId || !serviceId) {
-      setError("Selecione uma pessoa atendida, um profissional e um procedimento/serviço antes de buscar um horário.");
-      return;
-    }
-    setBusy(true);
-    setError("");
-    setMessage("");
-    try {
-      const query = new URLSearchParams({ patient_id: patientId, professional_id: professionalId, service_id: serviceId });
-      const suggestion = await api<{ starts_at: string; ends_at: string; duration_minutes: number }>(
-        `/gastro-clinic/workspaces/${encodeURIComponent(workspace)}/next-free-slot?${query.toString()}`,
-      );
-      setPayload(current => ({ ...current, starts_at: suggestion.starts_at, ends_at: suggestion.ends_at }));
-      setMessage("Horário sugerido. Ele não foi reservado e será validado novamente ao salvar.");
-    } catch (error) {
-      setError((error as Error).message);
-    } finally {
-      setBusy(false);
-    }
   }
   async function transition(body: Record<string, unknown>, reasonOverride?: string) {
     if (!detail) return;
@@ -870,14 +844,7 @@ export default function ExtensionPage({ pluginId, workspaceId, recordId, embedde
                             }
                           />
                         )}
-                        {pluginId === "gastro-clinic" && kind === "appointment" && !detail && canWrite && (
-                          <div className="space-y-2 rounded border p-3">
-                            <button type="button" className={button} disabled={busy} onClick={() => void suggestNextFreeSlot()}>
-                              {busy ? "Buscando horário…" : "Sugerir próximo horário livre"}
-                            </button>
-                            <p className="text-sm">A sugestão segue a disponibilidade configurada e não reserva o horário. A agenda será validada novamente ao salvar.</p>
-                          </div>
-                        )}
+
                         {definition?.templatePreview && (
                           <aside aria-live="polite" className="space-y-2 rounded border p-3">
                             <h3 className="font-semibold">Prévia demonstrativa local</h3>

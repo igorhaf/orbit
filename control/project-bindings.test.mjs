@@ -18,7 +18,7 @@ test('stable platform hosts serve product Goals while HOM only validates',()=>{
   const matrix=composition.components.flatMap(({id})=>['dev','hom','prod'].map(stage=>({
     component:id,stage,commit:((id==='workspace'&&stage==='dev')||(id==='forge'&&stage!=='prod')?'b':'a').repeat(40)
   })));
-  for(const id of ['gastro-oceanica','rumo']){
+  for(const id of ['example-b','fixture']){
     const policy=developmentPolicy(composition,matrix,id);
     assert.equal(policy.hostStage,'prod');
     assert.equal(policy.surface,'workspace');

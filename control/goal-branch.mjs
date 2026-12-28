@@ -42,7 +42,7 @@ export function goalBranchPlan(root,id,base,slug){
   requireState(!pendingSet(root)&&!stat(join(repo,'orbit-promotion.pending')),'promotion-pending');
   if(base==='hom'){
     const lock=JSON.parse(git(root,'show','HEAD:orbit.composition.lock.json'));
-    requireState(approvedHom(repo,source,lock.components.find(row=>row.id===id).factoryCommit ?? lock.components.find(row=>row.id===id).commit,root)&&
+    requireState(approvedHom(repo,source,lock.components.find(row=>row.id===id).nativeCleanupCommit ?? lock.components.find(row=>row.id===id).factoryCommit ?? lock.components.find(row=>row.id===id).commit,root)&&
       !dirty(join(root,component.homCheckout))&&git(repo,'merge-base',source.commit,integration.commit)===source.commit,
       'unverified-hom-base');
   }

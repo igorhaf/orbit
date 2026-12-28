@@ -17,6 +17,6 @@ export function isComponentEvidenceComponent(value:unknown):value is keyof typeo
 export function componentEvidenceSupportsProduct(component:string,product:string):boolean{
   if(!isComponentEvidenceComponent(component))return false;
   if(product==='forge')return true;
-  if(component==='cvm'||component==='plugin_operations'||component==='provider_process')return ['workspace','rumo','gastro-oceanica'].includes(product);
-  return (component==='pcr'||component==='ce')&&['workspace','rumo'].includes(product);
+  if(component==='cvm'||component==='plugin_operations'||component==='provider_process')return ['workspace'].includes(product);
+  return (component==='pcr'||component==='ce')&&['workspace'].includes(product);
 }

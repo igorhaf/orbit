@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { summarizePluginOverrides, summarizeLivePluginCatalog, comparePluginConfiguration, summarizePluginLifecycle, comparePluginLifecycle } from './plugin-state.mjs';
 
 test('persisted plugin overrides identify orphaned IDs without calling them active plugins', () => {
-  const result = summarizePluginOverrides('rumo', ['cards', 'vault'],
+  const result = summarizePluginOverrides('fixture', ['cards', 'vault'],
     [{ plugin_id: 'vault', enabled: false }, { plugin_id: 'collections', enabled: false }],
     [{ plugin_id: 'cards', installed: true }], '2026-12-18T00:00:00Z');
   assert.equal(result.authority, 'database-overrides-only');
-  assert.equal(result.runtime, 'rumo');
+  assert.equal(result.runtime, 'fixture');
   assert.deepEqual(result.unknownSettings, ['collections']);
   assert.deepEqual(result.unknownInstallations, []);
   assert.deepEqual(result.settings, [{ id: 'collections', value: false }, { id: 'vault', value: false }]);

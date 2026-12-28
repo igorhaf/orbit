@@ -80,10 +80,10 @@ test('impact groups only selected references without reading source files or dis
 test('unreadable inventories leave other products visible with a partial receipt',t=>{
   const context=fixture(t);
   writeFileSync(join(context.root,'Data Doc/Functional Catalog/dev/rules.json'),'{');
-  context.config.runtimes.push({id:'rumo'});
+  context.config.runtimes.push({id:'fixture'});
   const result=functionalRuleImpact(context,{files:[source.path],impactedFiles:[]});
   assert.equal(result.status,'partial');
   assert.deepEqual(result.unavailable,['dev']);
-  assert.deepEqual(result.missing,['rumo']);
+  assert.deepEqual(result.missing,['fixture']);
   assert.equal(result.matchedRules,1);
 });

@@ -25,7 +25,8 @@
           "branch": "workspace-hom"
         }
       ],
-      "factoryCommit": "9f6c81b23c4164cb70aba726626e95091bcf0085"
+      "factoryCommit": "9f6c81b23c4164cb70aba726626e95091bcf0085",
+      "nativeCleanupCommit": "5abc5ac11995117d49b841d63ba1c734520034f8"
     },
     {
       "id": "forge",
@@ -50,7 +51,8 @@
           "branch": "forge-hom"
         }
       ],
-      "factoryCommit": "5e144645e59e333039f0014cd791a0f410383848"
+      "factoryCommit": "5e144645e59e333039f0014cd791a0f410383848",
+      "nativeCleanupCommit": "290bb279dda55b707dbb2bfe253d887229b19975"
     },
     {
       "id": "core",
@@ -75,7 +77,8 @@
           "branch": "core-hom"
         }
       ],
-      "factoryCommit": "83eae53235272df23117c39076aeba6b21b8c999"
+      "factoryCommit": "83eae53235272df23117c39076aeba6b21b8c999",
+      "nativeCleanupCommit": "db09bc9d4d0ec61426ee3d2fe3ad2f28d5c29360"
     }
   ]
 }

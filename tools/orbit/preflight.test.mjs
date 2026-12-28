@@ -131,11 +131,11 @@ test('project-state receipt separates source-known contracts from declared ports
 
 test('OAM receipt adds scoped observations without certifying services, plugins or database', async () => {
   const state = { operation: 'project-state', limitations: ['source-state-only', 'operational-state-not-inspected'],
-    runtimes: ['dev', 'prod', 'rumo', 'gastro-oceanica'].map(id => ({ id, observed: { serviceHealth: 'not-inspected', livePluginState: 'not-inspected', databaseState: 'not-inspected' } })) };
+    runtimes: ['dev', 'prod', 'fixture', 'example-b'].map(id => ({ id, observed: { serviceHealth: 'not-inspected', livePluginState: 'not-inspected', databaseState: 'not-inspected' } })) };
   const observed = withObservabilityReceipt(state, { operation: 'observability-verify', ok: false, status: 'partial',
     verifiedAt: '2026-12-17T12:00:00.000Z', hours: 24,
-    sourceStatus: { forge: 'available', workspaceNative: 'unavailable', rumoNative: 'available', gastroNative: 'unexpected' },
-    metricSourceStatus: { forge: 'available', workspaceNative: 'unavailable', rumoNative: 'available' } });
+    sourceStatus: { forge: 'available', workspaceNative: 'unavailable', fixtureNative: 'available', exampleBNative: 'unexpected' },
+    metricSourceStatus: { forge: 'available', workspaceNative: 'unavailable', fixtureNative: 'available' } });
   assert.deepEqual(observed.runtimes.map(item => item.observed.telemetry.status), ['available', 'unavailable', 'available', 'missing']);
   assert.deepEqual(observed.runtimes.map(item => item.observed.telemetry.metricStatus), ['available', 'unavailable', 'available', 'missing']);
   assert.ok(observed.runtimes.every(item => item.observed.serviceHealth === 'not-inspected' && item.observed.databaseState === 'not-inspected'));

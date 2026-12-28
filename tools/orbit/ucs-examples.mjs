@@ -7,7 +7,7 @@ export function exampleMetadata(overrides={}) {
     id:'card-1',version:1,scope:contextScope,origin:{producer:'prod',source:'cards'},
     authority:[authorityPin],dependencies:[],approval:'approved',
     observedAt:'2025-01-01T00:00:00.000Z',expiresAt:'2090-01-01T00:00:00.000Z',
-    visibility:{actors:['reviewer'],products:['prod','dev','rumo'],consumers},...overrides,
+    visibility:{actors:['reviewer'],products:['prod','dev'],consumers},...overrides,
   };
 }
 export function samples() {

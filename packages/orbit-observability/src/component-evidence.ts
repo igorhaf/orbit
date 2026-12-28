@@ -15,7 +15,7 @@ export function componentEvidenceCtes(source:'forge'|'workspace'|'product',scope
   const product=source==='forge'?"'forge'::text":source==='workspace'?"'workspace'::text":'$7::text';
   const cardScope=source==='workspace'?7:8;
   const scoped=(record:string,hasRun:boolean)=>`($1::uuid IS NULL OR ${record}.card_id=$1::uuid) AND ($${cardScope}::uuid[] IS NULL OR ${record}.card_id=ANY($${cardScope}::uuid[])) AND ($2::uuid IS NULL${hasRun?` OR ${record}.run_id=$2::uuid`:''})`;
-  const contextEnabled=source==='product'?"$7::text='rumo'":'true';
+  const contextEnabled=source==='product'?"$7::text='workspace'":'true';
   const eventId=(part:string,id:string)=>`(${product}||'_${part}:'||${id})::text`;
   const remote=source==='forge'?`LEFT JOIN workspace_codex_runs remote ON remote.source_run_id=o.run_id AND remote.source_card_id=o.card_id AND remote.forge_project_id=o.project_id`:'';
   const providerRemote=source==='forge'?`LEFT JOIN workspace_codex_runs remote_provider ON remote_provider.source_run_id=o.run_id AND remote_provider.source_card_id=o.card_id AND remote_provider.source_project_id=o.project_id`:'';
@@ -89,7 +89,7 @@ export function componentEvidenceCtes(source:'forge'|'workspace'|'product',scope
   ), component_evidence_counters AS (SELECT product,component,bucket,jsonb_object_agg(key,metric) AS counters FROM component_evidence_counter_sums GROUP BY product,component,bucket)`;
 }
 export function componentEvidenceSelect(source:'forge'|'workspace'|'product'){
-  const components=source==='forge'?"'[\"pcr\",\"ce\",\"cvm\",\"pce\",\"plugin_architecture\",\"plugin_operations\",\"provider_process\"]'::jsonb":source==='workspace'?"'[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\",\"provider_process\"]'::jsonb":"CASE WHEN $7::text='rumo' THEN '[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\",\"provider_process\"]'::jsonb ELSE '[\"cvm\",\"plugin_operations\",\"provider_process\"]'::jsonb END";
+  const components=source==='forge'?"'[\"pcr\",\"ce\",\"cvm\",\"pce\",\"plugin_architecture\",\"plugin_operations\",\"provider_process\"]'::jsonb":source==='workspace'?"'[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\",\"provider_process\"]'::jsonb":"CASE WHEN $7::text='workspace' THEN '[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\",\"provider_process\"]'::jsonb ELSE '[\"cvm\",\"plugin_operations\",\"provider_process\"]'::jsonb END";
   return `jsonb_build_object('schema','${componentEvidenceSchema}','components',${components},
   'events',(SELECT COALESCE(jsonb_agg(to_jsonb(r)-'counters' ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM component_evidence_recent r),
   'metrics',(SELECT COALESCE(jsonb_agg(to_jsonb(b)||jsonb_build_object('operationCounters',c.counters) ORDER BY b.bucket,b.product,b.component),'[]'::jsonb) FROM component_evidence_buckets b JOIN component_evidence_counters c USING(product,component,bucket))) AS "componentEvidence"`;

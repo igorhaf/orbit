@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {matchCompatibility} from './hom-review.mjs';
 
 test('HOM review distinguishes five verified product trees from a later supervisor revision',()=>{
-  const matrix=[{stage:'main',commit:'new'},...['core','forge','workspace','rumo','gastro-oceanica'].map(component=>
+  const matrix=[{stage:'main',commit:'new'},...['core','forge','workspace','fixture','example-b'].map(component=>
     ({component,stage:'dev',commit:component+'-commit',tree:component+'-tree'}))];
   const receipt={stage:'dev',supervisor:'old',compatibility:{status:'passed',tree:'original',logSha256:'log'},
     evidence:{'sync-composition.log':'log'}};

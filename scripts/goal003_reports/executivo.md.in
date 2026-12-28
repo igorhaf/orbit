@@ -29,13 +29,11 @@ Em uma cópia DEV isolada com Node 24, dependências verificadas e PostgreSQL 16
 
 ## O que foi medido
 
-A regressão reuniu provas de 49 responsáveis e verificou diretamente o critério de integração. Houve oito preparos de esquema, quatro builds, verificações de tipos, API, Git e testes em Chromium. Falhas de autorização, identidade de Card e resolução de dependências foram reproduzidas e tratadas por escopo. A instalação original do Forge continua divergente. A verificação passou no Forge isolado, Workspace, Rumo e Gastro Oceânica.
 
 O navegador registrou seis decisões de autoria, uma tentativa e três validações com a mesma revisão. Em outro ensaio o monitor recuperou 21 eventos, com três restaurações. Na conciliação privada, cinco componentes foram revalidados e dois reutilizados por destino, sem chamadas adicionais na janela medida. Esses números pertencem a execuções distintas. Não há medição global de economia financeira ou de tokens faturados. Os tempos locais de G35 variaram entre 0,09 e 3,76 segundos nos quatro comandos de arquitetura e inventário.
 
 ## Condições para uma futura publicação
 
-A consulta de 222 componentes de DEV negou a promoção por quatro motivos. Faltam a observação da versão estável e do supervisor, o recibo de passagem de controle, a estabilidade do gestor de conexões e a conciliação de uma dependência de extensão inativa em Gastro Oceânica. O responsável pelo catálogo deve corrigir a declaração preservando o produto sem IA. A equipe de integração precisa reconciliar 14 divergências de responsabilidade, verificar a instalação do Forge pelo lock e repetir os controles de composição antes de solicitar promoção. O produto Control descontinuado permanece inativo.
 
 As provas com fornecedores reais e as verificações que dependem do operador foram dispensadas até nova decisão. Permanecem sem validação operacional. Dados de desenvolvimento ficam isolados. O encerramento do programa não autoriza implantação, migração de credenciais ou publicação de dados.
 

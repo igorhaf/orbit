@@ -562,10 +562,10 @@ index 0000000..9ce4c6b
 +}
 diff --git a/catalog.mjs b/catalog.mjs
 new file mode 100644
-index 0000000..c708e07
+index 0000000..6cf8ab4
 --- /dev/null
 +++ b/catalog.mjs
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,57 @@
 +// Logical identities come from the host catalog. The HTTP caller can only
 +// select one of these IDs, never a command, service, socket or checkout.
 +export const components = [
@@ -573,8 +573,6 @@ index 0000000..c708e07
 +  ['forge','Forge','orbit','orbit-dev',3001,4001],
 +  ['workspace','Workspace','orbit','orbit',3000,4000],
 +  ['core','Core','orbit',null],
-+  ['rumo','Rumo','rumo','rumo',3012,4012],
-+  ['gastro-oceanica','Gastro Oceânica','gastro-oceanica','gastro-oceanica',3011,4011],
 +  ['acm','ACM','orbit-control','acm']
 +].map(([id,name,repository,application,web,api])=>Object.freeze({
 +  id,name,repository,application,ports:web?[web,api]:[],
@@ -627,7 +625,7 @@ index 0000000..c708e07
 +}
 diff --git a/control.test.mjs b/control.test.mjs
 new file mode 100644
-index 0000000..007c14a
+index 0000000..cdc4578
 --- /dev/null
 +++ b/control.test.mjs
 @@ -0,0 +1,305 @@
@@ -804,7 +802,7 @@ index 0000000..007c14a
 +  const pub=keys.map(pair=>pair.publicKey),artifact=imageDigest(import.meta.dirname);
 +  const pin='3'.repeat(64);
 +  const row={commit:'a'.repeat(40),artifact,homolog:artifact,version:'1.2.3',tag:'control/1.2.3',proof:pin,contract:pin};
-+  const targets=Object.fromEntries(['forge','control','core','workspace','rumo','gastro-oceanica','acm'].map(id=>[id,{...row,tag:id+'/'+row.version}]));
++  const targets=Object.fromEntries(['forge','control','core','workspace','acm'].map(id=>[id,{...row,tag:id+'/'+row.version}]));
 +  const globalGate={schema:'orbit.global-reconciliation/1',stage:'prod',issuer:'forge',authority:'control',decision:'approved',
 +    targets,registryCount:Object.keys(targets).length,issuedAt:Date.now(),homologState:'healthy',manifest:pin,registry:pin,
 +    gate:pin,impact:pin,origin:pin,policy:pin,live:pin,desired:pin,homologReceipt:pin,

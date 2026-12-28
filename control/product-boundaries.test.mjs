@@ -36,11 +36,11 @@ for(const stage of ['stable','dev','hom']){
     assert.match(api('forge','architecture-observability.ts'),/componentEvidence/);
     assert.match(api('forge','main.ts'),/forgeGatewayHandler/);
     assert.match(api('workspace','main.ts'),/CodexIdeController/);
-    assert.match(api('gastro-oceanica','main.ts'),/GastroClinicSchedulingController/);
-    assert.match(api('rumo','main.ts'),/RumoMarketplaceCardsController/);
+    assert.match(api('example-b','main.ts'),/ExampleBClinicSchedulingController/);
+    assert.match(api('fixture','main.ts'),/ExampleAMarketplaceCardsController/);
     for(const {product} of apps){
       for(const path of ['calendar/calendar.spec.ts','plugins/contract.spec.ts']){
-        assert.equal(api(product,path).includes('trelloPluginDefinition'),['forge','rumo'].includes(product));
+        assert.equal(api(product,path).includes('trelloPluginDefinition'),['forge','fixture'].includes(product));
       }
     }
     assert.match(api('workspace','plugins/webhooks.spec.ts'),/subscription-inactive/);
@@ -53,11 +53,11 @@ for(const stage of ['stable','dev','hom']){
     assert.match(web('workspace','components/card-dialog.tsx'),/WorkspaceIdentity/);
     assert.match(web('workspace','plugins/workspaces/WorkspacesPage.tsx'),/ProjectEnvironment/);
     assert.match(web('workspace','plugins/codex-ide/Sidebar.tsx'),/ReconciliationExecutionTarget/);
-    assert.match(web('rumo','components/board-list.tsx'),/TrelloListOption/);
-    assert.match(web('rumo','components/card-dialog.tsx'),/RumoCardPluginSlot/);
-    assert.match(web('gastro-oceanica','app/page.tsx'),/GastroOperationsOverview/);
-    assert.match(web('gastro-oceanica','app/board/[id]/page.tsx'),/GastroBoardDisabledPage/);
-    assert.match(web('gastro-oceanica','app/profile/page.tsx'),/GastroUnitsAdmin/);
+    assert.match(web('fixture','components/board-list.tsx'),/TrelloListOption/);
+    assert.match(web('fixture','components/card-dialog.tsx'),/ExampleACardPluginSlot/);
+    assert.match(web('example-b','app/page.tsx'),/ExampleBOperationsOverview/);
+    assert.match(web('example-b','app/board/[id]/page.tsx'),/ExampleBBoardDisabledPage/);
+    assert.match(web('example-b','app/profile/page.tsx'),/ExampleBUnitsAdmin/);
   });
 
   test(stage+' matches the complete reviewed copy set and invalidates source drift',()=>{

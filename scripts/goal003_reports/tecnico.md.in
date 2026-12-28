@@ -125,7 +125,6 @@ Use o último comando em CI com histórico Git completo. O modo `--write` restau
 
 1. G12 precisa observar a release estável e o supervisor pela mesma identidade. A passagem de controle requer um recibo autorizado de transição, sem reativar o produto Control descontinuado. Os diagramas retratam também destinos planejados.
 2. ACM ainda precisa comprovar estabilidade. Mantenha as contas e ações externas bloqueadas até a revisão das políticas de acesso.
-3. O catálogo acusa `gastro-oceanica/alexa-orbit → gastro-oceanica/ai` sem registro. Revisar o manifesto da extensão inativa no Forge, preservar Gastro sem IA e verificar o conjunto em Forge e depois em Core. Reconciliar as 14 divergências de responsabilidade de P15 antes de confiar no PSR global.
 4. O Forge local foi recusado pela verificação física de dependências. Há seis links inesperados e duas ausências. Usar um checkout limpo pelo lock, repetir a checagem de G34 e medir a saúde do candidato. O laboratório passou com 732 pacotes e dois links internos por instalação, 105 opcionais ausentes. A prévia consultiva da ferramenta segue sem ADR revisado e provas anexadas. A documentação não aprova a integração ou a promoção.
 5. A próxima autorização precisa abranger os destinos e o candidato. Verificar a composição novamente e preservar o artefato anterior e o backup compatível. Se houver falha, interromper a propagação, recuperar o artefato com recibo e revalidar schema, saúde e referências. Nunca atribuir novos códigos aos Cards para simular rollback. Nenhum dado de DEV segue para produção.
 

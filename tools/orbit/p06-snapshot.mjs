@@ -47,7 +47,7 @@ export function replaySnapshot(rootsByComponent=stable){
     git(base,'init','-q','--template=','-b','main');
     writeFileSync(join(base,'.git/objects/info/alternates'),objects+'\n',{flag:'wx',mode:0o600});
     git(base,'read-tree',checkpoint);
-    const roots=['forge/app','workspace/app','products/rumo/app','products/gastro-oceanica/app'];
+    const roots=['forge/app','workspace/app'];
     const sources=roots.flatMap(app=>['main.ts','access/access.ts','workspaces/workspace-branding.controller.ts',
       'workspaces/workspace-branding.definition.ts','workspaces/workspace-branding.spec.ts',
       ...['workspaces','adapters','application','domain','ports'].map(dir=>dir+'/workspace-branding.ts'),

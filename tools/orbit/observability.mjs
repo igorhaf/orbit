@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 
 const path='/internal/workspace/codex';
 const audience='orbit-forge-codex';
-const products=['forge','workspaceNative','rumoNative','gastroNative'];
+const products=['forge','workspaceNative'];
 const hoursAllowed=new Set([1,24,168,720]);
 
 function parse(args){
@@ -61,7 +61,7 @@ export function summarize(value,hours,registeredEdges){
   const coverage=value.connectionCoverage??[],connections=value.connections??[];
   const validCount=n=>Number.isSafeInteger(n)&&n>=0;
   if(!Array.isArray(coverage)||new Set(coverage).size!==coverage.length||coverage.some(id=>typeof id!=='string'||!/^[-a-z0-9_]+>[-a-z0-9_]+$/.test(id)||registeredEdges&&!registeredEdges.has(id))||!Array.isArray(connections))throw new Error('Cobertura de conexões OAM inválida.');
-  const allowedProducts=new Set(['forge','workspace','rumo','gastro-oceanica']),seen=new Set(),summaries=new Map();
+  const allowedProducts=new Set(['forge','workspace']),seen=new Set(),summaries=new Map();
   for(const row of connections){
     if(!row||!allowedProducts.has(row.product)||!coverage.includes(row.edge)||!Number.isFinite(Date.parse(row.bucket))||!validCount(row.operations)||row.operations===0||!validCount(row.knownBytes)||row.knownBytes>row.operations||!validCount(row.knownItems)||row.knownItems>row.operations||(row.knownBytes===0?row.bytes!==null:!validCount(row.bytes))||(row.knownItems===0?row.items!==null:!validCount(row.items)))throw new Error('Métrica de conexão OAM inválida.');
     const key=`${row.product}:${row.edge}`,bucketKey=key+':'+new Date(row.bucket).toISOString();

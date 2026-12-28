@@ -15,8 +15,8 @@ test('preserves every source path and refuses implicit reassignment or broadenin
   mkdirSync(project,{recursive:true});
   const classify=(scope,options={})=>partitionScope(root,composition,{environment:'orbit-dev',project:root,scope,...options});
   assert.deepEqual(classify(['src/file.ts'],{project}),{state:'same-product',groups:{forge:['apps/api/src/file.ts']}});
-  assert.deepEqual(classify(['forge/app/a','docs/x','workspace/app/b','products/rumo/app/c','packages/orbit-core/src/d']),
-    {state:'multiple-repositories',groups:{forge:['a'],supervisor:['docs/x'],workspace:['b'],rumo:['app/c'],core:['src/d']}});
+  assert.deepEqual(classify(['forge/app/a','docs/x','workspace/app/b','products/fixture/app/c','packages/orbit-core/src/d']),
+    {state:'multiple-repositories',groups:{forge:['a'],supervisor:['docs/x'],workspace:['b'],fixture:['app/c'],core:['src/d']}});
   assert.equal(classify(['forge/app/a'],{environment:'orbit'}).state,'different-product');
   assert.equal(classify(['forge/application/a']).state,'supervisor-only');
   assert.equal(classify(['forge/app/a'],{environment:'other'}).state,'unknown-environment');
@@ -24,7 +24,7 @@ test('preserves every source path and refuses implicit reassignment or broadenin
   assert.equal(classify([]).state,'missing-scope');
   symlinkSync(tmpdir(),join(project,'link'));
   symlinkSync(tmpdir(),join(root,'products/dev/forge/link'));
-  for(const path of ['forge/app','forge/app/link/x','forge/app/apps/api/link/x','../other','a/./b','a/*','x/.env','data/a','products/hom/rumo/a','products/dev/core/b','a\0b'])
+  for(const path of ['forge/app','forge/app/link/x','forge/app/apps/api/link/x','../other','a/./b','a/*','x/.env','data/a','products/hom/fixture/a','products/dev/core/b','a\0b'])
     assert.equal(classify([path]).state,'invalid-scope',path);
   assert.equal(classify(['a','a']).state,'invalid-scope');
 });

@@ -18,8 +18,8 @@ test('Core validation is a two-stage lane and is not registered as a product run
   assert.equal(config.runtimes.some(runtime => runtime.id === 'core'), false);
   assert.ok(plan.stages[0].commands.some(command=>command.id==='forge-architecture-cycles'&&command.args.includes('--verify-boundaries')));
   assert.ok(plan.forge.registeredPlugins > 0);
-  assert.deepEqual(plan.targets.map(target => target.runtime), ['gastro-oceanica']);
+  assert.deepEqual(plan.targets.map(target => target.runtime), ['example-b']);
   assert.ok(plan.stages[1].coreOnlyTestCount > 0);
-  assert.deepEqual(plan.stages[1].commands.map(command => command.id), ['core-host-registry-contract', 'core-only-tests', 'gastro-oceanica-api-lint', 'gastro-oceanica-api-build']);
+  assert.deepEqual(plan.stages[1].commands.map(command => command.id), ['core-host-registry-contract', 'core-only-tests', 'example-b-api-lint', 'example-b-api-build']);
   assert.ok(plan.stages[1].commands[1].args.every(argument => !argument.includes('/plugins/')));
 });

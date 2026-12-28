@@ -56,10 +56,10 @@ test('approval binds source bytes, versions, commit and passed status', t => {
   const root = mkdtempSync(join(tmpdir(), 'orbit-approval-snapshot-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const put = (path, value) => { mkdirSync(join(root, path, '..'), { recursive: true }); writeFileSync(join(root, path), value); };
-  for (const [path, contents] of Object.entries({ 'core/core-version.json': '{"version":"1"}', 'core/scaffold/product-manifest.json': '{}', 'ui/src/a.ts': 'ui', 'forge/apps/api/src/plugins/example.ts': 'plugin', 'forge/apps/api/core-version.json': '{}', 'forge/apps/web/plugins/example/index.ts': 'web', 'workspace/apps/api/src/a.ts': 'workspace', 'rumo/apps/api/src/a.ts': 'rumo', 'gastro/apps/api/src/a.ts': 'gastro', 'rumo/plugins/example/source.ts': 'physical', 'orbit.workspace.json': '{}', 'package.json': '{}', 'tools/orbit/catalog.mjs': 'catalog', 'scripts/verify-plugin-compatibility.mjs': 'gate' })) put(path, contents);
+  for (const [path, contents] of Object.entries({ 'core/core-version.json': '{"version":"1"}', 'core/scaffold/product-manifest.json': '{}', 'ui/src/a.ts': 'ui', 'forge/apps/api/src/plugins/example.ts': 'plugin', 'forge/apps/api/core-version.json': '{}', 'forge/apps/web/plugins/example/index.ts': 'web', 'workspace/apps/api/src/a.ts': 'workspace', 'fixture/apps/api/src/a.ts': 'fixture', 'exampleB/apps/api/src/a.ts': 'exampleB', 'fixture/plugins/example/source.ts': 'physical', 'orbit.workspace.json': '{}', 'package.json': '{}', 'tools/orbit/catalog.mjs': 'catalog', 'scripts/verify-plugin-compatibility.mjs': 'gate' })) put(path, contents);
   execFileSync('git', ['init', '-q', root]);
   execFileSync('git', ['-C', root, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-qm', 'fixture']);
-  const config = { sharedPackages: [{ id: '@orbit/core-source', path: 'core', version: '1' }, { id: '@orbit/ui-source', path: 'ui', version: '2' }], runtimes: [{ id: 'dev', app: 'forge' }, { id: 'prod', app: 'workspace' }, { id: 'rumo', app: 'rumo' }, { id: 'gastro', app: 'gastro' }] };
+  const config = { sharedPackages: [{ id: '@orbit/core-source', path: 'core', version: '1' }, { id: '@orbit/ui-source', path: 'ui', version: '2' }], runtimes: [{ id: 'dev', app: 'forge' }, { id: 'prod', app: 'workspace' }, { id: 'fixture', app: 'fixture' }, { id: 'exampleB', app: 'exampleB' }] };
   const snapshot = coreApprovalSnapshot(root, config);
   put('forge/apps/web/.next-dev/dev/trace', 'runtime trace');
   assert.equal(coreApprovalSnapshot(root, config).fingerprint, snapshot.fingerprint);
@@ -78,7 +78,7 @@ test('approval binds source bytes, versions, commit and passed status', t => {
   put('forge/apps/web/plugins/example/index.ts', 'changed');
   assert.throws(() => requireCoreApproval(root, config), /desatualizada/);
   put('forge/apps/web/plugins/example/index.ts', 'web');
-  for (const [source, original] of [['workspace/apps/api/src/a.ts', 'workspace'], ['rumo/apps/api/src/a.ts', 'rumo'], ['gastro/apps/api/src/a.ts', 'gastro'], ['rumo/plugins/example/source.ts', 'physical']]) {
+  for (const [source, original] of [['workspace/apps/api/src/a.ts', 'workspace'], ['fixture/apps/api/src/a.ts', 'fixture'], ['exampleB/apps/api/src/a.ts', 'exampleB'], ['fixture/plugins/example/source.ts', 'physical']]) {
     put(source, 'changed');
     assert.throws(() => requireCoreApproval(root, config), /desatualizada/);
     put(source, original);

@@ -24,7 +24,7 @@ test('shared audit includes identical untracked sources and excludes ignored fil
   const root = mkdtempSync(resolve(tmpdir(), 'orbit-shared-audit-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   execFileSync('git', ['init', '-q'], { cwd: root });
-  const runtimes = ['dev', 'prod', 'safdoulas', 'suinda', 'gastro-oceanica', 'rumo'].map((id, index) => ({ id, app: `${['forge', 'workspace', 'safdoulas', 'suinda', 'gastro-oceanica', 'rumo'][index]}/app` }));
+  const runtimes = ['dev', 'prod', 'safdoulas', 'suinda', 'example-b', 'fixture'].map((id, index) => ({ id, app: `${['forge', 'workspace', 'safdoulas', 'suinda', 'example-b', 'fixture'][index]}/app` }));
   for (const runtime of runtimes) {
     const sourceRoot = resolve(root, runtime.app, 'apps/api/src');
     mkdirSync(sourceRoot, { recursive: true });
@@ -383,7 +383,7 @@ test('lock object key order does not create false stale-lock diagnostics', async
 
 test('active manifest excludes archived runtimes from explicit projections', () => {
   const manifest = JSON.parse(readFileSync(new URL('../../orbit.workspace.json', import.meta.url), 'utf8'));
-  assert.deepEqual(manifest.runtimes.map(runtime => runtime.id).sort(), ['dev', 'gastro-oceanica', 'prod', 'rumo']);
+  assert.deepEqual(manifest.runtimes.map(runtime => runtime.id).sort(), ['dev', 'example-b', 'prod', 'fixture']);
   assert.ok(manifest.portReservations.every(({ owner }) => !/adope|safdoulas|suinda/i.test(owner)));
   for (const pkg of manifest.sharedPackages) {
     const metadata = JSON.parse(readFileSync(new URL(`../../${pkg.path}/package.json`, import.meta.url), 'utf8'));
@@ -435,18 +435,18 @@ test('isolated native release checks the full extracted product against its hist
   const git = (...args) => execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', ...args],
     { cwd: root, encoding: 'utf8', stdio: 'pipe' }).trim();
   git('init', '-q');
-  config.runtimes.push({ id: 'rumo', app: 'products/rumo/app' });
+  config.runtimes.push({ id: 'fixture', app: 'products/fixture/app' });
   writeFileSync(resolve(root, 'orbit.workspace.json'), JSON.stringify(config));
   await execute('shared', ['sync', '--write'], context);
   git('add', '.');
   git('commit', '-qm', 'extracted');
   const baseline = git('rev-parse', 'HEAD');
-  const sourceTree = git('rev-parse', 'HEAD:products/rumo');
+  const sourceTree = git('rev-parse', 'HEAD:products/fixture');
   const source = resolve(root, '.git/extracted-packages');
   mkdirSync(source);
   git('--work-tree=' + source, 'restore', '--source=HEAD', '--worktree', '--', 'packages', 'orbit.workspace.json');
   execFileSync('git', ['read-tree', baseline], { cwd: root, env: { ...process.env, GIT_INDEX_FILE: resolve(root, '.git/extraction-index') } });
-  writeFileSync(resolve(root, 'orbit.composition.lock.json'), JSON.stringify({ baseline, components: [{ id: 'rumo', sourceTree }] }));
+  writeFileSync(resolve(root, 'orbit.composition.lock.json'), JSON.stringify({ baseline, components: [{ id: 'fixture', sourceTree }] }));
   pkg.version = '1.0.1';
   metadata();
   writeFileSync(resolve(root, 'packages/core/src/example.ts'), 'changed');
@@ -459,12 +459,12 @@ test('isolated native release checks the full extracted product against its hist
     if (previous === undefined) delete process.env.ORBIT_VALIDATION_EXTRACTION;
     else process.env.ORBIT_VALIDATION_EXTRACTION = previous;
   });
-  process.env.ORBIT_VALIDATION_EXTRACTION = JSON.stringify({ baseline, products: ['rumo'] });
+  process.env.ORBIT_VALIDATION_EXTRACTION = JSON.stringify({ baseline, products: ['fixture'] });
   assert.equal((await execute('shared', ['check'], context)).ok, true);
   assert.equal((await execute('shared', ['sync'], context)).ok, false);
-  writeFileSync(resolve(root, 'products/rumo/app/src/example.ts'), 'edited');
+  writeFileSync(resolve(root, 'products/fixture/app/src/example.ts'), 'edited');
   await assert.rejects(execute('shared', ['check'], context));
-  git('restore', '--worktree', 'products/rumo');
+  git('restore', '--worktree', 'products/fixture');
   writeFileSync(resolve(source, 'packages/core/src/example.ts'), 'edited');
   await assert.rejects(execute('shared', ['check'], context));
 });

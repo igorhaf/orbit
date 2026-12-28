@@ -23,7 +23,7 @@ function parseExample(runtime) {
 }
 
 test('four runtimes declare isolated database examples, matching endpoints and host identities', () => {
-  assert.deepEqual(new Set(workspace.runtimes.map(runtime => runtime.id)), new Set(['dev', 'prod', 'rumo', 'gastro-oceanica']));
+  assert.deepEqual(new Set(workspace.runtimes.map(runtime => runtime.id)), new Set(['dev', 'prod', 'fixture', 'example-b']));
   const databaseNames = new Set();
   const ports = new Set();
 
@@ -127,7 +127,7 @@ test('npm run dev plans isolated API and loopback Web processes for all four run
     assert.equal(plan.environment.API_PORT, String(runtime.apiPort));
     assert.equal(plan.environment.PORT, String(runtime.webPort));
     assert.equal(plan.environment.ORBIT_API_PROXY_URL, `http://127.0.0.1:${runtime.apiPort}`);
-    if (['rumo', 'gastro-oceanica'].includes(runtime.id)) {
+    if (['fixture', 'example-b'].includes(runtime.id)) {
       assert.equal(plan.environment.ORBIT_PRODUCT, runtime.id);
     }
   }

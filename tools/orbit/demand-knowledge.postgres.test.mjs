@@ -56,7 +56,7 @@ test('Cards dependency knowledge is scoped, versioned and recovered by OKE and B
  CREATE TABLE card_runs(id uuid PRIMARY KEY,card_id uuid,user_id uuid,project_id uuid,card_revision integer,status text,finished_at timestamptz,input jsonb,output jsonb);`);
         await pool.query('INSERT INTO ai_projects VALUES($1,$2,$3,$4)', [projectId, actor, 'Fixture', projectRoot]);
         for (const [key, id] of Object.entries(cards)) {
-            await pool.query('INSERT INTO boards VALUES($1,$2,$3,NULL)', [boards[key], key === 'foreignGroup' ? otherGroup : group, key === 'foreignProduct' ? 'gastro' : 'workspace']);
+            await pool.query('INSERT INTO boards VALUES($1,$2,$3,NULL)', [boards[key], key === 'foreignGroup' ? otherGroup : group, key === 'foreignProduct' ? 'exampleB' : 'workspace']);
             await pool.query('INSERT INTO lists VALUES($1,$2,NULL)', [lists[key], boards[key]]);
             const text = key === 'direct' ? 'Calendário sincronizado' : key === 'transitive' ? 'relatorio ferrugemvioleta' : 'fixture ' + key;
             await pool.query('INSERT INTO cards(id,list_id,card_revision,title,description,archived_at) VALUES($1,$2,2,$3,$4,$5)', [id, lists[key], text, text, key === 'archived' ? new Date() : null]);

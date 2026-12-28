@@ -73,7 +73,7 @@ test('receipts distinguish absent, stale, occupied and unsafe local profiles',t=
   assert.equal(inspectStage({...plan,commit:'d'.repeat(40)},base),'stale');
   writeFileSync(join(home,'pgdata/postmaster.pid'),'');
   assert.equal(inspectStage(plan,base),'in-use');
-  const other=stages.find(p=>p.slot==='rumo-dev');
+  const other=stages.find(p=>p.slot==='fixture-dev');
   symlinkSync(home,join(base,other.slot));
   assert.equal(inspectStage(other,base),'unverified');
 });

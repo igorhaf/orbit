@@ -30,7 +30,7 @@ export function createNativeDevPlan(appRoot, sourceEnvironment = process.env) {
   if (!concurrentlyBin) throw new Error('Executável concurrently não declarado pelo pacote local.');
 
   const environment = { ...sourceEnvironment, ...runtime.environment };
-  if (['safdoulas', 'suinda', 'rumo', 'gastro-oceanica'].includes(runtime.id)) {
+  if (['safdoulas', 'suinda'].includes(runtime.id)) {
     environment.ORBIT_PRODUCT = runtime.id;
   }
 

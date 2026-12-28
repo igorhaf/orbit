@@ -30,17 +30,17 @@ test("schemas without grouping retain their ordinary field order", () => {
 
 test("field access hides unreadable fields and marks readable fields without write access read-only", () => {
   const policy = {
-    history: { read: "plugin.gastro-clinic.clinical.read", write: "plugin.gastro-clinic.clinical.write" },
-    contact_note: { read: "plugin.gastro-clinic.note.read", write: "plugin.gastro-clinic.note.write" },
+    history: { read: "plugin.exampleB-clinic.clinical.read", write: "plugin.exampleB-clinic.clinical.write" },
+    contact_note: { read: "plugin.exampleB-clinic.note.read", write: "plugin.exampleB-clinic.note.write" },
   };
-  assert.deepEqual(fieldAccessState(policy, ["plugin.gastro-clinic.clinical.read"]), {
+  assert.deepEqual(fieldAccessState(policy, ["plugin.exampleB-clinic.clinical.read"]), {
     hiddenFields: ["contact_note"], readOnlyFields: ["history"], writableFields: [],
   });
-  assert.deepEqual(fieldAccessState(policy, ["plugin.gastro-clinic.clinical.read", "plugin.gastro-clinic.clinical.write"]), {
+  assert.deepEqual(fieldAccessState(policy, ["plugin.exampleB-clinic.clinical.read", "plugin.exampleB-clinic.clinical.write"]), {
     hiddenFields: ["contact_note"], readOnlyFields: [], writableFields: ["history"],
   });
   assert.deepEqual(fieldAccessState(policy, [], true), { hiddenFields: [], readOnlyFields: [], writableFields: ["history", "contact_note"] });
-  assert.deepEqual(fieldAccessPayload({ name: "Visible", history: "visible", contact_note: "hidden" }, policy, ["plugin.gastro-clinic.clinical.read"]), {
+  assert.deepEqual(fieldAccessPayload({ name: "Visible", history: "visible", contact_note: "hidden" }, policy, ["plugin.exampleB-clinic.clinical.read"]), {
     name: "Visible",
   });
 });

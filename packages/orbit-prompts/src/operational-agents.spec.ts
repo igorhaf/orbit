@@ -38,7 +38,7 @@ test('operational budget gates the actual envelope, counts prior calls and measu
   assert.equal(finalizeOperationalBudget(estimated,{status:'unknown',input:null,output:null,cachedInput:null}).status,'unverified');
   assert.equal(operationalBudgetPlan(selected,selected,'a'.repeat(21),[]).status,'blocked');
   assert.equal(operationalBudgetPlan(selected,selected,'next',[{id:'previous',plan:estimated.plan,observed:{input:10,output:3,cachedInput:2,total:13},complete:true}]).status,'blocked');
-  assert.throws(()=>validateOperationalAgent(agent('first',{triggers:['operation'],eventTypes:['rumo.task.completed']})),/evento/);
+  assert.throws(()=>validateOperationalAgent(agent('first',{triggers:['operation'],eventTypes:['fixture.task.completed']})),/evento/);
 });
 
 import {OperationalAgentUseCases} from '../../application/operational-agents';

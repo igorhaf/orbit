@@ -15,7 +15,7 @@ const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], {
   encoding:'utf8', stdio:['ignore','pipe','pipe'], maxBuffer: 8*1024*1024
 }).trim();
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-const products = ['rumo','gastro-oceanica'];
+const products = [];
 const components = [
   ['workspace','orbit','orbit','workspace/app'], ['forge','orbit','orbit-dev','forge/app'],
   ['core','orbit','core','packages/orbit-core'],

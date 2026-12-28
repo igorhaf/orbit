@@ -36,7 +36,7 @@ function fixture(t) {
 test('index excludes secret paths and actual tokens, reuses unchanged chunks and isolates runtime queries', async (t) => {
   const context = fixture(t);
   context.put('forge/app/apps/api/src/plugins/contract.ts', 'export type PluginDefinition = { dependencies: string[] }; // moonstone shared contract');
-  context.put('products/rumo/app/apps/api/src/course.ts', 'moonstone exclusive project task access');
+  context.put('products/fixture/app/apps/api/src/course.ts', 'moonstone exclusive project task access');
   context.put('docs/architecture.md', 'moonstone architecture permissions');
   context.put('forge/app/.env', 'moonstone password=actual');
   context.put('forge/app/.env.example', 'moonstone PASSWORD=sample');
@@ -46,11 +46,11 @@ test('index excludes secret paths and actual tokens, reuses unchanged chunks and
   context.put('forge/app/.orbit/sessions/session.md', 'moonstone private conversation');
   context.put('products/dev/workspace/.orbit/knowledge/wiki/index.md', 'moonstone separate DEV');
   context.put('products/hom/forge/.orbit/knowledge/wiki/index.md', 'moonstone separate HOM');
-  context.put('products/rumo/.orbit/cards/local/current.json', '{"moonstone":"private index"}');
+  context.put('products/fixture/.orbit/cards/local/current.json', '{"moonstone":"private index"}');
   context.put('Data Doc/historical.md', 'moonstone archived');
   context.put('forge/app/private.md', 'moonstone postgres://user:password@example.com/database');
   context.track();
-  const first = await execute('knowledge', ['index','--include','./products/dev','--include','products/rumo/.orbit/./cards/local','--include','./Data Doc'], context);
+  const first = await execute('knowledge', ['index','--include','./products/dev','--include','products/fixture/.orbit/./cards/local','--include','./Data Doc'], context);
   assert.equal(first.indexed, 3);
   assert.equal(first.bank.status, 'available');
   assert.equal(first.bank.documents, 3);
@@ -76,7 +76,7 @@ test('index excludes secret paths and actual tokens, reuses unchanged chunks and
   assert.deepEqual(result,queryBefore);
   assert.equal(result.results.length, 2);
   assert(result.results.every((item) => item.runtime === 'dev' || item.runtime === 'shared'));
-  const course = await execute('knowledge', ['query', '--query', 'moonstone', '--runtime', 'rumo'], context);
+  const course = await execute('knowledge', ['query', '--query', 'moonstone', '--runtime', 'fixture'], context);
   assert(course.results.some((item) => item.path.includes('course.ts')));
   assert(course.results.every((item) => !item.path.startsWith('forge/app/')));
   const all = await execute('knowledge', ['query', '--query', 'moonstone', '--all'], context);
@@ -114,12 +114,12 @@ test('query reports changed sources, bounds context and refuses overwrite or tra
 test('knowledge audit and snapshot preserve scoped, current source evidence without source bodies', async (t) => {
   const context = fixture(t);
   context.put('forge/app/notes.md', 'development reference moonstone');
-  context.put('products/rumo/app/notes.md', 'private product reference emerald');
+  context.put('products/fixture/app/notes.md', 'private product reference emerald');
   context.track();
   await execute('knowledge', ['index'], context);
   const audit = await execute('knowledge', ['audit', '--runtime', 'dev'], context);
   assert.deepEqual(audit.counts, { current: 1, changed: 0, unavailable: 0 });
-  assert(audit.documents.every((item) => !item.path.includes('rumo')));
+  assert(audit.documents.every((item) => !item.path.includes('fixture')));
   const result = await execute('knowledge', ['snapshot', '--runtime', 'dev', '--output', '.orbit/local/knowledge/dev.json'], context);
   const snapshot = JSON.parse(readFileSync(join(context.root, result.output), 'utf8'));
   assert.equal(snapshot.approval, 'not-reviewed');
@@ -137,7 +137,7 @@ test('knowledge reconciliation requires reviewed evidence, preserves history and
   const source = 'forge/app/contract.ts', reference = 'docs/reference.md';
   context.put(source, 'export const revision = 1;');
   context.put(reference, 'Reviewed context reference.');
-  context.put('products/rumo/app/private.ts', 'export const privateProduct = true;');
+  context.put('products/fixture/app/private.ts', 'export const privateProduct = true;');
   context.track();
   await execute('knowledge', ['index'], context);
   const baseline = '.orbit/local/knowledge/before.json';
@@ -156,7 +156,7 @@ test('knowledge reconciliation requires reviewed evidence, preserves history and
   await prepare('first-knowledge', 'Moonstone reconciliation decision.');
   await assert.rejects(reconcile('first-knowledge', baseline, ['--write']), /completed delivery/);
   await review('first-knowledge');
-  await assert.rejects(reconcile('first-knowledge', baseline, ['--source', 'products/rumo/app/private.ts', '--write']), /outside the runtime/);
+  await assert.rejects(reconcile('first-knowledge', baseline, ['--source', 'products/fixture/app/private.ts', '--write']), /outside the runtime/);
   const preview = await reconcile('first-knowledge', baseline);
   assert.equal(preview.written, false);
   assert.equal(preview.record.sources[0].change, 'changed');
@@ -168,7 +168,7 @@ test('knowledge reconciliation requires reviewed evidence, preserves history and
   assert.equal(repeated.output, first.output);
   const query = value => execute('knowledge', ['query', '--query', value, '--runtime', 'dev'], context);
   assert.equal((await query('moonstone')).results[0].authority, 'delivery-review-receipt');
-  assert.equal((await execute('knowledge', ['query', '--query', 'moonstone', '--runtime', 'rumo'], context)).results.length, 0);
+  assert.equal((await execute('knowledge', ['query', '--query', 'moonstone', '--runtime', 'fixture'], context)).results.length, 0);
 
   await execute('knowledge', ['index'], context);
   const secondBaseline = '.orbit/local/knowledge/before-second.json';
@@ -200,7 +200,7 @@ test('knowledge reconciliation requires reviewed evidence, preserves history and
   assert.match(old.results[0].text, /Moonstone/);
   assert.deepEqual(await execute('knowledge', ['query', ...historic, '--digest',first.record.digest], context), old);
   assert.equal((await execute('knowledge',['query',...historic,'--revision','2'],context)).results.length, 0);
-  await assert.rejects(execute('knowledge',['query','--runtime','rumo','--history','--record','dev/contract-revision','--revision','1','--query','moonstone'],context), /selected runtime/);
+  await assert.rejects(execute('knowledge',['query','--runtime','fixture','--history','--record','dev/contract-revision','--revision','1','--query','moonstone'],context), /selected runtime/);
   await assert.rejects(execute('knowledge',['query',...historic],context), /exactly one/);
   await assert.rejects(execute('knowledge',['context',...historic,'--revision','1'],context), /explicit knowledge query/);
   context.track();
@@ -215,9 +215,9 @@ test('knowledge reconciliation requires reviewed evidence, preserves history and
 
 test('record inventory observes shared source bytes once while authorizing every product reference',async t=>{
   const context=fixture(t),body='Reviewed common source.',foreign='Foreign product source.';
-  context.put('docs/shared.md',body);context.put('products/rumo/app/private.ts',foreign);
+  context.put('docs/shared.md',body);context.put('products/fixture/app/private.ts',foreign);
   const hash=text=>createHash('sha256').update(text).digest('hex');
-  for(const [runtime,key,path,text] of [['dev','first','docs/shared.md',body],['dev','second','docs/shared.md',body],['shared','common','docs/shared.md',body],['dev','foreign','products/rumo/app/private.ts',foreign]]){
+  for(const [runtime,key,path,text] of [['dev','first','docs/shared.md',body],['dev','second','docs/shared.md',body],['shared','common','docs/shared.md',body],['dev','foreign','products/fixture/app/private.ts',foreign]]){
     const record=buildKnowledgeRecord({runtime,key,category:'engineering',delivery:{milestone:'fixture'},baseline:{},sources:[{path,hash:hash(text)}],context:[],statements:['Reviewed fixture statement.']},undefined,'2026-12-18T00:00:00Z');
     persistKnowledgeRecord(context.root,record);
   }
@@ -232,8 +232,8 @@ test('query deduplicates exact chunks after scope filters and prefers canonical 
   const source = 'export const plugin = { id: "orbit-demo", dependencies: ["permissions"] };';
   context.put('packages/orbit-core/src/plugin.ts', source);
   context.put('forge/app/apps/api/src/plugin.ts', source);
-  context.put('products/rumo/app/apps/api/src/plugin.ts', source);
-  context.put('products/rumo/app/apps/api/src/private-course.ts', 'exclusive project plugin context');
+  context.put('products/fixture/app/apps/api/src/plugin.ts', source);
+  context.put('products/fixture/app/apps/api/src/private-course.ts', 'exclusive project plugin context');
   context.track();
   await execute('knowledge', ['index'], context);
   const result = await execute('knowledge', ['query', '--runtime', 'dev', '--query', 'plugin dependencies'], context);
@@ -247,13 +247,13 @@ test('query deduplicates exact chunks after scope filters and prefers canonical 
   assert.equal(devPath.results.length, 1);
   assert.equal(devPath.results[0].path, 'forge/app/apps/api/src/plugin.ts');
   assert.deepEqual(devPath.results[0].equivalentSources, []);
-  const product = await execute('knowledge', ['query', '--runtime', 'rumo', '--query', 'plugin dependencies'], context);
+  const product = await execute('knowledge', ['query', '--runtime', 'fixture', '--query', 'plugin dependencies'], context);
   assert(product.results[0].equivalentSources.every((item) => item.runtime !== 'dev'));
   const explicitAll = await execute('knowledge', ['query', '--query', 'dependencies', '--all'], context);
   assert.equal(explicitAll.results[0].equivalentSources.length, 2);
   const artifact = await execute('knowledge', ['context', '--runtime', 'dev', '--query', 'dependencies'], context);
   assert.match(artifact.markdown, /Equivalent scoped sources: forge\/app/);
-  assert.doesNotMatch(artifact.markdown, /rumo\/app/);
+  assert.doesNotMatch(artifact.markdown, /fixture\/app/);
 });
 
 test('product-root docs and generated profiles remain scoped even with legacy cached classification', async (t) => {
@@ -261,8 +261,8 @@ test('product-root docs and generated profiles remain scoped even with legacy ca
   context.config.runtimes.push({ id: 'foo', app: 'products/foo/app' });
   context.config.runtimes.push({ id: 'bar', app: 'products/bar/server', root: 'products/bar' });
   context.put('README.md', 'isolationbridge shared platform architecture');
-  context.put('products/rumo/README.md', 'isolationbridge private project documentation');
-  context.put('products/rumo/product.profile.json', '{"name":"isolationbridge-rumo"}');
+  context.put('products/fixture/README.md', 'isolationbridge private project documentation');
+  context.put('products/fixture/product.profile.json', '{"name":"isolationbridge-fixture"}');
   context.put('products/foo/product.profile.json', '{"description":"isolationbridge foo profile"}');
   context.put('products/bar/README.md', 'isolationbridge bar product-root document');
   context.track();
@@ -275,13 +275,13 @@ test('product-root docs and generated profiles remain scoped even with legacy ca
   assert.deepEqual(dev.results.map((item) => item.path), ['README.md']);
   const foo = await execute('knowledge', ['query', '--runtime', 'foo', '--query', 'isolationbridge'], context);
   assert(foo.results.some((item) => item.path === 'products/foo/product.profile.json' && item.runtime === 'foo'));
-  assert(foo.results.every((item) => !item.path.startsWith('products/rumo/') && !item.path.startsWith('products/bar/')));
+  assert(foo.results.every((item) => !item.path.startsWith('products/fixture/') && !item.path.startsWith('products/bar/')));
   const bar = await execute('knowledge', ['query', '--runtime', 'bar', '--query', 'isolationbridge'], context);
   assert(bar.results.some((item) => item.path === 'products/bar/README.md' && item.runtime === 'bar'));
   const updated = await execute('knowledge', ['index'], context);
   assert.equal(updated.reused, 5);
   const current = JSON.parse(readFileSync(join(context.root, cachedPath), 'utf8'));
-  assert.equal(current.documents.find((doc) => doc.path === 'products/rumo/README.md').runtime, 'rumo');
+  assert.equal(current.documents.find((doc) => doc.path === 'products/fixture/README.md').runtime, 'fixture');
   assert.equal(current.documents.find((doc) => doc.path === 'products/foo/product.profile.json').runtime, 'foo');
 });
 
@@ -541,8 +541,8 @@ test('knowledge bank matches scoped JSON BM25, aliases, freshness and Unicode pa
   const source = 'Arquitetura plugin permissões e conexão de API';
   context.put('packages/orbit-core/src/conexao.ts', source);
   context.put('forge/app/src/plugin.ts', source);
-  context.put('products/rumo/app/src/plugin.ts', source);
-  context.put('products/rumo/app/src/privado.ts', 'plugin autorização e credenciais de exemplo');
+  context.put('products/fixture/app/src/plugin.ts', source);
+  context.put('products/fixture/app/src/privado.ts', 'plugin autorização e credenciais de exemplo');
   context.put('docs/🧭 guia/arquitetura.md', 'Arquitetura plugin conexão com autorização');
   context.put('docs/guias/consulta.md', 'Permissões gerais e consulta de dados');
   context.track();
@@ -555,7 +555,7 @@ test('knowledge bank matches scoped JSON BM25, aliases, freshness and Unicode pa
   assert(status.bodyPostings > 0);
   const options = [
     ['--query', 'plugin permissões'],
-    ['--query', 'conexao arquitetura', '--runtime', 'rumo'],
+    ['--query', 'conexao arquitetura', '--runtime', 'fixture'],
     ['--query', 'plugin', '--all'],
     ['--query', 'arquitetura', '--path', 'docs/🧭 guia'],
     ['--query', 'plugin', '--tokens', '100'],
@@ -613,22 +613,22 @@ test('knowledge bank matches scoped JSON BM25, aliases, freshness and Unicode pa
 
 test('functional catalogs require a current reviewed product record and do not cross scopes',async t=>{
   const context=fixture(t);
-  const source='products/rumo/app/rule.ts',overview='Data Doc/Functional Catalog/rumo/overview.md',foreign='Data Doc/Functional Catalog/dev/overview.md';
+  const source='products/fixture/app/rule.ts',overview='Data Doc/Functional Catalog/fixture/overview.md',foreign='Data Doc/Functional Catalog/dev/overview.md';
   context.put(source,'export const threshold=12;');
   context.put(overview,'# ferrugemvioleta\n\ncurrent product installation rule');
   context.put(foreign,'# ferrugemvioleta\n\nother product installation rule');
   context.put('Data Doc/Functional Catalog/unregistered/overview.md','ferrugemvioleta invalid scope');
   context.track();
   await execute('knowledge',['index'],context);
-  const query=()=>execute('knowledge',['query','--query','ferrugemvioleta','--runtime','rumo','--fresh'],context);
+  const query=()=>execute('knowledge',['query','--query','ferrugemvioleta','--runtime','fixture','--fresh'],context);
   assert.equal((await query()).results.length,0);
   const {createHash}=await import('node:crypto');const {buildKnowledgeRecord,persistKnowledgeRecord}=await import('./knowledge-reconciliation.mjs');
   const hash=path=>createHash('sha256').update(readFileSync(join(context.root,path))).digest('hex');
-  const record=buildKnowledgeRecord({runtime:'rumo',key:'functional-catalog',category:'functional',delivery:{milestone:'fixture'},baseline:{},sources:[{path:source,hash:hash(source)}],context:[{path:overview,hash:hash(overview)}],statements:['Functional product rules reviewed.']},undefined,'2026-12-18T00:00:00Z');
+  const record=buildKnowledgeRecord({runtime:'fixture',key:'functional-catalog',category:'functional',delivery:{milestone:'fixture'},baseline:{},sources:[{path:source,hash:hash(source)}],context:[{path:overview,hash:hash(overview)}],statements:['Functional product rules reviewed.']},undefined,'2026-12-18T00:00:00Z');
   persistKnowledgeRecord(context.root,record);
   const results=(await query()).results;
-  assert.ok(results.some(item=>item.path===overview&&item.runtime==='rumo'&&item.authority==='delivery-review-receipt'));
-  assert.ok(results.every(item=>item.runtime==='rumo'||item.runtime==='shared'));
+  assert.ok(results.some(item=>item.path===overview&&item.runtime==='fixture'&&item.authority==='delivery-review-receipt'));
+  assert.ok(results.every(item=>item.runtime==='fixture'||item.runtime==='shared'));
   const other=await execute('knowledge',['query','--query','ferrugemvioleta','--runtime','dev','--fresh'],context);
   assert.equal(other.results.length,0);
   context.put(source,'export const threshold=13;');
@@ -636,17 +636,17 @@ test('functional catalogs require a current reviewed product record and do not c
 });
 
 test('functional graph derives versioned plugin dependencies and reviewed rules in one authorized inventory',async t=>{
-  const context=fixture(t),source='products/rumo/app/rule.ts',path='Data Doc/Functional Catalog/rumo/catalog.json';
+  const context=fixture(t),source='products/fixture/app/rule.ts',path='Data Doc/Functional Catalog/fixture/catalog.json';
   const body='export const threshold=12;',sha256=createHash('sha256').update(body).digest('hex');
   context.put(source,body);
-  const catalog={schemaVersion:1,runtime:'rumo',authority:'signed-runtime-catalog-and-source-declarations',plugins:[{id:'base',name:'Base',version:'1',status:'active',dependencies:[],source:{path:source,sha256}},{id:'child',name:'Child',version:'2',status:'active',dependencies:['base'],source:{path:source,sha256}}],rules:[{id:'reviewed',status:'current',pluginIds:['child'],statement:'Reviewed private test statement.',sources:[{path:source,sha256}]}]};
+  const catalog={schemaVersion:1,runtime:'fixture',authority:'signed-runtime-catalog-and-source-declarations',plugins:[{id:'base',name:'Base',version:'1',status:'active',dependencies:[],source:{path:source,sha256}},{id:'child',name:'Child',version:'2',status:'active',dependencies:['base'],source:{path:source,sha256}}],rules:[{id:'reviewed',status:'current',pluginIds:['child'],statement:'Reviewed private test statement.',sources:[{path:source,sha256}]}]};
   const raw=JSON.stringify(catalog);context.put(path,raw);
-  const record=buildKnowledgeRecord({runtime:'rumo',key:'functional-catalog',category:'functional',delivery:null,baseline:null,sources:[{path:source,hash:sha256}],context:[{path,hash:createHash('sha256').update(raw).digest('hex')}],statements:['Reviewed product catalog.']},undefined,'2026-12-18T00:00:00Z');persistKnowledgeRecord(context.root,record);
-  const result=await execute('knowledge',['graph','--all'],context),rumo=result.graphs.find(graph=>graph.runtime==='rumo');
-  assert.equal(rumo.status,'current');assert.equal(rumo.record.digest,record.digest);assert.deepEqual(rumo.summary,{plugins:2,rules:1,relations:5});
-  assert.ok(rumo.relations.some(edge=>edge.kind==='governs'&&edge.to==='functional:rumo:plugin:child'));assert.ok(rumo.relations.some(edge=>edge.kind==='depends_on'&&edge.to==='functional:rumo:plugin:base'));
-  assert.doesNotMatch(JSON.stringify(rumo),/Reviewed private test statement/);assert.ok(result.graphs.filter(graph=>graph.runtime!=='rumo').every(graph=>graph.status==='unavailable'));
-  context.put(source,'Changed source.');const stale=await execute('knowledge',['graph','--runtime','rumo'],context);assert.equal(stale.graphs[0].status,'unavailable');assert.equal(stale.graphs[0].reason,'record-stale');
+  const record=buildKnowledgeRecord({runtime:'fixture',key:'functional-catalog',category:'functional',delivery:null,baseline:null,sources:[{path:source,hash:sha256}],context:[{path,hash:createHash('sha256').update(raw).digest('hex')}],statements:['Reviewed product catalog.']},undefined,'2026-12-18T00:00:00Z');persistKnowledgeRecord(context.root,record);
+  const result=await execute('knowledge',['graph','--all'],context),fixture=result.graphs.find(graph=>graph.runtime==='fixture');
+  assert.equal(fixture.status,'current');assert.equal(fixture.record.digest,record.digest);assert.deepEqual(fixture.summary,{plugins:2,rules:1,relations:5});
+  assert.ok(fixture.relations.some(edge=>edge.kind==='governs'&&edge.to==='functional:fixture:plugin:child'));assert.ok(fixture.relations.some(edge=>edge.kind==='depends_on'&&edge.to==='functional:fixture:plugin:base'));
+  assert.doesNotMatch(JSON.stringify(fixture),/Reviewed private test statement/);assert.ok(result.graphs.filter(graph=>graph.runtime!=='fixture').every(graph=>graph.status==='unavailable'));
+  context.put(source,'Changed source.');const stale=await execute('knowledge',['graph','--runtime','fixture'],context);assert.equal(stale.graphs[0].status,'unavailable');assert.equal(stale.graphs[0].reason,'record-stale');
 });
 
 test('token scenarios weight baseline shares and charge extra calls without treating estimates as usage', async t => {

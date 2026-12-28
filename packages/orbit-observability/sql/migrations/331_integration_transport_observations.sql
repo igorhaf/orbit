@@ -1,7 +1,7 @@
 -- Operational metadata only. Never retain request URLs, headers, bodies or credentials.
 CREATE TABLE IF NOT EXISTS integration_transport_observations (
   id uuid PRIMARY KEY,
-  component text NOT NULL CHECK (component IN ('trello','olx_official','rumo_finance')),
+  component text NOT NULL CHECK (component IN ('trello','olx_official')),
   method text NOT NULL CHECK (method IN ('GET','POST','PUT','DELETE','PATCH')),
   attempt integer NOT NULL CHECK (attempt BETWEEN 1 AND 100),
   observed_at timestamptz NOT NULL,

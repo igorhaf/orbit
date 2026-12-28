@@ -5,24 +5,24 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import * as forgeContent from "../../../forge/app/apps/api/src/plugins/cards-content";
 import * as workspaceContent from "../../../workspace/app/apps/api/src/plugins/cards-content";
-import * as gastroContent from "../../../products/gastro-oceanica/app/apps/api/src/plugins/cards-content";
-import * as rumoContent from "../../../products/rumo/app/apps/api/src/plugins/cards-content";
+import * as exampleBContent from "../../../products/example-b/app/apps/api/src/plugins/cards-content";
+import * as fixtureContent from "../../../products/fixture/app/apps/api/src/plugins/cards-content";
 import { getCardRevisionsWithCardsPlugin as forgeRevisions } from "../../../forge/app/apps/api/src/plugins/cards-history";
 import { getCardRevisionsWithCardsPlugin as workspaceRevisions } from "../../../workspace/app/apps/api/src/plugins/cards-history";
-import { getCardRevisionsWithCardsPlugin as gastroRevisions } from "../../../products/gastro-oceanica/app/apps/api/src/plugins/cards-history";
-import { getCardRevisionsWithCardsPlugin as rumoRevisions } from "../../../products/rumo/app/apps/api/src/plugins/cards-history";
+import { getCardRevisionsWithCardsPlugin as exampleBRevisions } from "../../../products/example-b/app/apps/api/src/plugins/cards-history";
+import { getCardRevisionsWithCardsPlugin as fixtureRevisions } from "../../../products/fixture/app/apps/api/src/plugins/cards-history";
 import { updateCardWithCardsPlugin as forgeUpdate, updateMirrorCardWithCardsPlugin as forgeMirrorUpdate, getCardUpdateDiff as forgeDiff } from "../../../forge/app/apps/api/src/plugins/cards-update";
 import { updateCardWithCardsPlugin as workspaceUpdate, updateMirrorCardWithCardsPlugin as workspaceMirrorUpdate, getCardUpdateDiff as workspaceDiff } from "../../../workspace/app/apps/api/src/plugins/cards-update";
-import { updateCardWithCardsPlugin as gastroUpdate, updateMirrorCardWithCardsPlugin as gastroMirrorUpdate, getCardUpdateDiff as gastroDiff } from "../../../products/gastro-oceanica/app/apps/api/src/plugins/cards-update";
-import { updateCardWithCardsPlugin as rumoUpdate, updateMirrorCardWithCardsPlugin as rumoMirrorUpdate, getCardUpdateDiff as rumoDiff } from "../../../products/rumo/app/apps/api/src/plugins/cards-update";
+import { updateCardWithCardsPlugin as exampleBUpdate, updateMirrorCardWithCardsPlugin as exampleBMirrorUpdate, getCardUpdateDiff as exampleBDiff } from "../../../products/example-b/app/apps/api/src/plugins/cards-update";
+import { updateCardWithCardsPlugin as fixtureUpdate, updateMirrorCardWithCardsPlugin as fixtureMirrorUpdate, getCardUpdateDiff as fixtureDiff } from "../../../products/fixture/app/apps/api/src/plugins/cards-update";
 import {editCardWithCardsPlugin,normalizeCardsScheduleUpdate,type CardsEditHost,type CardsUpdateFields} from "./cards-update";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../..");
 const runtimes = [
   ["Forge", forgeUpdate, "forge/app/apps/api/src/main.ts"],
   ["Workspace", workspaceUpdate, "workspace/app/apps/api/src/main.ts"],
-  ["Gastro", gastroUpdate, "products/gastro-oceanica/app/apps/api/src/main.ts"],
-  ["Rumo", rumoUpdate, "products/rumo/app/apps/api/src/main.ts"],
+  ["ExampleB", exampleBUpdate, "products/example-b/app/apps/api/src/main.ts"],
+  ["ExampleA", fixtureUpdate, "products/fixture/app/apps/api/src/main.ts"],
 ] as const;
 
 function fields(restoreArchived = false): CardsUpdateFields {
@@ -63,7 +63,7 @@ for (const [runtime, update, mainPath] of runtimes) {
 
 const mirrorRuntimes = [
   ["Forge", forgeMirrorUpdate], ["Workspace", workspaceMirrorUpdate],
-  ["Gastro", gastroMirrorUpdate], ["Rumo", rumoMirrorUpdate],
+  ["ExampleB", exampleBMirrorUpdate], ["ExampleA", fixtureMirrorUpdate],
 ] as const;
 
 for (const [runtime, updateMirror] of mirrorRuntimes) {
@@ -84,30 +84,30 @@ for (const [runtime, updateMirror] of mirrorRuntimes) {
 test("host-only updateCard differences remain explicit and preserve product effects", () => {
   const forge = readFileSync(resolve(root, "forge/app/apps/api/src/main.ts"), "utf8");
   const workspace = readFileSync(resolve(root, "workspace/app/apps/api/src/main.ts"), "utf8");
-  const gastro = readFileSync(resolve(root, "products/gastro-oceanica/app/apps/api/src/main.ts"), "utf8");
-  const rumo = readFileSync(resolve(root, "products/rumo/app/apps/api/src/main.ts"), "utf8");
+  const exampleB = readFileSync(resolve(root, "products/example-b/app/apps/api/src/main.ts"), "utf8");
+  const fixture = readFileSync(resolve(root, "products/fixture/app/apps/api/src/main.ts"), "utf8");
   assert.match(workspace, /id,userId,body,options\)/);
   const shared=readFileSync(resolve(root,"packages/orbit-cards/src/cards-update.ts"),"utf8");
   assert.match(shared, /restoreArchived:options\.restoreArchived===true/);
   assert.match(shared, /options\.enqueueAutorun!==false/);
   assert.match(forge, /prompts\.autorunCardRevision/);
-  assert.doesNotMatch(gastro, /prompts\.autorunCardRevision/);
-  assert.doesNotMatch(rumo, /prompts\.autorunCardRevision/);
+  assert.doesNotMatch(exampleB, /prompts\.autorunCardRevision/);
+  assert.doesNotMatch(fixture, /prompts\.autorunCardRevision/);
   const diffInput={previousListId:"list-1",nextListId:"list-2",title:"New",titleProvided:true,descriptionProvided:false,
     dueDateProvided:false,startDateProvided:false,scheduleProvided:false,scheduleStartProvided:false,scheduleEndProvided:false,
     scheduleAssigned:false,previousRevision:3,nextRevision:4};
-  const diffs=[forgeDiff(diffInput),workspaceDiff(diffInput),gastroDiff(diffInput),rumoDiff(diffInput)];
+  const diffs=[forgeDiff(diffInput),workspaceDiff(diffInput),exampleBDiff(diffInput),fixtureDiff(diffInput)];
   assert.deepEqual(diffs[0],{moved:true,hasActivity:true,action:"moveu um cartão",revisionChanged:true,shouldAutorun:true});
   assert.deepEqual(diffs.slice(1),[diffs[0],diffs[0],diffs[0]]);
-  for(const main of [forge,workspace,gastro,rumo])assert.match(main,/editCardWithCardsPlugin\(/);
+  for(const main of [forge,workspace,exampleB,fixture])assert.match(main,/editCardWithCardsPlugin\(/);
   assert.match(shared,/getCardUpdateDiff\(/);
 });
 
 const contentRuntimes = [
   ["Forge", forgeContent, forgeRevisions, "forge/app/apps/api/src/main.ts"],
   ["Workspace", workspaceContent, workspaceRevisions, "workspace/app/apps/api/src/main.ts"],
-  ["Gastro", gastroContent, gastroRevisions, "products/gastro-oceanica/app/apps/api/src/main.ts"],
-  ["Rumo", rumoContent, rumoRevisions, "products/rumo/app/apps/api/src/main.ts"],
+  ["ExampleB", exampleBContent, exampleBRevisions, "products/example-b/app/apps/api/src/main.ts"],
+  ["ExampleA", fixtureContent, fixtureRevisions, "products/fixture/app/apps/api/src/main.ts"],
 ] as const;
 
 for (const [runtime, content, revisions, mainPath] of contentRuntimes) {
@@ -206,7 +206,7 @@ test("Cards comment bundles and checklist mutations retain atomic generic persis
       return { rows: [] as T[] };
     }, release() {},
   };
-  const bundle = await rumoContent.insertCommentBundleWithCardsPlugin({ async connect() { return client; } }, {
+  const bundle = await fixtureContent.insertCommentBundleWithCardsPlugin({ async connect() { return client; } }, {
     cardId: "card-1", userId: "user-1", body: "comment", attachments: [{ kind: "file", name: "a.txt", url: null, targetId: null, mimeType: "text/plain", data: new Uint8Array([1]) }],
   });
   assert.deepEqual(bundle.fileAttachmentIds, ["attachment-1"]);
@@ -222,14 +222,14 @@ test("Cards comment bundles and checklist mutations retain atomic generic persis
       return { id: "row-1" } as unknown as T;
     },
   };
-  const inboundComment = await rumoContent.createCardCommentWithCardsPlugin(host, { cardId: "card-1", userId: "user-1", body: "email" });
+  const inboundComment = await fixtureContent.createCardCommentWithCardsPlugin(host, { cardId: "card-1", userId: "user-1", body: "email" });
   assert.equal(inboundComment?.id, "row-1");
-  const item = await rumoContent.createChecklistItemWithCardsPlugin(host, { cardId: "card-1", text: "todo", dueDate: null });
+  const item = await fixtureContent.createChecklistItemWithCardsPlugin(host, { cardId: "card-1", text: "todo", dueDate: null });
   assert.equal(item?.id, "item-1"); assert.deepEqual(args, ["card-1", "checklist-1", "todo", null]);
-  await rumoContent.updateChecklistItemWithCardsPlugin(host, { id: "item-1", text: "todo", completed: true, setDueDate: false, dueDate: null });
-  await rumoContent.deleteChecklistItemWithCardsPlugin(host, "item-1");
-  await rumoContent.updateCommentWithCardsPlugin(host, "comment-1", "edited");
-  await rumoContent.deleteCommentWithCardsPlugin(host, "comment-1", "answer-1");
+  await fixtureContent.updateChecklistItemWithCardsPlugin(host, { id: "item-1", text: "todo", completed: true, setDueDate: false, dueDate: null });
+  await fixtureContent.deleteChecklistItemWithCardsPlugin(host, "item-1");
+  await fixtureContent.updateCommentWithCardsPlugin(host, "comment-1", "edited");
+  await fixtureContent.deleteCommentWithCardsPlugin(host, "comment-1", "answer-1");
   assert.ok(calls.some(call => call.sql.startsWith("DELETE FROM checklist_items")));
   assert.ok(calls.some(call => call.sql.startsWith("DELETE FROM comments")));
 });

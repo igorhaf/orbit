@@ -18,6 +18,7 @@ const require=createRequire(forgeApi);
 const {Client}=require('pg');
 const {require:load}=require('tsx/cjs/api');
 const {applyVersionedMigrations}=load(join(coreSource,'migrations.ts'),import.meta.url);
+const {acceptsAppliedMigrationChecksumReplacement}=load(join(coreSource,'migration-equivalence.ts'),import.meta.url);
 const env={PATH:'/usr/bin:/bin',LC_ALL:'C',HOME:'/nonexistent',GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_NO_REPLACE_OBJECTS:'1'};
 const bin=execFileSync('/usr/bin/pg_config',['--bindir'],{encoding:'utf8',env}).trim();
 const hash=content=>createHash('sha256').update(content).digest('hex');
@@ -63,7 +64,7 @@ function source(plan,sqlDir,receipt){
   const approved=JSON.parse(bytes);
   const pin=approved.components.find(c=>c.id===component);
   const allowed=stage==='dev'?verifiedDev(approved,repositoryMatrix())&&pin?.commit===commit&&pin.tree===plan.tree:
-    approvedHom(repo,plan,pin?.factoryCommit ?? pin?.commit);
+    approvedHom(repo,plan,pin?.nativeCleanupCommit ?? pin?.factoryCommit ?? pin?.commit);
   check(allowed&&text('rev-parse','refs/heads/'+plan.branch)===commit&&text('rev-parse',commit+'^{tree}')===plan.tree,'unverified-stage-revision');
   for(const name of ['migrations.ts','migration-equivalence.ts']){
     const bytes=git('show',commit+':'+path+'src/'+name);
@@ -74,8 +75,18 @@ function source(plan,sqlDir,receipt){
     const old=receipt.plan;
     check(/^[a-f0-9]{40}$/.test(old.commit)&&text('rev-parse',old.commit+'^{tree}')===old.tree&&
       text('merge-base',old.commit,commit)===old.commit,'stage-history-drift');
-    check(text('rev-parse',old.commit+':'+path+'sql')===receipt.sqlTree&&
-      text('rev-parse',sql)===receipt.sqlTree,'stage-needs-database-migration');
+    const previous=old.commit+':'+path+'sql';
+    check(text('rev-parse',previous)===receipt.sqlTree,'stage-history-drift');
+    // Preserve the original receipt. Only exact, reviewed content replacements
+    // are compatible. Added, removed, renamed or mode-changed files need migration.
+    if(text('rev-parse',sql)!==receipt.sqlTree){
+      const delta=text('diff-tree','-r','--no-renames','--raw','--no-abbrev',previous,sql);
+      for(const row of delta.split('\n')){
+        const change=row.match(/^:100644 100644 ([a-f0-9]{40}) ([a-f0-9]{40}) M\tmigrations\/(\d+_[\w-]+\.sql)$/);
+        check(change&&acceptsAppliedMigrationChecksumReplacement(change[3],
+          hash(git('cat-file','blob',change[1])),hash(git('cat-file','blob',change[2]))),'stage-needs-database-migration');
+      }
+    }
     return;
   }
   check(!text('ls-tree','-r',sql).split('\n').some(line=>!/^100(644|755) blob /.test(line)),'unexpected-sql-source');
@@ -212,7 +223,7 @@ async function inspectRunningStage(plan){
         AS restricted FROM pg_roles WHERE rolname=current_user`)).rows[0];
     checkStageIdentity(plan,state);
     check(realpathSync('/proc/'+db.processID+'/cwd')===join(home,'pgdata'),'wrong-dev-cluster');
-    const ledger=compareMigrationLedger(expected,(await db.query('SELECT version,checksum FROM public.schema_migrations')).rows);
+    const ledger=compareMigrationLedger(expected,(await db.query('SELECT version,checksum FROM public.schema_migrations')).rows,acceptsAppliedMigrationChecksumReplacement);
     check(expected.size===record.migrations&&ledger.status==='aligned'&&!ledger.extraApplied.length,'stage-ledger-drift');
     if(plan.component==='workspace'){
       const values=(await db.query('SELECT DISTINCT prefix FROM public.workspace_identity_clock')).rows;

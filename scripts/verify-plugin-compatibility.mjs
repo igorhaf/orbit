@@ -75,10 +75,6 @@ for (const environment of environments) {
     const previousDatabase = seenDatabases.get(databaseKey);
     if (previousDatabase) errors.push(`${environment}: banco de exemplo compartilhado com ${previousDatabase}`);
     else seenDatabases.set(databaseKey, environment);
-    if (['rumo', 'gastro-oceanica'].includes(environment)) {
-      const profile = JSON.parse(readFileSync(productProfile(environment), 'utf8'));
-      if (profile.database?.name !== databaseName) errors.push(`${environment}: database.name do perfil não corresponde ao DATABASE_URL de exemplo`);
-    }
   } catch {
     errors.push(`${environment}: configuração de exemplo não comprova um banco isolado`);
   }
@@ -117,12 +113,6 @@ for (const environment of environments) {
   } catch {
     errors.push(`${environment}: configuração Web ausente para verificar o proxy da API isolada`);
   }
-  if (['rumo', 'gastro-oceanica'].includes(environment)) {
-    const profile = JSON.parse(readFileSync(productProfile(environment), 'utf8'));
-    if (profile.id !== environment || profile.ports?.web !== runtime.webPort || profile.ports?.api !== runtime.apiPort) {
-      errors.push(`${environment}: portas do perfil não correspondem ao runtime configurado`);
-    }
-  }
 }
 if (!Array.isArray(workspaceManifest.portReservations)) {
   errors.push('orbit.workspace.json: portReservations precisa ser uma lista');
@@ -153,41 +143,6 @@ const contrastRatio = (foreground, background) => {
 const productIdentity = {
   forge: { name: 'Orbita Forge', accent: '#b54708' },
   workspace: { name: 'Orbita Workspace', accent: '#0c66e4' },
-  'gastro-oceanica': {
-    name: 'Gastro Oceânica', accent: '#087f8c', icon: '/brand-gastro-oceanica.svg', defaultBranding: 'defaultGastroBranding', seedResolver: 'resolveGastroBrandingSeed',
-    semanticTokens: {
-      light: { selector: 'html[data-orbit-product="gastro-oceanica"]', values: { '--orbit-brand': '#176d70', '--orbit-brand-strong': '#124e50', '--orbit-brand-soft': '#e3f2ef', '--orbit-focus': '#ad7347', '--orbit-product-surface': '#f5f8f6' } },
-      dark: { selector: 'html[data-theme="dark"][data-orbit-product="gastro-oceanica"]', values: { '--orbit-brand': '#2c7f82', '--orbit-brand-strong': '#81d5d8', '--orbit-brand-soft': '#183b3d', '--orbit-product-surface': '#1d2125' } },
-    },
-    interactiveRemaps: ['[class~="bg-[#0c66e4]"]', '[class~="text-[#0c66e4]"]', '[class~="border-[#0c66e4]"]'],
-    contrastPairs: [
-      ['texto claro', '#124e50', '#ffffff', 4.5],
-      ['texto escuro', '#81d5d8', '#1d2125', 4.5],
-      ['botão claro', '#176d70', '#ffffff', 4.5],
-      ['botão escuro', '#2c7f82', '#ffffff', 4.5],
-      ['foco claro', '#ad7347', '#f5f8f6', 3],
-      ['foco escuro', '#ad7347', '#1d2125', 3],
-    ],
-  },
-  rumo: {
-    name: 'Rumo', accent: '#a84332', icon: '/brand-rumo.svg', defaultBranding: 'defaultRumoBranding', seedResolver: 'resolveRumoBrandingSeed',
-    semanticTokens: {
-      light: { selector: 'html[data-orbit-product="rumo"]', values: { '--orbit-brand': '#a84332', '--orbit-brand-strong': '#7e3124', '--orbit-brand-soft': '#fae9e4', '--orbit-focus': '#805318' } },
-      dark: { selector: 'html[data-theme="dark"][data-orbit-product="rumo"]', values: { '--orbit-brand': '#ef8e78', '--orbit-brand-strong': '#ffd0c4', '--orbit-brand-soft': '#482621', '--orbit-focus': '#f4c57a' } },
-    },
-    interactiveRemaps: [
-      '[class~="hover:text-[#0c66e4]"]', '[class~="hover:border-[#0c66e4]"]',
-      '[class~="focus:border-[#0c66e4]"]', '[class~="focus-visible:ring-[#6554c0]"]',
-    ],
-    contrastPairs: [
-      ['texto claro', '#7e3124', '#ffffff', 4.5],
-      ['botão claro', '#a84332', '#ffffff', 4.5],
-      ['texto escuro', '#ffd0c4', '#1d2125', 4.5],
-      ['botão escuro', '#281613', '#ef8e78', 4.5],
-      ['foco claro', '#805318', '#f7fbfa', 3],
-      ['foco escuro', '#f4c57a', '#1d2125', 3],
-    ],
-  },
 };
 for (const [environment, identity] of Object.entries(productIdentity).filter(([id]) => environments.includes(id))) {
   const app = runtimeApp(environment);
@@ -279,7 +234,7 @@ for (const environment of environments) {
     if (!announcesNavigation) {
       errors.push(`${environment}: o shell não inclui o anúncio acessível de navegação`);
     }
-    const brandingRuntimes = ['forge', 'suinda', 'gastro-oceanica', 'rumo'];
+    const brandingRuntimes = ['forge', 'suinda'];
     if (brandingRuntimes.includes(environment) && !layout.includes('<BrandAwareNavigationAnnouncer')) {
       errors.push(`${environment}: o anúncio deve acompanhar o nome configurado do produto`);
     }
@@ -343,11 +298,6 @@ try {
     errors.push(`Catálogo de plugins ${scope}: ${diagnostic.code}${diagnostic.plugin ? ` (${diagnostic.plugin})` : ''}`);
   }
   const registered = new Map(catalog.runtimes.map(runtime => [runtime.id, new Set(runtime.plugins.filter(plugin => plugin.registered).map(plugin => plugin.id))]));
-  const forgeRuntime=catalog.runtimes.find(runtime=>runtime.id==='dev');
-  // Legacy presence and cardinality remain mandatory. The catalog checks each binding.
-  const gastroContract=forgeRuntime?.externalContracts?.find(item=>item.id==='gastro-oceanica-domain-contracts');
-  if(!gastroContract||gastroContract.sourceRuntime!=='gastro-oceanica'||gastroContract.ownership!=='product'||gastroContract.execution!=='not-installed-in-forge')errors.push('Forge: contratos de domínio Gastro ausentes ou marcados como executáveis no Forge');
-  else if(!Array.isArray(gastroContract.plugins)||gastroContract.plugins.length!==7)errors.push('Forge: o contrato Gastro precisa enumerar os quatro plugins de domínio e três subplugins de composição');
   const workspacePlugins = registered.get('prod');
   const codePlugins = new Set(['codex-ide', 'local-tools', 'software-development']);
   for (const runtimeId of workspaceManifest.runtimes.map(runtime => runtime.id).filter(id => !['dev', 'prod'].includes(id))) {
@@ -371,49 +321,7 @@ try {
       errors.push(`${runtimeId}: bootstrap API ausente para verificar o controller Codex`);
     }
   }
-  const comparePluginSet = (runtimeId, expected, reason) => {
-    const actual = registered.get(runtimeId);
-    if (!actual) { errors.push(`${runtimeId}: catálogo registrado ausente`); return; }
-    const missing = [...expected].filter(plugin => !actual.has(plugin)).sort();
-    const unexpected = [...actual].filter(plugin => !expected.has(plugin)).sort();
-    if (missing.length || unexpected.length) {
-      errors.push(`${runtimeId}: composição de plugins diverge de ${reason}; ausentes=[${missing.join(',')}], extras=[${unexpected.join(',')}]`);
-    }
-  };
-  if (workspacePlugins) {
-    const excludedForProducts = new Set([
-      'adope-site', 'codex-ide', 'environment-management', 'local-tools', 'platform-operations', 'software-development',
-      'workspace-cards', 'workspace-prompt', 'workspace-settings', 'workspace-vault',
-    ]);
-    const rumoPlugins = new Set([...workspacePlugins].filter(plugin => !excludedForProducts.has(plugin)));
-    // Meta's assistant and Trello are Rumo-only integrations; Gastro has no AI capabilities.
-    const rumoOnlyPlugins = new Set([
-      'external-project-spider', 'meta-whatsapp-assistant', 'rumo-assistant', 'rumo-finance',
-      'rumo-marketplace-cards', 'rumo-nutrition', 'rumo-olx', 'rumo-settings', 'rumo-tasks-cards', 'trello',
-    ]);
-    for (const plugin of rumoOnlyPlugins) rumoPlugins.add(plugin);
-    for (const runtimeId of workspaceManifest.runtimes.map(runtime => runtime.id).filter(id => !['dev', 'rumo'].includes(id))) {
-      if (registered.get(runtimeId)?.has('trello')) errors.push(`${runtimeId}: o plugin Trello está registrado fora do Rumo`);
-    }
-    const gastroExcludedPlugins = new Set([
-      ...rumoOnlyPlugins, 'ai', 'alexa-orbit', 'prompts', 'settings', 'vault',
-      'workspace-cards', 'workspace-prompt', 'workspace-settings', 'workspace-vault',
-    ]);
-    const gastroPlugins = new Set([...rumoPlugins].filter(plugin => !gastroExcludedPlugins.has(plugin)));
-    // Only the unchanged pre-split host still registers Alexa disabled.
-    // New compositions must omit it entirely because it depends on AI.
-    if (registered.has('gastro-oceanica')) {
-      const bootstrap = readFileSync(resolve(runtimeApp('gastro-oceanica'), 'apps/api/src/main.ts'));
-      const legacy = createHash('sha256').update(bootstrap).digest('hex') === 'ab8cc428985c4409459ab4b4ba9a612f4a58d046d9467bc3610a1f8796f27280';
-      if (legacy && workspacePlugins.has('alexa-orbit')) gastroPlugins.add('alexa-orbit');
-      else if (/alexa-orbit|AlexaOrbit|ORBIT_VOICE_OPERATIONS/i.test(bootstrap.toString())) {
-        errors.push('Gastro Oceânica: integração Alexa montada em produto sem IA');
-      }
-    }
-    for (const plugin of ['annotations', 'gastro-clinic', 'gastro-finance', 'gastro-inventory', 'gastro-reports', 'gastro-recent-records', 'gastro-units', 'gastro-upcoming-appointments']) gastroPlugins.add(plugin);
-    if (registered.has('rumo')) comparePluginSet('rumo', rumoPlugins, 'plugins comuns do Workspace sem wrappers próprios e capacidades de engenharia');
-    if (registered.has('gastro-oceanica')) comparePluginSet('gastro-oceanica', gastroPlugins, 'Workspace menos capacidades de engenharia e plugins de domínio Gastro');
-  } else errors.push('Workspace: catálogo registrado ausente para derivar as composições dos produtos');
+  if (!workspacePlugins) errors.push('Workspace: catálogo registrado ausente para derivar as composições dos produtos');
   const shared = inspectReleaseShared({root, config});
   for (const diagnostic of shared.diagnostics) errors.push(`${diagnostic.path || diagnostic.package}: ${diagnostic.message}`);
   for (const projection of shared.projections) errors.push(`Projeção desatualizada: ${projection.path}`);
@@ -608,11 +516,7 @@ for (const environment of environments) {
     ['apps/api/src/main.ts', /WorkspaceBrandingController,PublicWorkspaceBrandingController/],
     ['apps/api/package.json', /src\/workspaces\/workspace-branding\.spec\.ts/],
   ];
-  if (environment === 'gastro-oceanica') {
-    identityIntegrations.push(['apps/web/app/access/page.tsx', /<GastroUnitsAdmin\s*\/>/]);
-  } else {
     identityIntegrations.push(['apps/web/plugins/workspaces/WorkspacesPage.tsx', /<WorkspaceBrandingSettings\b/]);
-  }
   for (const [relativePath, pattern] of identityIntegrations) {
     try {
       if (!pattern.test(readFileSync(resolve(app, relativePath), 'utf8'))) {

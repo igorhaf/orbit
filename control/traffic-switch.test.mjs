@@ -9,7 +9,7 @@ import {openTrafficSwitch} from './traffic-switch.mjs';
 
 const operation='a'.repeat(64);
 const channels=['web','api'];
-async function fixture(t,component='rumo'){
+async function fixture(t,component='fixture'){
   const servers=[],blocked=[],events=[];
   async function create(name,char){
     const slot={commit:char.repeat(40),artifact:char.repeat(64)};
@@ -62,7 +62,7 @@ async function fixture(t,component='rumo'){
   return {start,initial,candidate,blocked,events,read,probe};
 }
 
-for(const component of ['rumo','forge','workspace'])test(component+' keeps web and API streams during cutover without dropping or replaying requests',async t=>{
+for(const component of ['fixture','forge','workspace'])test(component+' keeps web and API streams during cutover without dropping or replaying requests',async t=>{
   const {start,read,candidate,blocked,events}=await fixture(t,component);
   const router=await start();
   const streams=[];

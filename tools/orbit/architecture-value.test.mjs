@@ -21,7 +21,7 @@ function fixture(t,toolOnly=false){
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   const write=(path,body)=>{mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),body);};
   const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
-  const config={schemaVersion:1,runtimes:[{id:'dev',app:'forge/app'},{id:'prod',app:'workspace/app'},{id:'rumo',app:'products/rumo/app'}],
+  const config={schemaVersion:1,runtimes:[{id:'dev',app:'forge/app'},{id:'prod',app:'workspace/app'},{id:'fixture',app:'products/fixture/app'}],
     sharedPackages:[{id:'core',path:'packages/orbit-core',files:[{source:'src/size.ts',target:'apps/api/src/size.ts'}]}]};
   git('init','-q');
   const original='export function size(value:string):number {return value.length;}';
@@ -57,8 +57,8 @@ function fixture(t,toolOnly=false){
 test('N04 product responsibility and AI adapters are redirected out of Core and Forge',t=>{
   const {write,inspect}=fixture(t);
   const paths=[core+'pricing.ts',forge+'rule.ts',core+'prompt.ts'];
-  write(paths[0],"import '@orbit/rumo-invoices'; export const amount=1;");
-  write(paths[1],"export function calculateRumoTax(){return 10;}");
+  write(paths[0],"import '@orbit/fixture-invoices'; export const amount=1;");
+  write(paths[1],"export function calculateExampleATax(){return 10;}");
   write(paths[2],"import 'openai'; export const adapter=1;");
   const {decision}=inspect(paths);
   assert.equal(decision.status,'blocked');
@@ -117,7 +117,7 @@ test('N06 actual cycle and changed public signature block with consumers and sel
 
 test('IG inspects changed product literals before authorization and preserves the working tree',async t=>{
   const {root,config,write,git}=fixture(t),path=core+'size.ts';
-  write(path,"export function size(value:string):number {return value==='rumo'?42:value.length;}");
+  write(path,"export function size(value:string):number {return value==='fixture'?42:value.length;}");
   const context={root,config},milestone='value-test';
   const before=git('status','--porcelain');
   const preview=await integration('integration',['value','--milestone',milestone,'--files',path],context);
@@ -248,7 +248,7 @@ test('N09 the same placement decision blocks impact, PCE, DSR, validation and in
   const {execute:dsr,applyDesiredState,desiredFromWorkspace}=await import('./desired-state.mjs');
   const {root,config,write,git}=fixture(t,true);
   const path=forge+'policy.ts', context={root,config}, args=['--files',path], milestone='value-test';
-  const data="export const rule = 'rumo';";
+  const data="export const rule = 'fixture';";
   write(path,data);
   const impact=analyzeImpact(root,config,[path],{reference:'HEAD'});
   const boundary=impact.structural.boundary;
@@ -272,7 +272,7 @@ test('N09 the same placement decision blocks impact, PCE, DSR, validation and in
   assert.ok(receipt.blockers.some(item=>item.code==='wrong-owner'));
   assert.equal(receipt.promotionReady,false);
   write(path,'export const rule = (adapter:()=>string) => adapter();');
-  write('products/rumo/app/apps/api/src/policy.ts',data);
+  write('products/fixture/app/apps/api/src/policy.ts',data);
   const repaired=await pce('pce',['inspect',...args],context);
   assert.equal(repaired.impact.structural.boundary.status,'review');
   assert.notEqual(repaired.impactDigest,consistency.impactDigest);

@@ -83,7 +83,7 @@ test('successive DEV revisions must each prove the entire overlap against the co
 });
 
 test('a product review binds its name and the entire Git overlap without accepting a different product receipt',()=>{
-  const component='rumo',baseline='1'.repeat(40),devCommit='2'.repeat(40),path='AGENTS.md';
+  const component='fixture',baseline='1'.repeat(40),devCommit='2'.repeat(40),path='AGENTS.md';
   const stable='3'.repeat(40),dev='4'.repeat(40);
   const previous={commit:baseline,files:files({[path]:'100644 blob '+stable}),differences:[]};
   const change={path,action:'conflicts',stable:'100644 blob '+stable,candidate:'100644 blob '+dev};
@@ -91,7 +91,7 @@ test('a product review binds its name and the entire Git overlap without accepti
   const expected=createHash('sha256').update(JSON.stringify(report,null,2)+'\n').digest('hex');
   const candidate={commit:devCommit,differences:[change],expected};
   assert.ok(matchesProductChain(candidate,[previous],component));
-  for(const id of ['forge','workspace','core','gastro-oceanica'])
+  for(const id of ['forge','workspace','core','example-b'])
     assert.ok(!matchesProductChain(candidate,[previous],id));
   assert.ok(!matchesProductChain({...candidate,commit:'5'.repeat(40)},[previous],component));
   assert.ok(!matchesProductChain({...candidate,differences:[change,{...change,path:'other'}]},[previous],component));

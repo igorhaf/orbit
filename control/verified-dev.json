@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "07342d7f9532bc73f52c23ceb4ba9430198a489f",
-  "verification": "dev-no-backup-routes-health-plugin-exports-core-api-and-contexts",
+  "supervisor": "2b82219238605d8dc73ba0d0f8c5f4ffe8d74558",
+  "verification": "dev-native-only-health-plugin-exports-core-api-and-contexts",
   "components": [
     {
       "id": "workspace",
-      "commit": "ad27c6d1700afcf57554d3b6adba3e47715d1f26",
-      "tree": "eee1d55424f3fc814b8c27769487e9144b60c6a5",
+      "commit": "bf02322dd2674b93b8d7012b994d04791b0a17ed",
+      "tree": "dc07994df9aaa015e96e7a5300992ad4e13e75da",
       "branch": "workspace-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
@@ -15,8 +15,8 @@
     },
     {
       "id": "forge",
-      "commit": "ff5a89bdd409e72b97c4595a4505da805f5abdba",
-      "tree": "57f6a9c7d52097f9ea952309dd6c61130c94ceff",
+      "commit": "b5dc46f14ecd01ff0cbc71f2b55d9405c070baaf",
+      "tree": "5fa4bd9d82b835843484cd418239f52c4082ed0b",
       "branch": "forge-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
@@ -24,8 +24,8 @@
     },
     {
       "id": "core",
-      "commit": "b69abb80710f63fbec24ae7ae489bbc21a55f63b",
-      "tree": "612f5050250f32e0c5465dd989b81a8aa4a40a30",
+      "commit": "c9b21563e62c1905e5f0e65036a83539623d1bf2",
+      "tree": "69b38c78db58165259f3f611a31c9525b3cd2f1f",
       "branch": "core-dev",
       "read": "core-version.json",
       "sha256": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",

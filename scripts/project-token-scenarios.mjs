@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
-const expected = ['rumo/document', ...['forge', 'workspace', 'products/rumo', 'products/gastro-oceanica']
+const expected = ['product/document', ...['forge', 'workspace']
   .flatMap(product => ['main.ts', 'db.ts', 'calendar/types.ts', 'calendar/calendar.service.ts']
     .map(file => product + '/app/apps/api/src/' + file))];
 
@@ -16,7 +16,7 @@ export function projectScenarios(pairs, evidence) {
   for (const pair of pairs) {
     if (!pending.delete(pair.path) || !count(pair.before) || !pair.before || !count(pair.after) ||
         !hash(pair.beforeHash) || !hash(pair.afterHash)) throw Error('Amostra inválida ou repetida');
-    if (pair.path !== 'rumo/document') {
+    if (pair.path !== 'product/document') {
       if (!hash(pair.fingerprint) || !count(pair.incoming) || !count(pair.outgoing) ||
           pair.includedIncoming !== Math.min(20, pair.incoming) ||
           pair.includedOutgoing !== Math.min(20, pair.outgoing)) throw Error('Recorte inconsistente');

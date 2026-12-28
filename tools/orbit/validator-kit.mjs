@@ -95,7 +95,7 @@ function prepare() {
     order.add(id);
   }
   for (const goal of kit.goals) visit(goal.id);
-  for (const product of ['workspace','rumo','gastro-oceanica']) {
+  for (const product of ['workspace']) {
     const policy = kit.accessByProduct?.[product];
     requireValue(actions.get(policy?.gate)?.goalId === kit.featureTemplate.goalId,
       'Critério de acesso ausente para ' + product);

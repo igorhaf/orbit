@@ -17,9 +17,9 @@ test("resolves model settings independently using the specialization's precedenc
 test("ignores unset candidates and records the selected source", () => {
   assert.deepEqual(resolvePromptAgentSelection([
     { source: "card", agent: null, model: "", effort: null },
-    { source: "rumo-default", agent: "luna", model: "gpt-6-luna", effort: "low" },
+    { source: "fixture-default", agent: "luna", model: "gpt-6-luna", effort: "low" },
   ]), {
     agent: "luna", model: "gpt-6-luna", effort: "low", projectId: null,
-    sources: { agent: "rumo-default", model: "rumo-default", effort: "rumo-default", projectId: null },
+    sources: { agent: "fixture-default", model: "fixture-default", effort: "fixture-default", projectId: null },
   });
 });

@@ -21,7 +21,7 @@ for path in "$root"/tools/orbit/{shared,stable-sources,composition-manifest}.mjs
   [[ -f $path && ! -L $path ]] || exit 66
   rules+=(--landlock-rule "path-beneath:read-file:$path")
 done
-for path in "$root"/../orbit-stages/{workspace,forge,rumo,gastro-oceanica}-{dev,hom}/receipt.json; do
+for path in "$root"/../orbit-stages/{workspace,forge}-{dev,hom}/receipt.json; do
   if [[ -f $path && ! -L $path ]]; then
     rules+=(--landlock-rule "path-beneath:read-file:$path")
   fi

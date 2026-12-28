@@ -89,7 +89,7 @@ test('PCE correlates reviewed sources with DA and DSR only reconciles explicit k
 test('projection drift and missing PSR runtime are explicit unknowns', () => {
   const state = structuredClone(psr);
   state.runtimes[0].projections.push({ path: 'forge/app/x.ts', canonicalHash: 'a', actualHash: 'b', classification: 'independent-change-unclassified' });
-  const desired = { schemaVersion: 1, authority: 'approved', source: 'spec-v1', sharedPackages: [], runtimes: [{ id: 'dev' }, { id: 'rumo' }] };
+  const desired = { schemaVersion: 1, authority: 'approved', source: 'spec-v1', sharedPackages: [], runtimes: [{ id: 'dev' }, { id: 'fixture' }] };
   const result = reconcileDesiredState(desired, state);
   assert.deepEqual(result.discrepancies.map(item => item.kind), ['shared-projection-drift', 'runtime-absent-from-receipt']);
   assert.equal(result.actions.length, 0);

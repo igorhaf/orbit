@@ -33,7 +33,7 @@ test('DSR dispatch uses the actual versioned Workspace run contract and returns 
 });
 
 test('mismatched environment, card revision or development revision blocks enqueue', async () => {
-  for (const overrides of [{ environmentId: 'rumo' }, { cardRevision: 5 }, { facetRevision: 3 }]) {
+  for (const overrides of [{ environmentId: 'fixture' }, { cardRevision: 5 }, { facetRevision: 3 }]) {
     const f = fixture(overrides);
     await assert.rejects(() => f.dispatch(card, 'dsr:fixture'), /esperado|revisão/);
     assert.equal(f.calls.some(call => call.path.endsWith('/runs')), false);

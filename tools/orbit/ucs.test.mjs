@@ -59,7 +59,7 @@ test('T18 one canonical envelope reaches two real product compilers and ten scop
   const data=[policy,card,proof,...samples().filter(row=>!['rule','evidence','card'].includes(row.type))];
   const grant={...host,maxBytes:100000,retrieval:{queryHash:digest('query'),scores:Object.fromEntries(data.map(item=>[item.hash,0.9]))}};
   const libraries=createRequire(new URL('../../forge/app/package.json',import.meta.url))('tsx/cjs/api');
-  for(const [product,app] of [['prod','workspace/app'],['rumo','products/rumo/app']]){
+  for(const [product,app] of [['prod','workspace/app'],['fixture','products/fixture/app']]){
     const selected={...grant,product,required:[card.id]};
     const receipt=compileUniversalContext(data,selected,{...identity,runtimeId:product});
     assert.equal(receipt.result.status,'ready',receipt.result.blockers.join(','));

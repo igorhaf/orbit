@@ -11,10 +11,10 @@ import {checkStageIdentity} from './prepare-stages.mjs';
 
 test('only stable local sources and exact non-production slots are accepted',()=>{
   const pin='a'.repeat(64);
-  for(const args of [['--plan','workspace-prod'],['--plan','core-dev'],['--plan','rumo-hom','prod'],
-    ['--apply','workspace-dev'],['--apply','workspace-hom','yes'],['--prepare','rumo-dev',pin]])
+  for(const args of [['--plan','workspace-prod'],['--plan','core-dev'],['--plan','fixture-hom','prod'],
+    ['--apply','workspace-dev'],['--apply','workspace-hom','yes'],['--prepare','fixture-dev',pin]])
     assert.throws(()=>selection(args));
-  for(const slot of ['rumo-hom','forge-dev','gastro-oceanica-dev','workspace-hom'])
+  for(const slot of ['fixture-hom','forge-dev','example-b-dev','workspace-hom'])
     assert.equal(selection(['--apply',slot,pin]).slot,slot);
   const env={DATABASE_URL:'postgresql://test:fixture@localhost:5432/orbit_native_dev'};
   assert.equal(sourceOptions('forge',env).database,'orbit_native_dev');
@@ -22,11 +22,11 @@ test('only stable local sources and exact non-production slots are accepted',()=
   assert.throws(()=>sourceOptions('forge',{...env,ORBIT_STAGE:'dev'}));
   for(const url of [env.DATABASE_URL+'?host=/tmp',env.DATABASE_URL.replace('localhost','remote.invalid')])
     assert.throws(()=>sourceOptions('forge',{DATABASE_URL:url}));
-  const plan={stage:'hom',namespace:'HOMOLOG',role:'app_rumo_hom',pgPort:25012,database:'orbita_rumo_hom'};
+  const plan={stage:'hom',namespace:'HOMOLOG',role:'app_fixture_hom',pgPort:25012,database:'orbita_fixture_hom'};
   const state={db:plan.database,port:plan.pgPort,role:plan.role,namespace:plan.namespace,network:'',local:true,
     restricted:true,readonly:'on',recovery:false};
   checkStageIdentity(plan,state);
-  for(const patch of [{namespace:'DEV'},{local:false},{restricted:false},{db:'orbit_rumo'}])
+  for(const patch of [{namespace:'DEV'},{local:false},{restricted:false},{db:'orbit_fixture'}])
     assert.throws(()=>checkStageIdentity(plan,{...state,...patch}));
   assert.throws(()=>checkStageIdentity({...plan,stage:'prod'},state));
 });
@@ -106,12 +106,12 @@ test('masked native rows, replays, conflicts, retention and rollback in isolated
   });
 });
 
-test('Rumo HOM accepts ordinary boards without an environment registry and keeps local work separate',async()=>{
+test('ExampleA HOM accepts ordinary boards without an environment registry and keeps local work separate',async()=>{
   await withFixtureDatabases(async (source,target)=>{
     const db=await target.connect(),src=await source.connect();
-    const api=join(root,'products/dev/rumo/app/apps/api');
+    const api=join(root,'products/dev/fixture/app/apps/api');
     const {applyVersionedMigrations}=createRequire(import.meta.url)(join(root,'products/dev/workspace/apps/api/dist/migrations.js'));
-    const slot='rumo-hom',scope=digest([slot,'fixture']),context={slot,scope,commit:'test'};
+    const slot='fixture-hom',scope=digest([slot,'fixture']),context={slot,scope,commit:'test'};
     try{
       await src.query(`CREATE TABLE boards(id uuid DEFAULT gen_random_uuid(),is_inbox boolean DEFAULT false,
         is_collection boolean DEFAULT false,closed_at timestamptz);

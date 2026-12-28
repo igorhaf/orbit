@@ -9,7 +9,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const core = 'packages/orbit-core/';
 const forge = 'forge/app/';
 const bounded = value => typeof value==='string' && value.trim().length>=8 && value.length<=1200;
-const reserved = /(?:^|[/_.-])(?:olx|trello|whatsapp|gastro|rumo)(?:$|[/_.-])/i;
+const reserved = /(?:^|[/_.-])(?:olx|trello|whatsapp)(?:$|[/_.-])/i;
 const specialized = /(?:^|[/_.-])(?:codex|openai|anthropic|prompts?|embeddings?|ai|llm)(?:$|[/_.-])/i;
 const source = /\.[cm]?[jt]sx?$/i;
 

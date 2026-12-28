@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const runtimes = new Map(JSON.parse(readFileSync(join(root, 'orbit.workspace.json'), 'utf8')).runtimes.map(runtime => [runtime.id, runtime]));
-assert.deepEqual(new Set(runtimes.keys()), new Set(['dev', 'prod', 'rumo', 'gastro-oceanica']));
+assert.deepEqual(new Set(runtimes.keys()), new Set(['dev', 'prod', 'fixture', 'example-b']));
 
 for (const [runtime, config] of runtimes) {
   test(`${runtime}: editorial grants are explicit and simulation cannot authorize editorial access`, () => {

@@ -66,7 +66,7 @@ test('native product checkouts never inherit the shared parent environment', () 
   for (const name of ['products/workspace', 'products/forge', 'products/dev/workspace', 'products/hom/forge']) {
     assert.deepEqual(localEnvironmentPaths(name), [resolve(name, 'apps/api/.env'), resolve(name, '.env')]);
   }
-  for (const name of ['workspace/app', 'forge/app', 'products/rumo/app', 'products/gastro-oceanica/app']) {
+  for (const name of ['workspace/app', 'forge/app', 'products/fixture/app', 'products/example-b/app']) {
     assert.equal(localEnvironmentPaths(name).at(-1), resolve(name, '../.env'));
   }
 });
@@ -203,14 +203,14 @@ test('Workspace context cannot be redirected by a link or a public directory', a
   assert.equal(check().status, 0);
 });
 
-test('Rumo and Gastro launch only the stable checkout and never pass private API settings to web', async t => {
+test('ExampleA and ExampleB launch only the stable checkout and never pass private API settings to web', async t => {
   const {root,env}=await fixture(t);
   const {projected}=splitWorkspace(manifest,composition.components);
   await writeFile(join(root,'orbit.workspace.json'),JSON.stringify(projected));
   await writeFile(join(root,'orbit.composition.json'),JSON.stringify(composition));
   const git=(cwd,...args)=>execFileSync('/usr/bin/git',['-c','user.name=Fixture','-c','user.email=test@example.invalid',
     '-c','core.hooksPath=/dev/null',...args],{cwd,stdio:'pipe'});
-  for(const id of ['rumo','gastro-oceanica']){
+  for(const id of ['fixture','example-b']){
     const repo=resolve(root,'../orbit-repositories',id+'.git'),checkout=join(root,'products',id);
     git(root,'init','--bare','-b',id,repo);
     git(repo,'worktree','add','--orphan','-b',id,checkout);

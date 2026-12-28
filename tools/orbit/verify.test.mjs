@@ -25,22 +25,22 @@ function fixture(t) {
 test('focused milestones retain impacted unit tests and omit the full API suite', () => {
   const impactChecks = [
     { id: 'plugin-compatibility', cwd: '.', command: ['node', 'scripts/verify-plugin-compatibility.mjs'] },
-    { id: 'gastro-oceanica:api:unit', cwd: 'gastro/app/apps/api', command: ['npm', 'test'] },
-    { id: 'gastro-oceanica:unit:affected', cwd: 'gastro/app', command: ['node', '--test', 'apps/api/src/finance.spec.ts'] },
-    { id: 'gastro-oceanica:api:typecheck', cwd: 'gastro/app/apps/api', command: ['tsc'] },
+    { id: 'example-b:api:unit', cwd: 'exampleB/app/apps/api', command: ['npm', 'test'] },
+    { id: 'example-b:unit:affected', cwd: 'exampleB/app', command: ['node', '--test', 'apps/api/src/finance.spec.ts'] },
+    { id: 'example-b:api:typecheck', cwd: 'exampleB/app/apps/api', command: ['tsc'] },
   ];
-  const runtimes = [{ id: 'gastro-oceanica', app: 'gastro/app' }];
+  const runtimes = [{ id: 'example-b', app: 'exampleB/app' }];
 
   const focused = milestoneChecks(impactChecks, runtimes, { focused: true });
-  assert.ok(focused.some(check => check.id === 'gastro-oceanica:unit:affected'));
-  assert.ok(!focused.some(check => check.id === 'gastro-oceanica:api:unit'));
-  assert.equal(focused.filter(check => check.id === 'gastro-oceanica:api:typecheck').length, 1);
-  assert.ok(focused.some(check => check.id === 'gastro-oceanica:web:typecheck'));
-  assert.ok(focused.some(check => check.id === 'gastro-oceanica:lint'));
+  assert.ok(focused.some(check => check.id === 'example-b:unit:affected'));
+  assert.ok(!focused.some(check => check.id === 'example-b:api:unit'));
+  assert.equal(focused.filter(check => check.id === 'example-b:api:typecheck').length, 1);
+  assert.ok(focused.some(check => check.id === 'example-b:web:typecheck'));
+  assert.ok(focused.some(check => check.id === 'example-b:lint'));
 
   const full = milestoneChecks(impactChecks, runtimes);
-  assert.ok(full.some(check => check.id === 'gastro-oceanica:api:unit'));
-  assert.ok(!full.some(check => check.id === 'gastro-oceanica:unit:affected'));
+  assert.ok(full.some(check => check.id === 'example-b:api:unit'));
+  assert.ok(!full.some(check => check.id === 'example-b:unit:affected'));
 });
 
 test('verification plans commands, caches only success and invalidates changed sources', async t => {

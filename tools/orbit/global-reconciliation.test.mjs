@@ -178,7 +178,7 @@ test('T05 T44 | all configured consumers and the product registry must match the
   const plan=topology(),hosts=loadWorkspaceConfig(process.cwd()).runtimes;
   assert.ok(hosts.length>=4);
   const known=new Set(plan.targets.map(item=>item.component));
-  assert.deepEqual([...known].sort(),['core','forge','gastro-oceanica','rumo','workspace']);
+  assert.deepEqual([...known].sort(),['core','forge','example-b','fixture','workspace']);
   assert.equal(plan.targets.length,15);
   for(const component of known)assert.deepEqual(plan.targets.filter(t=>t.component===component).map(t=>t.branch).sort(),
     [component,component+'-dev',component+'-hom']);

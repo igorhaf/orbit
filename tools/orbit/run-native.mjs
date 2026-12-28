@@ -101,7 +101,6 @@ async function repositoryEnvironment(component, kind, settings, env, mutablePath
   env[key] = expected;
 }
 
-// Rumo and Gastro keep their private .env beside app/. Their web servers
 // must not inherit API credentials, including those set by the parent shell.
 async function productEnvironment(alias, runtime, kind, appRoot) {
   const dir = dirname(appRoot);

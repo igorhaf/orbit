@@ -4,8 +4,8 @@ import {planningMapPlan,parsePlanningMap,summarizePlanningMap} from './planning-
 const uuid=n=>`10000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 const row=(id,path,extra={})=>({id:uuid(id),name:`Project ${id}`,path,email:'owner@example.invalid',isRoot:true,internal:true,environments:['orbit'],...extra});
 test('reconciliation plans exact owner and path, preserves valid inactive mappings and removes dead aliases',()=>{
- const source=[row(1,'/repo/workspace'),row(2,'/repo/forge'),row(3,null,{environments:[]}),row(4,'/repo/core',{environments:[]}),row(5,'/repo/rumo')];
- const target=[row(12,'/repo/forge'),row(14,'/repo/core'),row(15,'/repo/rumo')];
+ const source=[row(1,'/repo/workspace'),row(2,'/repo/forge'),row(3,null,{environments:[]}),row(4,'/repo/core',{environments:[]}),row(5,'/repo/fixture')];
+ const target=[row(12,'/repo/forge'),row(14,'/repo/core'),row(15,'/repo/fixture')];
  const plan=planningMapPlan(source,target,{[uuid(1)]:uuid(11),[uuid(2)]:uuid(12),[uuid(3)]:uuid(13),[uuid(4)]:uuid(14),[uuid(6)]:uuid(16)},'/repo');
  assert.deepEqual(plan.changes.map(change=>change.kind),['create-and-link','remove-stale-inactive','link-existing','remove-stale-source']);
  assert.equal(summarizePlanningMap(plan).status,'divergent');assert.equal(plan.changes[2].targetId,uuid(15));assert.equal(plan.kept.length,2);assert.equal(plan.blocked.length,0);

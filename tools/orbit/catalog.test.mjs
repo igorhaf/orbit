@@ -480,12 +480,12 @@ test('reviewed non-TypeScript assets have explicit responsibility without invent
     'packages/orbit-core/src/execution/discovery-journal-contract.ts':'ports',
     'forge/app/apps/api/check-core-projections.mjs':'engineering',
     'workspace/app/apps/web/next.config.ts':'infrastructure',
-    'products/rumo/app/apps/web/postcss.config.mjs':'engineering',
-    'products/rumo/app/apps/api/src/plugins/nutrition-data/taco-4a-edicao.json':'infrastructure',
+    'products/fixture/app/apps/web/postcss.config.mjs':'engineering',
+    'products/fixture/app/apps/api/src/plugins/nutrition-data/taco-4a-edicao.json':'infrastructure',
   };
   for(const [file,layer] of Object.entries(cases))assert.equal(responsibilityLayer(file)?.layer,layer,file);
-  assert.equal(responsibilityLayer('products/rumo/app/apps/api/src/unreviewed.py'),null);
-  assert.equal(responsibilityLayer('products/rumo/app/apps/api/src/postcss.config.mjs'),null);
+  assert.equal(responsibilityLayer('products/fixture/app/apps/api/src/unreviewed.py'),null);
+  assert.equal(responsibilityLayer('products/fixture/app/apps/api/src/postcss.config.mjs'),null);
 });
 
 

@@ -39,7 +39,7 @@ test('colisões entre estágios bloqueiam o plano',()=>{
 });
 
 test('nega escrita dentro do checkout e baseline desconhecida',()=>{
-  assert.throws(()=>topology({directory:'products/rumo',apply:true}),/diretório irmão/);
+  assert.throws(()=>topology({directory:'products/fixture',apply:true}),/diretório irmão/);
   assert.throws(()=>topology({baseline:'refs/heads/invalid..ref'}));
 });
 

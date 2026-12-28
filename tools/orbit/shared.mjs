@@ -101,7 +101,7 @@ export function inspectReleaseShared(context, selected) {
   const git = (...args) => execFileSync('/usr/bin/git', args, { cwd: root, encoding: 'utf8', stdio: 'pipe' }).trim();
   if (!/^orbit-verification-[a-zA-Z0-9]+$/.test(basename(root)) || !/^[a-f0-9]{40}$/.test(baseline) ||
       !Array.isArray(products) || !products.length || new Set(products).size !== products.length ||
-      !products.every(id => ['rumo', 'gastro-oceanica'].includes(id))) throw Error('Invalid extraction verification');
+      !products.every(id => config.runtimes.some(r => r.id === id && !['dev', 'prod'].includes(id)))) throw Error('Invalid extraction verification');
   const lock = JSON.parse(git('show', 'HEAD:orbit.composition.lock.json'));
   const source = resolve(root, '.git/extracted-packages');
   if (realpathSync(source) !== source || lock.baseline !== baseline) throw Error('Wrong extraction baseline');

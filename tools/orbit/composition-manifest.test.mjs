@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 
 test('manifesto declara cinco checkouts separados com remotes opcionais e branches por produto',()=>{
   const manifest=loadComposition();
-  assert.deepEqual(manifest.components.map(component=>component.id),['workspace','forge','core','gastro-oceanica','rumo']);
+  assert.deepEqual(manifest.components.map(component=>component.id),['workspace','forge','core','example-b','fixture']);
   for (const component of manifest.components) {
     assert.equal(component.checkout,`products/${component.id}`);
     assert.equal(component.devCheckout,`products/dev/${component.id}`);
@@ -15,7 +15,7 @@ test('manifesto declara cinco checkouts separados com remotes opcionais e branch
   }
   assert.equal(manifest.repository.branch,'main');
   assert.equal(manifest.repository.remote,'origin');
-  assert.deepEqual(manifest.components.map(component=>component.projectEnvironmentId),['orbit','orbit-dev','core','gastro-oceanica','rumo']);
+  assert.deepEqual(manifest.components.map(component=>component.projectEnvironmentId),['orbit','orbit-dev','core','example-b','fixture']);
   assert.equal(manifest.dispatch.executor,'forge');
   assert.equal(manifest.promotion.authority,'control');
 });
@@ -24,7 +24,7 @@ test('somente a Orbita estável desenvolve produtos e apenas DEV integra um Goal
   const {dispatch}=loadComposition();
   for(const patch of [
     {hostStage:'dev'},{hostStage:'hom'},{targetStage:'hom'},{homologation:'development'},
-    {nativeComponents:[...dispatch.nativeComponents,'rumo']},
+    {nativeComponents:[...dispatch.nativeComponents,'fixture']},
     {goal:{...dispatch.goal,writeScope:'checkout'}},
     {goal:{...dispatch.goal,baseStages:['dev','hom','prod']}},
     {goal:{...dispatch.goal,integrationStage:'hom'}}
