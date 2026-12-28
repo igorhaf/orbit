@@ -229,3 +229,7 @@ No Workspace, quadros de projeto permanecem acessíveis. Não ofereça fechament
 A composição ativa é a do supervisor na main e dos três repositórios Core, Forge e Workspace em products. Cada repositório tem a branch estável com o nome do componente e as branches com sufixos -dev e -hom. A referência de fábrica em orbit.composition.lock.json registra o ponto inicial sincronizado. Alterações seguintes seguem o fluxo de Goal em DEV e promoção por etapa. Core permanece sem banco. Control e BIOS pertencem ao supervisor.
 
 O diretório backup é privado e fica fora de Git, descoberta, indexação, contexto e execução. Os produtos retirados, seus serviços e plugins exclusivos ficam arquivados. Não repopule quadros, cartões, documentos, históricos ou projetos a partir dos arquivos arquivados. Os usuários mantêm o acesso e criam o conteúdo pela interface. Na ausência de documentação histórica, consulte os manifestos, contratos e configurações ativos.
+
+## Navegação lateral
+
+A barra lateral de navegação é um componente genérico do Core. Workspace e Forge usam a mesma projeção, sem painel, aba ou destino de arraste do Inbox. Cada aplicação fornece os modelos e os links autorizados dos seus plugins.

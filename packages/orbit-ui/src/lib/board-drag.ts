@@ -1,18 +1,3 @@
-import { closestCorners, pointerWithin, rectIntersection, type CollisionDetection } from '@dnd-kit/core';
-
-export const boardCollisionDetection: CollisionDetection = (args) => {
-  const sidebarTargets = args.droppableContainers.filter(container => container.data.current?.type === 'inbox');
-  if (args.active.data.current?.type === 'card') {
-    const detectSidebar = args.pointerCoordinates ? pointerWithin : rectIntersection;
-    const sidebarCollisions = detectSidebar({ ...args, droppableContainers: sidebarTargets });
-    if (sidebarCollisions.length) return sidebarCollisions;
-  }
-  return closestCorners({
-    ...args,
-    droppableContainers: args.droppableContainers.filter(container => container.data.current?.type !== 'inbox'),
-  });
-};
-
 type FavoriteDragId = string | number;
 type FavoriteDragStart = { active: { id: FavoriteDragId } };
 type FavoriteDragMove = {
@@ -55,7 +40,6 @@ type BoardDragStart = { active: BoardDragData };
 type BoardDragMove = { active: BoardDragData; over: BoardDragData | null };
 
 function boardDragItemLabel(data: Record<string, unknown> | undefined) {
-  if (data?.type === "inbox") return "Inbox";
   const card = data?.card as { title?: unknown } | undefined;
   const list = data?.list as { title?: unknown } | undefined;
   if (typeof card?.title === "string" && card.title) return `cartão ${card.title}`;

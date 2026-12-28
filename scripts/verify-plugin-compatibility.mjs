@@ -455,13 +455,19 @@ for (const environment of environments) {
   try {
     const ui = readFileSync(resolve(app, 'apps/web/components/ui.tsx'), 'utf8');
     const shellUi = readFileSync(resolve(app, 'apps/web/components/orbit-shell-ui.tsx'), 'utf8');
-    const inboxUi = readFileSync(resolve(app, 'apps/web/components/orbit-inbox-panel.tsx'), 'utf8');
+    const core = JSON.parse(readFileSync(resolve(app, 'orbit.shared-lock.json'), 'utf8'))
+      .packages.find(pkg => pkg.id === '@orbit/core-source');
+    const sidebarPath = 'apps/web/components/sidebar.tsx';
+    const hasSidebar = core?.files?.[sidebarPath]
+      ? /export function Sidebar\b/.test(readFileSync(resolve(app, sidebarPath), 'utf8'))
+        && /<BoardSidebar\b/.test(shellUi) && !/InboxPanel|inbox:tab/.test(shellUi + ui)
+      : core && core.version === workspaceManifest.sharedPackages.find(pkg => pkg.id === core.id)?.previousRelease?.version;
     const api = readFileSync(resolve(app, 'apps/web/lib/api-client.ts'), 'utf8');
     const session = readFileSync(resolve(app, 'apps/web/lib/session.ts'), 'utf8');
     const pluginAvailability = readFileSync(resolve(app, 'apps/web/lib/plugin-availability.ts'), 'utf8');
     if (!/(?:export \{[^}]*\bAppHeader\b|export function AppHeader\b)/.test(ui) || !/(?:export \{[^}]*\bWorkspaceSidebar\b|export function WorkspaceSidebar\b)/.test(ui)
       || !/export function AppHeader\b/.test(shellUi) || !/export function WorkspaceSidebar\b/.test(shellUi)
-      || !/export function InboxPanel\b/.test(inboxUi)) {
+      || !hasSidebar) {
       errors.push(`${environment}: fachada e módulos desacoplados da interface Orbit não preservam os exports públicos`);
     }
     for (const [label, valid] of [

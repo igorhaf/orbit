@@ -37,7 +37,7 @@
     {
       "id": "@orbit/core-source",
       "path": "products/core",
-      "version": "1.19.359",
+      "version": "1.19.360",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -2963,6 +2963,14 @@
           "runtimes": [
             "dev"
           ]
+        },
+        {
+          "source": "ui/sidebar.tsx",
+          "target": "apps/web/components/sidebar.tsx"
+        },
+        {
+          "source": "ui/board-sidebar.tsx",
+          "target": "apps/web/components/board-sidebar.tsx"
         }
       ],
       "previousRelease": {
@@ -2977,7 +2985,7 @@
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.5.16",
+      "version": "1.5.17",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -3150,10 +3158,6 @@
         {
           "source": "src/components/git-project-settings.tsx",
           "target": "apps/web/components/git-project-settings.tsx"
-        },
-        {
-          "source": "src/components/inbox-drag.tsx",
-          "target": "apps/web/components/inbox-drag.tsx"
         },
         {
           "source": "src/components/modal.tsx",
@@ -3482,10 +3486,6 @@
           "target": "apps/web/components/delivery-project-settings.tsx"
         },
         {
-          "source": "components/orbit-inbox-panel.tsx",
-          "target": "apps/web/components/orbit-inbox-panel.tsx"
-        },
-        {
           "source": "plugins/ai/card-ai.tsx",
           "target": "apps/web/plugins/ai/card-ai.tsx"
         },
@@ -3679,6 +3679,13 @@
         {
           "source": "src/lib/json-tree-diff.spec.ts",
           "target": "apps/web/lib/json-tree-diff.spec.ts"
+        },
+        {
+          "source": "src/components/assign-card-to-me.tsx",
+          "target": "apps/web/components/assign-card-to-me.tsx",
+          "runtimes": [
+            "dev"
+          ]
         }
       ]
     },
