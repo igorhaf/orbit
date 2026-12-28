@@ -9,11 +9,12 @@ a{text-underline-offset:3px}
 .bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;color:#506178}
 .bar a,summary{padding:10px 0}
 #hom-request{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border-left:4px solid #2056b1}
+#hom-request.blocked{border-left-color:#a95b08}
 #hom-request h2{margin:0;font-size:18px}
 #hom-request p{margin:5px 0 0;max-width:68ch;font-size:14px}
-#hom-request form,.download{flex:none}
-.download{display:inline-block;padding:11px 18px;color:#fff;background:#2056b1;border-radius:8px;font-size:14px;text-decoration:none}
-.download:hover,button:hover{filter:brightness(.92)}
+#hom-request form,.refresh{flex:none}
+.refresh{display:inline-block;padding:11px 18px;color:#fff;background:#2056b1;border-radius:8px;font-size:14px;text-decoration:none}
+.refresh:hover,button:hover{filter:brightness(.92)}
 p,small{color:#475c73}
 p{margin:12px 0 18px}
 small{display:block;font-size:13px;margin-top:5px}

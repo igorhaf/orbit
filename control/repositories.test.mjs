@@ -497,7 +497,12 @@ test('coordinated changes require the complete signed matrix before the first wr
       live.get(id).homolog={digest:fingerprint(receipt),verification:fingerprint('verified'),type:'healthy',target:'homolog',
         health:{ok:true},artifact,configuration,manifest:release,commit};
     }
-    const prod=await manager.apply(propose('prod'));
+    const production=propose('prod');
+    const productionHtml=bios(root,[{...await manager.review(production),proof:'fixture'}]);
+    assert.match(productionHtml,/type="checkbox" required name="confirm"/);
+    assert.match(productionHtml,/Promover para produção/);
+    assert.doesNotMatch(productionHtml,/id="proposal-0" open/);
+    const prod=await manager.apply(production);
     assert.deepEqual(prod.results.map(r=>r.component),order);
     for(const id of order){
       const commits=repositoryMatrix(root).filter(row=>row.component===id).map(row=>row.commit);
@@ -527,11 +532,12 @@ test('a lost observation after a coordinated write leaves the set blocked for ma
     assert.equal(manager.plan('forge','hom').changed,true);
   }));
 
-test('native Control binds each coordinated witness to the signed operation and requires operator confirmation',async t=>
+for(const channel of ['api','form'])test('native Control binds each coordinated witness to the signed operation and requires operator confirmation via '+channel,async t=>
   withFixtureDatabases(async coordinationPool=>{
     const {promotionApi}=await import('./promotion-api.mjs');
     const {homRequests}=await import('./hom-request.mjs');
     const {root,propose,composition,live,keys}=setFixture(t,coordinationPool);
+    writeFileSync(join(root,'.git/info/exclude'),'products/dev/\nproducts/hom/\n');
     const request=propose('hom'),operation=fingerprint(request.intent);
     const credentials={operator:'c'.repeat(64),observer:'d'.repeat(64)};
     const directory=join(root,'../private');
@@ -561,21 +567,36 @@ test('native Control binds each coordinated witness to the signed operation and 
       write('pending',[{...request,witnesses:{...witnesses,rumo:witnesses.core}}]);
       assert.equal((await submit('operator')).status,409);
       const rejected=await (await fetch(url+'/',{headers})).text();
-      assert.match(rejected,/Preparar pedido/);
+      assert.match(rejected,/Preparar homologação/);
       assert.doesNotMatch(rejected,/action="\/promote"/);
       write('pending',[{...request,witnesses}]);
       assert.equal((await submit('observer')).status,403);
       const html=await (await fetch(url+'/',{headers})).text();
       assert.match(html,/Promoção coordenada/);
-      assert.doesNotMatch(html,/Preparar pedido|Baixar pedido/);
+      assert.doesNotMatch(html,/Preparar homologação|Baixar pedido/);
       assert.doesNotMatch(html,/PRIVATE KEY|witnesses|coordinationPool/);
+      assert.match(html,/id="proposal-0" open/);
+      assert.match(html,/<button type="submit" name="confirm" value="yes">Promover para homologação/);
+      assert.doesNotMatch(html,/type="checkbox"/);
+      const proof=html.match(/name="proof" value="([a-f0-9]{64})"/)[1];
+      const click=confirm=>fetch(url+'/promote',{method:'POST',headers:{...headers,origin:url},
+        redirect:'manual',body:new URLSearchParams({operation,proof,...(confirm?{confirm:'yes'}:{})})});
+      assert.equal((await click(false)).status,400);
       assert.deepEqual(repositoryMatrix(root),before);
-      const response=await submit('operator');
-      assert.equal(response.status,200);
-      const result=await response.json();
-      assert.equal(result.operation,operation);
-      assert.equal(result.results.length,5);
-      assert.ok(result.results.every(r=>!r.published));
+      if(channel==='api'){
+        const response=await submit('operator');
+        assert.equal(response.status,200);
+        const result=await response.json();
+        assert.equal(result.operation,operation);
+        assert.equal(result.results.length,5);
+        assert.ok(result.results.every(r=>!r.published));
+      }else{
+        const response=await click(true);
+        assert.equal(response.status,303);
+        assert.equal(response.headers.get('location'),'/');
+        assert.equal((await click(true)).status,403);
+      }
+      assert.equal(fingerprint(repositoryMatrix(root)),request.intent.plan.finalMatrix);
       assert.equal((await submit('operator')).status,409);
     }finally{await server.close();}
   }));
@@ -611,7 +632,7 @@ test('operator prepares one private HOM request, detects drift, and rejects an u
   try{
     const before=repositoryMatrix(root),id=exchange.status(before).id;
     const download='/v1/hom-requests/'+id;
-    assert.doesNotMatch(await (await get('/','observer')).text(),/Preparar pedido|Baixar pedido/);
+    assert.doesNotMatch(await (await get('/','observer')).text(),/Preparar homologação|Baixar pedido/);
     assert.match(await (await get()).text(),/1 produto para homologar/);
     assert.equal((await prepare(id,'observer')).status,403);
     assert.equal((await prepare(id,'operator','http://invalid.test')).status,403);
@@ -621,6 +642,9 @@ test('operator prepares one private HOM request, detects drift, and rejects an u
     assert.equal(exchange.status(before).prepared,false);
     const path=join(root,'products/hom/rumo/untracked');
     writeFileSync(path,'local');
+    const blocked=await (await get()).text();
+    assert.match(blocked,/alterações sem commit em Rumo · HOM/);
+    assert.doesNotMatch(blocked,/untracked|Preparar homologação|Baixar pedido/);
     assert.equal((await prepare(id)).status,409);
     rmSync(path);
     assert.equal((await prepare(id)).status,303);
@@ -639,6 +663,17 @@ test('operator prepares one private HOM request, detects drift, and rejects an u
     assert.equal(record.approved,false);
     assert.equal(record.activated,false);
     assert.deepEqual(pending,[]);
+    const prepared=await (await get()).text();
+    assert.match(prepared,/Verificar aprovação/);
+    assert(prepared.indexOf('Baixar pedido')>prepared.indexOf('Referências Git e bancos'));
+    assert.doesNotMatch(prepared,/Compartilhe o arquivo|action="\/promote"/);
+    const edited=join(root,'private-notes.txt');
+    writeFileSync(edited,'private');
+    const changedRoot=await (await get()).text();
+    assert.match(changedRoot,/alterações sem commit no supervisor/);
+    assert.doesNotMatch(changedRoot,/private-notes|Verificar aprovação|Baixar pedido|<form/);
+    assert.equal((await get(download)).status,409);
+    rmSync(edited);
     pending=[{intent:{stage:'laboratory',plan:record.request.plan}}];
     const warning=await (await get()).text();
     assert.match(warning,/Control não validou/);

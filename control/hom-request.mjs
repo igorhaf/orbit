@@ -32,6 +32,15 @@ export function homRequests({root,directory,keys,observation,checkCurrent}){
     const changed=matrix.filter(r=>r.stage==='dev'&&matrix.some(other=>other.component===r.component&&
       other.stage==='hom'&&other.commit!==r.commit));
     if(!changed.length)return null;
+    if(dirty(root))return {id,count:changed.length,blocked:'supervisor'};
+    const {composition}=layout(root);
+    for(const row of changed){
+      const component=composition.components.find(c=>c.id===row.component);
+      for(const stage of ['dev','hom']){
+        const checkout=join(root,component[stage+'Checkout']);
+        if(dirty(checkout))return {id,count:changed.length,blocked:stage,component:row.component};
+      }
+    }
     const stored=read(id);
     return {id,count:changed.length,prepared:Boolean(stored)};
   }
