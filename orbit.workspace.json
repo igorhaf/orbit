@@ -1899,7 +1899,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.75",
+      "version": "1.0.76",
       "files": [
         {
           "source": "src/contract.ts",
@@ -2295,7 +2295,7 @@
     {
       "id": "@orbit/native-source",
       "path": "products/forge/packages/orbit-native",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "files": [
         {
           "source": "sql/migrations/325_discovery_review_authority.sql",
@@ -4575,13 +4575,6 @@
           ]
         },
         {
-          "source": "plugins/external-project-spider/api/forge/spider-contract.ts",
-          "target": "apps/api/src/plugins/external-project-spider/spider-contract.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
           "source": "src/access/access-engine.ts",
           "target": "apps/api/src/access/access-engine.ts",
           "runtimes": [
@@ -4798,27 +4791,6 @@
         {
           "source": "src/generate-web-push-keys.ts",
           "target": "apps/api/src/generate-web-push-keys.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/crawler.ts",
-          "target": "apps/api/src/plugins/external-project-spider/crawler.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/secure-web-request.ts",
-          "target": "apps/api/src/plugins/external-project-spider/secure-web-request.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/web-workflow.ts",
-          "target": "apps/api/src/plugins/external-project-spider/web-workflow.ts",
           "runtimes": [
             "dev"
           ]
@@ -6509,108 +6481,10 @@
           ]
         },
         {
-          "source": "plugins/environment-management/api/workspace/runtime/spider-operations.ts",
-          "target": "apps/api/src/plugins/environment-management/runtime/spider-operations.ts",
-          "runtimes": [
-            "prod"
-          ]
-        },
-        {
           "source": "plugins/environment-management/api/workspace/runtime/stage-versions.ts",
           "target": "apps/api/src/plugins/environment-management/runtime/stage-versions.ts",
           "runtimes": [
             "prod"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/definition.ts",
-          "target": "apps/api/src/plugins/external-project-spider/definition.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/operations-auth.ts",
-          "target": "apps/api/src/plugins/external-project-spider/operations-auth.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/operations-route.spec.ts",
-          "target": "apps/api/src/plugins/external-project-spider/operations-route.spec.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/operations-route.ts",
-          "target": "apps/api/src/plugins/external-project-spider/operations-route.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/operations.controller.ts",
-          "target": "apps/api/src/plugins/external-project-spider/operations.controller.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/README.md",
-          "target": "apps/api/src/plugins/external-project-spider/README.md",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/saas/iclinic.ts",
-          "target": "apps/api/src/plugins/external-project-spider/saas/iclinic.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/spider-lifecycle.spec.ts",
-          "target": "apps/api/src/plugins/external-project-spider/spider-lifecycle.spec.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/spider.controller.ts",
-          "target": "apps/api/src/plugins/external-project-spider/spider.controller.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/spider.service.ts",
-          "target": "apps/api/src/plugins/external-project-spider/spider.service.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/spider.spec.ts",
-          "target": "apps/api/src/plugins/external-project-spider/spider.spec.ts",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/WEB_WORKFLOW.md",
-          "target": "apps/api/src/plugins/external-project-spider/WEB_WORKFLOW.md",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
-          "source": "plugins/external-project-spider/api/forge/web-workflow.spec.ts",
-          "target": "apps/api/src/plugins/external-project-spider/web-workflow.spec.ts",
-          "runtimes": [
-            "dev"
           ]
         },
         {
@@ -6945,13 +6819,6 @@
           ]
         },
         {
-          "source": "plugins/external-project-spider/web/forge/ExternalProjectSpiderPage.tsx",
-          "target": "apps/web/plugins/external-project-spider/ExternalProjectSpiderPage.tsx",
-          "runtimes": [
-            "dev"
-          ]
-        },
-        {
           "source": "plugins/project-boards/web/workspace/board-environments.json",
           "target": "apps/web/plugins/project-boards/board-environments.json",
           "runtimes": [
@@ -7047,13 +6914,6 @@
           "target": "apps/web/plugins/records/ExtensionPage.tsx",
           "runtimes": [
             "dev",
-            "prod"
-          ]
-        },
-        {
-          "source": "plugins/spider-operations/web/workspace/SpiderOperationsPage.tsx",
-          "target": "apps/web/plugins/spider-operations/SpiderOperationsPage.tsx",
-          "runtimes": [
             "prod"
           ]
         },

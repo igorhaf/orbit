@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "df4289ab5c0154effb5fbdc7aef41c8efc8a5fbe",
-  "verification": "dev-native-plugin-layout-and-runtime-paths",
+  "supervisor": "79071ee58626022abdb69edbe0699316e50e2a1f",
+  "verification": "dev-retire-external-tracking",
   "components": [
     {
       "id": "workspace",
-      "commit": "105b8e8ce1792352fec84ba5bdb83734481bde91",
-      "tree": "f0f14a3c13d05f4d8e0d647ebe7a88f71a3bf820",
+      "commit": "5b36666af7c4740b2e6f4c951bab8e803be33f9c",
+      "tree": "8fc2c2fd6f82886aac25c814084aa08480d8ec5a",
       "branch": "workspace-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
@@ -15,8 +15,8 @@
     },
     {
       "id": "forge",
-      "commit": "2cc5a2e801e10d2b0ee2211c1eab178839f1a3df",
-      "tree": "a1fdda334f9f3c21650cde86575ab0b19dc95ebf",
+      "commit": "98c02dcc47e315c5eabc9a3626263853bf57ab77",
+      "tree": "91dd2baf5135a99f304cb70e0db776c8fcff9800",
       "branch": "forge-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
@@ -40,47 +40,33 @@
   },
   "evidence": {
     "native-compatibility.json": "eb4fb7a89748600c698da93ac78ad8375f7cb87612891e733bbdf70fce4594e6",
-    "group.json": "8c34b2ef8d99af2bdeed75f82682cbd1d36e0e1ee7c509c4a5a9780bf1f20652",
-    "catalog.json": "6339697cbcaae152d732e9b34a0cbdcf9311f16179fbfd468b966384067f781c",
-    "runner.log": "71456b17e22459744cad134fef9630511beaad29fefebaccdf59c3cc2c2c6d47",
-    "core.log": "fa2f36932421316c053f31f7fd4c2f0fb9e75013c5361a14ea8ca4a09b52f5f6",
-    "inventory.log": "856f878cc79c05dc8dbdb0b79572fc8d3ad49672ba92e315328cdc7d4c8485a0",
-    "api-build.log": "381044213a632c12668749b1033f560342cff048b6d6c45a3f9d718f954f3116",
+    "forge.tests": "0759e189161cb470d5f1f67c771754ed889f156b8f5a74ff25259fb3e330fab8",
+    "workspace.tests": "e4b1e22ab8f803589ca5acfc21a7aff16d7e231485e40392e1ac83590b83ffea",
+    "core.tests": "ce9378517bfb9b81d1abc16037b9e3b61c2a8749092f51b9dc14641faf6c246a",
+    "architecture.tests": "ce9a175f21be44e67f05ce52051172eb7da58be4ff69ec400d6e5d24a2abb41f",
+    "dbtest.log": "4af8c6f00138f8dc482f4414d11d024fd67d42fd71cb4d49ac5aea8aa2486b28",
+    "sync.log": "bd413008d59a400d1fd1d12165f8f6ba665d4e5172bc48fa3ae5b682b25b212d",
     "compat.log": "48fbb88f352a18ed2b8c9b1c05d3cc0bf737d0449c4fa622a29cf2b21816fdd9",
-    "reload.log": "8402635c883bf22a6f7164547e679e5e22d40e69f4fb3ac1604b165f558a6f3c",
-    "runtime.log": "832b4dce2d17dde735e9df140c526615ddd7f4ae266c8500d1e453298a9f221b",
-    "stable.log": "76a062e5efa008a23b4279a465eeee135277ed434f036b26e00ff93dfdc7f51c",
-    "http.log": "f3b7d1f69c9751c86a70f07f6e1251a1d5000c95db20a61e6d1710a1a909882f",
-    "queue.log": "112efaf98ffdc4f1a6c9509f60adc748b1f3685ae62a24a225508213f6625b61"
+    "forge.build2": "bbeccafe9bb968d15439cc0a426945f68666cad5d8b8305a22df7374150a95f4",
+    "workspace.build2": "a799bd019cade8595f32fb94621617c7b9f69d82cab133f3ff6c59e7c088d9b5",
+    "http.log": "35bcca5da1f9fa9e73a3cf47757576171a38bdb553ca3592b2b0a2754362dc2e",
+    "web.log": "7d37ea9b8d8241000b36d82bed7dd2b2982fb02ea9f2011b4242d47ce3b75bfb",
+    "forge-migration.log": "95fcc766fb718f2924b0de05221c29769cc3c8e09e9f4fbb6c90941b590b82bf",
+    "workspace-migration.log": "df5c7a1f3a34d29d42894a784d6cbaf176f9be7ccce3e26e93e10179cb2bb44d",
+    "stable.log": "d97b40b111e211d88330d41d1d8434405d4c3c956698862fe3f5e86d5d5d9047"
   },
   "checkpoint": {
-    "goal": "31a7d36c-2f6d-42d1-b5fc-e92ebb450fbe",
-    "workspaceGoal": "1bbd2131-c64c-492c-ae39-26e48cace4fd",
-    "area": "native-plugins/runtime-layout",
-    "distribution": {
-      "moved": 163,
-      "added": 144,
-      "groups": 41,
-      "entries": 619,
-      "physical": 2072
-    },
-    "pluginFiles": 531,
-    "build": "workspace-api",
+    "goal": "15835032-191c-41ba-8716-bcde86727dd5",
+    "workspaceGoal": "a38b89d6-c16d-4f78-9140-cc6c917c3f75",
+    "area": "retire-external-tracking",
+    "migration": "356_retire_external_tracking.sql",
     "tests": {
-      "passed": 53,
-      "scope": [
-        "projections",
-        "runtime launch",
-        "scope",
-        "project bindings",
-        "core boundary",
-        "plugin inventory"
-      ],
-      "integration": [
-        "isolated-workspace-api",
-        "pinned-queue"
-      ]
+      "passed": 108,
+      "database": "isolated-postgres",
+      "http": "authenticated-dev-api",
+      "web": "dev-http"
     },
-    "stableComparison": "unchanged-preexisting-drift"
+    "build": "forge-workspace-api-and-web",
+    "stableComparison": "pending-promotion-observability-and-previous-drift"
   }
 }

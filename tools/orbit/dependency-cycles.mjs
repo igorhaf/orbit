@@ -179,7 +179,7 @@ const coreRoles={
   domain:['access/privileges.ts','access/profile-simulation-core.ts','access/editorial-permissions.ts','execution/context-retention.ts','execution/knowledge-graph.ts','execution/knowledge-consistency.ts','execution/knowledge-semantics.ts','git/rules.ts','plugins/common/identifiers.ts','plugins/card-layout-values.ts','execution/agent-resolution-policy.ts','execution/token-budget.ts','execution/model-router.ts','execution/context-compiler.ts','execution/discovery-review.ts','plugins/card-impact-policy.ts'],
   ports:['execution/knowledge-semantic-port.ts','execution/context-manifest.ts','delivery/contracts.ts','calendar/types.ts','mail/types.ts','orbit-architecture-contract.ts','execution/knowledge-record-contract.js','prompt-question.ts','prompt-result.ts','execution/local-tool-contract.ts','database-port.ts','backup-archives.ts','execution/discovery-review-store.ts','execution/context-bridge-contract.ts','execution/discovery-journal-contract.ts','execution/host-operations.ts','plugins/contract.ts','plugins/notification-contract.ts','plugins/ai-port.ts','backup-destinations.ts','execution/types.ts','execution/forge-run-contract.ts','execution/knowledge-history-contract.ts','execution/context-delivery.ts'],
   application:['execution/agent-resolution.ts','execution/project-registry.ts','execution/context-builder.ts','execution/execution-decision.ts','execution/execution.service.ts','execution/discovery-review-application.ts','execution/execution-recovery.ts','backup-service.ts','execution/context-runtime.ts','execution/context-bridge.ts','execution/knowledge-host.ts'],
-  adapters:['google/credentials.ts','execution/knowledge-semantic-advisory.ts','plugins/local-tools.plugin.ts','execution/local-tool-executor.ts','execution/host-adapters.ts','execution/executor-composition.ts','backup-archive-adapter.ts','google/drive-backup.plugin.ts','plugins/ai/codex-provider.ts','execution/codex-executor.ts','execution/plugin-action-executor.ts','execution/context-bridge-adapter.ts','execution/context-bridge-mcp.ts','execution/forge-run-service-client.ts','plugins/external-project-spider/crawler.ts','plugins/external-project-spider/secure-web-request.ts','plugins/plugin-settings-host.ts'],
+  adapters:['google/credentials.ts','execution/knowledge-semantic-advisory.ts','plugins/local-tools.plugin.ts','execution/local-tool-executor.ts','execution/host-adapters.ts','execution/executor-composition.ts','backup-archive-adapter.ts','google/drive-backup.plugin.ts','plugins/ai/codex-provider.ts','execution/codex-executor.ts','execution/plugin-action-executor.ts','execution/context-bridge-adapter.ts','execution/context-bridge-mcp.ts','execution/forge-run-service-client.ts','plugins/plugin-settings-host.ts'],
   infrastructure:['execution/context-technical-state.ts','db.ts','database-backup.ts','config-backup.ts','attachment-backup.ts','vault-backup.ts','execution/discovery-journal-repository.ts','execution/discovery-review-repository.ts','execution/context-bridge-repository.ts','execution/managed-process.ts','execution/workspace-process.ts','plugins/plugin-settings-boundary.ts','generate-web-push-keys.ts'],
 };
 const reviewedRoles=new Map(Object.entries(coreRoles).flatMap(([role,paths])=>paths.map(path=>['packages/orbit-core/src/'+path,role])));
@@ -351,7 +351,6 @@ for(const path of [
   "forge/app/apps/api/src/plugins/codex-ide/forge-gateway.ts",
   "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
   "forge/app/apps/api/src/plugins/codex-ide/project-map.ts",
-  "forge/app/apps/api/src/plugins/external-project-spider/operations-auth.ts",
   "forge/app/apps/api/src/product-observability-client.ts",
   "packages/orbit-core/src/alexa-orbit/alexa-orbit.plugin.ts",
   "packages/orbit-core/src/alexa-orbit/body-parser.ts",
@@ -368,7 +367,6 @@ for(const path of [
   "packages/orbit-core/src/mail/outlook-mail.plugin.ts",
   "packages/orbit-core/src/managed-backup.ts",
   "packages/orbit-core/src/plugins/codex-ide/forge-run-gateway.ts",
-  "packages/orbit-core/src/plugins/external-project-spider/web-workflow.ts",
   "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
   "packages/orbit-core/src/request-validation.ts",
   "packages/orbit-core/src/security/secure-https-target.ts",
@@ -376,7 +374,6 @@ for(const path of [
   "workspace/app/apps/api/src/plugins/codex-ide/forge-gateway.client.ts",
   "workspace/app/apps/api/src/plugins/codex-ide/transport.ts",
   "workspace/app/apps/api/src/plugins/environment-management/delivery-adapter.ts",
-  "workspace/app/apps/api/src/plugins/environment-management/runtime/spider-operations.ts",
 ])reviewedRoles.set(path,'adapters');
 for(const path of [
   "forge/app/apps/api/src/access/access.ts",
@@ -396,8 +393,6 @@ for(const path of [
 for(const path of [
   "forge/app/apps/api/src/plugins/annotations/definition.ts",
   "forge/app/apps/api/src/plugins/environment-management/environment-management-config.ts",
-  "forge/app/apps/api/src/plugins/external-project-spider/definition.ts",
-  "forge/app/apps/api/src/plugins/external-project-spider/operations-route.ts",
   "forge/app/apps/api/src/runtime-identity.ts",
   "packages/orbit-core/src/plugins/board-views/board-view.plugins.ts",
   "packages/orbit-core/src/plugins/codex-ide/codex-ide.plugin.ts",
@@ -450,7 +445,6 @@ for(const path of [
 ])reviewedRoles.set(path,'infrastructure');
 for(const path of [
   "packages/orbit-core/src/execution/process-resource-contract.ts",
-  "packages/orbit-core/src/plugins/external-project-spider/spider-contract.ts",
 ])reviewedRoles.set(path,'ports');
 for(const path of [
   "forge/app/apps/web/components/branding-defaults.ts",
@@ -570,13 +564,10 @@ reviewedRoles.set('packages/orbit-core/src/calendar/google-calendar.plugin.ts','
 reviewedRoles.set('packages/orbit-core/src/calendar/outlook-calendar.plugin.ts','api');
 reviewedRoles.set('packages/orbit-core/src/calendar/calendar.service.ts','api');
 reviewedRoles.set('packages/orbit-core/src/planner/planner.plugin.ts','adapters');
-// Forge HTTP composition and the iClinic plugin descriptor. Rules and stores live in dedicated layers.
 reviewedRoles.set('forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts','api');
 reviewedRoles.set('forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts','api');
 reviewedRoles.set('forge/app/apps/api/src/plugins/cms/adope-site.plugin.ts','api');
 reviewedRoles.set('forge/app/apps/api/src/plugins/crm/crm.plugin.ts','api');
-reviewedRoles.set('forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts','declarations');
-reviewedRoles.set('forge/app/apps/api/src/plugins/external-project-spider/spider.service.ts','adapters');
 reviewedRoles.set('workspace/app/apps/api/src/plugins/card-types.ts','api');
 export function responsibilityLayer(path){
   // Roles were reviewed before the split. Only exact stable prefixes carry

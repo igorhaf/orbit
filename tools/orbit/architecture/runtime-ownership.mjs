@@ -77,9 +77,9 @@ export function architectureReviews(root, config, { nativeDev = false } = {}) {
   return byPath;
 }
 
-export function classifyRuntimeOwnership(root, config, differences) {
+export function classifyRuntimeOwnership(root, config, differences, { nativeDev = false } = {}) {
   const lineage = productReviews(root, config.runtimes, nativeDev);
-  const architecture = architectureReviews(root, config);
+  const architecture = architectureReviews(root, config, { nativeDev });
   return differences.map(entry => {
     const current = new Map(entry.copies.map(copy => [copy.runtime, copy.sha256]));
     const history = architecture.get(entry.path) || [];
