@@ -9,7 +9,7 @@ export const delegation='orbit.control/git-and-traffic/1';
 // identifies the starting installation, never a certified binary or release.
 export function localAuthority(snapshot,revision){
   const {registry,hosts,channels,targets}=snapshot;
-  requireState(channels===8&&targets.length===6&&targets[0].id==='supervisor'&&
+  requireState(channels===4&&targets.length===4&&targets[0].id==='supervisor'&&
     targets[0].commit===revision&&[registry,hosts].every(value=>/^[a-f0-9]{64}$/.test(value)),
     'invalid-local-observation');
   const scope={schema:'orbit.control/local-owner/1',commit:revision,registry,hosts};
