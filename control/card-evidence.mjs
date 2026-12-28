@@ -8,27 +8,10 @@ import {root} from './stage-layout.mjs';
 
 const {components}=loadComposition(root);
 const api='apps/api/src/';
-const clinic='app/'+api+'application/gastro-clinic.ts';
-const domain='app/'+api+'domain/gastro-clinic.ts';
 const runtime=api+'plugins/environment-management/runtime/';
 const execution=[api+'execution/execution.service.ts','CardExecutionService','Execuções vinculadas ao cartão',['execução','execuções']];
 const plugins=[api+'plugins/plugin-lifecycle.ts','restorePluginLifecycle','Restauração do estado dos plugins',['ciclo de vida dos plugins']];
 const sources={
-  'gastro-oceanica':[
-    [clinic,'validateWaitlist','Validação da fila de espera',['fila de espera'],'agenda','gastro-clinic'],
-    [clinic,'validateScheduleBlock','Validação de bloqueios de agenda',['bloqueio','bloqueios'],'agenda','gastro-clinic'],
-    [clinic,'validateCoverageReferences','Vínculos de cobertura',['cobertura','coberturas','convênio','convênios'],'cadastros','gastro-clinic'],
-    [clinic,'validateAppointment','Validação de agendamentos',[],'agenda','gastro-clinic'],
-    [clinic,'patientRecordAccess','Controle de acesso ao prontuário',[],'prontuario','gastro-clinic'],
-    [clinic,'validatePatient','Validação do cadastro de pacientes',[],'cadastros','gastro-clinic'],
-    [clinic,'validateProfessional','Validação do cadastro de profissionais',[],'equipe','gastro-clinic'],
-    [domain,'validateClinicalTemplate','Validação dos modelos clínicos',[],'modelos-documentais','gastro-clinic'],
-    [domain,'validateCommunicationTemplate','Validação dos modelos de comunicação',[],'comunicacao','gastro-clinic'],
-    ['app/'+api+'plugins/gastro-units/units-api.ts','GastroUnitsController','Administração de unidades',[],'unidades','gastro-units'],
-    ['app/'+api+'application/gastro-finance.ts','GastroFinanceUseCases','Operações financeiras',[],'gestao-financeira','gastro-finance'],
-    ['app/'+api+'application/gastro-reports.ts','ReportUseCases','Consultas para relatórios',[],'relatorios','gastro-reports'],
-    ['app/'+api+'application/gastro-inventory.ts','InventoryUseCases','Movimentação de estoque',[],'estoque','gastro-inventory'],
-  ],
   workspace:[
     execution,plugins,
     [runtime+'provisioning.ts','EnvironmentProvisioningService','Cadastro e preparação de ambientes',['criação de ambientes','provisionamento']],
@@ -58,14 +41,7 @@ const sources={
     ['src/execution/knowledge-retrieval.ts','ProjectKnowledgeRetriever','Busca no conhecimento do projeto',['rag','recuperação lexical']],
     ['src/card-rules.ts','cardKindFromTitle','Identificação do tipo pelo título',['tipo de cartão']],
   ],
-  rumo:[
-    ['app/'+api+'plugins/rumo-assistant.ts','RumoAssistantService','Assistência organizacional',['assistência organizacional']],
-    ['app/'+api+'plugins/cards-board-get.ts','getBoardWithCardsPlugin','Quadros, listas e cartões',['quadro','quadros']],
-    ['app/'+api+'plugins/rumo-cards.ts','rumoTasksCardsPlugin','Tarefas organizadas em cartões',['tarefa','tarefas']],
-    ['app/'+api+'plugins/labels/labels.service.ts','LabelsManagerService','Gestão das etiquetas',['etiqueta','etiquetas']],
-    ['app/'+api+'plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts','metaWhatsAppAssistantPlugin','Assistente do WhatsApp',['whatsapp']],
-    ['app/'+api+'plugins/rumo-finance.ts','RumoFinanceService','Operações financeiras pessoais',['finanças']],
-  ],
+
 };
 
 const catalog=components.map(component=>{
@@ -85,7 +61,7 @@ const catalog=components.map(component=>{
     if(lines.length!==1)throw Error('Missing or ambiguous export: '+symbol);
     return {path,line:lines[0],symbol,label,terms,area,plugin};
   });
-  return {environment:component.projectEnvironmentId,prefix:component.sourceRoots[0],revision,entries};
+  return {environment:component.projectEnvironmentId,prefix:component.checkout,revision,entries};
 });
 // The catalog ships with the Workspace that was tested. Never update the
 // running shell just because a product changed in DEV.

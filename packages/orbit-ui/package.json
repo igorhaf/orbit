@@ -1,6 +1,6 @@
 {
   "name": "@orbit/ui-source",
-  "version": "1.5.12",
+  "version": "1.5.13",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -35,9 +35,7 @@
         "target": "apps/web/app/error.tsx",
         "runtimes": [
           "dev",
-          "prod",
-          "gastro-oceanica",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -53,9 +51,7 @@
         "target": "apps/web/app/not-found.tsx",
         "runtimes": [
           "dev",
-          "prod",
-          "gastro-oceanica",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -63,8 +59,7 @@
         "target": "apps/web/app/notebooks/page.tsx",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -100,8 +95,7 @@
         "target": "apps/web/components/access-shell.tsx",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -380,18 +374,14 @@
         "source": "src/plugins/board-views/StructuredBoardView.tsx",
         "target": "apps/web/plugins/board-views/StructuredBoardView.tsx",
         "runtimes": [
-          "dev",
-          "gastro-oceanica",
-          "rumo"
+          "dev"
         ]
       },
       {
         "source": "src/plugins/card-layouts/CardBadges.tsx",
         "target": "apps/web/plugins/card-layouts/CardBadges.tsx",
         "runtimes": [
-          "dev",
-          "gastro-oceanica",
-          "rumo"
+          "dev"
         ]
       },
       {
@@ -459,8 +449,7 @@
         "target": "apps/web/plugins/records/ExtensionPageBase.tsx",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -472,8 +461,7 @@
         "target": "apps/web/plugins/records/SchemaFields.tsx",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -505,8 +493,7 @@
         "target": "apps/web/components/project-runtime-link.tsx",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -541,9 +528,7 @@
         "source": "src/components/branding.tsx",
         "target": "apps/web/components/branding.tsx",
         "runtimes": [
-          "dev",
-          "rumo",
-          "gastro-oceanica"
+          "dev"
         ]
       },
       {
@@ -603,8 +588,7 @@
         "target": "apps/web/lib/home-board-search.ts",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -624,8 +608,7 @@
         "target": "apps/web/lib/board-page-flow.ts",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -633,8 +616,7 @@
         "target": "apps/web/lib/board-directory-flow.ts",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -665,8 +647,7 @@
         "target": "apps/web/components/operational-agent-configurator.tsx",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {
@@ -693,27 +674,21 @@
         "source": "src/app/auth/[mode]/page.tsx",
         "target": "apps/web/app/auth/[mode]/page.tsx",
         "runtimes": [
-          "dev",
-          "gastro-oceanica",
-          "rumo"
+          "dev"
         ]
       },
       {
         "source": "src/app/auth/social/callback/page.tsx",
         "target": "apps/web/app/auth/social/callback/page.tsx",
         "runtimes": [
-          "dev",
-          "gastro-oceanica",
-          "rumo"
+          "dev"
         ]
       },
       {
         "source": "src/components/calendar-integrations.tsx",
         "target": "apps/web/components/calendar-integrations.tsx",
         "runtimes": [
-          "dev",
-          "gastro-oceanica",
-          "rumo"
+          "dev"
         ]
       },
       {
@@ -721,8 +696,7 @@
         "target": "apps/web/app/calendar/page.tsx",
         "runtimes": [
           "dev",
-          "prod",
-          "rumo"
+          "prod"
         ]
       },
       {

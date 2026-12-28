@@ -37,7 +37,7 @@
     {
       "id": "@orbit/core-source",
       "path": "products/core",
-      "version": "1.19.354",
+      "version": "1.19.355",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -3020,13 +3020,21 @@
         {
           "source": "src/ports/record-store.ts",
           "target": "apps/api/src/ports/record-store.ts"
+        },
+        {
+          "source": "sql/migrations/330_trello_sync.sql",
+          "target": "apps/api/sql/migrations/330_trello_sync.sql",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
         }
       ]
     },
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.5.12",
+      "version": "1.5.13",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
@@ -3919,7 +3927,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.73",
+      "version": "1.0.74",
       "files": [
         {
           "source": "src/contract.ts",
@@ -4062,7 +4070,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.59",
+      "version": "1.0.60",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -4261,62 +4269,6 @@
         {
           "source": "src/card-prompt-run-port.ts",
           "target": "apps/api/src/plugins/prompts/card-prompt-run-port.ts"
-        },
-        {
-          "source": "src/adapters/whatsapp.ts",
-          "target": "apps/api/src/adapters/whatsapp.ts",
-          "runtimes": [
-            "dev",
-            "prod"
-          ]
-        },
-        {
-          "source": "src/api/whatsapp.controller.ts",
-          "target": "apps/api/src/api/whatsapp.controller.ts",
-          "runtimes": [
-            "dev",
-            "prod"
-          ]
-        },
-        {
-          "source": "src/application/whatsapp.spec.ts",
-          "target": "apps/api/src/application/whatsapp.spec.ts",
-          "runtimes": [
-            "dev",
-            "prod"
-          ]
-        },
-        {
-          "source": "src/application/whatsapp.ts",
-          "target": "apps/api/src/application/whatsapp.ts",
-          "runtimes": [
-            "dev",
-            "prod"
-          ]
-        },
-        {
-          "source": "src/domain/whatsapp.ts",
-          "target": "apps/api/src/domain/whatsapp.ts",
-          "runtimes": [
-            "dev",
-            "prod"
-          ]
-        },
-        {
-          "source": "src/infrastructure/whatsapp.ts",
-          "target": "apps/api/src/infrastructure/whatsapp.ts",
-          "runtimes": [
-            "dev",
-            "prod"
-          ]
-        },
-        {
-          "source": "src/ports/whatsapp.ts",
-          "target": "apps/api/src/ports/whatsapp.ts",
-          "runtimes": [
-            "dev",
-            "prod"
-          ]
         },
         {
           "source": "src/application/operational-agents.ts",

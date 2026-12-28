@@ -1,5 +1,5 @@
 import {currentSource,stableRoots} from '../stable-sources.mjs';
-import {readFileSync,statSync} from 'node:fs';
+import {readFileSync,statSync,existsSync} from 'node:fs';
 import {componentMetadata,contractReferences,validationGroups,telemetryBindings,fundamentalRules} from './component-metadata.mjs';
 
 // Structural inventory for the Orbita architecture. A node is "implemented" only
@@ -22,8 +22,6 @@ const entries = [
   ['plugins','Plugins','implemented','packages'],
   ['cards','Cards Base','implemented','packages/orbit-cards/src/cards.plugin.ts'],
   ['workspace_cards','Workspace Cards','implemented','packages/orbit-cards/src/workspace-cards.plugin.ts'],
-  ['task_cards','Rumo Tasks Cards','implemented','products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts'],
-  ['market_cards','Rumo Marketplace Cards','implemented','products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts'],
   ['record_cards','Record Cards','implemented','packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts'],
   ['cvm','Card Version Manager','partial','forge/app/apps/api/src/card-versions.ts'],
   ['psr','Project State Registry','implemented','tools/orbit/preflight.mjs'],['pce','Project Consistency Engine','partial','packages/orbit-cards/src/card-dependency-graph.ts'],['dsr','Desired State Reconciler','implemented','tools/orbit/desired-state.mjs'],
@@ -81,8 +79,6 @@ const entries = [
   ['gitlab_ci','GitLab CI','implemented','packages/orbit-core/src/git/pipeline.ts'],
   ['bamboo','Bamboo','implemented','packages/orbit-core/src/git/pipeline.ts'],
   ['alexa_certificate','Certificados Alexa','implemented','packages/orbit-core/src/alexa-orbit/security.ts'],
-  ['meta_whatsapp','Meta WhatsApp','implemented','products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts'],
-  ['usda_fooddata','USDA FoodData Central','implemented','products/rumo/app/apps/api/src/infrastructure/rumo-nutrition.ts'],
   ['embedding_local','Embeddings locais','implemented','packages/orbit-core/src/plugins/ai/embeddings.ts'],
   ['embedding_openai','Embeddings OpenAI','implemented','packages/orbit-core/src/plugins/ai/embeddings.ts'],
   ['forge_gateway','Gateway de execução Forge','implemented','packages/orbit-core/src/execution/forge-run-service-client.ts'],
@@ -90,20 +86,13 @@ const entries = [
   ['cloudflare_ready','Disponibilidade Cloudflared','implemented','packages/orbit-core/src/cloudflare-tunnel/cloudflared-adapter.ts'],
   ['workspace_remote_runs','Execuções remotas do Workspace','partial','forge/app/apps/api/src/execution/workspace-run-repository.ts'],
   ['workspace_native_runs','Execuções locais do Workspace','partial','workspace/app/apps/api/src/workspace-native-observability.ts'],
-  ['rumo_native_runs','Execuções locais do Rumo','partial','products/rumo/app/apps/api/src/product-native-observability.ts'],
-  ['gastro_native_runs','Execuções locais do Gastro','partial','products/gastro-oceanica/app/apps/api/src/product-native-observability.ts'],
   ['oam','Orbita Architecture Monitor','partial','workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx'],
   ['dashboard','Dashboard','implemented','packages/orbit-ui/src/components/product-operations-panel.tsx'],
-  ['gastro','Gastro Oceânica','implemented','products/gastro-oceanica/app'],
-  ['rumo','Rumo','implemented','products/rumo/app'],
-  ['trello','Trello','implemented','packages/orbit-core/src/plugins/trello'],
-  ['olx','Rumo OLX','partial','products/rumo/app/apps/api/src/plugins/rumo-olx'],
   ['postgres','PostgreSQL','implemented','forge/app/apps/api/sql/migrations'],
   ['external','Serviços externos','implemented','forge/app/apps/api/src/plugins'],
   ['presentation','Apresentação Next.js / React','partial','workspace/app/apps/web/app'],
   ['api_layer','API NestJS','implemented','workspace/app/apps/api/src/main.ts'],
   ['use_cases','Aplicação / casos de uso','partial','workspace/app/apps/api/src'],
-  ['domain','Domínio / regras de negócio','partial','products/gastro-oceanica/app/apps/api/src'],
   ['ports','Portas e contratos públicos','partial','packages/orbit-core/src/plugins/contract.ts'],
   ['adapters','Adaptadores','partial','forge/app/apps/api/src'],
   ['infrastructure','Infraestrutura','partial','forge/app/apps/api/src/db.ts'],
@@ -128,29 +117,12 @@ const entries = [
   ['settings','Settings','implemented','packages/orbit-core/src/plugins/settings.ts'],
   ['notifications','Notifications','implemented','packages/orbit-core/src/application/notification-delivery.ts'],
   ['spider','External Project Spider','partial','forge/app/apps/api/src/plugins/external-project-spider'],
-  ['rumo_calendar','Calendário Rumo','implemented','products/rumo/app/apps/api/src/calendar/calendar.service.ts'],
-  ['rumo_notebooks','Cadernos Rumo','implemented','products/rumo/app/apps/api/src/plugins/notebooks.ts'],
-  ['rumo_planner','Planejador Rumo','partial','products/rumo/app/apps/api/src/planner/planner.plugin.ts'],
-  ['rumo_tasks','Tasks Rumo','implemented','products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts'],
-  ['rumo_marketplace','Marketplace Rumo','implemented','products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts'],
   ['operational_agents','Agentes operacionais','implemented','packages/orbit-prompts/src/operational-agents.ts'],
-  ['rumo_nutrition','Agente nutricional','partial','products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts'],
-  ['rumo_finance','Pluggy / finanças','partial','products/rumo/app/apps/api/src/plugins/pluggy-client.ts'],
-  ['olx_controller','Rumo OLX Controller','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts'],
-  ['olx_ledger','Operation Ledger','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts'],
-  ['olx_worker','OLX Worker','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts'],
-  ['olx_browser','Browser Adapter','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts'],
-  ['olx_session','Sessão cifrada','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts'],
   ['olx_https','Spider HTTPS','partial','forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts'],
-  ['olx_snapshot','Snapshot externo','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts'],
-  ['olx_chat','Chat Service','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts'],
-  ['olx_oauth','OAuth OLX','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts'],
-  ['olx_webhook','Webhook OLX','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts'],
-  ['olx_official','API oficial OLX','partial','products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts'],
 ];
 
 const view = (id,title,paths)=>({id,title,paths:paths.map(path=>path.split('>'))});
-export const views = [
+const definitions = [
  view('ecosystem','Ecossistema integral',['core>scaffold>products>workspace','core>plugin_sdk>plugins>gastro','core>plugin_sdk>plugins>rumo','ui>workspace','cli>forge>validation']),
  view('foundation','Core, UI, CLI, Forge e Workspace',['core>scaffold>validation','core>plugin_sdk>forge>workspace','ui>workspace','cli>forge']),
  view('environments','Ambientes, runtimes e isolamento',['dev>forge>postgres','prod>workspace>postgres','prod>workspace>control','products>rumo','products>gastro']),
@@ -174,16 +146,15 @@ export const views = [
  view('attached_knowledge','Fluxo anexo 4 · Reconciliação de conhecimento',['acceptance>kr>knowledge_records>oke>architecture','diff>kr','tests_evidence>kr','git>kr','oke>knowledge_bank','oke>rumo','oke>gastro']),
  view('attached_oam','Fluxo anexo 5 · OAM',['core_events>monitored_components>telemetry>metrics>oam>structural_view>workspace','arp>telemetry','operational_agents>telemetry','integration_collector>telemetry','workspace_remote_runs>telemetry','workspace_native_runs>telemetry','rumo_native_runs>telemetry','gastro_native_runs>telemetry','architecture>oam>operational_view>workspace']),
  view('attached_plugins','Fluxo anexo 6 · Plugins',['core>plugin_sdk>plugins>cards>workspace_cards','cards>task_cards','cards>market_cards>olx','cards>record_cards','plugins>vault','plugins>settings','plugins>spider>olx','plugins>notifications','plugins>trello>external']),
- view('attached_rumo','Fluxo anexo 7 · Rumo',['rumo>rumo_calendar','rumo>rumo_notebooks','rumo>rumo_planner','rumo>rumo_tasks>task_cards','rumo>rumo_marketplace>market_cards>olx','rumo>operational_agents>rumo_nutrition','rumo>operational_agents>rumo_finance','rumo>operational_agents>rumo_tasks','rumo>operational_agents>rumo_marketplace']),
- view('attached_olx','Fluxo anexo 8 · OLX',['rumo_marketplace>olx_controller>olx_ledger>olx_worker>olx_browser>olx_session','olx_worker>olx_https>olx_snapshot>notifications','olx_controller>olx_chat>olx_webhook>olx_official','olx_controller>olx_oauth>olx_official']),
 ];
 
 const root = new URL('../../../', import.meta.url);
 const readJson = path => JSON.parse(readFileSync(new URL(path,root),'utf8'));
 const workspace = readJson('orbit.workspace.json');
 const sources=stableRoots(workspace);
-const inventoryReference='Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json';
-const codeDependencies = readJson(inventoryReference);
+const active=entries.filter(([, , ,path])=>existsSync(new URL(currentSource(path,sources),root)));
+const present=new Set(active.map(([id])=>id));
+export const views=definitions.map(view=>({...view,paths:view.paths.filter(path=>path.every(id=>present.has(id)))})).filter(view=>view.paths.length);
 const metadata = new Map(componentMetadata.map(([id,parent,responsibility,input,output])=>[id,{parent,responsibility,interface:{input,output}}]));
 function rulesFor(id){
  const rules=[],visited=new Set();
@@ -221,7 +192,7 @@ function ownership(path){
  return {module:path.startsWith('tools/orbit')?'Orbit CLI':'Ecossistema Órbita',source:path,version:path.startsWith('tools/orbit')?readJson('package.json').version:null,runtime:null,projectedTo:[]};
 }
 
-const receiptConnections=readJson('Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json').instrumentedRelations;
+const receiptConnections={};
 const relationships=new Map();
 for(const view of views)for(const path of view.paths)for(let index=1;index<path.length;index++){
  const from=path[index-1],to=path[index],id=`${from}>${to}`;
@@ -230,30 +201,27 @@ for(const view of views)for(const path of view.paths)for(let index=1;index<path.
 }
 const relations=[...relationships.values()];
 
-export const nodes=Object.fromEntries(entries.map(([id,label,status,original])=>{
+export const nodes=Object.fromEntries(active.map(([id,label,status,original])=>{
  const evidence=currentSource(original,sources);
  const details=metadata.get(id);if(!details)throw new Error(`Metadados ausentes: ${id}`);
- const relatedEvidence=validationGroups.filter(([ids])=>ids.includes(id)).map(([,file])=>`Data Doc/${file}`);
  const incoming=relations.filter(item=>item.to===id).map(item=>item.from);
  const outgoing=relations.filter(item=>item.from===id).map(item=>item.to);
- const owner=ownership(evidence),observed=codeDependencies.components[id];
- const contracts=contractReferences[id]?.map(path=>currentSource(path,sources))||(statSync(new URL(owner.source,root)).isFile()?[owner.source]:[]);
- const dependencyCoverage=Object.hasOwn(knownDependencies,id)?'declared-and-observed':'observed-static';
+ const owner=ownership(evidence);
+ const contracts=contractReferences[id]?.map(path=>currentSource(path,sources)).filter(path=>existsSync(new URL(path,root)))||(statSync(new URL(owner.source,root),{throwIfNoEntry:false})?.isFile()?[owner.source]:[]);
+ const dependencyCoverage=Object.hasOwn(knownDependencies,id)?'declared':'unobserved';
  return [id,{id,label,acronym:acronyms[id]||null,status,evidence:evidence||null,...details,
-  children:componentMetadata.filter(([,parent])=>parent===id).map(([child])=>child),
+  children:componentMetadata.filter(([child,parent])=>parent===id&&present.has(child)).map(([child])=>child),
   ownership:owner,
   contracts,
   fundamentalRules:rulesFor(id),
-  dependencyCoverage,dependencies:knownDependencies[id]||[],
-  codeDependencyEvidence:observed ? {...observed,componentDependencies:(observed.componentDependencies||[]).map(({kind,componentIds,count})=>({kind,componentIds,count})),capturedAt:codeDependencies.capturedAt??null,sourceFingerprint:codeDependencies.sourceFingerprint} : null,
+  dependencyCoverage,dependencies:(knownDependencies[id]||[]).filter(id=>present.has(id)),
+  codeDependencyEvidence:null,
   incoming:[...new Set(incoming)],outgoing:[...new Set(outgoing)],
-  validationEvidence:relatedEvidence,
-  history:[{kind:'source-inventory',reference:inventoryReference},...relatedEvidence.map(reference=>({kind:'delivery-evidence',reference}))],
+  validationEvidence:[],history:[],
   instrumentation:{components:telemetryBindings[id]||[],mode:telemetryBindings[id]?'observed-events':'not-directly-mapped'},
  }];
 }));
 
 // Ownership hierarchy is an inventory relationship, not a runtime dependency.
-const audit=codeDependencies.cycleAudit;
-const dependencyAudit=audit?{sourceFingerprint:codeDependencies.sourceFingerprint,evidence:inventoryReference,sourceCycles:audit.sourceGraph.cycles,eagerCycles:audit.eagerGraph.cycles,layerViolations:audit.layerViolations.length,responsibilityCoverage:audit.responsibilityCoverage,computedModuleReview:codeDependencies.computedModuleReview??null}:null;
+const dependencyAudit=null;
 export const registry={schema:'orbit-architecture-registry/1',generatedFrom:'curated-source-evidence',nodes:Object.values(nodes),relations,views,dependencyAudit};

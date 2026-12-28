@@ -35,12 +35,6 @@ products/suinda/data/backups/*
 !products/suinda/data/sessions/
 products/suinda/data/sessions/*
 !products/suinda/data/sessions/.gitkeep
-!products/rumo/data/
-products/rumo/data/*
-!products/rumo/data/db.env.example
-!products/gastro-oceanica/data/
-products/gastro-oceanica/data/*
-!products/gastro-oceanica/data/db.env.example
 
 **/backups/
 **/.orbit/sessions

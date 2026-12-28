@@ -8,8 +8,6 @@ const getServerLocation=()=>'';
 
 const projects:Record<string,{name:string;port?:number}>= {
  core:{name:'Core'},
- rumo:{name:'Rumo',port:3012},
- 'gastro-oceanica':{name:'Gastro Oceânica',port:3011},
  orbit:{name:'Workspace',port:3000},
  'orbit-dev':{name:'Forge',port:3001},
 };
