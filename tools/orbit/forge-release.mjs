@@ -5,7 +5,7 @@ import {lstatSync,readFileSync} from 'node:fs';
 import {homedir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
-import {dirty,fingerprint,git,hash,requireState,verifyProof,verifyVersionManifest} from './generation-baseline.mjs';
+import {createVersionManifest,dirty,fingerprint,git,hash,requireState,verifyProof,verifyVersionManifest} from './generation-baseline.mjs';
 import {verifyTransition} from './global-reconciliation.mjs';
 import {deliverProposal,publish} from './forge-delivery.mjs';
 import {forgeDelivery} from '../../control/forge-delivery.mjs';
@@ -32,6 +32,23 @@ function publicIdentities(base){
   return {stage:'prod',...Object.fromEntries(entries)};
 }
 
+// Reconstruct only fields covered by the component's reconciliation and the
+// physical Git delta. verifyTransition below checks both issuers, the complete
+// matrix and the live observation before any review is published.
+function releaseMember(source,record){
+  const {component,files,commit,tree,stage}=source.payload;
+  const {live,reconciliation}=record;
+  const body=reconciliation?.body?.payload;
+  requireState(record.source===source.manifestSha256&&body?.stage===stage&&
+    body.revision===commit&&body.tree===tree&&body.diff===fingerprint(files)&&
+    live?.observed&&live.integrationGate===body.gate,'wrong-component-reconciliation');
+  const manifest=createVersionManifest({operation:'candidate-only',environment:stage,
+    repositoryId:component,origin:body.origin,commit,version:body.version,tag:body.tag,
+    artifact:body.artifact,configuration:body.settings,files,composition:{tree,hash:body.source},
+    gate:body.gate,reconciliation});
+  return {manifest,live};
+}
+
 export async function assembleRelease({root,directory,keys,to}){
   requireState(['hom','prod'].includes(to)&&keys.stage===(root===host?'prod':'laboratory')&&
     !keys.approver.equals(keys.supervisor),'invalid-release-host');
@@ -44,7 +61,7 @@ export async function assembleRelease({root,directory,keys,to}){
   };
   const input=name=>{
     const value=read(name);
-    if(value)inputs.set(name,value);
+    inputs.set(name,value);
     return value;
   };
   const matrix=repositoryMatrix(root),revision=matrix[0].commit;
@@ -76,8 +93,24 @@ export async function assembleRelease({root,directory,keys,to}){
     })};
   save('request',request);
   const id=fingerprint(request);
-  const candidate=input('candidate');
-  if(!candidate||candidate.request!==id)return {to,id,status:'awaiting-reconciled-components'};
+  const sources=steps.map(({component,source,destination},index)=>{
+    const manifest=createVersionManifest({schema:'orbit.forge/source/1',stage:keys.stage,
+      request:id,to,supervisor:revision,compatibility:request.compatibility,
+      ...request.components[index],branch:source.branch,commit:source.commit,tree:source.tree,
+      previous:destination.commit});
+    save('source-'+component,manifest);
+    return manifest;
+  });
+  let candidate=input('candidate');
+  if(candidate?.request!==id){
+    const records=steps.map(({component})=>input('reconciliation-'+component));
+    const missing=steps.filter((_,i)=>records[i]?.source!==sources[i].manifestSha256)
+      .map(step=>step.component);
+    if(missing.length)return {to,id,status:'awaiting-reconciled-components',missing};
+    const members=sources.map((source,i)=>releaseMember(source,records[i]));
+    requireState(records.every(r=>Number.isSafeInteger(r.expires)),'invalid-release-candidate');
+    candidate={request:id,members,expires:Math.min(...records.map(r=>r.expires))};
+  }
   const {members,expires}=candidate;
   requireState(Array.isArray(members)&&members.length===steps.length&&Number.isSafeInteger(expires)&&
     expires>Date.now()&&expires<=Date.now()+300000,'invalid-release-candidate');

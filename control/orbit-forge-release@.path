@@ -2,6 +2,9 @@
 Description=Orbita Forge — entregas para %i
 
 [Path]
+# An atomic rename can replace a watched inode without a close-write event.
+# The assembler filters by stage and does not rewrite identical outputs.
+PathChanged=%h/.config/orbit/forge-releases
 PathChanged=%h/.config/orbit/forge-releases/compatibility-%i.json
 PathChanged=%h/.config/orbit/forge-releases/candidate-%i.json
 PathChanged=%h/.config/orbit/forge-releases/approver-%i.json

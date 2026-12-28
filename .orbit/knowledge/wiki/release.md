@@ -10,7 +10,7 @@ Compare o commit de origem com a composição aprovada e confirme o ambiente de 
 
 Para levar as mudanças de DEV a HOM, entre como operador e use **Preparar homologação**. Quando a Orbita tem mudanças, o Control reúne primeiro Core, Forge e Workspace. Rumo e Gastro Oceânica mantêm suas versões até sua própria promoção. Se houver alterações sem commit no supervisor ou nos produtos, o painel indica onde revisar antes de prosseguir.
 
-O pedido fica salvo no computador. O Forge prepara a proposta automaticamente quando recebe os manifestos conciliados e as decisões para a mesma versão. **Verificar aprovação** consulta a entrega do Forge e a fila local. Quando a composição passa na verificação, o painel indica a compatibilidade. A ação de promover aparece quando o Control valida a proposta completa. A preparação mantém as branches intactas.
+O pedido fica salvo no computador. O Forge identifica os arquivos e a revisão de cada componente no Git. Quando chegam as conciliações, as observações dos serviços e as decisões para a mesma versão, ele monta a proposta automaticamente. **Verificar aprovação** consulta a entrega do Forge e a fila local. Quando a composição passa na verificação, o painel indica a compatibilidade. A ação de promover aparece quando o Control valida a proposta completa. A preparação mantém as branches intactas.
 
 Em **Promoções**, confira a linha do produto e a coluna de destino. **DEV → HOM** leva a revisão de desenvolvimento para homologação. **HOM → PROD** leva a revisão homologada para produção. **Em dia** significa que os dois commits locais são iguais. Expanda **Aguarda Orbita** para identificar as dependências. Em **Referências Git e bancos**, confira branches, commits e a preparação dos bancos.
 

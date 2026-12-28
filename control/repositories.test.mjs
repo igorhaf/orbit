@@ -604,11 +604,38 @@ for(const channel of ['api','form','forge'])test('native Control binds each coor
         const start=await run();
         assert.equal(start.status,'awaiting-reconciled-components');
         const members=request.manifests.map(manifest=>({manifest,live:witnesses[manifest.payload.repositoryId].body.live}));
+        const ids=members.map(m=>m.manifest.payload.repositoryId);
+        assert.deepEqual(start.missing,ids);
+        const parts=members.map(({manifest,live},index)=>{
+          const id=ids[index];
+          const proof=JSON.parse(readFileSync(join(outbox,'source-'+id+'-hom.json')));
+          assert.deepEqual(proof,createVersionManifest(proof.payload));
+          assert.equal(proof.payload.request,start.id);
+          assert.equal(proof.payload.component,id);
+          assert.equal(proof.payload.commit,manifest.payload.commit);
+          assert.deepEqual(proof.payload.files,manifest.payload.files);
+          return {source:proof.manifestSha256,expires:request.intent.expires,
+            reconciliation:manifest.payload.reconciliation,live};
+        });
         const candidate={request:start.id,expires:request.intent.expires,members};
         save('candidate',{...candidate,members:members.slice().reverse()});
         await assert.rejects(run(),/wrong-release-component/);
         save('candidate',candidate);
+        const legacy=await run();
+        rmSync(join(outbox,'candidate-hom.json'));
+        const part='reconciliation-'+ids[0];
+        for(const [i,id] of ids.entries())save('reconciliation-'+id,parts[i]);
+        save(part,{...parts[0],source:parts[1].source});
+        assert.deepEqual((await run()).missing,[ids[0]]);
+        save(part,{...parts[0],reconciliation:parts[1].reconciliation});
+        await assert.rejects(run(),/wrong-component-reconciliation/);
+        const valid=parts[0].reconciliation;
+        save(part,{...parts[0],reconciliation:{...valid,control:valid.approval}});
+        await assert.rejects(run(),/unverified-global-approval/);
+        assert.deepEqual(options.pending(),[]);
+        save(part,parts[0]);
         const review=await run();
+        assert.deepEqual(review,legacy);
         assert.equal(review.status,'awaiting-decisions');
         const challenge=JSON.parse(readFileSync(join(outbox,'review-hom.json')));
         assert.deepEqual(challenge.intent,request.intent);
