@@ -1,4 +1,5 @@
 import {readStableRoots} from '../tools/orbit/stable-sources.mjs';
+import {loadNativeDevConfig, loadWorkspaceConfig} from '../tools/orbit/workspace-config.mjs';
 import {architectureReviews} from '../tools/orbit/architecture/runtime-ownership.mjs';
 import {createHash} from 'node:crypto';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
@@ -20,14 +21,17 @@ const revisionHistory = readFileSync(resolve(root, 'packages/orbit-ui/src/compon
 for (const token of ['--orbit-accent', '--orbit-accent-soft', '--orbit-accent-deep', '--orbit-accent-dark']) {
   if (!revisionHistory.includes(`var(${token})`)) errors.push(`histórico compartilhado de revisões não usa o token ${token}`);
 }
-const workspaceManifest = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
+const nativeDev = process.argv.includes('--native-dev');
+const workspaceManifest = nativeDev ? loadNativeDevConfig(root) : loadWorkspaceConfig(root);
 // Historical hashes may be stale, but malformed references invalidate the whole PSR inventory.
 try {
-  architectureReviews(root, workspaceManifest);
+  architectureReviews(root, workspaceManifest, { nativeDev });
 } catch (error) {
   errors.push(error.message);
 }
-const stable = readStableRoots(root);
+const roots = nativeDev
+  ? {core: 'products/dev/core', forge: 'products/dev/forge', workspace: 'products/dev/workspace'}
+  : readStableRoots(root);
 const persistedRuntimeIds = { forge: 'dev', workspace: 'prod' };
 const productsDirectory = workspaceManifest.productsDirectory || 'products';
 const environments = workspaceManifest.runtimes.map(({id}) => id === 'dev' ? 'forge' : id === 'prod' ? 'workspace' : id);
@@ -48,7 +52,7 @@ for (const environment of environments) {
     continue;
   }
   const expectedApp = ['forge', 'workspace'].includes(environment)
-    ? stable[environment]
+    ? roots[environment]
     : `${productsDirectory}/${environment}/app`;
   if (runtime.app !== expectedApp) {
     errors.push(`${environment}: caminho físico ${runtime.app} não corresponde ao runtime do produto`);
@@ -274,7 +278,7 @@ for (const environment of environments) {
   }
 }
 try {
-  const policyPath = resolve(root, stable.core, 'src/domain/runtime-capabilities.ts');
+  const policyPath = resolve(root, roots.core, 'src/domain/runtime-capabilities.ts');
   const policy = readFileSync(policyPath, 'utf8');
   const runtimeSet = policy.match(/const CODE_DEVELOPMENT_RUNTIME_IDS\s*=\s*new Set\(\[([^\]]*)\]\)/);
   const pluginSet = policy.match(/const CODE_DEVELOPMENT_PLUGIN_IDS\s*=\s*new Set\(\[([^\]]*)\]\)/);
@@ -374,7 +378,7 @@ for (const relativePath of sharedFiles) {
 }
 
 try {
-  const canonical = readFileSync(resolve(root, stable.core, 'src/plugins/notification-contract.ts'), 'utf8');
+  const canonical = readFileSync(resolve(root, roots.core, 'src/plugins/notification-contract.ts'), 'utf8');
   for (const field of ['kind: string', 'title: string', 'body?: string', 'boardId?: string | null', 'cardId?: string | null', 'targetUrl?: string | null']) {
     if (!canonical.includes(field)) errors.push(`Contrato comum de notificações sem o campo obrigatório: ${field}`);
   }

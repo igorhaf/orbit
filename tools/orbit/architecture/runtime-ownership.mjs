@@ -9,11 +9,13 @@ const validReason = value => typeof value === 'string' && value.trim().length > 
 const sortCopies = copies => [...copies].sort((a,b) => a.runtime.localeCompare(b.runtime));
 
 /** Existing product lineage decisions apply only to the exact source/target pair reviewed. */
-function productReviews(root, runtimes) {
+function productReviews(root, runtimes, nativeDev) {
   const byPath = new Map();
   const runtimeById = new Map(runtimes.map(runtime => [runtime.id, runtime]));
   for (const runtime of runtimes) {
-    const directory = productDirectory(runtime);
+    const component = runtime.id === 'dev' ? 'forge' : runtime.id === 'prod' ? 'workspace' : null;
+    const directory = nativeDev && component && runtime.app === 'products/dev/' + component
+      ? runtime.app : productDirectory(runtime);
     const manifestPath = `${directory}/generation.manifest.json`;
     const target = safePath(root, manifestPath);
     if (!existsSync(target)) continue;
@@ -47,7 +49,7 @@ function productReviews(root, runtimes) {
 }
 
 /** Explicit architectural ownership declarations cover all current copies of a role-specific path. */
-export function architectureReviews(root, config) {
+export function architectureReviews(root, config, { nativeDev = false } = {}) {
   const byPath = new Map();
   const runtimes = new Set(config.runtimes.map(runtime => runtime.id));
   const reviews = config.runtimeOwnershipReviews || [];
@@ -76,7 +78,7 @@ export function architectureReviews(root, config) {
 }
 
 export function classifyRuntimeOwnership(root, config, differences) {
-  const lineage = productReviews(root, config.runtimes);
+  const lineage = productReviews(root, config.runtimes, nativeDev);
   const architecture = architectureReviews(root, config);
   return differences.map(entry => {
     const current = new Map(entry.copies.map(copy => [copy.runtime, copy.sha256]));

@@ -29,6 +29,7 @@ export function coreApprovalSnapshot(root, config) {
     else throw new Error(`Fonte de aprovação não regular: ${rel}`);
   }
   const paths = [core[0].path, ui[0].path, 'orbit.workspace.json', 'tools/orbit', 'scripts', 'package.json'];
+  for (const pkg of config.sharedPackages) if (pkg.id === '@orbit/native-source') paths.push(pkg.path);
   // Runtime source trees include physical API and web plugins and the projected
   // Core, so adding or removing a file also invalidates the receipt.
   for (const runtime of config.runtimes) {

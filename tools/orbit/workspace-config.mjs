@@ -18,6 +18,10 @@ export function loadWorkspaceConfig(root) {
         if (installed.name !== core.id || installed.version !== core.previousRelease.version) throw Error('Invalid stable Core manifest.');
         core.version = installed.version;
         core.files = installed.orbit.files;
+        // This pinned Core already owns the targets split out in DEV.
+        const installedTargets = new Set(core.files.map(file => file.target));
+        config.sharedPackages = config.sharedPackages.filter(pkg =>
+          pkg.id !== '@orbit/native-source' || !pkg.files.some(file => installedTargets.has(file.target)));
       }
     }
   }
@@ -31,6 +35,24 @@ export function loadWorkspaceConfig(root) {
     const declared = config.runtimes.find(runtime => runtime.id === profile.id);
     if (profile.id !== entry.name || profile.app !== expectedApp || declared && declared.app !== profile.app) throw new Error(`Invalid or duplicate generated product profile: ${entry.name}`);
     if (!declared) config.runtimes.push({ id: profile.id, app: profile.app, webPort: profile.ports.web, apiPort: profile.ports.api });
+  }
+  return config;
+}
+
+// DEV verification uses the candidate manifests and never consults the stable
+// Core fallback. Logical runtime ids do not denote deployment stages.
+export function loadNativeDevConfig(root) {
+  const config = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
+  const hosts = { dev: 'forge', prod: 'workspace' };
+  for (const [id, name] of Object.entries(hosts)) {
+    const runtime = config.runtimes.find(r => r.id === id);
+    if (runtime?.app !== 'products/' + name) throw new Error('Unexpected native runtime layout: ' + id);
+    runtime.app = 'products/dev/' + name;
+  }
+  for (const [id, path] of [['@orbit/core-source', 'core'], ['@orbit/native-source', 'forge/packages/orbit-native']]) {
+    const pkg = config.sharedPackages.find(p => p.id === id);
+    if (pkg?.path !== 'products/' + path) throw new Error('Unexpected native package layout: ' + id);
+    pkg.path = 'products/dev/' + path;
   }
   return config;
 }

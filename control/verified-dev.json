@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "8c8cf2e179ceacb53813c8fca13471707cc729b9",
-  "verification": "dev-developer-platform-decisions-health-plugin-exports-core-api-and-contexts",
+  "supervisor": "2394e1e1fc2fe92fe649127941c20185cee922d3",
+  "verification": "dev-core-native-source-boundary-projections-plugin-exports-and-contexts",
   "components": [
     {
       "id": "workspace",
-      "commit": "06093d3a94e3ab3b08a406271156b3c46ff9d64b",
-      "tree": "f8912b51bbef9cda66cfd1ae40146d1d10008db0",
+      "commit": "0e12b805fdfc9454a4b30a44d2fe3b565cd55e43",
+      "tree": "e2b7fd96c9c81febd03b505e17356217945b2721",
       "branch": "workspace-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
@@ -15,8 +15,8 @@
     },
     {
       "id": "forge",
-      "commit": "dc0e9d956a1dc258146658634b1f93a15c8125a8",
-      "tree": "9d40e84883f75ac996261f7a001edad0873f0e4a",
+      "commit": "45dabd3a613b7c3e7437a54a2aa448963fca8a1c",
+      "tree": "aaf4065fd8d3e75e73820d161648b7ebad832784",
       "branch": "forge-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
@@ -24,8 +24,8 @@
     },
     {
       "id": "core",
-      "commit": "64e357312297fe81dc993c91b40b5b04a6783bdb",
-      "tree": "dd4969cd10402313d3093d820ccf5d0c0055cd74",
+      "commit": "3fdaa2fa9b0a63908e2a4fa7c0837bcbbf973359",
+      "tree": "a0b6634fd482563721577e66970dd04fdd11475e",
       "branch": "core-dev",
       "read": "core-version.json",
       "sha256": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
@@ -34,11 +34,42 @@
   ],
   "compatibility": {
     "status": "passed",
-    "scope": "native-startup-and-exported-contracts",
+    "scope": "native-dev-projection-identity-core-boundary-plugin-contracts-and-builds",
     "logSha256": "eb4fb7a89748600c698da93ac78ad8375f7cb87612891e733bbdf70fce4594e6",
     "productionApproval": false
   },
   "evidence": {
-    "native-compatibility.json": "eb4fb7a89748600c698da93ac78ad8375f7cb87612891e733bbdf70fce4594e6"
+    "native-compatibility.json": "eb4fb7a89748600c698da93ac78ad8375f7cb87612891e733bbdf70fce4594e6",
+    "split.json": "5a6101df360dbad2addd39a48f306a28a10540928e966fc6d8e7d8579bac1150",
+    "compat.dev.log": "48fbb88f352a18ed2b8c9b1c05d3cc0bf737d0449c4fa622a29cf2b21816fdd9",
+    "build.workspace.log": "9d36c3655dfe5a78aacff7fe760606004676ebe4d799c2549c6a9726b021a196",
+    "build.forge.log": "36079e8ed858846bc5a3275fd4915e464f5d189dcef88394cfa116d4cb60ed31",
+    "core-tests.log": "fe7a0f6d359115a49841bd082de4dea9ee5e0d7f378eb445c7727c016f057e18",
+    "forge-contracts.log": "0787797f2de4842e0ec75ffcb9faf325882dbc44405f3706a15f246bbec30e84",
+    "workspace-contracts.log": "22e8a2fbc15f6894884a759bd4156cce9b2fa72b0d9d27dfb7773a7fba4cd8ba",
+    "final-tests.log": "36fb7c1821b0e4cd74ed94f27e46c4628df8ee0440d2b41e5021a406383fbf12"
+  },
+  "checkpoint": {
+    "goals": {
+      "Core": "CARD-00001",
+      "Forge": "CARD-00002",
+      "Workspace": "CARD-00003"
+    },
+    "coreSource": "1.20.0",
+    "nativeSource": "1.0.0",
+    "projectionAudit": {
+      "before": 708,
+      "after": 233,
+      "transferred": 475,
+      "additional": 10,
+      "unchanged": 1923,
+      "transferredProjections": 932
+    },
+    "tests": {
+      "core-tests": 145,
+      "forge-contracts": 14,
+      "workspace-contracts": 14,
+      "final-tests": 41
+    }
   }
 }

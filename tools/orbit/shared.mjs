@@ -69,7 +69,14 @@ export function persistSharedPlan(root, entries, { atomicWrite = atomic } = {}) 
   }
 }
 
+const nativeHosts = new Set(['dev', 'prod']);
+const publishesTo = (id, runtime) => id !== '@orbit/native-source' || nativeHosts.has(runtime);
+
 export function packageSnapshot(root, pkg) {
+  if (pkg.id === '@orbit/native-source' && pkg.files.some(file =>
+    !Array.isArray(file.runtimes) || !file.runtimes.length || file.runtimes.some(id => !nativeHosts.has(id)))) {
+    throw new Error('Native projections require an explicit Forge or Workspace scope.');
+  }
   const metadata = JSON.parse(readFileSync(safePath(root, `${pkg.path}/package.json`), 'utf8'));
   if (metadata.name !== pkg.id || metadata.version !== pkg.version || !/^\d+\.\d+\.\d+$/.test(pkg.version)) throw new Error(`Package identity/version differs from workspace: ${pkg.id}`);
   if (JSON.stringify(metadata.orbit?.files) !== JSON.stringify(pkg.files)) throw new Error(`Package projection manifest differs from workspace: ${pkg.id}`);
@@ -101,7 +108,7 @@ export function inspectReleaseShared(context, selected) {
   const git = (...args) => execFileSync('/usr/bin/git', args, { cwd: root, encoding: 'utf8', stdio: 'pipe' }).trim();
   if (!/^orbit-verification-[a-zA-Z0-9]+$/.test(basename(root)) || !/^[a-f0-9]{40}$/.test(baseline) ||
       !Array.isArray(products) || !products.length || new Set(products).size !== products.length ||
-      !products.every(id => config.runtimes.some(r => r.id === id && !['dev', 'prod'].includes(id)))) throw Error('Invalid extraction verification');
+      !products.every(id => config.runtimes.some(r => r.id === id && !nativeHosts.has(id)))) throw Error('Invalid extraction verification');
   const lock = JSON.parse(git('show', 'HEAD:orbit.composition.lock.json'));
   const source = resolve(root, '.git/extracted-packages');
   if (realpathSync(source) !== source || lock.baseline !== baseline) throw Error('Wrong extraction baseline');
@@ -140,6 +147,10 @@ function inspectProjections(root, config, selected, packageRoot) {
     const old = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, 'utf8')) : null;
     const next = { schemaVersion: 1, runtime: runtime.id, packages: [] };
     for (const pkg of packages) {
+      if (!publishesTo(pkg.id, runtime.id)) {
+        if (old?.packages?.some(item => item.id === pkg.id)) throw new Error('Unexpected native package in product lock.');
+        continue;
+      }
       const previous = old?.packages?.find(item => item.id === pkg.id);
       if (previous && compareVersion(pkg.version, previous.version) < 0) diagnostics.push({ code: 'version-regression', runtime: runtime.id, package: pkg.id, message: 'A shared source version cannot be downgraded implicitly.' });
       if (previous && previous.integrity !== pkg.integrity && previous.version === pkg.version) diagnostics.push({ code: 'version-not-bumped', runtime: runtime.id, package: pkg.id, message: `Bump ${pkg.id} version before publishing changed sources.` });
@@ -239,6 +250,7 @@ export async function reconcileShared(context, options = {}) {
     for (const previous of lock.value?.packages || []) {
       if (!previous || typeof previous.id !== 'string' || ids.has(previous.id)) { diagnostic('invalid-lock-package', 'Shared lock package identities must be unique strings.', { runtime }); continue; }
       ids.add(previous.id);
+      if (!publishesTo(previous.id, runtime)) diagnostic('native-package-in-product', 'Unexpected native package in product lock.', { runtime, package: previous.id });
       if (!ownedPackages.has(previous.id)) diagnostic('removed-package', 'Removing shared ownership requires an explicit migration; no projected code will be deleted.', { runtime, package: previous.id });
       if (!validVersion(previous.version) || typeof previous.integrity !== 'string' || !previous.files || typeof previous.files !== 'object' || Array.isArray(previous.files)) diagnostic('invalid-lock-package', 'Shared lock package metadata is invalid.', { runtime, package: previous.id });
     }
@@ -316,7 +328,8 @@ export async function reconcileShared(context, options = {}) {
         } catch (error) { diagnostic('invalid-destination', error.message, { runtime: runtime.id, package: pkg.id, path }); }
       }
     }
-    const pendingPriorRelease = [...locks.values()].some(lock => {
+    const pendingPriorRelease = [...locks].some(([runtime, lock]) => {
+      if (!publishesTo(pkg.id, runtime)) return false;
       const before = lock.value?.packages.find(item => item.id === pkg.id);
       return !before || before.version !== snapshot.version || before.integrity !== snapshot.integrity;
     });
@@ -328,7 +341,7 @@ export async function reconcileShared(context, options = {}) {
       if (workspaceChanged) add('orbit.workspace.json', json(raw), 'workspace');
       for (const runtime of runtimes.values()) {
         const lock = locks.get(runtime.id);
-        const published = snapshots.map(({ snapshot }) => ({ id: snapshot.id, version: snapshot.version, integrity: snapshot.integrity, files: Object.fromEntries(snapshot.files.filter(file => !file.runtimes || file.runtimes.includes(runtime.id)).map(file => [file.target, file.sha256])) }));
+        const published = snapshots.filter(({ pkg }) => publishesTo(pkg.id, runtime.id)).map(({ snapshot }) => ({ id: snapshot.id, version: snapshot.version, integrity: snapshot.integrity, files: Object.fromEntries(snapshot.files.filter(file => !file.runtimes || file.runtimes.includes(runtime.id)).map(file => [file.target, file.sha256])) }));
         let next;
         if (selectedPackages) {
           const remaining = new Map(published.map(pkg => [pkg.id, pkg]));

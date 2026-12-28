@@ -1,3 +1,4 @@
+import { loadWorkspaceConfig } from './workspace-config.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -382,8 +383,8 @@ test('lock object key order does not create false stale-lock diagnostics', async
 
 
 test('active manifest excludes archived runtimes from explicit projections', () => {
-  const manifest = JSON.parse(readFileSync(new URL('../../orbit.workspace.json', import.meta.url), 'utf8'));
-  assert.deepEqual(manifest.runtimes.map(runtime => runtime.id).sort(), ['dev', 'example-b', 'prod', 'fixture']);
+  const manifest = loadWorkspaceConfig(resolve(import.meta.dirname, '../..'));
+  assert.deepEqual(manifest.runtimes.map(runtime => runtime.id).sort(), ['dev', 'prod']);
   assert.ok(manifest.portReservations.every(({ owner }) => !/adope|safdoulas|suinda/i.test(owner)));
   for (const pkg of manifest.sharedPackages) {
     const metadata = JSON.parse(readFileSync(new URL(`../../${pkg.path}/package.json`, import.meta.url), 'utf8'));
@@ -467,4 +468,28 @@ test('isolated native release checks the full extracted product against its hist
   git('restore', '--worktree', 'products/fixture');
   writeFileSync(resolve(source, 'packages/core/src/example.ts'), 'edited');
   await assert.rejects(execute('shared', ['check'], context));
+});
+
+test('native sources stay out of product files and locks during sync and release', async t => {
+  const context = fixture(t);
+  context.pkg.id = '@orbit/native-source';
+  context.pkg.files[0].runtimes = ['dev'];
+  context.metadata();
+  context.config.runtimes.push({ id: 'example', app: 'products/example/app' });
+  const app = resolve(context.root, 'products/example/app');
+  mkdirSync(app, { recursive: true });
+  writeFileSync(resolve(context.root, 'orbit.workspace.json'), JSON.stringify(context.config));
+  await execute('shared', ['sync', '--write'], context);
+  const check = () => {
+    assert.deepEqual(JSON.parse(readFileSync(resolve(app, 'orbit.shared-lock.json'))).packages, []);
+    assert.throws(() => readFileSync(resolve(app, 'src/example.ts')), { code: 'ENOENT' });
+  };
+  check();
+  const result = await reconcileShared(context, { changedFiles: [] });
+  assert.deepEqual(result.diagnostics, []);
+  assert.deepEqual(result.changedPaths, []);
+  writeFileSync(resolve(context.root, sourcePath), 'export const value = 2;\n');
+  const release = await reconcileShared(context, { changedFiles: [sourcePath], allowWrite: true });
+  assert.equal(release.written, true);
+  check();
 });

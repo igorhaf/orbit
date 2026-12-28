@@ -1,3 +1,4 @@
+import { coreBoundaryErrors } from './core-boundary.mjs';
 import { validationActorArguments, validationObservation, observeArchitecture } from './architecture-observation.mjs';
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, mkdtempSync, rmSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
@@ -159,6 +160,7 @@ export function buildCoreValidationPlan(root, config) {
     }),
   ];
   const blockers = [
+    ...coreBoundaryErrors(root, config).map(message => ({ code: 'core-native-dependency', message })),
     ...versionErrors.map(message => ({ code: 'core-version-mismatch', message })),
     ...catalogErrors.map(item => ({ code: item.code, plugin: item.plugin, message: item.message || item.code })),
   ];
