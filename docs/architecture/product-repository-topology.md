@@ -157,7 +157,11 @@ O avanço de um projeto técnico não reescreve o histórico dos Cards. Demandas
 
 ## BIOS e promoções locais no Control
 
-A BIOS estática continua sendo um relatório de leitura. A versão servida pelo supervisor em `main` oferece um formulário somente ao operador e somente para uma proposta válida do diretório privado. A origem é local, em `127.0.0.1`. A interface não recebe URLs, caminhos, comandos Git ou chaves de assinatura. O Forge e o Control compartilham o coordenador físico do Core. Os processos supervisionados de promoção têm acesso restrito à atualização Git prevista no plano.
+A BIOS estática continua sendo um relatório de leitura. No Control em `main`, somente o operador prepara pedidos de homologação. O formulário de promoção exige uma proposta válida do diretório privado. A origem é local, em `127.0.0.1`. A interface não recebe URLs, caminhos, comandos Git ou chaves de assinatura. O Forge e o Control compartilham o coordenador físico do Core. Os processos supervisionados de promoção têm acesso restrito à atualização Git prevista no plano.
+
+No modo `local-owner`, **Preparar pedido** reúne as diferenças de DEV para HOM. O Control calcula o plano a partir do Git, confere os checkouts e a composição DEV, inclui os identificadores públicos dos revisores e vincula o pedido à observação do host. O formulário envia apenas o identificador da seleção por `POST /prepare-hom`. Um único produto recebe um plano individual. O conjunto segue a ordem das dependências nativas.
+
+O arquivo `~/.config/orbit/control-git/hom-requests/<id>.json` fica no host em modo 0600. **Baixar pedido** usa `GET /v1/hom-requests/<id>` após reconferir o plano. O emissor pode ler a cópia local. O pedido tem `approved` e `activated` falsos. Não publique esse arquivo em `pending.json`. A fila continua reservada às propostas assinadas. Use **Atualizar painel** após a resposta do emissor. O painel apresenta a revisão da proposta válida e mantém a confirmação separada.
 
 Para reproduzir o ensaio, use as dependências já instaladas do Forge, sua API compilada, Git, PostgreSQL nativo e Python. Execute na raiz como usuário sem privilégios.
 

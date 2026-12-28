@@ -8,6 +8,12 @@ a{text-underline-offset:3px}
 :focus-visible{outline:3px solid #1861cf;outline-offset:3px}
 .bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px;color:#506178}
 .bar a,summary{padding:10px 0}
+#hom-request{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border-left:4px solid #2056b1}
+#hom-request h2{margin:0;font-size:18px}
+#hom-request p{margin:5px 0 0;max-width:68ch;font-size:14px}
+#hom-request form,.download{flex:none}
+.download{display:inline-block;padding:11px 18px;color:#fff;background:#2056b1;border-radius:8px;font-size:14px;text-decoration:none}
+.download:hover,button:hover{filter:brightness(.92)}
 p,small{color:#475c73}
 p{margin:12px 0 18px}
 small{display:block;font-size:13px;margin-top:5px}
@@ -45,6 +51,7 @@ button{background:#2056b1;color:white;border:0;border-radius:8px;font-size:14px;
 .scroll{overflow:auto}
 .mobile{display:none}
 @media(max-width:760px){
+  #hom-request{align-items:flex-start;flex-direction:column;gap:10px;padding:14px 16px}
   main{padding:0 12px 24px;margin-top:20px}
   .overview,.overview tbody,.overview tr,.overview th,.overview td{display:block}
   .overview thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

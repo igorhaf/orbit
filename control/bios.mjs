@@ -59,7 +59,23 @@ function technicalDetails(supervisor,matrix,statuses){
   </details>`;
 }
 
-export function bios(root,proposals=[],readOnly=false,localOwner=false){
+function homPanel(request,issue){
+  if(!request)return '';
+  if(request.unavailable)return '<p role="alert" class="warning">Não foi possível conferir o pedido local. Verifique as permissões e a integridade do arquivo de homologação.</p>';
+  const title=request.count===1?'1 produto para homologar':request.count+' produtos para homologar';
+  const problem=issue==='outdated'?'A resposta venceu ou as revisões mudaram. Solicite uma nova resposta.':
+    issue==='invalid'?'O Control não validou a resposta. Peça ao emissor que confira as assinaturas e as evidências da entrega.':'';
+  return `<section id="hom-request" aria-labelledby="hom-title">
+    <div><h2 id="hom-title">${title}</h2>
+      <p>${request.prepared?'Pedido pronto. Compartilhe o arquivo com os responsáveis pela aprovação. Quando a proposta assinada chegar, atualize o painel para confirmar.':
+        'Reúna as mudanças de DEV em um único pedido de aprovação. As versões em uso continuam iguais.'}</p>
+      ${problem?'<p role="alert" class="warning">'+problem+'</p>':''}</div>
+    ${request.prepared?'<a class="download" href="/v1/hom-requests/'+escape(request.id)+'" download>Baixar pedido</a>':
+      '<form method="post" action="/prepare-hom"><input type="hidden" name="id" value="'+escape(request.id)+'"><button>Preparar pedido</button></form>'}
+  </section>`;
+}
+
+export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,issue){
   const [supervisor,...matrix]=repositoryMatrix(root);
   const databaseLabels={prepared:'Banco preparado',absent:'Banco pendente',stale:'Revisão diferente',
     'in-use':'Verificar processo','migration-required':'Aguarda migração do catálogo',unverified:'Banco não verificado'};
@@ -69,6 +85,10 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false){
   }
   const interrupted=pendingSet(root??supervisorRoot);
   const available=interrupted||readOnly?[]:proposals;
+  let request;
+  if(localOwner&&requests&&!readOnly&&!interrupted&&!available.some(entry=>entry.to==='hom')){
+    try{request=requests.status([supervisor,...matrix]);}catch{request={unavailable:true};}
+  }
   // One signed set always has one confirmation, never one form per member.
   const groups=available.map((entry,index)=>entry.changes?review(entry,index):'').join('');
   function transition(id,to){
@@ -82,6 +102,10 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false){
       return entry.component===id&&!waiting.length?review(entry,index):'';
     }).join('');
     if(actions)return actions;
+    if(to==='hom'&&request&&!request.unavailable){
+      const label=request.prepared?'Aguarda aprovação':'Pronto para revisão';
+      return `<span class="status pending">${label}</span>${waiting.length?'<small>Após '+waiting.map(key=>names[key]).join(', ')+'</small>':''}`;
+    }
     if(waiting.length){
       const dependencies=waiting.map(key=>names[key]).join(', ');
       return `<details class="wait"><summary>Aguarda Orbita</summary><small>Promoção para ${destinations[to]} travada. Aguarda ${dependencies}.</small></details>`;
@@ -94,10 +118,13 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false){
   const guidance=interrupted?'<p role="alert" class="warning">Promoção coordenada em andamento ou interrompida. Confira as branches e os recibos antes de qualquer outra promoção.</p>'
     :readOnly?'<p role="status">Somente leitura. Use o painel de operação do Control com perfil de operador para promover.</p>'
     :available.length?'<p>Revise a proposta e confirme o destino. O Control verifica novamente as duas assinaturas e a compatibilidade.</p>'
+    :request?''
+    :localOwner&&!matrix.some(row=>row.stage!=='prod'&&promotionStatus(matrix,row.component,row.stage==='dev'?'hom':'prod').changed)
+      ?'<p role="status">Todas as versões estão em dia.</p>'
     :'<p role="status">Nenhuma proposta válida para confirmar. Quando houver mudanças, envie a proposta com as duas assinaturas e atualize o painel.</p>';
   return page('Promoções',`<div class="bar"><span>${localOwner?'Controle local · ':''}Leitura às ${time(Date.now())} · Recife</span>
     ${root===undefined&&!available.length?'':'<a href="/">Atualizar painel</a>'}</div>
-    ${guidance}${groups}
+    ${guidance}${groups}${homPanel(request,issue)}
     <section><table class="overview" aria-label="Promoções por produto">
       <thead><tr><th scope="col">Produto</th><th scope="col">DEV → HOM</th><th scope="col">HOM → PROD</th></tr></thead>
       <tbody>${rows}</tbody></table></section>
@@ -114,6 +141,7 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false){
 }
 
 export function promotionError(status){
+  if(status==='request')return page('Pedido indisponível','<p role="alert">Atualize o painel e confira se as revisões DEV e HOM estão limpas e sincronizadas com o plano. Nenhuma promoção foi executada.</p><a href="/">Voltar às promoções</a>');
   const reason={
     400:'Confira a confirmação e o destino da promoção.',
     403:'A confirmação pode ter expirado. Atualize o painel e confira se você tem acesso de operador.',

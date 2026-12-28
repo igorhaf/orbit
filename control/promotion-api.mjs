@@ -28,7 +28,7 @@ async function readBody(req){
   }
   return Buffer.concat(parts).toString('utf8');
 }
-export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,readOnly=false,localOwner=false,checkCurrent,...dependencies}){
+export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,readOnly=false,localOwner=false,checkCurrent,homRequests,...dependencies}){
   check(['operator','observer'].every(role=>typeof credentials?.[role]==='string'&&hex.test(credentials[role]))&&
     credentials.operator!==credentials.observer&&typeof pending==='function',403);
   check(typeof readOnly==='boolean',403);
@@ -46,13 +46,19 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
     }
     return requests;
   }
-  async function proposals(html){
+  async function proposals(html,feedback){
     const queue=await inbox();
     const result=[];
     for(const [token,item] of proofs)if(item.expires<=Date.now())proofs.delete(token);
     for(const request of queue.values()){
       let entry;
-      try{entry=await manager.review(request);}catch{continue;}
+      try{entry=await manager.review(request);}catch(error){
+        if(feedback&&request.intent?.plan?.to==='hom'){
+          feedback.issue=['plan-expired','inactive-control','expired-transition-observation'].includes(error.message)
+            ?'outdated':'invalid';
+        }
+        continue;
+      }
       if(html){
         check(proofs.size<256,429);
         const token=randomBytes(32).toString('hex');
@@ -66,10 +72,11 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
   }
   let busy=false;
   const server=createServer({maxHeaderSize:8192,requestTimeout:10000,headersTimeout:5000,keepAliveTimeout:1000},async(req,res)=>{
-    const reply=(status,data,html=false)=>{
+    const reply=(status,data,html=false,download=false)=>{
       res.writeHead(status,{'Content-Type':html?'text/html; charset=utf-8':'application/json; charset=utf-8',
         'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
         'Referrer-Policy':'same-origin','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin',
+        ...(download?{'Content-Disposition':'attachment; filename="orbita-dev-hom.json"'}:{}),
         ...(status===401?{'WWW-Authenticate':'Basic realm="Orbita Control"'}:{})});
       res.end(html?data:JSON.stringify(data));
     };
@@ -83,8 +90,32 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
       check(actor,401);
       checkCurrent?.();
       const canPromote=!readOnly&&actor==='operator';
+      const requests=canPromote&&localOwner&&homRequests;
       if(req.method==='GET'&&req.url==='/'){
-        return reply(200,bios(root,canPromote?await proposals(true):[],!canPromote,localOwner),true);
+        const feedback={};
+        const available=canPromote?await proposals(true,feedback):[];
+        return reply(200,bios(root,available,!canPromote,localOwner,requests,feedback.issue),true);
+      }
+      const download=req.method==='GET'&&/^\/v1\/hom-requests\/([a-f0-9]{64})$/.exec(req.url);
+      if(download||req.method==='POST'&&req.url==='/prepare-hom'){
+        check(requests,403);
+        let id=download?.[1];
+        if(!download){
+          check(req.headers.origin==='http://'+endpoint&&
+            /^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(req.headers['content-type']),403);
+          browserForm=true;
+          const form=new URLSearchParams(await readBody(req));
+          id=form.get('id');
+          check([...form.keys()].join(',')==='id'&&hex.test(id),400);
+        }
+        check(!busy,423);
+        let record;
+        try{record=requests.get(id,manager,!download);}catch{
+          if(browserForm)return reply(409,promotionError('request'),true);
+          check(false,409);
+        }
+        if(download)return reply(200,record,false,true);
+        res.writeHead(303,{Location:'/#hom-request','Cache-Control':'no-store'});return res.end();
       }
       if(req.method==='GET'&&req.url==='/v1/repositories'){
         return reply(200,{matrix:repositoryMatrix(root),pending:canPromote?await proposals(false):[],

@@ -4,6 +4,7 @@ import {forgeApi} from '../tools/orbit/host-sources.mjs';
 import {checkPrivateDirectory,forgePeer,readSettings,readPrivateJson} from './native-settings.mjs';
 import {inspectControlBase} from './stable-release.mjs';
 import {authorizeBootstrap,authorizeLocalOwner} from './handover.mjs';
+import {homRequests} from './hom-request.mjs';
 import {lstatSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {join,resolve} from 'node:path';
@@ -32,6 +33,7 @@ export function nativeSettings(root,directory){
     if(config.authority==='local-owner'){
       requireState(snapshot.localOwner?.commit===revision,'control-reload-required');
       delegated=authorizeLocalOwner(snapshot.localOwner,directory);
+      options.homRequests=homRequests({root,directory,keys,checkCurrent,observation:snapshot.localOwner.observation});
       return snapshot.localOwner;
     }
     delegated=authorizeBootstrap(snapshot,revision,directory);

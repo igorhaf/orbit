@@ -530,6 +530,7 @@ test('a lost observation after a coordinated write leaves the set blocked for ma
 test('native Control binds each coordinated witness to the signed operation and requires operator confirmation',async t=>
   withFixtureDatabases(async coordinationPool=>{
     const {promotionApi}=await import('./promotion-api.mjs');
+    const {homRequests}=await import('./hom-request.mjs');
     const {root,propose,composition,live,keys}=setFixture(t,coordinationPool);
     const request=propose('hom'),operation=fingerprint(request.intent);
     const credentials={operator:'c'.repeat(64),observer:'d'.repeat(64)};
@@ -548,7 +549,8 @@ test('native Control binds each coordinated witness to the signed operation and 
       witnesses[component]={body,...keys.approve(body)};
     }
     const {options}=nativeSettings(root,directory);
-    const server=promotionApi({...options,coordinationPool});
+    const exchange=homRequests({root,directory,keys,observation:fingerprint('test-host'),checkCurrent:options.checkCurrent});
+    const server=promotionApi({...options,coordinationPool,localOwner:true,homRequests:exchange});
     const url=await server.open();
     const headers={authorization:'Bearer '+credentials.operator};
     const submit=async role=>fetch(url+'/v1/promotions',{method:'POST',
@@ -558,10 +560,14 @@ test('native Control binds each coordinated witness to the signed operation and 
       const before=repositoryMatrix(root);
       write('pending',[{...request,witnesses:{...witnesses,rumo:witnesses.core}}]);
       assert.equal((await submit('operator')).status,409);
+      const rejected=await (await fetch(url+'/',{headers})).text();
+      assert.match(rejected,/Preparar pedido/);
+      assert.doesNotMatch(rejected,/action="\/promote"/);
       write('pending',[{...request,witnesses}]);
       assert.equal((await submit('observer')).status,403);
       const html=await (await fetch(url+'/',{headers})).text();
       assert.match(html,/Promoção coordenada/);
+      assert.doesNotMatch(html,/Preparar pedido|Baixar pedido/);
       assert.doesNotMatch(html,/PRIVATE KEY|witnesses|coordinationPool/);
       assert.deepEqual(repositoryMatrix(root),before);
       const response=await submit('operator');
@@ -583,4 +589,75 @@ test('native coordination refuses other identities, network sessions, product pr
   for(const change of [{role:'other'},{db:'other'},{port:5432},{local:false},{restricted:false},{isolated:false},{locked:false}]){
     await assert.rejects(probe(change),/unsafe-coordination-pool/);
   }
+});
+
+test('operator prepares one private HOM request, detects drift, and rejects an unsigned response',async t=>{
+  const {promotionApi}=await import('./promotion-api.mjs');
+  const {homRequests}=await import('./hom-request.mjs');
+  const {root,dev,composition}=laboratory(t);
+  writeFileSync(join(root,'.git/info/exclude'),'products/dev/\nproducts/hom/\n');
+  const directory=join(root,'../private');
+  mkdirSync(directory,{mode:0o700});
+  const keys={...laboratoryAuthority(),stage:'laboratory'},observation=fingerprint('observed');
+  let pending=[];
+  const credentials={operator:'a'.repeat(64),observer:'b'.repeat(64)};
+  const exchange=homRequests({root,directory,keys,observation,checkCurrent:()=>{}});
+  const server=promotionApi({root,keys,credentials,homRequests:exchange,localOwner:true,
+    pending:()=>pending,observe:()=>{throw Error('no witness')},coordinationPool:{connect(){throw Error('no writes')}}});
+  const url=await server.open();
+  const get=(path='/',role='operator')=>fetch(url+path,{headers:{authorization:'Bearer '+credentials[role]}});
+  const prepare=(id,role='operator',origin=url)=>fetch(url+'/prepare-hom',{method:'POST',redirect:'manual',
+    headers:{authorization:'Bearer '+credentials[role],origin},body:new URLSearchParams({id})});
+  try{
+    const before=repositoryMatrix(root),id=exchange.status(before).id;
+    const download='/v1/hom-requests/'+id;
+    assert.doesNotMatch(await (await get('/','observer')).text(),/Preparar pedido|Baixar pedido/);
+    assert.match(await (await get()).text(),/1 produto para homologar/);
+    assert.equal((await prepare(id,'observer')).status,403);
+    assert.equal((await prepare(id,'operator','http://invalid.test')).status,403);
+    assert.equal((await prepare('bad')).status,400);
+    assert.equal((await prepare('0'.repeat(64))).status,409);
+    assert.equal((await get(download)).status,409);
+    assert.equal(exchange.status(before).prepared,false);
+    const path=join(root,'products/hom/rumo/untracked');
+    writeFileSync(path,'local');
+    assert.equal((await prepare(id)).status,409);
+    rmSync(path);
+    assert.equal((await prepare(id)).status,303);
+    assert.equal((await prepare(id)).status,303);
+    assert.deepEqual(repositoryMatrix(root),before);
+    assert.equal((await get(download,'observer')).status,403);
+    const response=await get(download);
+    assert.equal(response.status,200);
+    assert.match(response.headers.get('content-disposition'),/attachment/);
+    const output=await response.text(),record=JSON.parse(output);
+    assert(!output.includes(root)&&!output.includes(credentials.operator)&&!output.includes('PRIVATE KEY'));
+    assert.equal(record.request.plan.component,'rumo');
+    assert.equal(record.request.plan.to,'hom');
+    assert.deepEqual(record.request.changes[0].files,['source']);
+    assert.equal(record.digest,fingerprint(record.request));
+    assert.equal(record.approved,false);
+    assert.equal(record.activated,false);
+    assert.deepEqual(pending,[]);
+    pending=[{intent:{stage:'laboratory',plan:record.request.plan}}];
+    const warning=await (await get()).text();
+    assert.match(warning,/Control não validou/);
+    assert.doesNotMatch(warning,/action="\/promote"/);
+    assert.equal((await get('/v1/repositories')).status,200);
+    const c=composition.components.find(c=>c.id==='core'),core=join(root,c.devCheckout);
+    writeFileSync(join(core,'revision'),'changed');git(core,'add','revision');git(core,'commit','-m','revision');
+    assert.equal((await get(download)).status,409);
+    const next=exchange.status(repositoryMatrix(root));
+    assert.notEqual(next.id,id);
+    assert.equal(next.prepared,false);
+    assert.equal((await prepare(next.id)).status,303);
+    const changed=await (await get('/v1/hom-requests/'+next.id)).json();
+    assert.deepEqual(changed.request.plan.steps.map(row=>row.component),['core','rumo']);
+    assert.equal(changed.request.plan.steps[1].source.commit,head(dev));
+    const file=join(directory,'hom-requests',next.id+'.json');
+    chmodSync(file,0o644);
+    assert.equal((await get('/v1/hom-requests/'+next.id)).status,409);
+    assert.match(await (await get()).text(),/permissões e a integridade/);
+    assert.equal((await get('/')).status,200);
+  }finally{await server.close()}
 });
