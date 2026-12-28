@@ -52,6 +52,7 @@ function host(id,port,stage){
           AND EXISTS(SELECT 1 FROM checklist_items i JOIN checklists k ON k.id=i.checklist_id
             WHERE i.card_id=c.id AND k.title='Prompts do Goal' AND NOT i.completed)`,[native.card,native.component]);
         ensure(rows.length===1,'missing-active-native-board-goal');
+        await requireDependenciesDelivered(db,native.card);
         await db.query('ROLLBACK');
         return rows[0];
       }
@@ -74,6 +75,27 @@ function host(id,port,stage){
     return (path,body,method,statusOnly)=>request(path,body,token,method,statusOnly);
   }
   return {inspect,authorize,email,runtime,map:parsePlanningMap(env.ORBIT_FORGE_CODEX_PROJECT_MAP)};
+}
+
+// The supervisor can advance before the Workspace API is promoted. Use
+// the installed dependency policy when present and honor existing links
+// on the earlier stable schema too. Both checks run in the origin snapshot.
+export async function requireDependenciesDelivered(db,card){
+  const {rows:[version]}=await db.query("SELECT to_regprocedure('workspace_pending_dependencies(uuid)') IS NOT NULL AS installed");
+  const pending=version.installed
+    ? 'SELECT 1 FROM workspace_pending_dependencies($1) LIMIT 1'
+    : `WITH RECURSIVE needed(id) AS (
+        SELECT depends_on_card_id FROM card_dependencies WHERE card_id=$1 AND kind IN ('mandatory','execution')
+        UNION
+        SELECT d.depends_on_card_id FROM needed n JOIN card_dependencies d ON d.card_id=n.id
+        WHERE d.kind IN ('mandatory','execution')
+      )
+      SELECT 1 FROM needed n JOIN cards c ON c.id=n.id JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id
+      WHERE c.id=$1 OR c.archived_at IS NOT NULL OR l.archived_at IS NOT NULL OR b.closed_at IS NOT NULL
+        OR NOT (c.completed OR COALESCE((SELECT bool_and(i.completed) FROM checklist_items i JOIN checklists k ON k.id=i.checklist_id
+          WHERE i.card_id=c.id AND k.title='Prompts do Goal'),false))
+      LIMIT 1`;
+  ensure((await db.query(pending,[card])).rows.length===0,'native-goal-dependencies-pending');
 }
 
 export async function nativeGoal(component,slug){
