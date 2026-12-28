@@ -7,8 +7,8 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { auditShared, execute, persistSharedPlan, reconcileShared, safePath } from './shared.mjs';
 
-function fixture(t) {
-  const root = mkdtempSync(resolve(tmpdir(), 'orbit-shared-'));
+function fixture(t, prefix = 'orbit-shared-') {
+  const root = mkdtempSync(resolve(tmpdir(), prefix));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(resolve(root, 'packages/core/src'), { recursive: true });
   mkdirSync(resolve(root, 'forge/app/src'), { recursive: true });
@@ -427,4 +427,44 @@ test('identical projection acceptance rejects divergent or missing copies', asyn
   rmSync(resolve(context.root, 'workspace/app/src/example.ts'));
   result = await reconcileShared(context, { changedFiles: [sourcePath], acceptIdenticalProjections: true });
   assert.ok(result.diagnostics.some(item => item.code === 'local-drift'));
+});
+
+test('isolated native release checks the full extracted product against its historical packages and keeps sync current', async t => {
+  const context = fixture(t, 'orbit-verification-');
+  const { root, config, pkg, metadata } = context;
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', ...args],
+    { cwd: root, encoding: 'utf8', stdio: 'pipe' }).trim();
+  git('init', '-q');
+  config.runtimes.push({ id: 'rumo', app: 'products/rumo/app' });
+  writeFileSync(resolve(root, 'orbit.workspace.json'), JSON.stringify(config));
+  await execute('shared', ['sync', '--write'], context);
+  git('add', '.');
+  git('commit', '-qm', 'extracted');
+  const baseline = git('rev-parse', 'HEAD');
+  const sourceTree = git('rev-parse', 'HEAD:products/rumo');
+  const source = resolve(root, '.git/extracted-packages');
+  mkdirSync(source);
+  git('--work-tree=' + source, 'restore', '--source=HEAD', '--worktree', '--', 'packages', 'orbit.workspace.json');
+  execFileSync('git', ['read-tree', baseline], { cwd: root, env: { ...process.env, GIT_INDEX_FILE: resolve(root, '.git/extraction-index') } });
+  writeFileSync(resolve(root, 'orbit.composition.lock.json'), JSON.stringify({ baseline, components: [{ id: 'rumo', sourceTree }] }));
+  pkg.version = '1.0.1';
+  metadata();
+  writeFileSync(resolve(root, 'packages/core/src/example.ts'), 'changed');
+  await execute('shared', ['sync', '--runtime', 'dev', '--write'], context);
+  git('add', '.');
+  git('commit', '-qm', 'new native version');
+  assert.equal((await execute('shared', ['check'], context)).ok, false);
+  const previous = process.env.ORBIT_VALIDATION_EXTRACTION;
+  t.after(() => {
+    if (previous === undefined) delete process.env.ORBIT_VALIDATION_EXTRACTION;
+    else process.env.ORBIT_VALIDATION_EXTRACTION = previous;
+  });
+  process.env.ORBIT_VALIDATION_EXTRACTION = JSON.stringify({ baseline, products: ['rumo'] });
+  assert.equal((await execute('shared', ['check'], context)).ok, true);
+  assert.equal((await execute('shared', ['sync'], context)).ok, false);
+  writeFileSync(resolve(root, 'products/rumo/app/src/example.ts'), 'edited');
+  await assert.rejects(execute('shared', ['check'], context));
+  git('restore', '--worktree', 'products/rumo');
+  writeFileSync(resolve(source, 'packages/core/src/example.ts'), 'edited');
+  await assert.rejects(execute('shared', ['check'], context));
 });

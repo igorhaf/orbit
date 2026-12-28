@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {buildCatalog} from '../tools/orbit/catalog.mjs';
-import {inspectShared} from '../tools/orbit/shared.mjs';
+import {inspectReleaseShared} from '../tools/orbit/shared.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const errors = [];
@@ -414,7 +414,7 @@ try {
     if (registered.has('rumo')) comparePluginSet('rumo', rumoPlugins, 'plugins comuns do Workspace sem wrappers próprios e capacidades de engenharia');
     if (registered.has('gastro-oceanica')) comparePluginSet('gastro-oceanica', gastroPlugins, 'Workspace menos capacidades de engenharia e plugins de domínio Gastro');
   } else errors.push('Workspace: catálogo registrado ausente para derivar as composições dos produtos');
-  const shared = inspectShared({root, config});
+  const shared = inspectReleaseShared({root, config});
   for (const diagnostic of shared.diagnostics) errors.push(`${diagnostic.path || diagnostic.package}: ${diagnostic.message}`);
   for (const projection of shared.projections) errors.push(`Projeção desatualizada: ${projection.path}`);
   for (const lock of shared.locks) errors.push(`Lock compartilhado desatualizado: ${lock.path}`);

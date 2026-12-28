@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -88,7 +88,44 @@ export function packageSnapshot(root, pkg) {
 }
 
 export function inspectShared({ root, config }, selected) {
-  const packages = config.sharedPackages.map(pkg => packageSnapshot(root, pkg));
+  return inspectProjections(root, config, selected, root);
+}
+
+// The exception is read-only and limited to whole, unmodified extraction trees.
+// Normal checks, sync, generation and the global DEV verification stay on latest.
+export function inspectReleaseShared(context, selected) {
+  const raw = process.env.ORBIT_VALIDATION_EXTRACTION;
+  if (!raw || selected) return inspectShared(context, selected);
+  const { root, config } = context;
+  const { baseline, products } = JSON.parse(raw);
+  const git = (...args) => execFileSync('/usr/bin/git', args, { cwd: root, encoding: 'utf8', stdio: 'pipe' }).trim();
+  if (!/^orbit-verification-[a-zA-Z0-9]+$/.test(basename(root)) || !/^[a-f0-9]{40}$/.test(baseline) ||
+      !Array.isArray(products) || !products.length || new Set(products).size !== products.length ||
+      !products.every(id => ['rumo', 'gastro-oceanica'].includes(id))) throw Error('Invalid extraction verification');
+  const lock = JSON.parse(git('show', 'HEAD:orbit.composition.lock.json'));
+  const source = resolve(root, '.git/extracted-packages');
+  if (realpathSync(source) !== source || lock.baseline !== baseline) throw Error('Wrong extraction baseline');
+  const isolated = { ...process.env, GIT_INDEX_FILE: resolve(root, '.git/extraction-index') };
+  execFileSync('/usr/bin/git', ['--work-tree=' + source, 'diff', '--exit-code', '--quiet', baseline, '--', 'packages', 'orbit.workspace.json'],
+    { cwd: root, env: isolated, stdio: 'pipe' });
+  const snapshot = JSON.parse(readFileSync(safePath(source, 'orbit.workspace.json')));
+  const runtimes = config.runtimes.filter(runtime => !products.includes(runtime.id));
+  const result = inspectShared({ root, config: { ...config, runtimes } });
+  result.extraction = { baseline, products, packages: snapshot.sharedPackages.map(({ id, version }) => ({ id, version })) };
+  for (const id of products) {
+    const path = 'products/' + id;
+    const tree = git('rev-parse', baseline + ':' + path);
+    if (tree !== git('rev-parse', 'HEAD:' + path) || !lock.components.some(c => c.id === id && c.sourceTree === tree) ||
+        !config.runtimes.some(r => r.id === id && r.app === path + '/app')) throw Error('Wrong extracted product ' + id);
+    git('diff', '--exit-code', 'HEAD', '--', path);
+    const pinned = inspectProjections(root, { ...config, sharedPackages: snapshot.sharedPackages }, id, source);
+    for (const key of ['diagnostics', 'projections', 'locks', 'projectionStates']) result[key].push(...pinned[key]);
+  }
+  return result;
+}
+
+function inspectProjections(root, config, selected, packageRoot) {
+  const packages = config.sharedPackages.map(pkg => packageSnapshot(packageRoot, pkg));
   const runtimes = selected ? config.runtimes.filter(runtime => runtime.id === selected) : config.runtimes;
   if (!runtimes.length) throw new Error(`Unknown runtime: ${selected}`);
   const diagnostics = [], projections = [], locks = [], projectionStates = [];
@@ -421,8 +458,8 @@ export async function execute(command, args, context) {
   const unknown = args.slice(1).filter((arg, index) => arg !== '--write' && arg !== '--runtime' && args[index] !== '--runtime');
   if (unknown.length) throw new Error(`Unknown shared arguments: ${unknown.join(' ')}`);
   if (operation === 'check' && args.includes('--write')) throw new Error('Use shared sync --write to update projections.');
-  const state = inspectShared(context, selected);
-  const result = { operation, written: false, ok: state.diagnostics.length === 0 && state.projections.length === 0 && state.locks.length === 0, packages: state.packages.map(({ files, ...pkg }) => ({ ...pkg, fileCount: files.length })), updates: state.projections.map(({ path, package: owner }) => ({ path, package: owner })), locks: state.locks.map(item => item.path), diagnostics: state.diagnostics };
+  const state = operation === 'check' ? inspectReleaseShared(context, selected) : inspectShared(context, selected);
+  const result = { operation, ...(state.extraction ? { extraction: state.extraction } : {}), written: false, ok: state.diagnostics.length === 0 && state.projections.length === 0 && state.locks.length === 0, packages: state.packages.map(({ files, ...pkg }) => ({ ...pkg, fileCount: files.length })), updates: state.projections.map(({ path, package: owner }) => ({ path, package: owner })), locks: state.locks.map(item => item.path), diagnostics: state.diagnostics };
   if (operation === 'sync' && args.includes('--write')) {
     if (state.diagnostics.length) throw new Error(state.diagnostics.map(item => `${item.path || item.package}: ${item.message}`).join('\n'));
     for (const entry of [...state.projections, ...state.locks]) atomic(safePath(context.root, entry.path), entry.contents);

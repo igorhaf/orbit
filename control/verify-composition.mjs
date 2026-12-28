@@ -3,7 +3,7 @@ import {originalRoots,stableRoots} from '../tools/orbit/stable-sources.mjs';
 // Materialize the five pinned trees privately for the existing two-stage gate.
 // Never install a candidate into a running product or issue a release receipt.
 import {execFileSync} from 'node:child_process';
-import {lstatSync,mkdtempSync,readFileSync,realpathSync,rmSync,statfsSync} from 'node:fs';
+import {lstatSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,rmSync,statfsSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {layout,repositoryMatrix,verifyInitialComposition} from './inventory.mjs';
 
@@ -51,7 +51,30 @@ export function assemble(dir,root,storage,composition,matrix,stage){
   return {stage,supervisor:supervisor.commit,tree,selected};
 }
 
-export function runCompatibilityGate(dir,{output='inherit'}={}){
+// During extraction, an unchanged external product still ships the exact
+// package set of the monorepo revision from which its Git tree was extracted.
+export function prepareExtractionSources(dir,receipt,baseline){
+  requireState(realpathSync(dir)===dir&&dirname(dir)===dirname(root)&&
+    dir.startsWith(join(dirname(root),'orbit-verification-'))&&dir!==root,'disposable-gate-required');
+  const lock=JSON.parse(readFileSync(join(dir,'orbit.composition.lock.json')));
+  requireState(lock.baseline===baseline&&/^[a-f0-9]{40}$/.test(baseline),'invalid-extraction-baseline');
+  const pinned=receipt.selected.filter(row=>!nativeComponents.includes(row.id)&&
+    lock.components.some(c=>c.id===row.id&&c.commit===row.commit&&c.sourceTree===row.tree));
+  if(!pinned.length)return;
+  git(dir,'fetch','-q','--no-tags','--depth=1',root,baseline);
+  for(const row of pinned)requireState(git(dir,'rev-parse',baseline+':'+row.path)===row.tree,'wrong-extraction-tree');
+  const sources=join(dir,'.git','extracted-packages');
+  mkdirSync(sources,{mode:0o700});
+  requireState(!/^(120000|160000) /m.test(git(dir,'ls-tree','-r',baseline,'--','packages','orbit.workspace.json')),
+    'nonphysical-extraction-source');
+  const extract=(...args)=>execFileSync('/usr/bin/git',['--work-tree='+sources,...args],
+    {cwd:dir,env:{...env,GIT_INDEX_FILE:join(dir,'.git','extraction-index')},stdio:'pipe'});
+  extract('read-tree',baseline);
+  extract('restore','--source='+baseline,'--worktree','--','packages','orbit.workspace.json');
+  return {baseline,products:pinned.map(row=>row.id)};
+}
+
+export function runCompatibilityGate(dir,{output='inherit',extraction}={}){
   requireState(dir!==root&&realpathSync(dir)===dir&&
     (dirname(dir)===dirname(root)&&dir.startsWith(join(dirname(root),'orbit-verification-'))||
       dirname(dirname(dir))===dirname(root)&&dirname(dir).startsWith(join(dirname(root),'.orbit-split-'))&&
@@ -74,12 +97,12 @@ export function runCompatibilityGate(dir,{output='inherit'}={}){
     }
   }
   execFileSync(process.execPath,['tools/orbit/cli.mjs','core','verify','--run','--no-receipt'],
-    {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:['ignore',output,'inherit'],timeout:1800000});
+    {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir,...(extraction?{ORBIT_VALIDATION_EXTRACTION:JSON.stringify(extraction)}:{})},stdio:['ignore',output,'inherit'],timeout:1800000});
 }
 
 export function verifyComposition(stage,{registry=false,nativeTarget}={}){
   requireState(['dev','hom','prod'].includes(stage),'select-dev-hom-or-prod');
-  verifyInitialComposition(root);
+  const {baseline}=verifyInitialComposition(root);
   const {storage,composition}=layout(root);
   const before=repositoryMatrix(root);
   const disk=statfsSync(dirname(root));
@@ -93,11 +116,12 @@ export function verifyComposition(stage,{registry=false,nativeTarget}={}){
       row.stage===(nativeComponents.includes(row.component)?stage:nativeTarget))
       .map(row=>row.component==='supervisor'?row:{...row,stage}):before;
     const receipt=assemble(dir,root,storage,composition,source,stage);
-    if(nativeTarget)Object.assign(receipt,{scope:'orbita',target:nativeTarget});
+    if(nativeTarget)Object.assign(receipt,{scope:'orbita',target:nativeTarget,
+      extraction:prepareExtractionSources(dir,receipt,baseline)});
     console.log(JSON.stringify(receipt));
     if(registry)execFileSync(process.execPath,['tools/orbit/architecture/generate-diagrams.mjs','--check-projection'],
       {cwd:dir,env:{...env,HOME:dir,TMPDIR:dir},stdio:'inherit',timeout:30000});
-    runCompatibilityGate(dir);
+    runCompatibilityGate(dir,{extraction:receipt.extraction});
     requireState(!git(dir,'status','--porcelain','--untracked-files=no'),'modified-validation-source');
     requireState(JSON.stringify(before)===JSON.stringify(repositoryMatrix(root)),'changed-references');
     return {...receipt,verification:'passed',activated:false};
