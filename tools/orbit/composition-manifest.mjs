@@ -22,8 +22,8 @@ export function validateComposition(manifest) {
   if (manifest?.schemaVersion !== 1 || manifest.repository?.id !== 'orbit' ||
       manifest.repository.branch !== 'main' || manifest.repository.remote !== 'origin' ||
       manifest.repository.role !== 'supervisor-and-bios') throw new Error('Contrato do repositório principal inválido');
-  if (!Array.isArray(manifest.components) || manifest.components.length !== 5) throw new Error('Inventário de componentes incompleto');
-  const bindings = {workspace:'orbit',forge:'orbit-dev',core:'core','gastro-oceanica':'gastro-oceanica',rumo:'rumo'};
+  if (!Array.isArray(manifest.components) || manifest.components.length !== 3) throw new Error('Inventário de componentes incompleto');
+  const bindings = {workspace:'orbit',forge:'orbit-dev',core:'core'};
   const ids = new Set(),environments = new Set();
   for (const component of manifest.components) {
     if (!safeName.test(component.id) || ids.has(component.id)) throw new Error('Identidade de componente inválida ou duplicada');
@@ -40,8 +40,8 @@ export function validateComposition(manifest) {
     if (!branches || expectedStages.some(stage => branches[stage] !== (stage === 'prod' ? component.id : `${component.id}-${stage === 'hom' ? 'hom' : 'dev'}`)))
       throw new Error(`Branches incompatíveis em ${component.id}`);
   }
-  if (['workspace','forge','core','gastro-oceanica','rumo'].some(id => !ids.has(id))) throw new Error('Componentes exigidos ausentes');
-  if (JSON.stringify([...environments].sort()) !== JSON.stringify(['core','gastro-oceanica','orbit','orbit-dev','rumo']))
+  if (['workspace','forge','core'].some(id => !ids.has(id))) throw new Error('Componentes exigidos ausentes');
+  if (JSON.stringify([...environments].sort()) !== JSON.stringify(['core','orbit','orbit-dev']))
     throw new Error('Mapeamento de projetos de ambiente divergente');
   const dispatch=manifest.dispatch;
   if (dispatch?.surface !== 'workspace' || dispatch.executor !== 'forge' || dispatch.hostStage !== 'prod' ||

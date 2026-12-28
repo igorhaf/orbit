@@ -102,7 +102,7 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
           /^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(req.headers['content-type']),403);
         const form=new URLSearchParams(await readBody(req));
         const slot=form.get('slot'),action=form.get('action'),pin=form.get('pin');
-        check(/^(workspace|forge|gastro-oceanica|rumo)-(dev|hom)$/.test(slot)&&
+        check(/^(workspace|forge)-(dev|hom)$/.test(slot)&&
           ['plan','prepare','apply'].includes(action)&&(action!=='prepare'||slot.startsWith('workspace-'))&&
           (action==='plan'?form.size===2:form.size===3&&hex.test(pin)),400);
         check(!busy,423);

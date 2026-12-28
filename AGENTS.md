@@ -226,3 +226,9 @@ A BIOS pode iniciar em consulta. Na instalação pessoal, o proprietário pode s
 ## Quadros do Workspace e promoção por etapa
 
 No Workspace, quadros de projeto permanecem acessíveis. Não ofereça fechamento, arquivamento ou reabertura de quadros. Listas e cartões mantêm o arquivamento próprio. Um quadro travado sinaliza que a promoção do produto aguarda as revisões nativas da Orbita no destino. Para DEV → HOM, Core, Forge e Workspace devem estar em HOM nas revisões de DEV. Para HOM → PROD, os três devem estar em PROD nas revisões homologadas. Cada componente nativo avança de forma independente para evitar espera circular. O supervisor revalida a matriz Git antes da promoção. Igualdade de revisões não dispensa aprovação, compatibilidade ou homologação.
+
+## Reinicialização nativa de 28/12/2026
+
+A composição ativa é a do supervisor na main e dos três repositórios Core, Forge e Workspace em products. Cada repositório tem a branch estável com o nome do componente e as branches com sufixos -dev e -hom. A referência de fábrica em orbit.composition.lock.json registra o ponto inicial sincronizado. Alterações seguintes seguem o fluxo de Goal em DEV e promoção por etapa. Core permanece sem banco. Control e BIOS pertencem ao supervisor.
+
+O diretório backup é privado e fica fora de Git, descoberta, indexação, contexto e execução. Os produtos retirados, seus serviços e plugins exclusivos ficam arquivados. Não repopule quadros, cartões, documentos, históricos ou projetos a partir dos arquivos arquivados. Os usuários mantêm o acesso e criam o conteúdo pela interface. Na ausência de documentação histórica, consulte os manifestos, contratos e configurações ativos.

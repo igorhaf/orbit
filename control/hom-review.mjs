@@ -20,7 +20,7 @@ export function matchCompatibility(receipt,report,matrix){
     receipt.compatibility.logSha256===receipt.evidence['sync-composition.log']&&
     report.verification==='passed'&&report.activated===false&&report.stage==='dev'&&
     report.supervisor===receipt.supervisor&&report.tree===receipt.compatibility.tree&&
-    dev.length===5&&report.selected.length===dev.length&&dev.every(row=>report.selected.some(source=>
+    dev.length===3&&report.selected.length===dev.length&&dev.every(row=>report.selected.some(source=>
       source.id===row.component&&source.commit===row.commit&&source.tree===row.tree)),'dev-compatibility-drift');
   return {supervisor:report.supervisor,tree:report.tree,log:receipt.compatibility.logSha256,
     sameSupervisor:report.supervisor===matrix[0].commit};

@@ -93,7 +93,7 @@ export function nativeSettings(root,directory){
       journal:deploymentJournal(root)});
   }
   async function trafficService(component,signals,report){
-    requireState(['workspace','forge','rumo','gastro-oceanica'].includes(component),'invalid-traffic-product');
+    requireState(['workspace','forge'].includes(component),'invalid-traffic-product');
     function select(){
       const entry=readPrivateJson(directory,'traffic-'+component+'.json',512);
       requireState(Object.keys(entry).length===1&&typeof entry.operation==='string'&&

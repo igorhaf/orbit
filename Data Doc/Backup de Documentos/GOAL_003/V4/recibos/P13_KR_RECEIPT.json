@@ -1,8 +1,0 @@
-{
-  "record": "Data Doc/Knowledge Records/shared/credential-migration-recovery/a4148ad6e2d58ca86c86f45fc1184a987490ad323e211f3888f2c0d8b99ca3c3.json",
-  "digest": "a4148ad6e2d58ca86c86f45fc1184a987490ad323e211f3888f2c0d8b99ca3c3",
-  "revision": 2,
-  "checkHash": "274483995203530ad272525f81283eec0076d7687c2eb333ed186954fb6a4a91",
-  "reviewStatus": "approved",
-  "scope": "A prova usa PostgreSQL descartável e HTTP local com dados sintéticos."
-}

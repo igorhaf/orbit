@@ -24,7 +24,8 @@
           "path": "products/hom/workspace",
           "branch": "workspace-hom"
         }
-      ]
+      ],
+      "factoryCommit": "428e52eb2cf75aab3f84c5b1b53368da3148b908"
     },
     {
       "id": "forge",
@@ -48,7 +49,8 @@
           "path": "products/hom/forge",
           "branch": "forge-hom"
         }
-      ]
+      ],
+      "factoryCommit": "61e174abd60ad99ad49e4bf837ee91796f2d2143"
     },
     {
       "id": "core",
@@ -72,55 +74,8 @@
           "path": "products/hom/core",
           "branch": "core-hom"
         }
-      ]
-    },
-    {
-      "id": "gastro-oceanica",
-      "branches": {
-        "dev": "gastro-oceanica-dev",
-        "hom": "gastro-oceanica-hom",
-        "prod": "gastro-oceanica"
-      },
-      "remote": null,
-      "commit": "2bf35a6b8ef0570b5bccf0852974349efb1ab69f",
-      "sourceTree": "ee21ac12c09109e23aa080050ffa25d671ca94cb",
-      "historyCommits": 71,
-      "mounts": [
-        {
-          "stage": "dev",
-          "path": "products/dev/gastro-oceanica",
-          "branch": "gastro-oceanica-dev"
-        },
-        {
-          "stage": "hom",
-          "path": "products/hom/gastro-oceanica",
-          "branch": "gastro-oceanica-hom"
-        }
-      ]
-    },
-    {
-      "id": "rumo",
-      "branches": {
-        "dev": "rumo-dev",
-        "hom": "rumo-hom",
-        "prod": "rumo"
-      },
-      "remote": null,
-      "commit": "ab7aa4ae2686242d271032baa63922a0daf3ac65",
-      "sourceTree": "357e3193f23e06294b4b90d825b9f455c9dbff55",
-      "historyCommits": 71,
-      "mounts": [
-        {
-          "stage": "dev",
-          "path": "products/dev/rumo",
-          "branch": "rumo-dev"
-        },
-        {
-          "stage": "hom",
-          "path": "products/hom/rumo",
-          "branch": "rumo-hom"
-        }
-      ]
+      ],
+      "factoryCommit": "99f8f87d61d4189c4a4569a78f92a4efeca056ef"
     }
   ]
 }

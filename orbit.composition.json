@@ -14,9 +14,15 @@
       "checkout": "products/workspace",
       "devCheckout": "products/dev/workspace",
       "homCheckout": "products/hom/workspace",
-      "sourceRoots": ["workspace/app"],
+      "sourceRoots": [
+        "workspace/app"
+      ],
       "projectEnvironmentId": "orbit",
-      "branches": {"dev": "workspace-dev", "hom": "workspace-hom", "prod": "workspace"},
+      "branches": {
+        "dev": "workspace-dev",
+        "hom": "workspace-hom",
+        "prod": "workspace"
+      },
       "remote": "git@github.com:igorhaf/workspace.git",
       "runtime": "prod",
       "state": "planned"
@@ -27,9 +33,15 @@
       "checkout": "products/forge",
       "devCheckout": "products/dev/forge",
       "homCheckout": "products/hom/forge",
-      "sourceRoots": ["forge/app"],
+      "sourceRoots": [
+        "forge/app"
+      ],
       "projectEnvironmentId": "orbit-dev",
-      "branches": {"dev": "forge-dev", "hom": "forge-hom", "prod": "forge"},
+      "branches": {
+        "dev": "forge-dev",
+        "hom": "forge-hom",
+        "prod": "forge"
+      },
       "remote": "git@github.com:igorhaf/forge.git",
       "runtime": "dev",
       "state": "planned"
@@ -40,39 +52,19 @@
       "checkout": "products/core",
       "devCheckout": "products/dev/core",
       "homCheckout": "products/hom/core",
-      "sourceRoots": ["packages/orbit-core"],
+      "sourceRoots": [
+        "packages/orbit-core"
+      ],
       "projectEnvironmentId": "core",
-      "branches": {"dev": "core-dev", "hom": "core-hom", "prod": "core"},
+      "branches": {
+        "dev": "core-dev",
+        "hom": "core-hom",
+        "prod": "core"
+      },
       "remote": "git@github.com:igorhaf/core.git",
       "runtime": null,
       "state": "planned",
       "kind": "validation-source"
-    },
-    {
-      "id": "gastro-oceanica",
-      "repository": "gastro-oceanica",
-      "checkout": "products/gastro-oceanica",
-      "devCheckout": "products/dev/gastro-oceanica",
-      "homCheckout": "products/hom/gastro-oceanica",
-      "sourceRoots": ["products/gastro-oceanica"],
-      "projectEnvironmentId": "gastro-oceanica",
-      "branches": {"dev": "gastro-oceanica-dev", "hom": "gastro-oceanica-hom", "prod": "gastro-oceanica"},
-      "remote": "git@github.com:igorhaf/gastro-oceanica.git",
-      "runtime": "gastro-oceanica",
-      "state": "planned"
-    },
-    {
-      "id": "rumo",
-      "repository": "rumo",
-      "checkout": "products/rumo",
-      "devCheckout": "products/dev/rumo",
-      "homCheckout": "products/hom/rumo",
-      "sourceRoots": ["products/rumo"],
-      "projectEnvironmentId": "rumo",
-      "branches": {"dev": "rumo-dev", "hom": "rumo-hom", "prod": "rumo"},
-      "remote": "git@github.com:igorhaf/rumo.git",
-      "runtime": "rumo",
-      "state": "planned"
     }
   ],
   "dispatch": {
@@ -80,9 +72,28 @@
     "executor": "forge",
     "hostStage": "prod",
     "targetStage": "dev",
-    "nativeComponents": ["core", "forge", "workspace"],
-    "goal": {"writeScope": "goal-branch", "baseStages": ["dev", "hom"], "integrationStage": "dev"},
+    "nativeComponents": [
+      "core",
+      "forge",
+      "workspace"
+    ],
+    "goal": {
+      "writeScope": "goal-branch",
+      "baseStages": [
+        "dev",
+        "hom"
+      ],
+      "integrationStage": "dev"
+    },
     "homologation": "validation-only"
   },
-  "promotion": {"authority": "control", "path": ["dev", "hom", "prod"], "approvalRequired": true}
+  "promotion": {
+    "authority": "control",
+    "path": [
+      "dev",
+      "hom",
+      "prod"
+    ],
+    "approvalRequired": true
+  }
 }

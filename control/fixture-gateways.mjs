@@ -69,7 +69,7 @@ export async function withSignedGateways({workspace,forge,source,db,actor,owner,
     const extra=cards?2*results.length:1;
     assert.equal(await count(db.pool,'workspace_codex_gateway_nonces'),2*results.length+extra);
     // Each write is separately reauthorized before Git creates its branch.
-    if(goals)assert.deepEqual(results.filter(row=>row.isolatedWrite).map(row=>row.id).sort(),['core','forge','gastro-oceanica','rumo','workspace']);
+    if(goals)assert.deepEqual(results.filter(row=>row.isolatedWrite).map(row=>row.id).sort(),['core','forge','workspace']);
     assert.equal(await count(source,'forge_run_gateway_nonces'),4*results.length+extra+(goals?results.length:0));
     return results;
   }finally{

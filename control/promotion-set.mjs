@@ -8,7 +8,7 @@ import {requireNativeStages} from './board-promotions.mjs';
 import {nativeComponents} from '../tools/orbit/composition-manifest.mjs';
 
 export const setSchema='orbit.product-promotion-set/1';
-const order=[...nativeComponents,'gastro-oceanica','rumo'];
+const order=[...nativeComponents];
 export {pendingSet} from './inventory.mjs';
 function advance(matrix,{component,to,source}){
   return matrix.map(r=>r.component===component&&r.stage===to?{...r,commit:source.commit,tree:source.tree}:r);

@@ -1,5 +1,5 @@
 project:
-  name: Orbita Monorepo
+  name: Orbita
   type: software
 
 default_executor: codex
@@ -17,9 +17,6 @@ agent_resolution:
     - agent: forge-reviewer
       action: review-code
       keywords: [governança, contexto]
-      knowledge:
-        reference: shared/context-governance
-        terms: [Bridge, autorização]
 execution_recovery:
   max_attempts: 4
   specialists:
@@ -36,27 +33,7 @@ token_budget:
 rules:
   - coding
   - git
-knowledge:
-  - architecture
-knowledge_retrieval:
-  graph: true
-  functional_catalog: true
-  files:
-    - README.md
-    - docs/README.md
-    - docs/project/overview.md
-  relations:
-    - from: file:README.md
-      to: file:docs/README.md
-      kind: depends_on
-    - from: file:README.md
-      to: file:docs/project/overview.md
-      kind: depends_on
-  records:
-    - shared/knowledge-reconciliation
-    - shared/integrated-execution-read
-    - shared/context-governance
-    - shared/deterministic-efficiency
+knowledge: []
 plugins:
   - filesystem
   - local-tools
@@ -67,32 +44,11 @@ permissions:
 require_write_scope: true
 
 project_context:
-  architecture_decisions:
-    - docs/project/MONOREPO.md
-    - docs/acceleration/DECISIONS.md
-  business_rules:
-    - docs/product-environment-board-plan.md
   contracts:
-    - packages/orbit-core/src/plugins/contract.ts
-    - packages/orbit-core/src/execution/types.ts
-  dependencies:
-    - forge/app/apps/api/package.json
-    - forge/app/apps/web/package.json
-    - packages/orbit-core/package.json
-    - packages/orbit-ui/package.json
-  documentation:
-    - README.md
-    - docs/project/overview.md
-  features:
-    - docs/product-environment-board-plan.md
-  technology:
-    - forge/app/apps/api/package.json
-    - forge/app/apps/web/package.json
+    - orbit.composition.json
   versions:
-    - packages/orbit-core/package.json
-    - packages/orbit-ui/package.json
+    - package.json
 
-# Optional, actor-requested review handled by the prompt orchestrator.
 prompt_collaboration:
   reviewers: [forge-reviewer, qa]
   max_input: 12000

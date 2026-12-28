@@ -51,7 +51,7 @@ export function repositoryMatrix(root=supervisorRoot){
 export function verifiedDev(approved,matrix){
   const rows=matrix.filter(r=>r.stage==='dev');
   return approved.schemaVersion===1&&approved.stage==='dev'&&approved.compatibility?.status==='passed'&&
-    rows.length===5&&approved.components.length===rows.length&&rows.every(row=>approved.components.some(pin=>
+    rows.length===3&&approved.components.length===rows.length&&rows.every(row=>approved.components.some(pin=>
       pin.id===row.component&&pin.commit===row.commit&&pin.tree===row.tree&&pin.branch===row.branch));
 }
 

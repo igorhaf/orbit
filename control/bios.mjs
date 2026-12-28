@@ -4,7 +4,7 @@ import {promotionStatus} from './board-promotions.mjs';
 import {repositoryMatrix,pendingSet} from './inventory.mjs';
 
 const styles=readFileSync(new URL('./bios.css',import.meta.url),'utf8');
-const names={core:'Core',forge:'Forge',workspace:'Workspace','gastro-oceanica':'Gastro Oceânica',rumo:'Rumo'};
+const names={core:'Core',forge:'Forge',workspace:'Workspace'};
 const routes={hom:'DEV → HOM',prod:'HOM → PROD'};
 const destinations={hom:'homologação',prod:'produção'};
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');

@@ -63,7 +63,7 @@ function source(plan,sqlDir,receipt){
   const approved=JSON.parse(bytes);
   const pin=approved.components.find(c=>c.id===component);
   const allowed=stage==='dev'?verifiedDev(approved,repositoryMatrix())&&pin?.commit===commit&&pin.tree===plan.tree:
-    approvedHom(repo,plan,pin?.commit);
+    approvedHom(repo,plan,pin?.factoryCommit ?? pin?.commit);
   check(allowed&&text('rev-parse','refs/heads/'+plan.branch)===commit&&text('rev-parse',commit+'^{tree}')===plan.tree,'unverified-stage-revision');
   for(const name of ['migrations.ts','migration-equivalence.ts']){
     const bytes=git('show',commit+':'+path+'src/'+name);

@@ -12,8 +12,6 @@ const configRoot = resolve(process.env.ORBIT_NATIVE_CONFIG_DIR || join(process.e
 const runtimes = {
   orbit: { manifestId: 'prod', configId: 'orbit', component: 'workspace' },
   'orbit-dev': { manifestId: 'dev', configId: 'orbit-dev', component: 'forge' },
-  rumo: { manifestId: 'rumo', component: 'rumo', database: 'orbit_rumo' },
-  'gastro-oceanica': { manifestId: 'gastro-oceanica', component: 'gastro-oceanica', database: 'orbit_gastro_oceanica' },
   safdoulas: { manifestId: 'safdoulas', configId: 'safdoulas' },
   suinda: { manifestId: 'suinda', configId: 'suinda' },
 };

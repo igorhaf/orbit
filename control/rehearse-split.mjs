@@ -54,7 +54,7 @@ export function splitWorkspace(config,components){
     check(Object.hasOwn(roots,c.id)&&isDeepStrictEqual(c.sourceRoots,[roots[c.id]])&&c.checkout==='products/'+c.id,'unexpected-source-'+c.id);
     moves.set(roots[c.id],c.checkout);
   }
-  check(moves.size===5,'incomplete-split');
+  check(moves.size===3,'incomplete-split');
   let changed=0;
   const projected=JSON.parse(JSON.stringify(config),(key,value)=>{
     if(typeof value==='string'&&['app','path'].includes(key)){

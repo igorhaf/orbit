@@ -1,6 +1,6 @@
 import {nativeComponents} from '../tools/orbit/composition-manifest.mjs';
 import {originalRoots,stableRoots} from '../tools/orbit/stable-sources.mjs';
-// Materialize the five pinned trees privately for the existing two-stage gate.
+// Materialize the three pinned trees privately for the existing two-stage gate.
 // Never install a candidate into a running product or issue a release receipt.
 import {execFileSync} from 'node:child_process';
 import {lstatSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,rmSync,statfsSync} from 'node:fs';
@@ -83,7 +83,7 @@ export function runCompatibilityGate(dir,{output='inherit',extraction}={}){
   // packages and locks must match the already installed native toolchain.
   const roots=stableRoots(JSON.parse(readFileSync(join(dir,'orbit.workspace.json'))));
   const installed=stableRoots(JSON.parse(readFileSync(join(root,'orbit.workspace.json'))));
-  for(const id of ['forge','gastro-oceanica']){
+  for(const id of ['forge']){
     const suffix=id==='forge'?'':'/app';
     const app=roots[id]+suffix,source=installed[id]+suffix;
     for(const name of ['package-lock.json','package.json','apps/api/package.json','apps/web/package.json']){

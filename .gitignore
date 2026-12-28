@@ -69,3 +69,8 @@ products/gastro-oceanica/data/*
 # Independent product worktrees. Their refs live outside the supervisor.
 /products/dev/
 /products/hom/
+
+/backup/
+/products/core/
+/products/workspace/
+/products/forge/

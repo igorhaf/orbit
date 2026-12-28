@@ -1,9 +1,0 @@
-{
-  "ok": true,
-  "promotedFiles": 313,
-  "unpromotedIdenticalFiles": [],
-  "divergentFiles": [],
-  "productSpecificFiles": [],
-  "missingInSomeRuntime": [],
-  "policy": "Only proven identical generic sources can be promoted automatically. Differences are preserved explicitly; this audit does not prove behavioral equivalence."
-}

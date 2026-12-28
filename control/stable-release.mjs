@@ -48,10 +48,10 @@ export function stableSources(directory=root){
 export function resolveStableRelease(snapshot,hosts,proof,keys,confirmTag,now=Date.now()){
   const {registry,targets}=snapshot;
   const channels=targets.filter(t=>!['supervisor','core'].includes(t.id)).flatMap(t=>['api','web'].map(c=>t.id+'/'+c)).sort();
-  requireState(targets.length===6&&new Set(targets.map(t=>t.id)).size===6&&channels.length===8&&
+  requireState(targets.length===4&&new Set(targets.map(t=>t.id)).size===4&&channels.length===4&&
     targets[0].id==='supervisor'&&targets[0].branch==='main'&&targets[0].repository==='orbit'&&
     isDeepStrictEqual(hosts.map(h=>h.component+'/'+h.channel).sort(),channels)&&
-    hosts.every(h=>hex.test(h.identity))&&new Set(hosts.map(h=>h.identity)).size===8,'incomplete-live-observation');
+    hosts.every(h=>hex.test(h.identity))&&new Set(hosts.map(h=>h.identity)).size===4,'incomplete-live-observation');
   if(!proof)return {status:'unproven',reason:'global-release-evidence-required',baseline:null};
   const {receipts,observation}=proof;
   const body=observation?.body;

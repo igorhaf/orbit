@@ -28,7 +28,7 @@ export function stagePlans(composition,runtimes,matrix,roots=originalRoots){
       check(c.runtime===null&&c.kind==='validation-source','core-cannot-run');
       continue;
     }
-    const expected={workspace:'prod',forge:'dev',rumo:'rumo','gastro-oceanica':'gastro-oceanica'}[c.id];
+    const expected={workspace:'prod',forge:'dev'}[c.id];
     const r=runtimes.find(item=>item.id===c.runtime);
     check(expected&&r&&r.id===expected&&!ids.has(r.id),'invalid-stage-runtime');
     ids.add(r.id);
@@ -46,7 +46,7 @@ export function stagePlans(composition,runtimes,matrix,roots=originalRoots){
         namespace:stage==='dev'?'DEV':'HOMOLOG'});
     }
   }
-  check(result.length===8,'incomplete-runtime-matrix');
+  check(result.length===4,'incomplete-runtime-matrix');
   return result;
 }
 export function plans(matrix=repositoryMatrix(root)){
@@ -85,7 +85,7 @@ export function requiresCatalogMigration(plan){
 // Application keys and service activation are separate operator actions.
 export function stageEnvironment(plan,kind,base=stageBase){
   check(['web','api'].includes(kind)&&plan.stage!=='prod'&&['dev','hom'].includes(plan.stage)&&
-    ['workspace','forge','rumo','gastro-oceanica'].includes(plan.component)&&plan.slot===plan.component+'-'+plan.stage,'invalid-stage');
+    ['workspace','forge'].includes(plan.component)&&plan.slot===plan.component+'-'+plan.stage,'invalid-stage');
   const home=join(base,plan.slot),origin='http://127.0.0.1:'+plan.apiPort;
   const shared={PATH:'/usr/bin:/bin',HOME:join(home,'home'),TMPDIR:join(home,'tmp'),ORBIT_ROOT_DIR:join(home,'data'),
     NODE_ENV:'development',ORBIT_ENV:'development',DOTENV_CONFIG_PATH:'/dev/null',ORBIT_ALLOW_EXTERNAL_AUTOMATION:'false',
@@ -99,6 +99,5 @@ export function stageEnvironment(plan,kind,base=stageBase){
       ORBIT_COMPATIBILITY_REPORT:join(shared.ORBIT_ROOT_DIR,'workspace/data/config/runtime-compatibility.json'),
       ORBIT_PLATFORM_MAINTENANCE_FILE:join(shared.ORBIT_ROOT_DIR,'workspace/data/config/.platform-maintenance.json')
     }:{}),
-    DATABASE_URL:'postgresql://'+plan.role+'@localhost:'+plan.pgPort+'/'+plan.database+'?host='+socket,
-    ...(['rumo','gastro-oceanica'].includes(plan.component)?{ORBIT_PRODUCT:plan.component}:{})};
+    DATABASE_URL:'postgresql://'+plan.role+'@localhost:'+plan.pgPort+'/'+plan.database+'?host='+socket,};
 }

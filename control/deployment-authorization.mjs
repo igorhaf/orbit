@@ -17,7 +17,7 @@ const hash=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 export function deploymentJournal(root){
   const {storage}=layout(root);
   return (plan,operation)=>{
-    requireState(hash(operation)&&['workspace','forge','rumo','gastro-oceanica'].includes(plan.component),'invalid-switch');
+    requireState(hash(operation)&&['workspace','forge'].includes(plan.component),'invalid-switch');
     const repo=join(storage,plan.component+'.git');
     const marker='orbit-traffic.pending',path=join(repo,marker);
     const receipt=join(repo,'orbit-traffic-'+operation+'.json');
@@ -43,7 +43,7 @@ export function deploymentAuthorizer({root,keys,pending,observe}){
   return (plan,operation)=>{
     const {component,previous,next}=plan;
     requireState(hash(operation)&&plan.schema==='orbit.traffic-switch/1'&&
-      ['workspace','forge','rumo','gastro-oceanica'].includes(component),'invalid-switch');
+      ['workspace','forge'].includes(component),'invalid-switch');
     const requests=pending().filter(row=>fingerprint(row.intent)===operation);
     requireState(requests.length===1,'withdrawn-deployment');
     const {intent,approval,control,manifest}=requests[0];

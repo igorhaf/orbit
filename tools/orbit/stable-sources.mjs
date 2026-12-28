@@ -4,10 +4,9 @@ import {readFileSync,realpathSync,lstatSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {safePath} from './shared.mjs';
 
-export const originalRoots=Object.freeze({workspace:'workspace/app',forge:'forge/app',core:'packages/orbit-core',
-  rumo:'products/rumo','gastro-oceanica':'products/gastro-oceanica'});
+export const originalRoots=Object.freeze({workspace:'workspace/app',forge:'forge/app',core:'packages/orbit-core'});
 const separateRoots=Object.freeze(Object.fromEntries(Object.keys(originalRoots).map(id=>[id,'products/'+id])));
-const hosts={workspace:'prod',forge:'dev',rumo:'rumo','gastro-oceanica':'gastro-oceanica'};
+const hosts={workspace:'prod',forge:'dev'};
 
 export function stableRoots(config){
   for(const roots of [originalRoots,separateRoots]){

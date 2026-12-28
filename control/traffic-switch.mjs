@@ -18,7 +18,7 @@ function slot({commit,artifact,api,web,listeners}){
 }
 
 export async function openTrafficSwitch({component,initial,listen,probe,authorize,journal}){
-  check(['workspace','forge','gastro-oceanica','rumo'].includes(component)&&
+  check(['workspace','forge'].includes(component)&&
     typeof probe==='function'&&typeof authorize==='function','invalid-traffic-host');
   const ports=channels.map(key=>listen[key]);
   let active=slot(initial),busy=false;

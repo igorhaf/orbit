@@ -15,12 +15,11 @@ import {inspectEndpoint} from './native-traffic.mjs';
 import {readSample,planSample,applySample,digest} from './stage-sample.mjs';
 
 const require=createRequire(forgeApi),{Client}=require('pg');
-const sourceNames=new Map([['workspace','orbit_native_prod'],['forge','orbit_native_dev'],
-  ['rumo','orbit_rumo'],['gastro-oceanica','orbit_gastro_oceanica']]);
+const sourceNames=new Map([['workspace','orbit_native_prod'],['forge','orbit_native_dev']]);
 export function selection(args){
   const [mode,slot,pin]=args;
   check(['--plan','--prepare','--apply'].includes(mode)&&
-    /^(workspace|forge|rumo|gastro-oceanica)-(dev|hom)$/.test(slot)&&
+    /^(workspace|forge)-(dev|hom)$/.test(slot)&&
     (mode!=='--prepare'||slot.startsWith('workspace-'))&&
     (mode==='--plan'?args.length===2:args.length===3&&/^[a-f0-9]{64}$/.test(pin)),'invalid-stage-refresh-command');
   return {mode,slot,pin};
