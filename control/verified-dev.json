@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "0397be5364e35475b968eef60b38173bdbbdebee",
-  "verification": "dev-workspace-native-dependencies-and-execution-gates",
+  "supervisor": "97b55ec62cb1aa9b83b4e492131c78bcf205d94d",
+  "verification": "dev-workspace-all-project-dependencies",
   "components": [
     {
       "id": "workspace",
-      "commit": "e293152b0a611c072ec1af645f7233de9bc167b3",
-      "tree": "d1f0f7e5f0c736699cbfc94224da0d886fad0d2f",
+      "commit": "71cd6bd718dd374a12b3c2b08023f7d3cb959f11",
+      "tree": "5b21c5918ffd063362e25fe2f3ba888335853a38",
       "branch": "workspace-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
@@ -41,26 +41,23 @@
   "evidence": {
     "native-compatibility.json": "eb4fb7a89748600c698da93ac78ad8375f7cb87612891e733bbdf70fce4594e6",
     "dom.log": "f38418eff0d93a9ba1b2abbfca70223540f13356c85a47eb19794007f9fedb2e",
-    "test.log": "9f03bc819ed2b7e07abea662b7095efb843ea7ee9932a158941989a9505cd71f",
+    "test.log": "0a044a83a53e71d759de2758e2de668ec107fe749a58812ac65c0d3ca0219d68",
     "http.log": "6ffb0a141be62ec619c1270cf9a7fdcb75825f23cf2f2d5a5dcd71db10be26c4",
-    "control.log": "856a0c866a9c3e8515526ef517752e17ec80996ca6f6ba4dbee723a110a19a05",
-    "goal-tests.log": "2fee171eb429f091d6bd7a8ba71e4aef7c1975bdd280030b83eed0fc5d5125ae",
-    "ui-tests.log": "6257b3854c5a4ac35dbf09cd7a92374a8d31e535b36a3dae77a284b07e213e66",
-    "build.log": "d5e6fa9de95b74709cdc72d5564bc43538df2c2c2c187adea3b7c1e45419922a",
-    "gaps.log": "86292df5326e8f83d5176218644a3c1c41600321686bff8bc23c75c8af393531",
-    "migration.log": "62d87477cd0f12e3a65b7dfeb2c1a1b8f16ed828d3685f25c87395d8e2d662a5",
+    "api-build.log": "0083760a9c793504ce17eb8ef0a7d3381c758c874a4bf1939178125cbcb4482f",
+    "goal-tests.log": "672173d881b2d599bcd634f07a4042bac3e3037c76ae15f590e6d28a78a3ab31",
+    "ui-tests.log": "62c1d8bca4896b8a41e041353cb6ce4d2432f641e3fbe85859fe4933ac90cb62",
+    "build.log": "99b7383c78797ce93d30236e6aef67aa91fcee0856a1284d6e3944382129ffc8",
     "compat.log": "48fbb88f352a18ed2b8c9b1c05d3cc0bf737d0449c4fa622a29cf2b21816fdd9"
   },
   "checkpoint": {
-    "goal": "5649da0a-906a-4be2-b9c9-37858e23a12a",
-    "area": "workspace/native-dependencies",
+    "goal": "cbcd24c1-458e-4592-baa1-0ce21d520310",
+    "area": "workspace/project-dependencies",
     "tests": {
-      "unit": 14,
+      "unit": 7,
       "database": "isolated-postgres",
       "http": "isolated-workspace",
       "interface": "simulated-dom"
     },
-    "migration": "355_native_dependencies.sql",
     "build": "workspace-api-and-web"
   }
 }

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 
 const api=resolve(import.meta.dirname,'../products/dev/workspace/apps/api');
 const load=createRequire(api+'/dist/main.js');
-const {registerChanges,boardDependencies}=load('./plugins/project-boards/native-dependencies.js');
+const {registerChanges,boardDependencies,dependencyTargets,projectChanges}=load('./plugins/project-boards/project-dependencies.js');
 const {planGoal,saveGoal}=load('./plugins/project-boards/goal-planner.js');
 await withFixtureDatabases(async pool=>{
   const db={pool,query:async(...args)=>(await pool.query(...args)).rows};
@@ -23,7 +23,7 @@ await withFixtureDatabases(async pool=>{
   }finally{client.release()}
   const actor=(await one("INSERT INTO users(name,email,password_hash) VALUES ('QA','qa@example.test','fixture') RETURNING id")).id;
   const boards={};
-  for(const env of ['orbit','core','orbit-dev']){
+  for(const env of ['orbit','core','orbit-dev','cliente-a','cliente-b']){
     const {id}=await one('WITH env AS (INSERT INTO project_environments(id,name) VALUES($1::text,$1::text)) INSERT INTO boards(title,project_environment_id,owner_id) VALUES($1::text,$1::text,$2) RETURNING id',[env,actor]);
     const list=(await one("INSERT INTO lists(board_id,title) VALUES ($1,'Plan') RETURNING id",[id])).id;
     boards[env]={id,list};
@@ -48,7 +48,7 @@ await withFixtureDatabases(async pool=>{
   const blocked={code:'P0352'};
   const legacy={query:(sql,args)=>sql.includes('to_regprocedure')?{rows:[{installed:false}]}:pool.query(sql,args)};
   await assert.rejects(submit('orbit','Destino privado',[core,forge],async id=>id!==boards['orbit-dev'].id),/permissão/);
-  await assert.rejects(submit('orbit','Mesmo componente',[change('workspace','Teste')]),/outro componente/);
+  await assert.rejects(submit('orbit','Mesmo componente',[change('workspace','Teste')]),/outro projeto/);
   assert.equal((await one('SELECT count(*) n FROM cards')).n,'0');
   const [a,b]=await Promise.all([submit('orbit','Primeiro',[core,forge,core]),submit('orbit','Segundo',[core])]);
   for(const repo of [pool,legacy])await assert.rejects(requireDependenciesDelivered(repo,a),/dependencies-pending/);
@@ -107,5 +107,42 @@ await withFixtureDatabases(async pool=>{
   assert.equal(await pending(a),0);
   await one('UPDATE cards SET archived_at=now() WHERE id=$1',[extra]);
   assert.equal(await pending(a),1);
-  console.log('Native dependencies OK: concurrent creation, reuse, permissions, rollback, cycle, queues, completion and reopening.');
+  // Products without a native repository entry can request and provide changes.
+  const origin=boards['cliente-a'].id,firstBoard=boards['cliente-b'].id;
+  const group=(await one("INSERT INTO workspaces(owner_id,name) VALUES($1,'Outro Grupo') RETURNING id",[actor])).id;
+  const another=async group=>{
+    const {id}=await one("INSERT INTO boards(title,project_environment_id,owner_id,workspace_id) VALUES('Entrega','cliente-b',$1,$2) RETURNING id",[actor,group]);
+    await one("INSERT INTO lists(board_id,title) VALUES ($1,'Trabalho')",[id]);
+    return id;
+  };
+  const chosen=await another(null),outside=await another(group);
+  const request={boardId:chosen,title:'Atualizar consulta'};
+  const canWrite=async id=>id!==firstBoard;
+  const ids=(await dependencyTargets(db,origin,canWrite)).map(row=>row.boardId);
+  assert.deepEqual(ids.sort(),[boards.orbit.id,boards.core.id,boards['orbit-dev'].id,chosen].sort());
+  await assert.rejects(dependencyTargets(db,firstBoard,canWrite),/permissão/);
+  assert.throws(()=>projectChanges([{...request,component:'core'}]),/único quadro/);
+  await assert.rejects(submit('cliente-a','Outro Grupo',[{...request,boardId:outside}]),/Grupo/);
+  await assert.rejects(submit('cliente-a','Sem acesso',[{...request,boardId:firstBoard}],canWrite),/permissão/);
+  await assert.rejects(submit('cliente-a','Sem quadro definido',[change('cliente-b',request.title)]),/quadro de destino/);
+  const start=await submit('cliente-a','Mostrar dados',[request,request],canWrite);
+  const [dependency]=(await boardDependencies(db,origin,yes)).get(start);
+  assert.equal(dependency.board,chosen);
+  assert.equal(dependency.pending,true);
+  const duplicate=await submit('cliente-a','Reaproveitar consulta',[request]);
+  assert.equal((await boardDependencies(db,origin,yes)).get(duplicate)[0].target,dependency.target);
+  const middle=dependency.target;
+  await registerChanges(db,actor,chosen,{id:middle,revision:1},[{boardId:boards.core.id,title:'Alterar contrato'}],yes,create);
+  const end=(await boardDependencies(db,chosen,yes)).get(middle)[0].target;
+  await assert.rejects(finish(middle),blocked);
+  await assert.rejects(finish(start),blocked);
+  await finish(end);
+  assert.equal(await pending(start),1);
+  await finish(middle);
+  assert.equal(await pending(start),0);
+  await finish(end,false);
+  await assert.rejects(finish(start),blocked);
+  await finish(end);
+  await finish(start);
+  console.log('Project dependencies OK: native and custom projects, board selection, permissions, groups, reuse, rollback, cycle, queues, delivery and reopening.');
 });
