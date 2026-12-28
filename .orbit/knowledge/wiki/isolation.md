@@ -27,3 +27,22 @@ Confira `slot`, `counts` e `action` antes de usar o comando em `next`. O valor `
 A amostra reproduz a distribuição dos quadros comuns abertos, listas, sublistas e cartões, com posições, conclusão e estado de arquivamento. O destino gera códigos nativos. Os títulos são sintéticos. Ficam de fora textos livres, quadros internos, contas, segredos, mídias, prontuários, dados financeiros, integrações, permissões e filas. Os dados de domínio específicos de cada produto não são replicados. Há limite de 10 mil linhas por tipo. Uma origem maior interrompe a operação sem truncar os dados.
 
 O Control preserva registros locais que desapareceram da seleção de origem e conta esses itens em `retained`. O schema local `orbit_stage_sync` guarda vínculos, resumos de comparação e contagens das aplicações concluídas. A carga não altera branches, não promove versões e não agenda replicação contínua. Mantenha o backup do destino antes de uma atualização. O registro de contagens não restaura dados.
+
+## Inicialização estável de Rumo e Gastro Oceânica
+
+O lançador do supervisor valida a origem de cada processo antes de abrir a API ou a web. Enquanto o catálogo aponta para o monorepo, o produto deve pertencer à raiz em `main`. Após a montagem separada, o lançador exige a worktree de produção em `products/<produto>`, vinculada a `../orbit-repositories/<produto>.git` na branch de produção do manifesto. A execução ocorre em `app/apps/api` ou `app/apps/web`. DEV e HOM continuam com unidades próprias.
+
+O arquivo privado de cada produto fica em `products/<produto>/.env`, com permissão 0600 e ignorado pelo Git. Preserve esse arquivo no backup local antes da troca de diretórios e restaure-o no produto correspondente. A API usa esse caminho para a configuração e o Cofre. A web recebe apenas a configuração pública selecionada pelo lançador. Arquivos de ambiente adicionais na pasta da web impedem a partida.
+
+### Conferência antes da manutenção
+
+Na raiz do supervisor, execute com o Node 24 da instalação local, substituindo `rumo` por `gastro-oceanica` para conferir o outro produto.
+
+```sh
+node tools/orbit/run-native.mjs rumo api --check
+node tools/orbit/run-native.mjs rumo web --check
+node tools/orbit/run-native.mjs rumo api --preview-unit
+node tools/orbit/run-native.mjs rumo web --preview-unit
+```
+
+A prévia imprime o complemento da unidade de usuário `native-<produto>-<canal>.service`. Confira a raiz, o executável do Node, o produto e o canal. As linhas vazias de EnvironmentFile e Environment removem a configuração compartilhada pela unidade anterior. O comando não instala o complemento. Valide em diretório separado com `systemd-analyze --user verify`. A instalação e a troca do processo exigem manutenção autorizada. Guarde os complementos anteriores para retorno e confira as oito portas do conjunto estável após a troca.

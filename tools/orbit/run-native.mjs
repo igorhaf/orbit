@@ -12,6 +12,8 @@ const configRoot = resolve(process.env.ORBIT_NATIVE_CONFIG_DIR || join(process.e
 const runtimes = {
   orbit: { manifestId: 'prod', configId: 'orbit', component: 'workspace' },
   'orbit-dev': { manifestId: 'dev', configId: 'orbit-dev', component: 'forge' },
+  rumo: { manifestId: 'rumo', component: 'rumo', database: 'orbit_rumo' },
+  'gastro-oceanica': { manifestId: 'gastro-oceanica', component: 'gastro-oceanica', database: 'orbit_gastro_oceanica' },
   safdoulas: { manifestId: 'safdoulas', configId: 'safdoulas' },
   suinda: { manifestId: 'suinda', configId: 'suinda' },
 };
@@ -40,8 +42,9 @@ function inside(parent, child) {
 async function verifyHost(workspace, alias, appRoot) {
   if (!alias.component) return;
   const roots = stableRoots(workspace);
-  if (join(root, roots[alias.component]) !== appRoot) throw new Error('Runtime divergente.');
-  if (roots === originalRoots) return;
+  const checkout = join(root, roots[alias.component]);
+  if ((alias.database ? join(checkout, 'app') : checkout) !== appRoot) throw new Error('Runtime divergente.');
+  if (roots === originalRoots && !alias.database) return;
   const composition = loadComposition(root);
   const component = composition.components.find(c => c.id === alias.component);
   if (component.runtime !== alias.manifestId || component.checkout !== roots[alias.component])
@@ -53,7 +56,11 @@ async function verifyHost(workspace, alias, appRoot) {
   ], { cwd: appRoot, encoding: 'utf8', timeout: 4000, stdio: 'pipe',
     env: { PATH: '/usr/bin:/bin', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_OPTIONAL_LOCKS: '0' },
   }).trimEnd().split('\n');
-  if (top !== appRoot || common !== storage || await realpath(storage) !== storage ||
+  if (roots === originalRoots) {
+    if (top !== root || branch !== 'refs/heads/main') throw new Error('Origem estável divergente.');
+    return;
+  }
+  if (top !== checkout || common !== storage || await realpath(storage) !== storage ||
       branch !== 'refs/heads/' + component.branches.prod) throw new Error('Checkout estável divergente.');
 }
 
@@ -96,17 +103,50 @@ async function repositoryEnvironment(component, kind, settings, env, mutablePath
   env[key] = expected;
 }
 
-async function prepare(id, kind) {
-  const alias = runtimes[id];
-  if (!alias || !['api', 'web'].includes(kind)) throw new Error('Informe um runtime e componente autorizados.');
-  const workspace = JSON.parse(await regularFile(join(root, 'orbit.workspace.json')));
-  const runtime = workspace.runtimes?.find(item => item.id === alias.manifestId);
-  if (!runtime || typeof runtime.app !== 'string' || !Number.isInteger(runtime.apiPort) || !Number.isInteger(runtime.webPort)) throw new Error('Manifesto Orbita não contém o runtime autorizado.');
-  const appRoot = resolve(root, runtime.app);
-  if (!inside(root, appRoot) || await realpath(appRoot) !== appRoot || !(await lstat(appRoot)).isDirectory())
-    throw new Error('Diretório de aplicação inválido.');
-  await verifyHost(workspace, alias, appRoot);
+// Rumo and Gastro keep their private .env beside app/. Their web servers
+// must not inherit API credentials, including those set by the parent shell.
+async function productEnvironment(alias, runtime, kind, appRoot) {
+  const dir = dirname(appRoot);
+  const file = join(dir, '.env');
+  const info = await lstat(file);
+  if (!info.isFile() || info.uid !== process.getuid() || info.nlink !== 1 || (info.mode & 0o077))
+    throw new Error('Arquivo privado inválido.');
+  execFileSync('/usr/bin/git', ['-c', 'core.fsmonitor=false', 'check-ignore', '--quiet', '--', '.env'], {
+    cwd: dir, stdio: 'pipe', timeout: 4000,
+    env: { PATH: '/usr/bin:/bin', GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_OPTIONAL_LOCKS: '0' },
+  });
+  const config = parseEnv(await regularFile(file));
+  const db = new URL(config.DATABASE_URL);
+  const expected = {
+    ORBIT_PRODUCT: alias.component, ORBIT_STAGE: 'prod', ORBIT_NATIVE_ROOT: appRoot,
+    ORBIT_DEVELOPMENT_ROOT: appRoot, ORBIT_API_ENV_FILE: file,
+    API_PORT: String(runtime.apiPort), ORBIT_API_PROXY_URL: 'http://127.0.0.1:' + runtime.apiPort,
+    WEB_ORIGIN: 'http://localhost:' + runtime.webPort, ORBIT_PRODUCT_REPOSITORY_DISPATCH: 'disabled',
+  };
+  if (!['postgres:', 'postgresql:'].includes(db.protocol) || !['127.0.0.1', 'localhost', '[::1]'].includes(db.hostname) ||
+      db.pathname !== '/' + alias.database || db.search || db.hash ||
+      Object.entries(expected).some(([key, value]) => config[key] !== undefined && config[key] !== value) ||
+      ['ORBIT_REPOSITORY_ROOT', 'ORBIT_REPOSITORY_CONTEXT_ROOT', 'ORBIT_FORGE_CODEX_PROJECT_MAP'].some(key => key in config))
+    throw new Error('Configuração de produto divergente.');
+  const theme = config.THEME || 'light';
+  if (!['light', 'dark', 'terroso'].includes(theme) || !['', '/api'].includes(config.NEXT_PUBLIC_API_URL ?? ''))
+    throw new Error('Configuração da web inválida.');
+  const shared = { ORBIT_PRODUCT: alias.component, ORBIT_STAGE: 'prod', ORBIT_ENV: 'development',
+    WEB_ORIGIN: expected.WEB_ORIGIN, THEME: theme, NEXT_PUBLIC_ORBIT_THEME: theme };
+  if (kind === 'web') {
+    // Next loads these files after spawn, independently of the child env.
+    for (const name of ['.env', '.env.local', '.env.development', '.env.development.local']) {
+      try { await lstat(join(appRoot, 'apps/web', name)); }
+      catch (error) { if (error.code === 'ENOENT') continue; throw error; }
+      throw new Error('Configuração paralela da web.');
+    }
+    return { ...shared, WEB_HOSTNAME: '127.0.0.1', PORT: String(runtime.webPort),
+      NEXT_PUBLIC_API_URL: config.NEXT_PUBLIC_API_URL ?? '', NEXT_TELEMETRY_DISABLED: '1' };
+  }
+  return { ...config, ...expected, ...shared };
+}
 
+async function hostEnvironment(alias, kind) {
   const envDir = resolve(configRoot, 'environments', alias.configId);
   const settingsPath = resolve(envDir, `${kind}.json`);
   if (!inside(envDir, settingsPath)) throw new Error('Arquivo de configuração fora do runtime.');
@@ -121,6 +161,22 @@ async function prepare(id, kind) {
   const env = { ...process.env, ...configured };
   for (const value of Object.values(env)) if (typeof value !== 'string') throw new Error('Configuração inválida.');
   await repositoryEnvironment(alias.component, kind, configured, env, mutablePath);
+  return env;
+}
+
+async function prepare(id, kind) {
+  const alias = Object.hasOwn(runtimes, id) && runtimes[id];
+  if (!alias || !['api', 'web'].includes(kind)) throw new Error('Informe um runtime e componente autorizados.');
+  const workspace = JSON.parse(await regularFile(join(root, 'orbit.workspace.json')));
+  const runtime = workspace.runtimes?.find(item => item.id === alias.manifestId);
+  if (!runtime || typeof runtime.app !== 'string' || !Number.isInteger(runtime.apiPort) || !Number.isInteger(runtime.webPort)) throw new Error('Manifesto Orbita não contém o runtime autorizado.');
+  const appRoot = resolve(root, runtime.app);
+  if (!inside(root, appRoot) || await realpath(appRoot) !== appRoot || !(await lstat(appRoot)).isDirectory())
+    throw new Error('Diretório de aplicação inválido.');
+  await verifyHost(workspace, alias, appRoot);
+
+  const env = alias.database ? await productEnvironment(alias, runtime, kind, appRoot) :
+    await hostEnvironment(alias, kind);
 
   env.NODE_ENV = 'development';
   env.PATH = `${dirname(process.execPath)}:/home/meada/.local/bin:/usr/local/bin:/usr/bin:/bin`;
@@ -147,9 +203,21 @@ async function prepare(id, kind) {
 
 async function main() {
   const [id, kind, mode] = process.argv.slice(2);
-  if (process.argv.length !== (mode === '--check' ? 5 : 4) || (mode !== undefined && mode !== '--check')) throw new Error('Uso: run-native.mjs <runtime> <api|web> [--check]');
+  const preview = mode === '--preview-unit';
+  if (process.argv.length !== (mode === undefined ? 4 : 5) || (mode !== undefined && mode !== '--check' && !preview))
+    throw new Error('Uso: run-native.mjs <runtime> <api|web> [--check|--preview-unit]');
   const prepared = await prepare(id, kind);
   if (mode === '--check') { console.log('Runtime Orbita e configuração privada válidos.'); return; }
+  if (preview) {
+    // Print a drop-in for review only. Clear the old unit's shared .env
+    // before spawning the launcher. Never write to a systemd directory.
+    if (!runtimes[id].database || root !== projectRoot ||
+        ![root, process.execPath].every(path => /^\/[a-zA-Z0-9_./-]+$/.test(path))) throw new Error('Unidade inválida.');
+    console.log(['[Service]', 'WorkingDirectory=' + root, 'EnvironmentFile=', 'Environment=',
+      'UnsetEnvironment=ORBIT_ROOT_DIR ORBIT_NATIVE_CONFIG_DIR NODE_OPTIONS NODE_PATH',
+      'ExecStart=', 'ExecStart=' + process.execPath + ' ' + join(root, 'tools/orbit/run-native.mjs') + ' ' + id + ' ' + kind].join('\n'));
+    return;
+  }
   await ensureBuildLock(prepared.env.ORBIT_DEV_BUILD_LOCK);
   const child = spawn(process.execPath, prepared.args, { cwd: prepared.cwd, env: prepared.env, stdio: 'inherit' });
   let closing = false;

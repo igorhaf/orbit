@@ -202,3 +202,73 @@ test('Workspace context cannot be redirected by a link or a public directory', a
   await chmod(context, 0o700);
   assert.equal(check().status, 0);
 });
+
+test('Rumo and Gastro launch only the stable checkout and never pass private API settings to web', async t => {
+  const {root,env}=await fixture(t);
+  const {projected}=splitWorkspace(manifest,composition.components);
+  await writeFile(join(root,'orbit.workspace.json'),JSON.stringify(projected));
+  await writeFile(join(root,'orbit.composition.json'),JSON.stringify(composition));
+  const git=(cwd,...args)=>execFileSync('/usr/bin/git',['-c','user.name=Fixture','-c','user.email=test@example.invalid',
+    '-c','core.hooksPath=/dev/null',...args],{cwd,stdio:'pipe'});
+  for(const id of ['rumo','gastro-oceanica']){
+    const repo=resolve(root,'../orbit-repositories',id+'.git'),checkout=join(root,'products',id);
+    git(root,'init','--bare','-b',id,repo);
+    git(repo,'worktree','add','--orphan','-b',id,checkout);
+    const app=join(checkout,'app'),file=join(checkout,'.env');
+    const runtime=manifest.runtimes.find(row=>row.id===id);
+    const settings='DATABASE_URL=postgresql://localhost/orbit_'+id.replaceAll('-','_')+'\nJWT_SECRET=fixture-api-only\nTHEME=dark\n';
+    await writeFile(file,settings,{mode:0o600});
+    await writeFile(join(checkout,'.gitignore'),'.env\n');
+    for(const kind of ['web','api']){
+      const cwd=join(app,'apps',kind);
+      await mkdir(cwd,{recursive:true});
+      const bin=kind==='api'?cwd:join(app,'node_modules/next/dist/bin');
+      await mkdir(bin,{recursive:true});
+      await writeFile(join(bin,kind==='api'?'dev-watch.mjs':'next'),
+        `const e=process.env;console.log(JSON.stringify({cwd:process.cwd(),product:e.ORBIT_PRODUCT,stage:e.ORBIT_STAGE,
+          private:Boolean(e.DATABASE_URL&&e.JWT_SECRET==='fixture-api-only'&&e.ORBIT_API_ENV_FILE),
+          theme:e.NEXT_PUBLIC_ORBIT_THEME,port:e.API_PORT,keys:Object.keys(e)}))`);
+    }
+    git(checkout,'add','.');
+    git(checkout,'commit','-m','fixture');
+    const run=(kind,...args)=>spawnSync(process.execPath,[runner,id,kind,...args],{cwd:root,env:{...env,
+      ORBIT_STAGE:'dev',ORBIT_FORGE_CODEX_PROJECT_MAP:'private-map',DATABASE_URL:'inherited',ORBIT_API_ENV_FILE:'/outside',
+      JWT_SECRET:'inherited',ORBIT_BOOTSTRAP_ROOT_PASSWORD:'inherited'},encoding:'utf8'});
+    for(const kind of ['api','web']){
+      const result=run(kind);
+      assert.equal(result.status,0,result.stderr);
+      const data=JSON.parse(result.stdout);
+      assert.equal(data.cwd,join(app,'apps',kind));
+      assert.equal(data.stage,'prod');
+      assert.equal(data.product,id);
+      assert.equal(data.port,String(runtime.apiPort));
+      assert.equal(data.private,kind==='api');
+      assert.equal(data.theme,'dark');
+      assert(!data.keys.includes('ORBIT_FORGE_CODEX_PROJECT_MAP'));
+      assert(!data.keys.includes('ORBIT_BOOTSTRAP_ROOT_PASSWORD'));
+      if(kind==='web')for(const key of ['DATABASE_URL','JWT_SECRET','ORBIT_API_ENV_FILE'])assert(!data.keys.includes(key));
+    }
+    const parallel=join(app,'apps/web/.env.local');
+    await symlink(file,parallel);
+    assert.equal(run('web','--check').status,1);
+    await rm(parallel);
+    for(const input of [settings.replace(/orbit_[a-z_]+/,'wrong_product'),settings+'ORBIT_STAGE=hom\n',
+      settings+'ORBIT_PRODUCT_REPOSITORY_DISPATCH=enabled\n',settings+'ORBIT_NATIVE_ROOT=/other\n']){
+      await writeFile(file,input);
+      const result=run('api','--check');
+      assert.equal(result.status,1);
+      assert.doesNotMatch(result.stderr,/fixture-api-only|postgresql|private-map/);
+    }
+    await writeFile(file,settings);
+    await chmod(file,0o644);
+    assert.equal(run('web','--check').status,1);
+    await chmod(file,0o600);
+    for(const suffix of ['-dev','-hom']){
+      git(checkout,'switch','-c',id+suffix);
+      assert.equal(run('api','--check').status,1);
+    }
+    git(checkout,'switch',id);
+    git(checkout,'add','-f','.env');
+    assert.equal(run('api','--check').status,1);
+  }
+});
