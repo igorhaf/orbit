@@ -1,7 +1,6 @@
 "use client";
 
 import {useEffect,useState} from "react";
-import Link from "next/link";
 import { api, send } from "@/lib/api-client";
 import type { PluginCatalogItem } from "@/lib/api-contract";
 import {CalendarIntegrations} from "@/components/calendar-integrations";
@@ -17,7 +16,6 @@ const connectPath:Record<string,string>={
   dropbox:"/dropbox/oauth/start",
   github:"/github/oauth/start",
   gmail:"/mail/gmail/oauth/start",
-  google_drive:"/google/drive/oauth/start",
 };
 
 export function PluginConfiguration({plugin,onClose,oauthResult}:{plugin:PluginCatalogItem;onClose:()=>void;oauthResult?:{connected:boolean;error:string}}){
@@ -81,7 +79,6 @@ export function PluginConfiguration({plugin,onClose,oauthResult}:{plugin:PluginC
         {settings.fields.length?<><p className={`mb-4 text-sm ${textMuted}`}>As variáveis ficam no .env deste runtime. Segredos precisam estar no Cofre deste produto; selecione uma constante abaixo. O .env guarda a referência, e a API resolve o valor ao iniciar.</p><div className="grid gap-4 md:grid-cols-2">{settings.fields.map(field=><div key={field.key} className={`min-w-0 text-xs font-semibold ${textMain}`}><span>{field.label}{field.required?' · obrigatório':''}</span>{renderField(field)}{field.secret&&<p className={`mt-1 text-xs font-normal ${textMuted}`}>Salve ou atualize esta credencial no Cofre do produto antes de vinculá-la.</p>}{field.description&&<p className={`mt-1 text-xs font-normal ${textMuted}`}>{field.description}</p>}{(field.secret||field.allowVaultReference)&&<VaultConstantSelect label={`Constante para ${field.label}`} value={draft[field.key]||""} onChange={value=>{setDraft(current=>({...current,[field.key]:value}));setClear(current=>!value&&draft[field.key]?.startsWith("orbit-vault://")?[...new Set([...current,field.key])]:current.filter(key=>key!==field.key))}}/>}<div className={`mt-1 flex items-center justify-between gap-2 font-normal ${textMuted}`}><code>{field.key}</code>{field.configured&&<button type="button" className={`${dark?'text-rose-200':'text-[#ae2a19]'} hover:underline`} onClick={()=>{setClear(current=>current.includes(field.key)?current.filter(key=>key!==field.key):[...current,field.key]);setDraft(current=>({...current,[field.key]:clear.includes(field.key)?field.value:""}))}}>{clear.includes(field.key)?"Cancelar remoção":"Remover"}</button>}</div></div>)}</div><div className="mt-5 flex flex-wrap items-center gap-3"><button disabled={saving} className={`rounded px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 ${dark?'bg-blue-600 hover:bg-blue-500':'bg-[#0c66e4]'}`}>{saving?"Salvando…":"Salvar configuração"}</button><span className={`text-xs ${textMuted}`}>Reinicie a API para aplicar as alterações.</span></div></>:<p className={`text-sm ${textMuted}`}>Este plugin não possui variáveis próprias. Credenciais compartilhadas ficam em Integrações.</p>}
       </form>}
       {connectPath[plugin.id]&&<div className={`mt-6 border-t pt-5 ${dark?'border-[#3b4754]':'border-[#dfe1e6]'}`}>{connectionStatus?.connections.map(connection=><div key={connection.id} className={`mb-2 rounded border p-3 text-sm ${dark?'border-[#3b4754] bg-white/[0.02]':'border-[#dfe1e6]'}`}><strong>{connection.display_name||connection.label||'Conta conectada'}</strong><span className={`ml-2 text-xs ${textMuted}`}>{connection.status||'Ativa'}</span></div>)}<button type="button" disabled={!plugin.enabled||connectionStatus?.configured===false} onClick={()=>void connect()} className={`rounded border px-3 py-2 text-sm font-semibold disabled:opacity-50 ${dark?'border-cyan-200/30 text-cyan-100 hover:bg-white/[0.04]':'border-[#0c66e4] text-[#0c66e4]'}`}>Conectar {plugin.name}</button>{!plugin.enabled?<span className={`ml-3 text-xs ${textMuted}`}>Ative o plugin para conectar uma conta.</span>:connectionStatus?.configured===false?<span className={`ml-3 text-xs ${textMuted}`}>Configure as credenciais e reinicie a API.</span>:null}</div>}
-      {plugin.id==='google_drive'&&<Link href="/backups" className={`mt-4 inline-block text-sm font-semibold underline ${dark?'text-cyan-200':'text-[#0c66e4]'}`}>Abrir backups</Link>}
       {calendarProvider&&plugin.enabled&&<div className={`mt-6 border-t pt-5 ${dark?'border-[#3b4754]':'border-[#dfe1e6]'}`}><CalendarIntegrations providerId={calendarProvider} optionId={calendarOption} showSources={plugin.id==='google_calendar'||plugin.id==='outlook_calendar'}/></div>}
       <button type="button" onClick={onClose} className={`mt-6 w-full rounded-lg border px-4 py-2 text-sm font-semibold hover:bg-white/[0.05] ${dark?'border-[#46515c] text-[#dee4ea]':'border-[#c1c7d0] text-[#172b4d] hover:bg-[#f1f2f4]'}`}>Fechar</button>
     </div>

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -5,6 +6,21 @@ import { resolve } from 'node:path';
 export function loadWorkspaceConfig(root) {
   const config = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
   if (config.schemaVersion !== 1 || !Array.isArray(config.runtimes) || !Array.isArray(config.sharedPackages)) throw new Error('Unsupported orbit.workspace.json.');
+  // The supervisor carries the next Core manifest while the stable Git
+  // checkout can still be at its previously published revision.
+  const core = config.sharedPackages.find(pkg => pkg.id === '@orbit/core-source');
+  if (core?.path === 'products/core' && core.previousRelease) {
+    const path = resolve(root, core.path, 'package.json');
+    if (existsSync(path) && !lstatSync(path).isSymbolicLink()) {
+      const bytes = readFileSync(path);
+      if (createHash('sha256').update(bytes).digest('hex') === core.previousRelease.manifestSha256) {
+        const installed = JSON.parse(bytes);
+        if (installed.name !== core.id || installed.version !== core.previousRelease.version) throw Error('Invalid stable Core manifest.');
+        core.version = installed.version;
+        core.files = installed.orbit.files;
+      }
+    }
+  }
   const products = resolve(root, config.productsDirectory || 'products');
   if (existsSync(products) && !lstatSync(products).isSymbolicLink()) for (const entry of readdirSync(products, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.isSymbolicLink()) continue;

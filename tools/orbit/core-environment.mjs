@@ -113,7 +113,20 @@ export function buildCoreValidationPlan(root, config) {
     const directory = resolve(root, corePackage.path, 'scaffold');
     const manifest = JSON.parse(readFileSync(resolve(directory, 'product-manifest.json'), 'utf8'));
     if (!manifest.sourceFiles) throw new Error('Inventário dos módulos Core ausente.');
-    scaffold = validateScaffoldManifest(directory, manifest, { coreVersion: metadata.version, uiVersion: uiMetadata.version, coreApiVersion: sourceApi });
+    // A deployed scaffold must match the UI installed with that Core release.
+    // DEV and composed candidates use the current canonical package above.
+    let uiVersion = uiMetadata.version;
+    const prior = corePackage.previousRelease;
+    if (prior?.ui && corePackage.version === prior.version && corePackage.path === 'products/core') {
+      for (const app of ['products/forge', 'products/workspace']) {
+        const lock = JSON.parse(readFileSync(resolve(root, app, 'orbit.shared-lock.json'), 'utf8'));
+        const installed = lock.packages.filter(pkg => pkg.id === ui[0].id);
+        if (installed.length !== 1 || installed[0].version !== prior.ui.version || installed[0].integrity !== prior.ui.integrity)
+          throw new Error('A versão instalada da UI diverge da versão vinculada ao Core estável.');
+      }
+      uiVersion = prior.ui.version;
+    }
+    scaffold = validateScaffoldManifest(directory, manifest, { coreVersion: metadata.version, uiVersion, coreApiVersion: sourceApi });
   } catch (error) { versionErrors.push(`Scaffold Core inválido: ${error.message}`); }
 
   const catalog = buildCatalog(root, config, integrationRuntime.id, { cache: false });

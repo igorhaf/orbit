@@ -17,7 +17,6 @@ type AlertProfile = {
   failure_rate_percent: number;
   route_latency_ms: number;
   queue_failures: boolean;
-  backup_failures: boolean;
   outbound_mail_failures: boolean;
 };
 type MonitoringSnapshot = {
@@ -32,7 +31,6 @@ type MonitoringSnapshot = {
     aiActivity?: ProductMonitoringSummary['aiActivity'];
     agentOperations?: ProductMonitoringSummary['agentOperations'];
     queues: { status: string; byKindAndStatus: Array<{ kind: string; status: string; count: number; average_duration_ms: number; deterministic?: number; assisted?: number; unknown?: number }> };
-    backups: { status: string; byKindAndStatus: Array<{ kind: string; status: string; count: number }> };
     blindedAccesses: { status: string; count: number };
     documentEvents: { status: string; count: number };
     documentGeneration: { status: string; successes: number; failures: number };
@@ -79,7 +77,7 @@ export default function MonitoringPage() {
     setSnapshot(metrics);
     if (metrics.alertProfiles.status !== 'available') {
       setProfiles([]);
-      setProfileLoadError('A configuração de alertas ainda não está habilitada no banco DEV. O código está pronto; a migration aguarda a etapa autorizada de backup.');
+      setProfileLoadError('A configuração de alertas ainda não está habilitada no banco DEV. A atualização do banco está pendente.');
       return;
     }
     try {
@@ -117,7 +115,6 @@ export default function MonitoringPage() {
           failure_rate_percent: Number(profile.failure_rate_percent),
           route_latency_ms: Number(profile.route_latency_ms),
           queue_failures: profile.queue_failures,
-          backup_failures: profile.backup_failures,
           outbound_mail_failures: profile.outbound_mail_failures,
         }),
       });
@@ -133,7 +130,6 @@ export default function MonitoringPage() {
   const requestCount = snapshot?.requestMetrics.routes.reduce((total, route) => total + route.count, 0) || 0;
   const requestErrors = snapshot?.requestMetrics.routes.reduce((total, route) => total + route.errors, 0) || 0;
   const failedQueues = metrics?.queues.byKindAndStatus.filter(row => ['error', 'failed'].includes(row.status)).reduce((total, row) => total + row.count, 0) || 0;
-  const failedBackups = metrics?.backups.byKindAndStatus.filter(row => row.status === 'failed').reduce((total, row) => total + row.count, 0) || 0;
 
   return <div className="flex min-h-screen flex-col bg-[#f7f8fa]">
     <AppHeader user={user} boards={boards}/>
@@ -154,7 +150,6 @@ export default function MonitoringPage() {
               <Metric label="Requisições HTTP" value={requestCount} detail={`${requestErrors} respostas 5xx · ${snapshot.requestMetrics.retention}`}/>
               <Metric label="Alertas ativos" value={snapshot.alerts.length} detail={`${snapshot.alerts.filter(alert => alert.severity === 'critical').length} críticos · ${snapshot.alerts.filter(alert => alert.severity === 'warning').length} avisos`}/>
               <Metric label="Falhas de fila" value={metrics?.queues.status === 'available' ? failedQueues : 'Indisponível'} detail="Janela dos últimos 30 dias"/>
-              <Metric label="Falhas de backup" value={metrics?.backups.status === 'available' ? failedBackups : 'Indisponível'} detail="Janela dos últimos 30 dias"/>
               <Metric label="Acessos cegados" value={metrics?.blindedAccesses.status === 'available' ? metrics.blindedAccesses.count : 'Indisponível'} detail="Eventos de auditoria, sem dados do processo"/>
               <Metric label="Geração documental" value={metrics?.documentGeneration.status === 'available' ? metrics.documentGeneration.successes : 'Indisponível'} detail={`${metrics?.documentGeneration.failures ?? 0} falhas · eventos de auditoria, sem conteúdo`}/>
               <Metric label="E-mail de saída" value={metrics?.outboundMail.status === 'available' ? metrics.outboundMail.failures : 'Indisponível'} detail={`${metrics?.outboundMail.attempts ?? 0} tentativas · falhas na janela`}/>
@@ -176,7 +171,7 @@ export default function MonitoringPage() {
 
             <section className="rounded-xl border border-[#dfe1e6] bg-white p-4 sm:p-5">
               <div className="mb-4"><h2 className="text-lg font-bold">Alertas por perfil</h2><p className="text-sm text-[#626f86]">Cada perfil define seus próprios limites. Os privilégios de leitura e gravação são conferidos pela API.</p></div>
-              {profileLoadError && <p role="status" className="mb-4 flex items-start gap-2 rounded-lg bg-[#fff7d6] p-3 text-sm text-[#7f5f01]"><TriangleAlert size={17} className="mt-0.5 shrink-0"/>{profileLoadError.includes('monitoring_alert_profiles') ? 'A configuração de alertas ainda não está habilitada no banco DEV. O código está pronto; a migration aguarda a etapa autorizada de backup.' : profileLoadError}</p>}
+              {profileLoadError && <p role="status" className="mb-4 flex items-start gap-2 rounded-lg bg-[#fff7d6] p-3 text-sm text-[#7f5f01]"><TriangleAlert size={17} className="mt-0.5 shrink-0"/>{profileLoadError.includes('monitoring_alert_profiles') ? 'A configuração de alertas ainda não está habilitada no banco DEV. A atualização do banco está pendente.' : profileLoadError}</p>}
               {profiles.length === 0 && !profileLoadError && <p className="text-sm text-[#626f86]">Nenhum perfil de acesso encontrado.</p>}
               <div className="space-y-4">{profiles.map(profile => <article key={profile.role_id} className="rounded-lg border border-[#dfe1e6] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -187,7 +182,7 @@ export default function MonitoringPage() {
                   <label className="grid gap-1 text-sm">Mínimo de requisições<input type="number" min={1} max={100000} disabled={!canWrite} value={profile.minimum_requests} onChange={event => changeProfile(profile.role_id, { minimum_requests: Number(event.target.value) })} className="min-h-11 rounded-lg border border-[#c1c7d0] px-3"/></label>
                   <label className="grid gap-1 text-sm">Taxa de falha (%)<input type="number" min={0} max={100} step={0.1} disabled={!canWrite} value={profile.failure_rate_percent} onChange={event => changeProfile(profile.role_id, { failure_rate_percent: Number(event.target.value) })} className="min-h-11 rounded-lg border border-[#c1c7d0] px-3"/></label>
                   <label className="grid gap-1 text-sm">Latência máxima (ms)<input type="number" min={1} max={600000} disabled={!canWrite} value={profile.route_latency_ms} onChange={event => changeProfile(profile.role_id, { route_latency_ms: Number(event.target.value) })} className="min-h-11 rounded-lg border border-[#c1c7d0] px-3"/></label>
-                  <div className="flex flex-wrap gap-3 sm:col-span-2 xl:col-span-1">{([['queue_failures','Falhas em filas'],['backup_failures','Falhas em backups'],['outbound_mail_failures','Falhas de e-mail']] as const).map(([field,label]) => <label key={field} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" disabled={!canWrite} checked={profile[field]} onChange={event => changeProfile(profile.role_id, { [field]: event.target.checked })}/>{label}</label>)}</div>
+                  <div className="flex flex-wrap gap-3 sm:col-span-2 xl:col-span-1">{([['queue_failures','Falhas em filas'],['outbound_mail_failures','Falhas de e-mail']] as const).map(([field,label]) => <label key={field} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" disabled={!canWrite} checked={profile[field]} onChange={event => changeProfile(profile.role_id, { [field]: event.target.checked })}/>{label}</label>)}</div>
                 </div>
                 {canWrite && <button type="button" disabled={Boolean(busyRole)} onClick={() => void save(profile)} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0c66e4] px-4 font-semibold text-white disabled:opacity-60"><Save size={16}/>{busyRole === profile.role_id ? 'Salvando…' : 'Salvar perfil'}</button>}
               </article>)}</div>

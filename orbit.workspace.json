@@ -37,7 +37,7 @@
     {
       "id": "@orbit/core-source",
       "path": "products/core",
-      "version": "1.19.356",
+      "version": "1.19.357",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -324,34 +324,6 @@
           "target": "apps/api/src/alexa-orbit/security.ts"
         },
         {
-          "source": "src/attachment-backup.spec.ts",
-          "target": "apps/api/src/attachment-backup.spec.ts"
-        },
-        {
-          "source": "src/attachment-backup.ts",
-          "target": "apps/api/src/attachment-backup.ts"
-        },
-        {
-          "source": "src/backup-archive-adapter.ts",
-          "target": "apps/api/src/backup-archive-adapter.ts"
-        },
-        {
-          "source": "src/backup-archives.ts",
-          "target": "apps/api/src/backup-archives.ts"
-        },
-        {
-          "source": "src/backup-destinations.ts",
-          "target": "apps/api/src/backup-destinations.ts"
-        },
-        {
-          "source": "src/backup-service.ts",
-          "target": "apps/api/src/backup-service.ts"
-        },
-        {
-          "source": "src/backup-service.spec.ts",
-          "target": "apps/api/src/backup-service.spec.ts"
-        },
-        {
           "source": "src/boards/board-membership.spec.ts",
           "target": "apps/api/src/boards/board-membership.spec.ts"
         },
@@ -474,14 +446,6 @@
         {
           "source": "src/comments/comment-bundle.ts",
           "target": "apps/api/src/comments/comment-bundle.ts"
-        },
-        {
-          "source": "src/config-backup.spec.ts",
-          "target": "apps/api/src/config-backup.spec.ts"
-        },
-        {
-          "source": "src/config-backup.ts",
-          "target": "apps/api/src/config-backup.ts"
         },
         {
           "source": "src/data-protector.ts",
@@ -1193,18 +1157,6 @@
           "target": "apps/api/src/github/github.spec.ts"
         },
         {
-          "source": "src/google-drive-backup.ts",
-          "target": "apps/api/src/google-drive-backup.ts"
-        },
-        {
-          "source": "src/google/backup.spec.ts",
-          "target": "apps/api/src/google/backup.spec.ts"
-        },
-        {
-          "source": "src/google/drive-backup.plugin.ts",
-          "target": "apps/api/src/google/drive-backup.plugin.ts"
-        },
-        {
           "source": "src/inbox.integration.spec.ts",
           "target": "apps/api/src/inbox.integration.spec.ts"
         },
@@ -1251,10 +1203,6 @@
         {
           "source": "src/mail/types.ts",
           "target": "apps/api/src/mail/types.ts"
-        },
-        {
-          "source": "src/managed-backup.ts",
-          "target": "apps/api/src/managed-backup.ts"
         },
         {
           "source": "src/migrate-integration-credentials.ts",
@@ -1565,10 +1513,6 @@
           "target": "apps/api/src/turndown-plugin-gfm.d.ts"
         },
         {
-          "source": "src/vault-backup.ts",
-          "target": "apps/api/src/vault-backup.ts"
-        },
-        {
           "source": "src/vault-credentials.spec.ts",
           "target": "apps/api/src/vault-credentials.spec.ts"
         },
@@ -1671,10 +1615,6 @@
         {
           "source": "src/access/request-rate-limits.integration.spec.ts",
           "target": "apps/api/src/access/request-rate-limits.integration.spec.ts"
-        },
-        {
-          "source": "src/backup.ts",
-          "target": "apps/api/src/backup.ts"
         },
         {
           "source": "src/calendar/calendar.service.ts",
@@ -1799,10 +1739,6 @@
         {
           "source": "src/plugins/webhooks.ts",
           "target": "apps/api/src/plugins/webhooks.ts"
-        },
-        {
-          "source": "src/vault-backup.integration.spec.ts",
-          "target": "apps/api/src/vault-backup.integration.spec.ts"
         },
         {
           "source": "src/vault-credentials.integration.spec.ts",
@@ -3028,12 +2964,20 @@
             "dev"
           ]
         }
-      ]
+      ],
+      "previousRelease": {
+        "version": "1.19.356",
+        "manifestSha256": "7ed5d42745a3f9513a3ec1238672a82afd1ff77b7adf7e0ccaf985f2d7b398ee",
+        "ui": {
+          "version": "1.5.13",
+          "integrity": "73694442c1f6a9ef3b6a409efd842edfa4ade5d74b190c347c93d73d0ae3d76d"
+        }
+      }
     },
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.5.13",
+      "version": "1.5.14",
       "files": [
         {
           "source": "src/app/board/[id]/print/page.tsx",
