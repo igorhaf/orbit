@@ -2295,7 +2295,7 @@
     {
       "id": "@orbit/native-source",
       "path": "products/forge/packages/orbit-native",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "files": [
         {
           "source": "sql/migrations/325_discovery_review_authority.sql",
@@ -2442,7 +2442,7 @@
           ]
         },
         {
-          "source": "src/alexa-orbit/alexa-orbit.plugin.ts",
+          "source": "plugins/alexa-orbit/api/shared/modules/alexa-orbit.plugin.ts",
           "target": "apps/api/src/alexa-orbit/alexa-orbit.plugin.ts",
           "runtimes": [
             "dev",
@@ -2450,7 +2450,7 @@
           ]
         },
         {
-          "source": "src/alexa-orbit/alexa-orbit.service.ts",
+          "source": "plugins/alexa-orbit/api/shared/modules/alexa-orbit.service.ts",
           "target": "apps/api/src/alexa-orbit/alexa-orbit.service.ts",
           "runtimes": [
             "dev",
@@ -2458,7 +2458,7 @@
           ]
         },
         {
-          "source": "src/alexa-orbit/alexa-orbit.spec.ts",
+          "source": "plugins/alexa-orbit/api/shared/modules/alexa-orbit.spec.ts",
           "target": "apps/api/src/alexa-orbit/alexa-orbit.spec.ts",
           "runtimes": [
             "dev",
@@ -2466,7 +2466,7 @@
           ]
         },
         {
-          "source": "src/alexa-orbit/body-parser.ts",
+          "source": "plugins/alexa-orbit/api/shared/modules/body-parser.ts",
           "target": "apps/api/src/alexa-orbit/body-parser.ts",
           "runtimes": [
             "dev",
@@ -2474,7 +2474,7 @@
           ]
         },
         {
-          "source": "src/alexa-orbit/interpretation.ts",
+          "source": "plugins/alexa-orbit/api/shared/modules/interpretation.ts",
           "target": "apps/api/src/alexa-orbit/interpretation.ts",
           "runtimes": [
             "dev",
@@ -2482,7 +2482,7 @@
           ]
         },
         {
-          "source": "src/alexa-orbit/model.ts",
+          "source": "plugins/alexa-orbit/api/shared/modules/model.ts",
           "target": "apps/api/src/alexa-orbit/model.ts",
           "runtimes": [
             "dev",
@@ -2490,7 +2490,7 @@
           ]
         },
         {
-          "source": "src/alexa-orbit/security.ts",
+          "source": "plugins/alexa-orbit/api/shared/modules/security.ts",
           "target": "apps/api/src/alexa-orbit/security.ts",
           "runtimes": [
             "dev",
@@ -2506,7 +2506,7 @@
           ]
         },
         {
-          "source": "src/calendar/calendar.browser.spec.ts",
+          "source": "plugins/calendar/api/shared/modules/calendar.browser.spec.ts",
           "target": "apps/api/src/calendar/calendar.browser.spec.ts",
           "runtimes": [
             "dev",
@@ -2514,7 +2514,7 @@
           ]
         },
         {
-          "source": "src/calendar/calendar.integration.spec.ts",
+          "source": "plugins/calendar/api/shared/modules/calendar.integration.spec.ts",
           "target": "apps/api/src/calendar/calendar.integration.spec.ts",
           "runtimes": [
             "dev",
@@ -2522,7 +2522,7 @@
           ]
         },
         {
-          "source": "src/calendar/microsoft-subscriptions.ts",
+          "source": "plugins/calendar/api/shared/modules/microsoft-subscriptions.ts",
           "target": "apps/api/src/calendar/microsoft-subscriptions.ts",
           "runtimes": [
             "dev",
@@ -2530,7 +2530,7 @@
           ]
         },
         {
-          "source": "src/calendar/microsoft-teams.plugin.ts",
+          "source": "plugins/calendar/api/shared/modules/microsoft-teams.plugin.ts",
           "target": "apps/api/src/calendar/microsoft-teams.plugin.ts",
           "runtimes": [
             "dev",
@@ -2538,7 +2538,7 @@
           ]
         },
         {
-          "source": "src/calendar/microsoft-timezones.ts",
+          "source": "plugins/calendar/api/shared/modules/microsoft-timezones.ts",
           "target": "apps/api/src/calendar/microsoft-timezones.ts",
           "runtimes": [
             "dev",
@@ -2546,7 +2546,7 @@
           ]
         },
         {
-          "source": "src/calendar/orbit-card-provider.ts",
+          "source": "plugins/calendar/api/shared/modules/orbit-card-provider.ts",
           "target": "apps/api/src/calendar/orbit-card-provider.ts",
           "runtimes": [
             "dev",
@@ -2554,7 +2554,7 @@
           ]
         },
         {
-          "source": "src/calendar/source-registry.ts",
+          "source": "plugins/calendar/api/shared/modules/source-registry.ts",
           "target": "apps/api/src/calendar/source-registry.ts",
           "runtimes": [
             "dev",
@@ -2586,7 +2586,7 @@
           ]
         },
         {
-          "source": "src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts",
+          "source": "plugins/cloudflare-tunnel/api/shared/modules/cloudflare-tunnel.plugin.ts",
           "target": "apps/api/src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts",
           "runtimes": [
             "dev",
@@ -2594,7 +2594,7 @@
           ]
         },
         {
-          "source": "src/cloudflare-tunnel/cloudflare-tunnel.spec.ts",
+          "source": "plugins/cloudflare-tunnel/api/shared/modules/cloudflare-tunnel.spec.ts",
           "target": "apps/api/src/cloudflare-tunnel/cloudflare-tunnel.spec.ts",
           "runtimes": [
             "dev",
@@ -2602,7 +2602,7 @@
           ]
         },
         {
-          "source": "src/cloudflare-tunnel/cloudflared-adapter.ts",
+          "source": "plugins/cloudflare-tunnel/api/shared/modules/cloudflared-adapter.ts",
           "target": "apps/api/src/cloudflare-tunnel/cloudflared-adapter.ts",
           "runtimes": [
             "dev",
@@ -2610,7 +2610,7 @@
           ]
         },
         {
-          "source": "src/cloudflare-tunnel/configuration.ts",
+          "source": "plugins/cloudflare-tunnel/api/shared/modules/configuration.ts",
           "target": "apps/api/src/cloudflare-tunnel/configuration.ts",
           "runtimes": [
             "dev",
@@ -2618,7 +2618,7 @@
           ]
         },
         {
-          "source": "src/cloudflare-tunnel/integration.ts",
+          "source": "plugins/cloudflare-tunnel/api/shared/modules/integration.ts",
           "target": "apps/api/src/cloudflare-tunnel/integration.ts",
           "runtimes": [
             "dev",
@@ -2626,7 +2626,7 @@
           ]
         },
         {
-          "source": "src/cloudflare-tunnel/process-manager.ts",
+          "source": "plugins/cloudflare-tunnel/api/shared/modules/process-manager.ts",
           "target": "apps/api/src/cloudflare-tunnel/process-manager.ts",
           "runtimes": [
             "dev",
@@ -2634,7 +2634,7 @@
           ]
         },
         {
-          "source": "src/cloudflare-tunnel/redaction.ts",
+          "source": "plugins/cloudflare-tunnel/api/shared/modules/redaction.ts",
           "target": "apps/api/src/cloudflare-tunnel/redaction.ts",
           "runtimes": [
             "dev",
@@ -2682,7 +2682,7 @@
           ]
         },
         {
-          "source": "src/delivery/contracts.ts",
+          "source": "plugins/delivery/api/shared/modules/contracts.ts",
           "target": "apps/api/src/delivery/contracts.ts",
           "runtimes": [
             "dev",
@@ -2690,7 +2690,7 @@
           ]
         },
         {
-          "source": "src/delivery/controller.ts",
+          "source": "plugins/delivery/api/shared/modules/controller.ts",
           "target": "apps/api/src/delivery/controller.ts",
           "runtimes": [
             "dev",
@@ -2698,7 +2698,7 @@
           ]
         },
         {
-          "source": "src/delivery/delivery.integration.spec.ts",
+          "source": "plugins/delivery/api/shared/modules/delivery.integration.spec.ts",
           "target": "apps/api/src/delivery/delivery.integration.spec.ts",
           "runtimes": [
             "dev",
@@ -2706,7 +2706,7 @@
           ]
         },
         {
-          "source": "src/delivery/delivery.spec.ts",
+          "source": "plugins/delivery/api/shared/modules/delivery.spec.ts",
           "target": "apps/api/src/delivery/delivery.spec.ts",
           "runtimes": [
             "dev",
@@ -2714,7 +2714,7 @@
           ]
         },
         {
-          "source": "src/delivery/executors.ts",
+          "source": "plugins/delivery/api/shared/modules/executors.ts",
           "target": "apps/api/src/delivery/executors.ts",
           "runtimes": [
             "dev",
@@ -2722,7 +2722,7 @@
           ]
         },
         {
-          "source": "src/delivery/git-service.ts",
+          "source": "plugins/delivery/api/shared/modules/git-service.ts",
           "target": "apps/api/src/delivery/git-service.ts",
           "runtimes": [
             "dev",
@@ -2730,7 +2730,7 @@
           ]
         },
         {
-          "source": "src/delivery/handlers.ts",
+          "source": "plugins/delivery/api/shared/modules/handlers.ts",
           "target": "apps/api/src/delivery/handlers.ts",
           "runtimes": [
             "dev",
@@ -2738,7 +2738,7 @@
           ]
         },
         {
-          "source": "src/delivery/management.ts",
+          "source": "plugins/delivery/api/shared/modules/management.ts",
           "target": "apps/api/src/delivery/management.ts",
           "runtimes": [
             "dev",
@@ -2746,7 +2746,7 @@
           ]
         },
         {
-          "source": "src/delivery/runner.ts",
+          "source": "plugins/delivery/api/shared/modules/runner.ts",
           "target": "apps/api/src/delivery/runner.ts",
           "runtimes": [
             "dev",
@@ -2754,7 +2754,7 @@
           ]
         },
         {
-          "source": "src/dropbox/dropbox.client.ts",
+          "source": "plugins/dropbox/api/shared/modules/dropbox.client.ts",
           "target": "apps/api/src/dropbox/dropbox.client.ts",
           "runtimes": [
             "dev",
@@ -2762,7 +2762,7 @@
           ]
         },
         {
-          "source": "src/dropbox/dropbox.plugin.ts",
+          "source": "plugins/dropbox/api/shared/modules/dropbox.plugin.ts",
           "target": "apps/api/src/dropbox/dropbox.plugin.ts",
           "runtimes": [
             "dev",
@@ -2770,7 +2770,7 @@
           ]
         },
         {
-          "source": "src/dropbox/dropbox.spec.ts",
+          "source": "plugins/dropbox/api/shared/modules/dropbox.spec.ts",
           "target": "apps/api/src/dropbox/dropbox.spec.ts",
           "runtimes": [
             "dev",
@@ -3538,7 +3538,7 @@
           ]
         },
         {
-          "source": "src/github/github.client.ts",
+          "source": "plugins/github/api/shared/modules/github.client.ts",
           "target": "apps/api/src/github/github.client.ts",
           "runtimes": [
             "dev",
@@ -3546,7 +3546,7 @@
           ]
         },
         {
-          "source": "src/github/github.plugin.ts",
+          "source": "plugins/github/api/shared/modules/github.plugin.ts",
           "target": "apps/api/src/github/github.plugin.ts",
           "runtimes": [
             "dev",
@@ -3554,7 +3554,7 @@
           ]
         },
         {
-          "source": "src/github/github.spec.ts",
+          "source": "plugins/github/api/shared/modules/github.spec.ts",
           "target": "apps/api/src/github/github.spec.ts",
           "runtimes": [
             "dev",
@@ -3570,7 +3570,7 @@
           ]
         },
         {
-          "source": "src/mail/connection-client.ts",
+          "source": "plugins/mail/api/shared/modules/connection-client.ts",
           "target": "apps/api/src/mail/connection-client.ts",
           "runtimes": [
             "dev",
@@ -3578,7 +3578,7 @@
           ]
         },
         {
-          "source": "src/mail/gmail.plugin.ts",
+          "source": "plugins/mail/api/shared/modules/gmail.plugin.ts",
           "target": "apps/api/src/mail/gmail.plugin.ts",
           "runtimes": [
             "dev",
@@ -3586,7 +3586,7 @@
           ]
         },
         {
-          "source": "src/mail/mail.service.ts",
+          "source": "plugins/mail/api/shared/modules/mail.service.ts",
           "target": "apps/api/src/mail/mail.service.ts",
           "runtimes": [
             "dev",
@@ -3594,7 +3594,7 @@
           ]
         },
         {
-          "source": "src/mail/mail.spec.ts",
+          "source": "plugins/mail/api/shared/modules/mail.spec.ts",
           "target": "apps/api/src/mail/mail.spec.ts",
           "runtimes": [
             "dev",
@@ -3602,7 +3602,7 @@
           ]
         },
         {
-          "source": "src/mail/outlook-mail.plugin.ts",
+          "source": "plugins/mail/api/shared/modules/outlook-mail.plugin.ts",
           "target": "apps/api/src/mail/outlook-mail.plugin.ts",
           "runtimes": [
             "dev",
@@ -3610,7 +3610,7 @@
           ]
         },
         {
-          "source": "src/mail/provider-registry.ts",
+          "source": "plugins/mail/api/shared/modules/provider-registry.ts",
           "target": "apps/api/src/mail/provider-registry.ts",
           "runtimes": [
             "dev",
@@ -3618,7 +3618,7 @@
           ]
         },
         {
-          "source": "src/mail/security.ts",
+          "source": "plugins/mail/api/shared/modules/security.ts",
           "target": "apps/api/src/mail/security.ts",
           "runtimes": [
             "dev",
@@ -3626,7 +3626,7 @@
           ]
         },
         {
-          "source": "src/mail/types.ts",
+          "source": "plugins/mail/api/shared/modules/types.ts",
           "target": "apps/api/src/mail/types.ts",
           "runtimes": [
             "dev",
@@ -3714,7 +3714,7 @@
           ]
         },
         {
-          "source": "src/planner/planner.integration.spec.ts",
+          "source": "plugins/planner/api/shared/modules/planner.integration.spec.ts",
           "target": "apps/api/src/planner/planner.integration.spec.ts",
           "runtimes": [
             "dev",
@@ -3722,7 +3722,7 @@
           ]
         },
         {
-          "source": "src/planner/planner.plugin.ts",
+          "source": "plugins/planner/api/shared/modules/planner.plugin.ts",
           "target": "apps/api/src/planner/planner.plugin.ts",
           "runtimes": [
             "dev",
@@ -3730,7 +3730,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai-port.ts",
+          "source": "plugins/ai/api/shared/ai-port.ts",
           "target": "apps/api/src/plugins/ai-port.ts",
           "runtimes": [
             "dev",
@@ -3738,7 +3738,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/card-service.ts",
+          "source": "plugins/ai/api/shared/card-service.ts",
           "target": "apps/api/src/plugins/ai/card-service.ts",
           "runtimes": [
             "dev",
@@ -3746,7 +3746,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/codex-provider.policy.spec.ts",
+          "source": "plugins/ai/api/shared/codex-provider.policy.spec.ts",
           "target": "apps/api/src/plugins/ai/codex-provider.policy.spec.ts",
           "runtimes": [
             "dev",
@@ -3754,7 +3754,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/codex-provider.ts",
+          "source": "plugins/ai/api/shared/codex-provider.ts",
           "target": "apps/api/src/plugins/ai/codex-provider.ts",
           "runtimes": [
             "dev",
@@ -3762,7 +3762,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/activity-repository.ts",
+          "source": "plugins/ai/api/shared/activity-repository.ts",
           "target": "apps/api/src/plugins/ai/activity-repository.ts",
           "runtimes": [
             "dev",
@@ -3770,7 +3770,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/embeddings.ts",
+          "source": "plugins/ai/api/shared/embeddings.ts",
           "target": "apps/api/src/plugins/ai/embeddings.ts",
           "runtimes": [
             "dev",
@@ -3778,7 +3778,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/routes.ts",
+          "source": "plugins/ai/api/shared/routes.ts",
           "target": "apps/api/src/plugins/ai/routes.ts",
           "runtimes": [
             "dev",
@@ -3786,7 +3786,7 @@
           ]
         },
         {
-          "source": "src/plugins/board-views/board-view.plugins.ts",
+          "source": "plugins/board-views/api/shared/board-view.plugins.ts",
           "target": "apps/api/src/plugins/board-views/board-view.plugins.ts",
           "runtimes": [
             "dev",
@@ -3794,7 +3794,7 @@
           ]
         },
         {
-          "source": "src/plugins/board-views/board-views.spec.ts",
+          "source": "plugins/board-views/api/shared/board-views.spec.ts",
           "target": "apps/api/src/plugins/board-views/board-views.spec.ts",
           "runtimes": [
             "dev",
@@ -3802,7 +3802,7 @@
           ]
         },
         {
-          "source": "src/plugins/board-views/board-views.ts",
+          "source": "plugins/board-views/api/shared/board-views.ts",
           "target": "apps/api/src/plugins/board-views/board-views.ts",
           "runtimes": [
             "dev",
@@ -3810,7 +3810,7 @@
           ]
         },
         {
-          "source": "src/plugins/card-layout-values.ts",
+          "source": "plugins/card-layout-values/api/shared/card-layout-values.ts",
           "target": "apps/api/src/plugins/card-layout-values.ts",
           "runtimes": [
             "dev",
@@ -3818,7 +3818,7 @@
           ]
         },
         {
-          "source": "src/plugins/card-layouts.spec.ts",
+          "source": "plugins/card-layouts/api/shared/card-layouts.spec.ts",
           "target": "apps/api/src/plugins/card-layouts.spec.ts",
           "runtimes": [
             "dev",
@@ -3826,7 +3826,7 @@
           ]
         },
         {
-          "source": "src/plugins/card-layouts.ts",
+          "source": "plugins/card-layouts/api/shared/card-layouts.ts",
           "target": "apps/api/src/plugins/card-layouts.ts",
           "runtimes": [
             "dev",
@@ -3834,7 +3834,7 @@
           ]
         },
         {
-          "source": "src/plugins/cms.plugin.ts",
+          "source": "plugins/cms/api/shared/cms.plugin.ts",
           "target": "apps/api/src/plugins/cms/cms.plugin.ts",
           "runtimes": [
             "dev",
@@ -3842,7 +3842,7 @@
           ]
         },
         {
-          "source": "src/plugins/codex-ide/forge-run-gateway.spec.ts",
+          "source": "plugins/codex-ide/api/shared/forge-run-gateway.spec.ts",
           "target": "apps/api/src/plugins/codex-ide/forge-run-gateway.spec.ts",
           "runtimes": [
             "dev",
@@ -3850,7 +3850,7 @@
           ]
         },
         {
-          "source": "src/plugins/codex-ide/forge-run-gateway.ts",
+          "source": "plugins/codex-ide/api/shared/forge-run-gateway.ts",
           "target": "apps/api/src/plugins/codex-ide/forge-run-gateway.ts",
           "runtimes": [
             "dev",
@@ -3858,7 +3858,7 @@
           ]
         },
         {
-          "source": "src/plugins/labels/labels.manager.ts",
+          "source": "plugins/labels/api/shared/labels.manager.ts",
           "target": "apps/api/src/plugins/labels/labels.manager.ts",
           "runtimes": [
             "dev",
@@ -3866,7 +3866,7 @@
           ]
         },
         {
-          "source": "src/plugins/labels/labels.plugin.ts",
+          "source": "plugins/labels/api/shared/labels.plugin.ts",
           "target": "apps/api/src/plugins/labels/labels.plugin.ts",
           "runtimes": [
             "dev",
@@ -3874,7 +3874,7 @@
           ]
         },
         {
-          "source": "src/plugins/notebooks.ts",
+          "source": "plugins/notebooks/api/shared/notebooks.ts",
           "target": "apps/api/src/plugins/notebooks.ts",
           "runtimes": [
             "dev",
@@ -3882,7 +3882,7 @@
           ]
         },
         {
-          "source": "src/plugins/process-board/process-board.plugin.ts",
+          "source": "plugins/process-board/api/shared/process-board.plugin.ts",
           "target": "apps/api/src/plugins/process-board/process-board.plugin.ts",
           "runtimes": [
             "dev",
@@ -3890,7 +3890,7 @@
           ]
         },
         {
-          "source": "src/plugins/project-boards/project-boards.plugin.ts",
+          "source": "plugins/project-boards/api/shared/project-boards.plugin.ts",
           "target": "apps/api/src/plugins/project-boards/project-boards.plugin.ts",
           "runtimes": [
             "dev",
@@ -3898,7 +3898,7 @@
           ]
         },
         {
-          "source": "src/plugins/project-boards/project-boards.spec.ts",
+          "source": "plugins/project-boards/api/shared/project-boards.spec.ts",
           "target": "apps/api/src/plugins/project-boards/project-boards.spec.ts",
           "runtimes": [
             "dev",
@@ -3906,7 +3906,7 @@
           ]
         },
         {
-          "source": "src/plugins/record-cards/record-cards.plugin.ts",
+          "source": "plugins/record-cards/api/shared/record-cards.plugin.ts",
           "target": "apps/api/src/plugins/record-cards/record-cards.plugin.ts",
           "runtimes": [
             "dev",
@@ -3914,7 +3914,7 @@
           ]
         },
         {
-          "source": "src/plugins/record-cards/record-cards.spec.ts",
+          "source": "plugins/record-cards/api/shared/record-cards.spec.ts",
           "target": "apps/api/src/plugins/record-cards/record-cards.spec.ts",
           "runtimes": [
             "dev",
@@ -3922,7 +3922,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/audit.ts",
+          "source": "plugins/records/api/shared/audit.ts",
           "target": "apps/api/src/plugins/records/audit.ts",
           "runtimes": [
             "dev",
@@ -3930,7 +3930,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/catalog.ts",
+          "source": "plugins/records/api/shared/catalog.ts",
           "target": "apps/api/src/plugins/records/catalog.ts",
           "runtimes": [
             "dev",
@@ -3938,7 +3938,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/documents.ts",
+          "source": "plugins/records/api/shared/documents.ts",
           "target": "apps/api/src/plugins/records/documents.ts",
           "runtimes": [
             "dev",
@@ -3946,7 +3946,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/ownership.spec.ts",
+          "source": "plugins/records/api/shared/ownership.spec.ts",
           "target": "apps/api/src/plugins/records/ownership.spec.ts",
           "runtimes": [
             "dev",
@@ -3954,7 +3954,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/ownership.ts",
+          "source": "plugins/records/api/shared/ownership.ts",
           "target": "apps/api/src/plugins/records/ownership.ts",
           "runtimes": [
             "dev",
@@ -3962,7 +3962,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/records.controller.ts",
+          "source": "plugins/records/api/shared/records.controller.ts",
           "target": "apps/api/src/plugins/records/records.controller.ts",
           "runtimes": [
             "dev",
@@ -3970,7 +3970,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/records.service.ts",
+          "source": "plugins/records/api/shared/records.service.ts",
           "target": "apps/api/src/plugins/records/records.service.ts",
           "runtimes": [
             "dev",
@@ -3978,7 +3978,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/rules.ts",
+          "source": "plugins/records/api/shared/rules.ts",
           "target": "apps/api/src/plugins/records/rules.ts",
           "runtimes": [
             "dev",
@@ -3986,7 +3986,7 @@
           ]
         },
         {
-          "source": "src/plugins/sdk.spec.ts",
+          "source": "plugins/plugin-runtime/api/shared/sdk.spec.ts",
           "target": "apps/api/src/plugins/sdk.spec.ts",
           "runtimes": [
             "dev",
@@ -3994,7 +3994,7 @@
           ]
         },
         {
-          "source": "src/plugins/software-development/software-development.plugin.ts",
+          "source": "plugins/software-development/api/shared/software-development.plugin.ts",
           "target": "apps/api/src/plugins/software-development/software-development.plugin.ts",
           "runtimes": [
             "dev",
@@ -4002,7 +4002,7 @@
           ]
         },
         {
-          "source": "src/plugins/vault/vault.controller.ts",
+          "source": "plugins/vault/api/shared/vault.controller.ts",
           "target": "apps/api/src/plugins/vault/vault.controller.ts",
           "runtimes": [
             "dev",
@@ -4010,7 +4010,7 @@
           ]
         },
         {
-          "source": "src/plugins/vault/vault.integration.spec.ts",
+          "source": "plugins/vault/api/shared/vault.integration.spec.ts",
           "target": "apps/api/src/plugins/vault/vault.integration.spec.ts",
           "runtimes": [
             "dev",
@@ -4018,7 +4018,7 @@
           ]
         },
         {
-          "source": "src/plugins/vault/vault.plugin.ts",
+          "source": "plugins/vault/api/shared/vault.plugin.ts",
           "target": "apps/api/src/plugins/vault/vault.plugin.ts",
           "runtimes": [
             "dev",
@@ -4026,7 +4026,7 @@
           ]
         },
         {
-          "source": "src/plugins/vault/vault.spec.ts",
+          "source": "plugins/vault/api/shared/vault.spec.ts",
           "target": "apps/api/src/plugins/vault/vault.spec.ts",
           "runtimes": [
             "dev",
@@ -4034,7 +4034,7 @@
           ]
         },
         {
-          "source": "src/plugins/webhook-delivery-claim.spec.ts",
+          "source": "plugins/webhooks/api/shared/webhook-delivery-claim.spec.ts",
           "target": "apps/api/src/plugins/webhook-delivery-claim.spec.ts",
           "runtimes": [
             "dev",
@@ -4042,7 +4042,7 @@
           ]
         },
         {
-          "source": "src/plugins/webhook-delivery-claim.ts",
+          "source": "plugins/webhooks/api/shared/webhook-delivery-claim.ts",
           "target": "apps/api/src/plugins/webhook-delivery-claim.ts",
           "runtimes": [
             "dev",
@@ -4050,7 +4050,7 @@
           ]
         },
         {
-          "source": "src/plugins/webhook-event-enqueue.spec.ts",
+          "source": "plugins/webhooks/api/shared/webhook-event-enqueue.spec.ts",
           "target": "apps/api/src/plugins/webhook-event-enqueue.spec.ts",
           "runtimes": [
             "dev",
@@ -4058,7 +4058,7 @@
           ]
         },
         {
-          "source": "src/plugins/webhook-event-enqueue.ts",
+          "source": "plugins/webhooks/api/shared/webhook-event-enqueue.ts",
           "target": "apps/api/src/plugins/webhook-event-enqueue.ts",
           "runtimes": [
             "dev",
@@ -4066,7 +4066,7 @@
           ]
         },
         {
-          "source": "src/plugins/webhook-schema-migration.spec.ts",
+          "source": "plugins/webhooks/api/shared/webhook-schema-migration.spec.ts",
           "target": "apps/api/src/plugins/webhook-schema-migration.spec.ts",
           "runtimes": [
             "dev",
@@ -4154,7 +4154,7 @@
           ]
         },
         {
-          "source": "src/workspaces/workspace-branding.spec.ts",
+          "source": "plugins/workspaces/api/shared/modules/workspace-branding.spec.ts",
           "target": "apps/api/src/workspaces/workspace-branding.spec.ts",
           "runtimes": [
             "dev",
@@ -4162,7 +4162,7 @@
           ]
         },
         {
-          "source": "src/workspaces/workspace-branding.ts",
+          "source": "plugins/workspaces/api/shared/modules/workspace-branding.ts",
           "target": "apps/api/src/workspaces/workspace-branding.ts",
           "runtimes": [
             "dev",
@@ -4178,7 +4178,7 @@
           ]
         },
         {
-          "source": "src/plugins/card-facet-store.ts",
+          "source": "plugins/card-facets/api/shared/card-facet-store.ts",
           "target": "apps/api/src/plugins/card-facet-store.ts",
           "runtimes": [
             "dev",
@@ -4186,7 +4186,7 @@
           ]
         },
         {
-          "source": "src/plugins/card-facet-store.spec.ts",
+          "source": "plugins/card-facets/api/shared/card-facet-store.spec.ts",
           "target": "apps/api/src/plugins/card-facet-store.spec.ts",
           "runtimes": [
             "dev",
@@ -4194,7 +4194,7 @@
           ]
         },
         {
-          "source": "src/plugins/card-facet-proposals.ts",
+          "source": "plugins/card-facets/api/shared/card-facet-proposals.ts",
           "target": "apps/api/src/plugins/card-facet-proposals.ts",
           "runtimes": [
             "dev",
@@ -4202,7 +4202,7 @@
           ]
         },
         {
-          "source": "src/plugins/card-facet-proposals.spec.ts",
+          "source": "plugins/card-facets/api/shared/card-facet-proposals.spec.ts",
           "target": "apps/api/src/plugins/card-facet-proposals.spec.ts",
           "runtimes": [
             "dev",
@@ -4210,7 +4210,7 @@
           ]
         },
         {
-          "source": "src/plugins/settings.ts",
+          "source": "plugins/plugin-runtime/api/shared/settings.ts",
           "target": "apps/api/src/plugins/settings.ts",
           "runtimes": [
             "dev",
@@ -4218,7 +4218,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/ai.plugin.spec.ts",
+          "source": "plugins/ai/api/shared/ai.plugin.spec.ts",
           "target": "apps/api/src/plugins/ai/ai.plugin.spec.ts",
           "runtimes": [
             "dev",
@@ -4226,7 +4226,7 @@
           ]
         },
         {
-          "source": "src/plugins/workspace-vault.ts",
+          "source": "plugins/vault/api/shared/workspace-vault.ts",
           "target": "apps/api/src/plugins/workspace-vault.ts",
           "runtimes": [
             "dev",
@@ -4250,7 +4250,7 @@
           ]
         },
         {
-          "source": "src/calendar/calendar.service.ts",
+          "source": "plugins/calendar/api/shared/modules/calendar.service.ts",
           "target": "apps/api/src/calendar/calendar.service.ts",
           "runtimes": [
             "dev",
@@ -4258,7 +4258,7 @@
           ]
         },
         {
-          "source": "src/calendar/google-calendar.plugin.ts",
+          "source": "plugins/calendar/api/shared/modules/google-calendar.plugin.ts",
           "target": "apps/api/src/calendar/google-calendar.plugin.ts",
           "runtimes": [
             "dev",
@@ -4266,7 +4266,7 @@
           ]
         },
         {
-          "source": "src/calendar/microsoft-calendar.spec.ts",
+          "source": "plugins/calendar/api/shared/modules/microsoft-calendar.spec.ts",
           "target": "apps/api/src/calendar/microsoft-calendar.spec.ts",
           "runtimes": [
             "dev",
@@ -4274,7 +4274,7 @@
           ]
         },
         {
-          "source": "src/calendar/microsoft-graph.ts",
+          "source": "plugins/calendar/api/shared/modules/microsoft-graph.ts",
           "target": "apps/api/src/calendar/microsoft-graph.ts",
           "runtimes": [
             "dev",
@@ -4282,7 +4282,7 @@
           ]
         },
         {
-          "source": "src/calendar/outlook-calendar.plugin.ts",
+          "source": "plugins/calendar/api/shared/modules/outlook-calendar.plugin.ts",
           "target": "apps/api/src/calendar/outlook-calendar.plugin.ts",
           "runtimes": [
             "dev",
@@ -4290,7 +4290,7 @@
           ]
         },
         {
-          "source": "src/calendar/types.ts",
+          "source": "plugins/calendar/api/shared/modules/types.ts",
           "target": "apps/api/src/calendar/types.ts",
           "runtimes": [
             "dev",
@@ -4338,7 +4338,7 @@
           ]
         },
         {
-          "source": "src/google/credentials.ts",
+          "source": "plugins/google/api/shared/modules/credentials.ts",
           "target": "apps/api/src/google/credentials.ts",
           "runtimes": [
             "dev",
@@ -4346,7 +4346,7 @@
           ]
         },
         {
-          "source": "src/google/redirect-uri.ts",
+          "source": "plugins/google/api/shared/modules/redirect-uri.ts",
           "target": "apps/api/src/google/redirect-uri.ts",
           "runtimes": [
             "dev",
@@ -4370,7 +4370,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/ai.plugin.ts",
+          "source": "plugins/ai/api/shared/ai.plugin.ts",
           "target": "apps/api/src/plugins/ai/ai.plugin.ts",
           "runtimes": [
             "dev",
@@ -4378,7 +4378,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/knowledge-retention.spec.ts",
+          "source": "plugins/ai/api/shared/knowledge-retention.spec.ts",
           "target": "apps/api/src/plugins/ai/knowledge-retention.spec.ts",
           "runtimes": [
             "dev",
@@ -4386,7 +4386,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/knowledge-retention.ts",
+          "source": "plugins/ai/api/shared/knowledge-retention.ts",
           "target": "apps/api/src/plugins/ai/knowledge-retention.ts",
           "runtimes": [
             "dev",
@@ -4394,7 +4394,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/knowledge-retrieval.spec.ts",
+          "source": "plugins/ai/api/shared/knowledge-retrieval.spec.ts",
           "target": "apps/api/src/plugins/ai/knowledge-retrieval.spec.ts",
           "runtimes": [
             "dev",
@@ -4402,7 +4402,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/knowledge-retrieval.ts",
+          "source": "plugins/ai/api/shared/knowledge-retrieval.ts",
           "target": "apps/api/src/plugins/ai/knowledge-retrieval.ts",
           "runtimes": [
             "dev",
@@ -4410,7 +4410,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/queue-management.spec.ts",
+          "source": "plugins/ai/api/shared/queue-management.spec.ts",
           "target": "apps/api/src/plugins/ai/queue-management.spec.ts",
           "runtimes": [
             "dev",
@@ -4418,7 +4418,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/queue-management.ts",
+          "source": "plugins/ai/api/shared/queue-management.ts",
           "target": "apps/api/src/plugins/ai/queue-management.ts",
           "runtimes": [
             "dev",
@@ -4426,7 +4426,7 @@
           ]
         },
         {
-          "source": "src/plugins/notifications.spec.ts",
+          "source": "plugins/notifications/api/shared/notifications.spec.ts",
           "target": "apps/api/src/plugins/notifications.spec.ts",
           "runtimes": [
             "dev",
@@ -4434,7 +4434,7 @@
           ]
         },
         {
-          "source": "src/plugins/notifications.ts",
+          "source": "plugins/notifications/api/shared/notifications.ts",
           "target": "apps/api/src/plugins/notifications.ts",
           "runtimes": [
             "dev",
@@ -4442,7 +4442,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/records.integration.spec.ts",
+          "source": "plugins/records/api/shared/records.integration.spec.ts",
           "target": "apps/api/src/plugins/records/records.integration.spec.ts",
           "runtimes": [
             "dev",
@@ -4450,7 +4450,7 @@
           ]
         },
         {
-          "source": "src/plugins/removed-list-integration.integration.spec.ts",
+          "source": "plugins/removed-list-integration/api/shared/removed-list-integration.integration.spec.ts",
           "target": "apps/api/src/plugins/removed-list-integration.integration.spec.ts",
           "runtimes": [
             "dev",
@@ -4458,7 +4458,7 @@
           ]
         },
         {
-          "source": "src/plugins/vault/vault.service.ts",
+          "source": "plugins/vault/api/shared/vault.service.ts",
           "target": "apps/api/src/plugins/vault/vault.service.ts",
           "runtimes": [
             "dev",
@@ -4466,7 +4466,7 @@
           ]
         },
         {
-          "source": "src/plugins/webhooks.ts",
+          "source": "plugins/webhooks/api/shared/webhooks.ts",
           "target": "apps/api/src/plugins/webhooks.ts",
           "runtimes": [
             "dev",
@@ -4482,7 +4482,7 @@
           ]
         },
         {
-          "source": "src/workspaces/workspaces.plugin.ts",
+          "source": "plugins/workspaces/api/shared/modules/workspaces.plugin.ts",
           "target": "apps/api/src/workspaces/workspaces.plugin.ts",
           "runtimes": [
             "dev",
@@ -4529,7 +4529,7 @@
           ]
         },
         {
-          "source": "src/plugins/notebooks-service.ts",
+          "source": "plugins/notebooks/api/shared/notebooks-service.ts",
           "target": "apps/api/src/plugins/notebooks-service.ts",
           "runtimes": [
             "dev",
@@ -4537,7 +4537,7 @@
           ]
         },
         {
-          "source": "src/plugins/plugin-lifecycle.ts",
+          "source": "plugins/plugin-runtime/api/shared/plugin-lifecycle.ts",
           "target": "apps/api/src/plugins/plugin-lifecycle.ts",
           "runtimes": [
             "dev",
@@ -4545,21 +4545,21 @@
           ]
         },
         {
-          "source": "src/plugins/plugin-lifecycle.spec.ts",
+          "source": "plugins/plugin-runtime/api/forge/plugin-lifecycle.spec.ts",
           "target": "apps/api/src/plugins/plugin-lifecycle.spec.ts",
           "runtimes": [
             "dev"
           ]
         },
         {
-          "source": "src/plugins/plugin-settings.ts",
+          "source": "plugins/plugin-runtime/api/forge/plugin-settings.ts",
           "target": "apps/api/src/plugins/plugin-settings.ts",
           "runtimes": [
             "dev"
           ]
         },
         {
-          "source": "src/plugins/codex-ide/codex-ide.plugin.ts",
+          "source": "plugins/codex-ide/api/shared/codex-ide.plugin.ts",
           "target": "apps/api/src/plugins/codex-ide/codex-ide.plugin.ts",
           "runtimes": [
             "dev",
@@ -4567,7 +4567,7 @@
           ]
         },
         {
-          "source": "src/plugins/environment-management/environment-management.plugin.ts",
+          "source": "plugins/environment-management/api/shared/environment-management.plugin.ts",
           "target": "apps/api/src/plugins/environment-management/environment-management.plugin.ts",
           "runtimes": [
             "dev",
@@ -4575,7 +4575,7 @@
           ]
         },
         {
-          "source": "src/plugins/external-project-spider/spider-contract.ts",
+          "source": "plugins/external-project-spider/api/forge/spider-contract.ts",
           "target": "apps/api/src/plugins/external-project-spider/spider-contract.ts",
           "runtimes": [
             "dev"
@@ -4669,7 +4669,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/agent-suggestion.ts",
+          "source": "plugins/ai/api/shared/agent-suggestion.ts",
           "target": "apps/api/src/plugins/ai/agent-suggestion.ts",
           "runtimes": [
             "dev",
@@ -4677,7 +4677,7 @@
           ]
         },
         {
-          "source": "src/plugins/ai/agent-suggestion.spec.ts",
+          "source": "plugins/ai/api/shared/agent-suggestion.spec.ts",
           "target": "apps/api/src/plugins/ai/agent-suggestion.spec.ts",
           "runtimes": [
             "dev",
@@ -4685,7 +4685,7 @@
           ]
         },
         {
-          "source": "src/plugins/card-impact-policy.ts",
+          "source": "plugins/card-impact/api/shared/card-impact-policy.ts",
           "target": "apps/api/src/plugins/card-impact-policy.ts",
           "runtimes": [
             "dev",
@@ -4693,7 +4693,7 @@
           ]
         },
         {
-          "source": "src/plugins/card-impact-policy.spec.ts",
+          "source": "plugins/card-impact/api/forge/card-impact-policy.spec.ts",
           "target": "apps/api/src/plugins/card-impact-policy.spec.ts",
           "runtimes": [
             "dev"
@@ -4780,7 +4780,7 @@
           ]
         },
         {
-          "source": "src/plugins/local-tools.plugin.ts",
+          "source": "plugins/local-tools/api/shared/local-tools.plugin.ts",
           "target": "apps/api/src/plugins/local-tools.plugin.ts",
           "runtimes": [
             "dev",
@@ -4803,42 +4803,42 @@
           ]
         },
         {
-          "source": "src/plugins/external-project-spider/crawler.ts",
+          "source": "plugins/external-project-spider/api/forge/crawler.ts",
           "target": "apps/api/src/plugins/external-project-spider/crawler.ts",
           "runtimes": [
             "dev"
           ]
         },
         {
-          "source": "src/plugins/external-project-spider/secure-web-request.ts",
+          "source": "plugins/external-project-spider/api/forge/secure-web-request.ts",
           "target": "apps/api/src/plugins/external-project-spider/secure-web-request.ts",
           "runtimes": [
             "dev"
           ]
         },
         {
-          "source": "src/plugins/external-project-spider/web-workflow.ts",
+          "source": "plugins/external-project-spider/api/forge/web-workflow.ts",
           "target": "apps/api/src/plugins/external-project-spider/web-workflow.ts",
           "runtimes": [
             "dev"
           ]
         },
         {
-          "source": "src/plugins/plugin-settings-boundary.ts",
+          "source": "plugins/plugin-runtime/api/forge/plugin-settings-boundary.ts",
           "target": "apps/api/src/plugins/plugin-settings-boundary.ts",
           "runtimes": [
             "dev"
           ]
         },
         {
-          "source": "src/plugins/plugin-settings-host.ts",
+          "source": "plugins/plugin-runtime/api/forge/plugin-settings-host.ts",
           "target": "apps/api/src/plugins/plugin-settings-host.ts",
           "runtimes": [
             "dev"
           ]
         },
         {
-          "source": "src/plugins/plugin-settings-policy.ts",
+          "source": "plugins/plugin-runtime/api/forge/plugin-settings-policy.ts",
           "target": "apps/api/src/plugins/plugin-settings-policy.ts",
           "runtimes": [
             "dev"
@@ -4853,7 +4853,7 @@
           ]
         },
         {
-          "source": "src/plugins/integration-observation.ts",
+          "source": "plugins/integration-observation/api/shared/integration-observation.ts",
           "target": "apps/api/src/plugins/integration-observation.ts",
           "runtimes": [
             "dev",
@@ -4957,7 +4957,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/rules.spec.ts",
+          "source": "plugins/records/api/shared/rules.spec.ts",
           "target": "apps/api/src/plugins/records/rules.spec.ts",
           "runtimes": [
             "dev",
@@ -4965,7 +4965,7 @@
           ]
         },
         {
-          "source": "src/plugins/board-views/board-views.service.ts",
+          "source": "plugins/board-views/api/shared/board-views.service.ts",
           "target": "apps/api/src/plugins/board-views/board-views.service.ts",
           "runtimes": [
             "dev",
@@ -4973,7 +4973,7 @@
           ]
         },
         {
-          "source": "src/plugins/board-views/board-views.controller.ts",
+          "source": "plugins/board-views/api/shared/board-views.controller.ts",
           "target": "apps/api/src/plugins/board-views/board-views.controller.ts",
           "runtimes": [
             "dev",
@@ -5021,7 +5021,7 @@
           ]
         },
         {
-          "source": "src/plugins/labels/labels.service.ts",
+          "source": "plugins/labels/api/shared/labels.service.ts",
           "target": "apps/api/src/plugins/labels/labels.service.ts",
           "runtimes": [
             "dev",
@@ -5029,7 +5029,7 @@
           ]
         },
         {
-          "source": "src/plugins/labels/labels.controller.ts",
+          "source": "plugins/labels/api/shared/labels.controller.ts",
           "target": "apps/api/src/plugins/labels/labels.controller.ts",
           "runtimes": [
             "dev",
@@ -5100,14 +5100,14 @@
           ]
         },
         {
-          "source": "src/plugins/plugin-settings.service.ts",
+          "source": "plugins/plugin-runtime/api/forge/plugin-settings.service.ts",
           "target": "apps/api/src/plugins/plugin-settings.service.ts",
           "runtimes": [
             "dev"
           ]
         },
         {
-          "source": "src/plugins/plugin-settings.controller.ts",
+          "source": "plugins/plugin-runtime/api/forge/plugin-settings.controller.ts",
           "target": "apps/api/src/plugins/plugin-settings.controller.ts",
           "runtimes": [
             "dev"
@@ -5194,7 +5194,7 @@
           ]
         },
         {
-          "source": "src/dropbox/dropbox.definition.ts",
+          "source": "plugins/dropbox/api/shared/modules/dropbox.definition.ts",
           "target": "apps/api/src/dropbox/dropbox.definition.ts",
           "runtimes": [
             "dev",
@@ -5202,7 +5202,7 @@
           ]
         },
         {
-          "source": "src/github/github.definition.ts",
+          "source": "plugins/github/api/shared/modules/github.definition.ts",
           "target": "apps/api/src/github/github.definition.ts",
           "runtimes": [
             "dev",
@@ -5210,7 +5210,7 @@
           ]
         },
         {
-          "source": "src/dropbox/dropbox.controller.ts",
+          "source": "plugins/dropbox/api/shared/modules/dropbox.controller.ts",
           "target": "apps/api/src/dropbox/dropbox.controller.ts",
           "runtimes": [
             "dev",
@@ -5218,7 +5218,7 @@
           ]
         },
         {
-          "source": "src/github/github.controller.ts",
+          "source": "plugins/github/api/shared/modules/github.controller.ts",
           "target": "apps/api/src/github/github.controller.ts",
           "runtimes": [
             "dev",
@@ -5234,7 +5234,7 @@
           ]
         },
         {
-          "source": "src/plugins/webhooks.definition.ts",
+          "source": "plugins/webhooks/api/shared/webhooks.definition.ts",
           "target": "apps/api/src/plugins/webhooks.definition.ts",
           "runtimes": [
             "dev",
@@ -5258,7 +5258,7 @@
           ]
         },
         {
-          "source": "src/plugins/webhooks.controller.ts",
+          "source": "plugins/webhooks/api/shared/webhooks.controller.ts",
           "target": "apps/api/src/plugins/webhooks.controller.ts",
           "runtimes": [
             "dev",
@@ -5354,7 +5354,7 @@
           ]
         },
         {
-          "source": "src/workspaces/workspace-branding.controller.ts",
+          "source": "plugins/workspaces/api/shared/modules/workspace-branding.controller.ts",
           "target": "apps/api/src/workspaces/workspace-branding.controller.ts",
           "runtimes": [
             "dev",
@@ -5362,7 +5362,7 @@
           ]
         },
         {
-          "source": "src/workspaces/workspace-branding.definition.ts",
+          "source": "plugins/workspaces/api/shared/modules/workspace-branding.definition.ts",
           "target": "apps/api/src/workspaces/workspace-branding.definition.ts",
           "runtimes": [
             "dev",
@@ -5378,7 +5378,7 @@
           ]
         },
         {
-          "source": "src/workspaces/workspaces.definition.ts",
+          "source": "plugins/workspaces/api/shared/modules/workspaces.definition.ts",
           "target": "apps/api/src/workspaces/workspaces.definition.ts",
           "runtimes": [
             "dev",
@@ -5386,7 +5386,7 @@
           ]
         },
         {
-          "source": "src/workspaces/workspaces.controller.ts",
+          "source": "plugins/workspaces/api/shared/modules/workspaces.controller.ts",
           "target": "apps/api/src/workspaces/workspaces.controller.ts",
           "runtimes": [
             "dev",
@@ -5474,7 +5474,7 @@
           ]
         },
         {
-          "source": "src/cloudflare-tunnel/cloudflare-tunnel.controller.ts",
+          "source": "plugins/cloudflare-tunnel/api/shared/modules/cloudflare-tunnel.controller.ts",
           "target": "apps/api/src/cloudflare-tunnel/cloudflare-tunnel.controller.ts",
           "runtimes": [
             "dev",
@@ -5482,7 +5482,7 @@
           ]
         },
         {
-          "source": "src/cloudflare-tunnel/cloudflare-tunnel.definition.ts",
+          "source": "plugins/cloudflare-tunnel/api/shared/modules/cloudflare-tunnel.definition.ts",
           "target": "apps/api/src/cloudflare-tunnel/cloudflare-tunnel.definition.ts",
           "runtimes": [
             "dev",
@@ -5817,7 +5817,7 @@
           ]
         },
         {
-          "source": "src/planner/planner.spec.ts",
+          "source": "plugins/planner/api/shared/modules/planner.spec.ts",
           "target": "apps/api/src/planner/planner.spec.ts",
           "runtimes": [
             "dev",
@@ -5961,7 +5961,7 @@
           ]
         },
         {
-          "source": "src/plugins/record-cards/record-cards.integration.spec.ts",
+          "source": "plugins/record-cards/api/shared/record-cards.integration.spec.ts",
           "target": "apps/api/src/plugins/record-cards/record-cards.integration.spec.ts",
           "runtimes": [
             "dev",
@@ -5977,7 +5977,7 @@
           ]
         },
         {
-          "source": "src/alexa-orbit/voice-request.spec.ts",
+          "source": "plugins/alexa-orbit/api/shared/modules/voice-request.spec.ts",
           "target": "apps/api/src/alexa-orbit/voice-request.spec.ts",
           "runtimes": [
             "dev",
@@ -6057,7 +6057,7 @@
           ]
         },
         {
-          "source": "src/plugins/records/record-operation.spec.ts",
+          "source": "plugins/records/api/shared/record-operation.spec.ts",
           "target": "apps/api/src/plugins/records/record-operation.spec.ts",
           "runtimes": [
             "dev",
@@ -6077,6 +6077,1019 @@
           "target": "apps/api/sql/migrations/330_trello_sync.sql",
           "runtimes": [
             "dev"
+          ]
+        },
+        {
+          "source": "plugins/adope-events/api/forge/adope-events.plugin.ts",
+          "target": "apps/api/src/plugins/adope-events/adope-events.plugin.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/adope-events/api/forge/adope-layers.spec.ts",
+          "target": "apps/api/src/plugins/adope-events/adope-layers.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/ai/api/forge/prompt-sessions.ts",
+          "target": "apps/api/src/plugins/ai/prompt-sessions.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/ai/api/workspace/prompt-sessions.ts",
+          "target": "apps/api/src/plugins/ai/prompt-sessions.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/annotations/api/forge/definition.ts",
+          "target": "apps/api/src/plugins/annotations/definition.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/annotations/api/forge/plugin.manifest.json",
+          "target": "apps/api/src/plugins/annotations/plugin.manifest.json",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/annotations/api/forge/README.md",
+          "target": "apps/api/src/plugins/annotations/README.md",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/card-impact/api/shared/card-impact-host-policy.ts",
+          "target": "apps/api/src/plugins/card-impact-host-policy.ts",
+          "runtimes": [
+            "dev",
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/card-types/api/forge/card-types.spec.ts",
+          "target": "apps/api/src/plugins/card-types.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/card-types/api/workspace/card-types.spec.ts",
+          "target": "apps/api/src/plugins/card-types.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/card-types/api/forge/card-types.ts",
+          "target": "apps/api/src/plugins/card-types.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/card-types/api/workspace/card-types.ts",
+          "target": "apps/api/src/plugins/card-types.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/cards-composition/api/forge/cards-composition.spec.ts",
+          "target": "apps/api/src/plugins/cards-composition.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/cms/api/forge/adope-home.plugin.ts",
+          "target": "apps/api/src/plugins/cms/adope-home.plugin.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/cms/api/forge/adope-site.plugin.ts",
+          "target": "apps/api/src/plugins/cms/adope-site.plugin.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/codex-ide.controller.ts",
+          "target": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/workspace/codex-ide.controller.ts",
+          "target": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/workspace/codex-ide.integration.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/codex-ide.integration.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/workspace/codex-ide.reconciliation.integration.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/codex-ide.reconciliation.integration.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/workspace/codex-ide.sessions.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/codex-ide.sessions.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/workspace/codex-ide.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/codex-ide.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/codex-transport.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/codex-transport.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/workspace/forge-gateway.client.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/forge-gateway.client.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/workspace/forge-gateway.client.ts",
+          "target": "apps/api/src/plugins/codex-ide/forge-gateway.client.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/forge-gateway.controller.ts",
+          "target": "apps/api/src/plugins/codex-ide/forge-gateway.controller.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/forge-gateway.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/forge-gateway.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/forge-gateway.ts",
+          "target": "apps/api/src/plugins/codex-ide/forge-gateway.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/planning-budget.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/planning-budget.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/planning-budget.ts",
+          "target": "apps/api/src/plugins/codex-ide/planning-budget.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/project-map.spec.ts",
+          "target": "apps/api/src/plugins/codex-ide/project-map.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/project-map.ts",
+          "target": "apps/api/src/plugins/codex-ide/project-map.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/forge/transport.ts",
+          "target": "apps/api/src/plugins/codex-ide/transport.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/workspace/transport.ts",
+          "target": "apps/api/src/plugins/codex-ide/transport.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/api/shared/undo.ts",
+          "target": "apps/api/src/plugins/codex-ide/undo.ts",
+          "runtimes": [
+            "dev",
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/plugin-runtime/api/forge/contract.spec.ts",
+          "target": "apps/api/src/plugins/contract.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/plugin-runtime/api/workspace/contract.spec.ts",
+          "target": "apps/api/src/plugins/contract.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/plugin-runtime/api/forge/core-compatibility.spec.ts",
+          "target": "apps/api/src/plugins/core-compatibility.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/plugin-runtime/api/workspace/core-compatibility.spec.ts",
+          "target": "apps/api/src/plugins/core-compatibility.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/crm/api/forge/crm.plugin.ts",
+          "target": "apps/api/src/plugins/crm/crm.plugin.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/ai-economy.plugin.ts",
+          "target": "apps/api/src/plugins/environment-management/ai-economy.plugin.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/delivery-adapter.ts",
+          "target": "apps/api/src/plugins/environment-management/delivery-adapter.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/forge/environment-management-config.ts",
+          "target": "apps/api/src/plugins/environment-management/environment-management-config.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/environment-management-config.ts",
+          "target": "apps/api/src/plugins/environment-management/environment-management-config.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/forge/environment-management.plugin.spec.ts",
+          "target": "apps/api/src/plugins/environment-management/environment-management.plugin.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/environment-management.ts",
+          "target": "apps/api/src/plugins/environment-management/environment-management.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/environment-operations.spec.ts",
+          "target": "apps/api/src/plugins/environment-management/environment-operations.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/forge/platform-operations.plugin.ts",
+          "target": "apps/api/src/plugins/environment-management/platform-operations.plugin.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/board-promotions.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/board-promotions.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/control-client.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/control-client.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/host-monitor.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/host-monitor.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/model.spec.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/model.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/model.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/model.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/product-repository-settings.spec.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/product-repository-settings.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/product-repository-settings.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/product-repository-settings.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/project-context.spec.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/project-context.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/project-context.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/project-context.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/provisioning.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/provisioning.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/rag-monitoring.spec.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/rag-monitoring.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/rag-monitoring.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/rag-monitoring.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/release-operations.spec.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/release-operations.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/release-operations.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/release-operations.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/spider-operations.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/spider-operations.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/api/workspace/runtime/stage-versions.ts",
+          "target": "apps/api/src/plugins/environment-management/runtime/stage-versions.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/definition.ts",
+          "target": "apps/api/src/plugins/external-project-spider/definition.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/operations-auth.ts",
+          "target": "apps/api/src/plugins/external-project-spider/operations-auth.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/operations-route.spec.ts",
+          "target": "apps/api/src/plugins/external-project-spider/operations-route.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/operations-route.ts",
+          "target": "apps/api/src/plugins/external-project-spider/operations-route.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/operations.controller.ts",
+          "target": "apps/api/src/plugins/external-project-spider/operations.controller.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/README.md",
+          "target": "apps/api/src/plugins/external-project-spider/README.md",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/saas/iclinic.ts",
+          "target": "apps/api/src/plugins/external-project-spider/saas/iclinic.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/spider-lifecycle.spec.ts",
+          "target": "apps/api/src/plugins/external-project-spider/spider-lifecycle.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/spider.controller.ts",
+          "target": "apps/api/src/plugins/external-project-spider/spider.controller.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/spider.service.ts",
+          "target": "apps/api/src/plugins/external-project-spider/spider.service.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/spider.spec.ts",
+          "target": "apps/api/src/plugins/external-project-spider/spider.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/WEB_WORKFLOW.md",
+          "target": "apps/api/src/plugins/external-project-spider/WEB_WORKFLOW.md",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/api/forge/web-workflow.spec.ts",
+          "target": "apps/api/src/plugins/external-project-spider/web-workflow.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/plugin-runtime/api/workspace/migration-scope.spec.ts",
+          "target": "apps/api/src/plugins/migration-scope.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/api/workspace/card-title.ts",
+          "target": "apps/api/src/plugins/project-boards/card-title.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/api/workspace/goal-planner.spec.ts",
+          "target": "apps/api/src/plugins/project-boards/goal-planner.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/api/workspace/goal-planner.ts",
+          "target": "apps/api/src/plugins/project-boards/goal-planner.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/api/workspace/native-plugins.ts",
+          "target": "apps/api/src/plugins/project-boards/native-plugins.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/api/workspace/platform-gap.ts",
+          "target": "apps/api/src/plugins/project-boards/platform-gap.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/api/workspace/project-dependencies.ts",
+          "target": "apps/api/src/plugins/project-boards/project-dependencies.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/records/api/shared/records.spec.ts",
+          "target": "apps/api/src/plugins/records/records.spec.ts",
+          "runtimes": [
+            "dev",
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/webhooks/api/forge/webhooks.spec.ts",
+          "target": "apps/api/src/plugins/webhooks.spec.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/webhooks/api/workspace/webhooks.spec.ts",
+          "target": "apps/api/src/plugins/webhooks.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/workspaces/api/workspace/workspace-settings.ts",
+          "target": "apps/api/src/plugins/workspace-settings.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/board-views/web/workspace/StructuredBoardView.tsx",
+          "target": "apps/web/plugins/board-views/StructuredBoardView.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/card-layouts/web/workspace/card-evidence.ts",
+          "target": "apps/web/plugins/card-layouts/card-evidence.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/card-layouts/web/workspace/card-sources.json",
+          "target": "apps/web/plugins/card-layouts/card-sources.json",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/card-layouts/web/workspace/CardBadges.tsx",
+          "target": "apps/web/plugins/card-layouts/CardBadges.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/card-layouts/web/workspace/CardEvidence.tsx",
+          "target": "apps/web/plugins/card-layouts/CardEvidence.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/forge/ActivityFeed.tsx",
+          "target": "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/workspace/ActivityFeed.tsx",
+          "target": "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/workspace/reconciliation-execution.spec.ts",
+          "target": "apps/web/plugins/codex-ide/reconciliation-execution.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/workspace/reconciliation-execution.ts",
+          "target": "apps/web/plugins/codex-ide/reconciliation-execution.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/forge/sidebar.css",
+          "target": "apps/web/plugins/codex-ide/sidebar.css",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/workspace/sidebar.css",
+          "target": "apps/web/plugins/codex-ide/sidebar.css",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/workspace/Sidebar.spec.tsx",
+          "target": "apps/web/plugins/codex-ide/Sidebar.spec.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/forge/Sidebar.tsx",
+          "target": "apps/web/plugins/codex-ide/Sidebar.tsx",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/workspace/Sidebar.tsx",
+          "target": "apps/web/plugins/codex-ide/Sidebar.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/forge/types.ts",
+          "target": "apps/web/plugins/codex-ide/types.ts",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/codex-ide/web/shared/WorkspaceSettingsPanel.tsx",
+          "target": "apps/web/plugins/codex-ide/WorkspaceSettingsPanel.tsx",
+          "runtimes": [
+            "dev",
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/AiEconomyPage.tsx",
+          "target": "apps/web/plugins/environment-management/AiEconomyPage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/architecture-graph.spec.ts",
+          "target": "apps/web/plugins/environment-management/architecture-graph.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/architecture-graph.ts",
+          "target": "apps/web/plugins/environment-management/architecture-graph.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/architecture-observability-metrics.spec.ts",
+          "target": "apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/architecture-observability-metrics.ts",
+          "target": "apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/architecture-readings.spec.ts",
+          "target": "apps/web/plugins/environment-management/architecture-readings.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/architecture-readings.ts",
+          "target": "apps/web/plugins/environment-management/architecture-readings.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/ArchitectureBoard.tsx",
+          "target": "apps/web/plugins/environment-management/ArchitectureBoard.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/ArchitectureMapPage.tsx",
+          "target": "apps/web/plugins/environment-management/ArchitectureMapPage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/ArchitectureReadings.tsx",
+          "target": "apps/web/plugins/environment-management/ArchitectureReadings.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/ArchitectureRegistryPanel.tsx",
+          "target": "apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/EnvironmentDetailPage.tsx",
+          "target": "apps/web/plugins/environment-management/EnvironmentDetailPage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/EnvironmentsPage.tsx",
+          "target": "apps/web/plugins/environment-management/EnvironmentsPage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/KnowledgeImpactPanel.tsx",
+          "target": "apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/OrbitaOverviewPage.tsx",
+          "target": "apps/web/plugins/environment-management/OrbitaOverviewPage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/ProductionPipelinePage.tsx",
+          "target": "apps/web/plugins/environment-management/ProductionPipelinePage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/ProvisioningPage.tsx",
+          "target": "apps/web/plugins/environment-management/ProvisioningPage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/RagMonitoringPage.tsx",
+          "target": "apps/web/plugins/environment-management/RagMonitoringPage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/RepositoriesPage.tsx",
+          "target": "apps/web/plugins/environment-management/RepositoriesPage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/environment-management/web/workspace/StageVersions.tsx",
+          "target": "apps/web/plugins/environment-management/StageVersions.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/external-project-spider/web/forge/ExternalProjectSpiderPage.tsx",
+          "target": "apps/web/plugins/external-project-spider/ExternalProjectSpiderPage.tsx",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/board-environments.json",
+          "target": "apps/web/plugins/project-boards/board-environments.json",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/BoardEnvironments.tsx",
+          "target": "apps/web/plugins/project-boards/BoardEnvironments.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/BoardPromotion.tsx",
+          "target": "apps/web/plugins/project-boards/BoardPromotion.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/BoardSwitcher.tsx",
+          "target": "apps/web/plugins/project-boards/BoardSwitcher.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/goal-agent.spec.ts",
+          "target": "apps/web/plugins/project-boards/goal-agent.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/goal-agent.ts",
+          "target": "apps/web/plugins/project-boards/goal-agent.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/GoalPlanner.tsx",
+          "target": "apps/web/plugins/project-boards/GoalPlanner.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/GoalPrompt.tsx",
+          "target": "apps/web/plugins/project-boards/GoalPrompt.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/PlatformGap.tsx",
+          "target": "apps/web/plugins/project-boards/PlatformGap.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/project-card-actions.spec.ts",
+          "target": "apps/web/plugins/project-boards/project-card-actions.spec.ts",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/ProjectCardActions.tsx",
+          "target": "apps/web/plugins/project-boards/ProjectCardActions.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/ProjectDependencies.tsx",
+          "target": "apps/web/plugins/project-boards/ProjectDependencies.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/project-boards/web/workspace/WorkspaceCreateBoardModal.tsx",
+          "target": "apps/web/plugins/project-boards/WorkspaceCreateBoardModal.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/records/web/shared/ExtensionPage.tsx",
+          "target": "apps/web/plugins/records/ExtensionPage.tsx",
+          "runtimes": [
+            "dev",
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/spider-operations/web/workspace/SpiderOperationsPage.tsx",
+          "target": "apps/web/plugins/spider-operations/SpiderOperationsPage.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/workspace-help/web/workspace/FeatureHelp.tsx",
+          "target": "apps/web/plugins/workspace-help/FeatureHelp.tsx",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/workspace-help/web/workspace/help.css",
+          "target": "apps/web/plugins/workspace-help/help.css",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/workspace-help/web/workspace/topics.json",
+          "target": "apps/web/plugins/workspace-help/topics.json",
+          "runtimes": [
+            "prod"
+          ]
+        },
+        {
+          "source": "plugins/workspaces/web/forge/WorkspacesPage.tsx",
+          "target": "apps/web/plugins/workspaces/WorkspacesPage.tsx",
+          "runtimes": [
+            "dev"
+          ]
+        },
+        {
+          "source": "plugins/workspaces/web/workspace/WorkspacesPage.tsx",
+          "target": "apps/web/plugins/workspaces/WorkspacesPage.tsx",
+          "runtimes": [
+            "prod"
           ]
         }
       ]

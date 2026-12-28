@@ -94,7 +94,7 @@ test('staging preserves prior mappings, requires exact projects and refuses coll
 
 test('the general planner may preserve a mapped context but never provision its folder in Forge',()=>{
   const source={id:randomUUID(),email:'a@example.test',isRoot:true,environments:['orbit'],
-    path:'/orbit/workspace/data/repository-context/workspace/'+'c'.repeat(40)};
+    path:'/orbit/.orbit/local/workspace/repository-context/workspace/'+'c'.repeat(40)};
   const target={id:randomUUID(),email:source.email,path:'/orbit/products/dev/workspace'};
   const components=[{id:'workspace',projectEnvironmentId:'orbit',devCheckout:'products/dev/workspace'}];
   const check=(s=source,t=target,map={[source.id]:target.id})=>planningMapPlan([s],[t],map,'/orbit',components);

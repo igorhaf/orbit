@@ -10,6 +10,7 @@ test('preserves every source path and refuses implicit reassignment or broadenin
   const root=mkdtempSync(join(tmpdir(),'orbit-scope-'));
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   const composition=loadComposition(resolve(import.meta.dirname,'..'));
+  composition.components.push({id:'fixture',projectEnvironmentId:'fixture',sourceRoots:['products/fixture'],devCheckout:'products/dev/fixture'});
   for(const c of composition.components)mkdirSync(join(root,c.devCheckout),{recursive:true});
   const project=join(root,'forge/app/apps/api');
   mkdirSync(project,{recursive:true});
@@ -63,7 +64,7 @@ test('a published context has a component-relative scope only for the verified c
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   const composition=loadComposition(resolve(import.meta.dirname,'..'));
   const commit='c'.repeat(40),component='core';
-  const project=join(root,'workspace/data/repository-context',component,commit);
+  const project=join(root,'.orbit/local/workspace/repository-context',component,commit);
   const checkout=join(root,'products/dev/core');
   mkdirSync(project,{recursive:true});
   mkdirSync(checkout,{recursive:true});

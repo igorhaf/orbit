@@ -185,7 +185,7 @@ export async function bindings(operation='--inspect'){
   const plans=composition.components.map(c=>{
     const dev=before.find(row=>row.component===c.id&&row.stage===dispatch.targetStage);
     const internal=dispatch.nativeComponents.includes(c.id);
-    const path=join(root,c.devCheckout),context=join(root,'workspace/data/repository-context',c.id,dev.commit);
+    const path=join(root,c.devCheckout),context=join(root,'.orbit/local/workspace/repository-context',c.id,dev.commit);
     ensure(realpathSync(path)===path,'noncanonical-dev-root');
     const name=c.id+' DEV',sourceName=name+' · '+dev.commit.slice(0,12);
     const targetId=matchBinding(target.projects,path,name,internal),sourceId=matchBinding(source.projects,context,sourceName,internal);

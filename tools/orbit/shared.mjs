@@ -72,6 +72,20 @@ export function persistSharedPlan(root, entries, { atomicWrite = atomic } = {}) 
 const nativeHosts = new Set(['dev', 'prod']);
 const publishesTo = (id, runtime) => id !== '@orbit/native-source' || nativeHosts.has(runtime);
 
+// One physical file has exactly one owner per runtime. The same relative
+// name may carry distinct implementations on explicitly disjoint hosts.
+function claimProjection(targets, file) {
+  const previous = targets.get(file.target);
+  if (previous && (!file.runtimes || previous.has('*') || file.runtimes.some(id => previous.has(id)))) {
+    throw new Error(`Multiple packages own projection ${file.target}.`);
+  }
+  targets.set(file.target, new Set([...(previous || []), ...(file.runtimes || ['*'])]));
+}
+
+function appliesTo(file, runtime) {
+  return !file.runtimes || file.runtimes.includes(runtime);
+}
+
 export function packageSnapshot(root, pkg) {
   if (pkg.id === '@orbit/native-source' && pkg.files.some(file =>
     !Array.isArray(file.runtimes) || !file.runtimes.length || file.runtimes.some(id => !nativeHosts.has(id)))) {
@@ -136,10 +150,9 @@ function inspectProjections(root, config, selected, packageRoot) {
   const runtimes = selected ? config.runtimes.filter(runtime => runtime.id === selected) : config.runtimes;
   if (!runtimes.length) throw new Error(`Unknown runtime: ${selected}`);
   const diagnostics = [], projections = [], locks = [], projectionStates = [];
-  const targets = new Set();
+  const targets = new Map();
   for (const pkg of packages) for (const file of pkg.files) {
-    if (targets.has(file.target)) throw new Error(`Two packages own the same projection: ${file.target}`);
-    targets.add(file.target);
+    claimProjection(targets, file);
   }
   for (const runtime of runtimes) {
     const path = `${runtime.app}/orbit.shared-lock.json`;
@@ -154,7 +167,7 @@ function inspectProjections(root, config, selected, packageRoot) {
       const previous = old?.packages?.find(item => item.id === pkg.id);
       if (previous && compareVersion(pkg.version, previous.version) < 0) diagnostics.push({ code: 'version-regression', runtime: runtime.id, package: pkg.id, message: 'A shared source version cannot be downgraded implicitly.' });
       if (previous && previous.integrity !== pkg.integrity && previous.version === pkg.version) diagnostics.push({ code: 'version-not-bumped', runtime: runtime.id, package: pkg.id, message: `Bump ${pkg.id} version before publishing changed sources.` });
-      for (const target of Object.keys(previous?.files || {})) if (!pkg.files.some(file => file.target === target)) diagnostics.push({ code: 'removed-projection', runtime: runtime.id, package: pkg.id, path: `${runtime.app}/${target}`, message: 'Removing a projection requires an explicit migration of its imports and ownership.' });
+      for (const target of Object.keys(previous?.files || {})) if (!pkg.files.some(file => file.target === target && appliesTo(file, runtime.id))) diagnostics.push({ code: 'removed-projection', runtime: runtime.id, package: pkg.id, path: `${runtime.app}/${target}`, message: 'Removing a projection requires an explicit migration of its imports and ownership.' });
       const entry = { id: pkg.id, version: pkg.version, integrity: pkg.integrity, files: {} };
       for (const file of pkg.files.filter(item => !item.runtimes || item.runtimes.includes(runtime.id))) {
         const target = `${runtime.app}/${file.target}`;
@@ -216,7 +229,7 @@ export async function reconcileShared(context, options = {}) {
     else runtimes.set(runtime.id, runtime);
   }
   if (!runtimes.size) diagnostic('missing-runtimes', 'Shared reconciliation requires at least one configured runtime.');
-  const locks = new Map(), snapshots = [], targets = new Set(), ownedPackages = new Set(), acceptedProjections = new Map();
+  const locks = new Map(), snapshots = [], targets = new Map(), ownedPackages = new Set(), acceptedProjections = new Map();
   for (const runtime of runtimes.values()) {
     try {
       safePath(root, runtime.app);
@@ -236,8 +249,7 @@ export async function reconcileShared(context, options = {}) {
       if (!Array.isArray(pkg.files)) throw new Error('Package projection mappings must be an array.');
       for (const file of pkg.files) {
         safePath(root, file.target);
-        if (targets.has(file.target)) throw new Error(`Multiple packages own projection ${file.target}.`);
-        targets.add(file.target);
+        claimProjection(targets, file);
       }
       if (selectedPackages && !selectedPackages.has(pkg.id)) continue;
       const snapshot = packageSnapshot(root, pkg);
@@ -278,16 +290,16 @@ export async function reconcileShared(context, options = {}) {
     const latest = previous.filter(item => item.version === latestVersion);
     if (new Set(latest.map(item => item.integrity)).size > 1) diagnostic('conflicting-lock-integrity', 'Runtimes disagree on a shared package release; reconcile its history explicitly.', { package: pkg.id });
     if (latestVersion && compareVersion(pkg.version, latestVersion) < 0) diagnostic('version-regression', 'A shared source version cannot be downgraded implicitly.', { package: pkg.id, version: pkg.version, previous: latestVersion });
-    for (const item of previous) for (const target of Object.keys(item.files)) if (!snapshot.files.some(file => file.target === target)) diagnostic('removed-projection', 'Removing a projection requires an explicit migration of its imports and ownership.', { package: pkg.id, runtime: item.runtime, path: `${runtimes.get(item.runtime).app}/${target}` });
+    for (const item of previous) for (const target of Object.keys(item.files)) if (!snapshot.files.some(file => file.target === target && appliesTo(file, item.runtime))) diagnostic('removed-projection', 'Removing a projection requires an explicit migration of its imports and ownership.', { package: pkg.id, runtime: item.runtime, path: `${runtimes.get(item.runtime).app}/${target}` });
     const baseline = latest[0];
     const sourceChanged = !baseline || baseline.integrity !== snapshot.integrity;
     const metadataAttributed = changedFiles.has(metadataPath) || changedFiles.has('orbit.workspace.json');
     if (sourceChanged) {
-      const baselineFiles = new Map(latest.flatMap(item => Object.entries(item.files)));
-      const differences = snapshot.files.filter(file => baselineFiles.get(file.target) !== file.sha256);
+      const priorCopies = file => latest.filter(item => appliesTo(file, item.runtime));
+      const differences = snapshot.files.filter(file => !priorCopies(file).some(item => item.files[file.target] === file.sha256));
       for (const file of differences) {
         const source = `${pkg.path}/${file.source}`;
-        const newMapping = baseline && baseline.files[file.target] === undefined;
+        const newMapping = baseline && priorCopies(file).every(item => item.files[file.target] === undefined);
         if (!changedFiles.has(source) && !(newMapping && metadataAttributed)) diagnostic('unattributed-source-change', 'This canonical source change is not attributed to the current execution; leave it untouched.', { package: pkg.id, path: source });
       }
       if (!differences.length && !metadataAttributed) diagnostic('unattributed-mapping-change', 'The canonical mapping changed outside the current execution.', { package: pkg.id, path: metadataPath });

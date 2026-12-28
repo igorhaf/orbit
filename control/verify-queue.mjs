@@ -140,7 +140,7 @@ async function rehearse(source,pool,components,fixture,matrix){
     const api=join(root,'products/dev/workspace/apps/api/dist');
     const {EnvironmentManagementController}=require(join(api,'api/environment-management.controller.js'));
     const {ProductRepositorySettingsService}=require(join(api,'plugins/environment-management/runtime/product-repository-settings.js'));
-    process.env.ORBIT_REPOSITORY_CONTEXT_ROOT=join(root,'workspace/data/repository-context');
+    process.env.ORBIT_REPOSITORY_CONTEXT_ROOT=join(root,'.orbit/local/workspace/repository-context');
     if(!cards)await source.query(`CREATE TABLE ai_projects(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),owner_id uuid NOT NULL,
       name text,local_path text,is_internal_orbit boolean,ai_default_model text,ai_default_effort text,
       created_at timestamptz DEFAULT now(),updated_at timestamptz DEFAULT now(),UNIQUE(owner_id,local_path))`);

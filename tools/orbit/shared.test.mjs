@@ -493,3 +493,22 @@ test('native sources stay out of product files and locks during sync and release
   assert.equal(release.written, true);
   check();
 });
+
+test('native host variants share a path only with disjoint, explicit scopes', async t => {
+  const ctx = fixture(t);
+  ctx.config.runtimes.push({id:'prod',app:'workspace/app'});
+  mkdirSync(resolve(ctx.root,'workspace/app/src'),{recursive:true});
+  ctx.pkg.id = '@orbit/native-source';
+  ctx.pkg.files[0].runtimes = ['dev'];
+  const variant = {source:'src/other.ts',target:'src/example.ts',runtimes:['prod']};
+  ctx.pkg.files.push(variant);
+  writeFileSync(resolve(ctx.root,'packages/core/src/other.ts'),'export const value = 2;\n');
+  ctx.metadata();
+  await execute('shared',['sync','--write'],ctx);
+  assert.match(readFileSync(resolve(ctx.root,'workspace/app/src/example.ts'),'utf8'),/value = 2/);
+  assert.match(readFileSync(resolve(ctx.root,'forge/app/src/example.ts'),'utf8'),/value = 1/);
+  assert.equal((await execute('shared',['check'],ctx)).ok,true);
+  variant.runtimes = ['dev','prod'];
+  ctx.metadata();
+  await assert.rejects(async()=>execute('shared',['check'],ctx),/Multiple packages own projection/);
+});

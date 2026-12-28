@@ -180,7 +180,7 @@ async function verify(){
     const boards=composition.components.map(c=>({environment:c.projectEnvironmentId,
       stages:['hom','prod'].map(to=>promotionStatus(matrix,c.id,to))}));
     writeProjection(stage.ORBIT_ROOT_DIR,JSON.stringify({checkedAt:new Date().toISOString(),boards,versions}));
-    const contexts=join(root,'workspace/data/repository-context');
+    const contexts=join(root,'.orbit/local/workspace/repository-context');
     mkdirSync(join(home,'context'),{mode:0o700});
     for(const row of matrix.filter(r=>r.stage==='dev')){
       const dir=join(home,'context',row.component);

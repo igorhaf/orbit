@@ -27,7 +27,7 @@ export function planningMapPlan(source,target,map,root,components=[]){
       continue;
     }
     const identityMatches=mapped&&mapped.email===row.email;
-    const contexts=resolve(root,'workspace/data/repository-context');
+    const contexts=resolve(root,'.orbit/local/workspace/repository-context');
     if(row.path===contexts||row.path?.startsWith(contexts+sep)){
       const [id,commit,...rest]=row.path.slice(contexts.length+1).split(sep);
       const c=components.find(component=>component.id===id);

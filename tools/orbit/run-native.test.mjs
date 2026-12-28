@@ -8,7 +8,12 @@ import test from 'node:test';
 import { localEnvironmentPaths } from './native-dev.mjs';
 import { splitWorkspace } from '../../control/rehearse-split.mjs';
 
+// Keep the historical fixture explicit. The live manifest already points
+// at the separate worktrees used by the split checkout test.
 const manifest = JSON.parse(await readFile(resolve('orbit.workspace.json')));
+manifest.runtimes.find(r=>r.id==='prod').app='workspace/app';
+manifest.runtimes.find(r=>r.id==='dev').app='forge/app';
+manifest.sharedPackages.find(p=>p.id==='@orbit/core-source').path='packages/orbit-core';
 const composition = JSON.parse(await readFile(resolve('orbit.composition.json')));
 const runner = resolve('tools/orbit/run-native.mjs');
 
@@ -129,7 +134,7 @@ test('the launcher starts in the stable product from the supervisor directory an
 
 test('native APIs isolate dispatch inputs and web receives neither repository paths nor the project map', async t => {
   const { root, env } = await fixture(t);
-  const context = join(root, 'workspace/data/repository-context');
+  const context = join(root, '.orbit/local/workspace/repository-context');
   await mkdir(context, {recursive: true, mode: 0o700});
   await mkdir(resolve(root, '../orbit-repositories'), {mode: 0o700});
   await writeFile(join(root, 'orbit.composition.json'), JSON.stringify(composition));
@@ -189,8 +194,8 @@ test('native APIs isolate dispatch inputs and web receives neither repository pa
 
 test('Workspace context cannot be redirected by a link or a public directory', async t => {
   const {root, config, env} = await fixture(t);
-  const context = join(root, 'workspace/data/repository-context');
-  await mkdir(join(root, 'workspace/data'), {recursive: true});
+  const context = join(root, '.orbit/local/workspace/repository-context');
+  await mkdir(join(root, '.orbit/local/workspace'), {recursive: true});
   await writeFile(join(config, 'api.env'), 'ORBIT_REPOSITORY_CONTEXT_ROOT='+context+'\n');
   const check = () => spawnSync(process.execPath, [runner, 'orbit', 'api', '--check'], {env, encoding: 'utf8'});
   await symlink(config, context);
@@ -203,7 +208,7 @@ test('Workspace context cannot be redirected by a link or a public directory', a
   assert.equal(check().status, 0);
 });
 
-test('ExampleA and ExampleB launch only the stable checkout and never pass private API settings to web', async t => {
+test('reject unregistered products and isolate private settings for registered checkouts', async t => {
   const {root,env}=await fixture(t);
   const {projected}=splitWorkspace(manifest,composition.components);
   await writeFile(join(root,'orbit.workspace.json'),JSON.stringify(projected));
@@ -211,6 +216,14 @@ test('ExampleA and ExampleB launch only the stable checkout and never pass priva
   const git=(cwd,...args)=>execFileSync('/usr/bin/git',['-c','user.name=Fixture','-c','user.email=test@example.invalid',
     '-c','core.hooksPath=/dev/null',...args],{cwd,stdio:'pipe'});
   for(const id of ['fixture','example-b']){
+    if(!composition.components.some(component=>component.id===id)){
+      for(const kind of ['api','web']){
+        const denied=spawnSync(process.execPath,[runner,id,kind,'--check'],{cwd:root,env,encoding:'utf8'});
+        assert.equal(denied.status,1);
+        assert.doesNotMatch(denied.stderr,/DATABASE_URL|JWT_SECRET/);
+      }
+      continue;
+    }
     const repo=resolve(root,'../orbit-repositories',id+'.git'),checkout=join(root,'products',id);
     git(root,'init','--bare','-b',id,repo);
     git(repo,'worktree','add','--orphan','-b',id,checkout);

@@ -92,7 +92,7 @@ async function repositoryEnvironment(component, kind, settings, env, mutablePath
     throw new Error('Configuração de despacho de outro produto.');
   if (!workspace && settings[map] !== undefined) env[map] = settings[map];
   if (!enabled && settings[key] === undefined) return;
-  const expected = workspace ? join(root, 'workspace/data/repository-context') : root;
+  const expected = workspace ? join(root, '.orbit/local/workspace/repository-context') : root;
   if ((settings[key] !== undefined && settings[key] !== expected) || await realpath(expected) !== expected)
     throw new Error('Raiz de despacho divergente.');
   const info = await lstat(expected);

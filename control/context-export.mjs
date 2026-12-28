@@ -94,7 +94,15 @@ export function exportContexts(write=false,verify=false){
   verifyInitialComposition(root);
   const {storage,composition}=layout(root);
   const before=repositoryMatrix(root);
-  const base=join(root,'workspace/data/repository-context');
+  const base=join(root,'.orbit/local/workspace/repository-context');
+  if(write){
+    for(const part of ['.orbit','.orbit/local']){
+      const path=join(root,part);
+      if(!lstatSync(path,{throwIfNoEntry:false}))mkdirSync(path,{mode:0o700});
+      if(realpathSync(path)!==path||!lstatSync(path).isDirectory())throw Error('unsafe-local-storage');
+    }
+    ensurePrivate(dirname(base));
+  }
   if(realpathSync(dirname(base))!==dirname(base))throw Error('unsafe-workspace-data');
   const plans=composition.components.map(c=>{
     const {commit,tree,branch}=before.find(row=>row.component===c.id&&row.stage==='dev');

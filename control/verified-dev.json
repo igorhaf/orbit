@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "97b55ec62cb1aa9b83b4e492131c78bcf205d94d",
-  "verification": "dev-workspace-all-project-dependencies",
+  "supervisor": "df4289ab5c0154effb5fbdc7aef41c8efc8a5fbe",
+  "verification": "dev-native-plugin-layout-and-runtime-paths",
   "components": [
     {
       "id": "workspace",
-      "commit": "71cd6bd718dd374a12b3c2b08023f7d3cb959f11",
-      "tree": "5b21c5918ffd063362e25fe2f3ba888335853a38",
+      "commit": "105b8e8ce1792352fec84ba5bdb83734481bde91",
+      "tree": "f0f14a3c13d05f4d8e0d647ebe7a88f71a3bf820",
       "branch": "workspace-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
@@ -15,8 +15,8 @@
     },
     {
       "id": "forge",
-      "commit": "45dabd3a613b7c3e7437a54a2aa448963fca8a1c",
-      "tree": "aaf4065fd8d3e75e73820d161648b7ebad832784",
+      "commit": "2cc5a2e801e10d2b0ee2211c1eab178839f1a3df",
+      "tree": "a1fdda334f9f3c21650cde86575ab0b19dc95ebf",
       "branch": "forge-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
@@ -40,24 +40,41 @@
   },
   "evidence": {
     "native-compatibility.json": "eb4fb7a89748600c698da93ac78ad8375f7cb87612891e733bbdf70fce4594e6",
-    "dom.log": "f38418eff0d93a9ba1b2abbfca70223540f13356c85a47eb19794007f9fedb2e",
-    "test.log": "0a044a83a53e71d759de2758e2de668ec107fe749a58812ac65c0d3ca0219d68",
-    "http.log": "6ffb0a141be62ec619c1270cf9a7fdcb75825f23cf2f2d5a5dcd71db10be26c4",
-    "api-build.log": "0083760a9c793504ce17eb8ef0a7d3381c758c874a4bf1939178125cbcb4482f",
-    "goal-tests.log": "672173d881b2d599bcd634f07a4042bac3e3037c76ae15f590e6d28a78a3ab31",
-    "ui-tests.log": "62c1d8bca4896b8a41e041353cb6ce4d2432f641e3fbe85859fe4933ac90cb62",
-    "build.log": "99b7383c78797ce93d30236e6aef67aa91fcee0856a1284d6e3944382129ffc8",
-    "compat.log": "48fbb88f352a18ed2b8c9b1c05d3cc0bf737d0449c4fa622a29cf2b21816fdd9"
+    "group.json": "8c34b2ef8d99af2bdeed75f82682cbd1d36e0e1ee7c509c4a5a9780bf1f20652",
+    "catalog.json": "6339697cbcaae152d732e9b34a0cbdcf9311f16179fbfd468b966384067f781c",
+    "runner.log": "71456b17e22459744cad134fef9630511beaad29fefebaccdf59c3cc2c2c6d47",
+    "core.log": "fa2f36932421316c053f31f7fd4c2f0fb9e75013c5361a14ea8ca4a09b52f5f6",
+    "inventory.log": "856f878cc79c05dc8dbdb0b79572fc8d3ad49672ba92e315328cdc7d4c8485a0",
+    "api-build.log": "381044213a632c12668749b1033f560342cff048b6d6c45a3f9d718f954f3116",
+    "compat.log": "48fbb88f352a18ed2b8c9b1c05d3cc0bf737d0449c4fa622a29cf2b21816fdd9",
+    "reload.log": "8402635c883bf22a6f7164547e679e5e22d40e69f4fb3ac1604b165f558a6f3c",
+    "runtime.log": "832b4dce2d17dde735e9df140c526615ddd7f4ae266c8500d1e453298a9f221b",
+    "stable.log": "76a062e5efa008a23b4279a465eeee135277ed434f036b26e00ff93dfdc7f51c"
   },
   "checkpoint": {
-    "goal": "cbcd24c1-458e-4592-baa1-0ce21d520310",
-    "area": "workspace/project-dependencies",
-    "tests": {
-      "unit": 7,
-      "database": "isolated-postgres",
-      "http": "isolated-workspace",
-      "interface": "simulated-dom"
+    "goal": "31a7d36c-2f6d-42d1-b5fc-e92ebb450fbe",
+    "workspaceGoal": "1bbd2131-c64c-492c-ae39-26e48cace4fd",
+    "area": "native-plugins/runtime-layout",
+    "distribution": {
+      "moved": 163,
+      "added": 144,
+      "groups": 41,
+      "entries": 619,
+      "physical": 2072
     },
-    "build": "workspace-api-and-web"
+    "pluginFiles": 531,
+    "build": "workspace-api",
+    "tests": {
+      "passed": 53,
+      "scope": [
+        "projections",
+        "runtime launch",
+        "scope",
+        "project bindings",
+        "core boundary",
+        "plugin inventory"
+      ]
+    },
+    "stableComparison": "unchanged-preexisting-drift"
   }
 }

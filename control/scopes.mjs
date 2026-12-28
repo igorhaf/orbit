@@ -43,7 +43,7 @@ export function partitionScope(root,composition,{environment,project,scope},publ
   }catch{return {state:'invalid-scope'};}
   // A published context is a descriptor, never a physical write root.
   // Its scope is already relative to one checkout. Do not strip prefixes.
-  const contexts=join(root,'workspace/data/repository-context');
+  const contexts=join(root,'.orbit/local/workspace/repository-context');
   if(project===contexts||project.startsWith(contexts+'/')){
     const [id,commit,...suffix]=relative(contexts,project).split('/');
     if(id!==expected.id||suffix.length||!(/^[a-f0-9]{40}$/).test(commit))return {state:'wrong-context'};
@@ -182,7 +182,7 @@ export async function scopeInventory(compare=false,review=false){
       if(compare&&state==='same-product'){
         const component=composition.components.find(c=>c.id===key);
         const dev=matrix.find(r=>r.component===key&&r.stage==='dev');
-        const dir=join(root,'workspace/data/repository-context',key,dev.commit);
+        const dir=join(root,'.orbit/local/workspace/repository-context',key,dev.commit);
         result=compareScope(root,component,row,groups[key],dir);
         const info=entry.comparison??={configs:0,files:0,equal:0,absent:0,reasons:{}};
         info.configs++;

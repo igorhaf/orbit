@@ -1,3 +1,4 @@
+import {pluginSources} from '../tools/orbit/native-plugin-sources.mjs';
 import {readStableRoots} from '../tools/orbit/stable-sources.mjs';
 import {loadNativeDevConfig, loadWorkspaceConfig} from '../tools/orbit/workspace-config.mjs';
 import {architectureReviews} from '../tools/orbit/architecture/runtime-ownership.mjs';
@@ -26,6 +27,7 @@ const workspaceManifest = nativeDev ? loadNativeDevConfig(root) : loadWorkspaceC
 // Historical hashes may be stale, but malformed references invalidate the whole PSR inventory.
 try {
   architectureReviews(root, workspaceManifest, { nativeDev });
+  if (nativeDev) pluginSources(root, workspaceManifest);
 } catch (error) {
   errors.push(error.message);
 }
