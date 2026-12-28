@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "2394e1e1fc2fe92fe649127941c20185cee922d3",
-  "verification": "dev-core-native-source-boundary-projections-plugin-exports-and-contexts",
+  "supervisor": "e558786179b5a23b1080d4f4afff21c62642b374",
+  "verification": "dev-workspace-codex-planning-targets-and-session-availability",
   "components": [
     {
       "id": "workspace",
-      "commit": "0e12b805fdfc9454a4b30a44d2fe3b565cd55e43",
-      "tree": "e2b7fd96c9c81febd03b505e17356217945b2721",
+      "commit": "14d4ba52083e0e428b9fa50b97a2688519503278",
+      "tree": "ece855b036720e02daf8b0047758d96bbc1280b3",
       "branch": "workspace-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
@@ -34,42 +34,25 @@
   ],
   "compatibility": {
     "status": "passed",
-    "scope": "native-dev-projection-identity-core-boundary-plugin-contracts-and-builds",
+    "scope": "native-startup-and-exported-contracts",
     "logSha256": "eb4fb7a89748600c698da93ac78ad8375f7cb87612891e733bbdf70fce4594e6",
     "productionApproval": false
   },
   "evidence": {
     "native-compatibility.json": "eb4fb7a89748600c698da93ac78ad8375f7cb87612891e733bbdf70fce4594e6",
-    "split.json": "5a6101df360dbad2addd39a48f306a28a10540928e966fc6d8e7d8579bac1150",
-    "compat.dev.log": "48fbb88f352a18ed2b8c9b1c05d3cc0bf737d0449c4fa622a29cf2b21816fdd9",
-    "build.workspace.log": "9d36c3655dfe5a78aacff7fe760606004676ebe4d799c2549c6a9726b021a196",
-    "build.forge.log": "36079e8ed858846bc5a3275fd4915e464f5d189dcef88394cfa116d4cb60ed31",
-    "core-tests.log": "fe7a0f6d359115a49841bd082de4dea9ee5e0d7f378eb445c7727c016f057e18",
-    "forge-contracts.log": "0787797f2de4842e0ec75ffcb9faf325882dbc44405f3706a15f246bbec30e84",
-    "workspace-contracts.log": "22e8a2fbc15f6894884a759bd4156cce9b2fa72b0d9d27dfb7773a7fba4cd8ba",
-    "final-tests.log": "36fb7c1821b0e4cd74ed94f27e46c4628df8ee0440d2b41e5021a406383fbf12"
+    "dom.log": "dcae14aaba8f9d838f264d1a2c7aa1d1d677edfbb423fea7230b8fc6ca7c893b",
+    "tests2.log": "a97089eb3aadbb2c36befc0a98e57b0d0e9e578b10ab2cd4026fa91ce76ae30b",
+    "build2.log": "08d02a6a1aeada7de5391ed6a959d76127d6d43ab743a2eaab2eb423d5f4ad51"
   },
   "checkpoint": {
-    "goals": {
-      "Core": "CARD-00001",
-      "Forge": "CARD-00002",
-      "Workspace": "CARD-00003"
-    },
-    "coreSource": "1.20.0",
-    "nativeSource": "1.0.0",
-    "projectionAudit": {
-      "before": 708,
-      "after": 233,
-      "transferred": 475,
-      "additional": 10,
-      "unchanged": 1923,
-      "transferredProjections": 932
-    },
+    "goal": "e797e9df-c8ad-422f-9a36-b3aee3b17baf",
+    "area": "workspace/codex-ide",
     "tests": {
-      "core-tests": 145,
-      "forge-contracts": 14,
-      "workspace-contracts": 14,
-      "final-tests": 41
-    }
+      "passed": 41,
+      "skipped": 1,
+      "failed": 0
+    },
+    "planningInterface": "simulated-dom",
+    "build": "workspace-api-and-web"
   }
 }
