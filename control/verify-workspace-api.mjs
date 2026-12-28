@@ -104,7 +104,7 @@ async function checkApi(request,account,pool,components,matrix){
   await request('GET',versionsPath,undefined,null,401);
   const {snapshot}=await request('GET',versionsPath,undefined,admin.token,200);
   assert.equal(snapshot.supervisor,matrix[0].commit);
-  assert.equal(snapshot.products.length,5);
+  assert.equal(snapshot.products.length,components.length);
   for(const item of snapshot.products){
     assert.deepEqual(item.versions.map(row=>row.stage),['dev','hom','prod']);
     for(const row of item.versions){
@@ -115,7 +115,7 @@ async function checkApi(request,account,pool,components,matrix){
   }
   const list=async()=> (await request('GET',path,undefined,admin.token,200)).repositories;
   const initial=await list();
-  assert.equal(initial.length,5);
+  assert.equal(initial.length,components.length);
   const results=[];
   for(const c of components){
     assert.equal(workspaceState(c,initial),false);
@@ -162,7 +162,7 @@ async function checkApi(request,account,pool,components,matrix){
   const missing=components.map(c=>({project:c.projectEnvironmentId,title:'Base de teste · '+c.id}));
   await createSampleBoards(pool,{owner:admin.id,group,missing},
     (path,body,token)=>request('POST',path,body,token,201),{email:account.email,password:account.password});
-  assert.equal((await pool.query('SELECT count(*)::int AS n FROM boards WHERE workspace_id=$1',[group])).rows[0].n,5);
+  assert.equal((await pool.query('SELECT count(*)::int AS n FROM boards WHERE workspace_id=$1',[group])).rows[0].n,missing.length);
   return results;
 }
 
@@ -207,7 +207,7 @@ async function verify(){
     });
     verifyDispatchInputs(root,matrix);
     assert.deepEqual(repositoryMatrix(),matrix);
-    return {supervisor:matrix[0].commit,results,registrationChecked:true,sampleBoards:5,isolatedReport:true,maintenanceVerified:true,activated:false};
+    return {supervisor:matrix[0].commit,results,registrationChecked:true,sampleBoards:composition.components.length,isolatedReport:true,maintenanceVerified:true,activated:false};
   }finally{rmSync(base,{recursive:true,force:true})}
 }
 if(process.argv[1]===import.meta.filename){

@@ -119,7 +119,7 @@ function checkGoal(fixture,c,input,path,file,detail){
   assert.ok(JSON.stringify(detail.output.fileScopeEvidence).includes(file));
 }
 
-async function rehearse(source,pool,components,fixture,matrix){
+async function rehearse(source,pool,components,fixture,matrix,catalog){
   if(!cards){
     await source.query('CREATE TABLE project_environments(id text PRIMARY KEY);CREATE TABLE boards(id text PRIMARY KEY,project_environment_id text)');
     for(const c of components){
@@ -231,7 +231,7 @@ async function rehearse(source,pool,components,fixture,matrix){
       else host.authorizeWorkspaceRun=authorize;
       const envelope={actorId:actor,actorEmail:email,projectId:sourceId};
       await assert.rejects(runtime.verifyRepository(input.repositoryTarget,join(mount,c.homCheckout)));
-      await assert.rejects(runtime.verifyRepository(input.repositoryTarget,join(mount,components.find(peer=>peer!==c).devCheckout)));
+      await assert.rejects(runtime.verifyRepository(input.repositoryTarget,join(mount,catalog.find(peer=>peer.id!==c.id).devCheckout)));
       if(gateway){
         if(c===components[0]){
           await assert.rejects(gateway.call({...envelope,operation:'run_enqueue',projectId:randomUUID(),run:input}),error=>error.getStatus()===403);
@@ -284,7 +284,7 @@ async function verifyQueue(){
     let rows;
     try{
       const fixture=base?fixtureMount(base,composition,before):null;
-      rows=await rehearse(source,forge,writable,fixture,before);
+      rows=await rehearse(source,forge,writable,fixture,before,composition.components);
     }finally{if(base)rmSync(base,{recursive:true,force:true});}
     assert.deepEqual(repositoryMatrix(root),before);
     assertClean(composition.components);

@@ -49,7 +49,9 @@
     "compat.log": "48fbb88f352a18ed2b8c9b1c05d3cc0bf737d0449c4fa622a29cf2b21816fdd9",
     "reload.log": "8402635c883bf22a6f7164547e679e5e22d40e69f4fb3ac1604b165f558a6f3c",
     "runtime.log": "832b4dce2d17dde735e9df140c526615ddd7f4ae266c8500d1e453298a9f221b",
-    "stable.log": "76a062e5efa008a23b4279a465eeee135277ed434f036b26e00ff93dfdc7f51c"
+    "stable.log": "76a062e5efa008a23b4279a465eeee135277ed434f036b26e00ff93dfdc7f51c",
+    "http.log": "f3b7d1f69c9751c86a70f07f6e1251a1d5000c95db20a61e6d1710a1a909882f",
+    "queue.log": "112efaf98ffdc4f1a6c9509f60adc748b1f3685ae62a24a225508213f6625b61"
   },
   "checkpoint": {
     "goal": "31a7d36c-2f6d-42d1-b5fc-e92ebb450fbe",
@@ -73,6 +75,10 @@
         "project bindings",
         "core boundary",
         "plugin inventory"
+      ],
+      "integration": [
+        "isolated-workspace-api",
+        "pinned-queue"
       ]
     },
     "stableComparison": "unchanged-preexisting-drift"
