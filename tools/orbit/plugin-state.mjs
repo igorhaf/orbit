@@ -19,10 +19,18 @@ export function runtimeEnvironmentPath(root, runtime) {
   const productRoot = safePath(root, productDirectory(runtime));
   const apiDir = safePath(root, `${runtime.app}/apps/api`);
   const apiEnv = resolve(apiDir, '.env');
-  const realEnv = realpathSync(lstatSync(apiEnv,{throwIfNoEntry:false}) ? apiEnv : resolve(productRoot, '.env'));
+  const localEnv = resolve(productRoot, '.env');
   const configRoot = resolve(root, '../..', '.config/orbit/environments');
-  const insideProduct = realEnv.startsWith(`${productRoot}${sep}`);
+
   const environment = runtime.id === 'prod' ? 'orbit' : runtime.id === 'dev' ? 'orbit-dev' : runtime.id;
+  // Stable native hosts can run directly from their private configuration.
+  // Never infer another product's configuration from a checkout directory.
+  const native = (runtime.id === 'prod' && runtime.app === 'products/workspace')
+    || (runtime.id === 'dev' && runtime.app === 'products/forge');
+  const env = lstatSync(apiEnv,{throwIfNoEntry:false}) ? apiEnv :
+    native && !lstatSync(localEnv,{throwIfNoEntry:false}) ? resolve(configRoot,environment,'api.env') : localEnv;
+  const realEnv = realpathSync(env);
+  const insideProduct = realEnv.startsWith(`${productRoot}${sep}`);
   const insideConfig = typeof environment === 'string' && /^[a-z][a-z0-9-]*$/.test(environment)
     && realEnv === resolve(configRoot, environment, 'api.env');
   if (!insideProduct && !insideConfig) throw new Error('database-env-outside-approved-roots');

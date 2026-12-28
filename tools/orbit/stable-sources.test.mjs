@@ -23,10 +23,14 @@ function fixture(t){
 
 test('the complete catalog selects the stable roots, including the Core dependency graph',t=>{
   const {root}=fixture(t);
-  assert.equal(stableRoots(config),originalRoots);
+  const legacy=structuredClone(config);
+  legacy.runtimes.find(r=>r.id==='prod').app=originalRoots.workspace;
+  legacy.runtimes.find(r=>r.id==='dev').app=originalRoots.forge;
+  legacy.sharedPackages.find(pkg=>pkg.id==='@orbit/core-source').path=originalRoots.core;
+  assert.equal(stableRoots(legacy),originalRoots);
   const paths=readStableRoots(root);
   for(const [key,path] of Object.entries(paths))assert.equal(path,'products/'+key);
-  for(const [cfg,source] of [[config,originalRoots],[projected,paths]]){
+  for(const [cfg,source] of [[legacy,originalRoots],[config,paths],[projected,paths]]){
     assert.deepEqual(runtimeModuleCandidates('tools/orbit/core-knowledge.mjs','knowledge-lexical',cfg),
       [source.core+'/src/execution/knowledge-lexical.js']);
     assert.deepEqual(runtimeModuleCandidates('tools/orbit/runtime-health.mjs','workspace-registry',cfg),
@@ -56,7 +60,11 @@ test('the split never reads products/.env or an adjacent runtime configuration',
   for(const [id,env,other] of [['prod','orbit','orbit-dev'],['dev','orbit-dev','orbit']]){
     const runtime=projected.runtimes.find(r=>r.id===id);
     const local=join(root,runtime.app,'.env');
+    const outside=join(home,'.config/orbit/environments',env,'api.env');
+    rmSync(outside,{force:true});
     assert.throws(()=>runtimeEnvironmentPath(root,runtime),{code:'ENOENT'});
+    write(outside);
+    assert.equal(runtimeEnvironmentPath(root,runtime),outside);
     write(local);
     assert.equal(runtimeEnvironmentPath(root,runtime),local);
     const api=join(root,runtime.app,'apps/api/.env');
