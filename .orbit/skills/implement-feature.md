@@ -8,4 +8,4 @@ checks relevant to the affected behavior. Report failures honestly.
 
 Only deterministic, predictive improvements from the corresponding native board may
 change Core or Forge. Do not generate patches there. Block the dependent product
-card in Workspace and route the missing capability to its native board.
+card in Workspace and leave the choice of a product subplugin or standard Forge plugin to the project manager.
