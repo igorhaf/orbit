@@ -825,9 +825,11 @@ test('Control previews and confirms a bounded production sample on DEV or HOM on
       calls.push(args);
       const [mode,slot,key]=args;
       if(key&&key!==pin)throw Error('sample-plan-changed');
-      if(slot==='forge-hom')throw Error('private-database-error');
+      if(slot==='forge-hom')throw Error('stage-offline');
+      if(slot==='forge-dev')throw Error('private-database-error');
+      if(mode==='--group')return {groupCreated:true};
       if(mode==='--prepare')return {prepared:1};
-      return {slot,action:slot==='fixture-dev'?'review':'apply',pin,counts,applied:mode==='--apply'};
+      return {slot,action:slot==='workspace-dev'?'group':'apply',pin,counts,applied:mode==='--apply'};
     }});
   const url=await server.open();
   t.after(()=>server.close());
@@ -837,7 +839,8 @@ test('Control previews and confirms a bounded production sample on DEV or HOM on
   assert.equal((await send(preview,'observer')).status,403);
   assert.equal((await send(preview,'operator','https://example.org')).status,403);
   for(const invalid of ['slot=workspace-prod&action=plan',preview+'&slot=workspace-dev',
-    'slot=workspace-dev&action=apply','slot=fixture-dev&action=prepare&pin='+pin])
+    'slot=workspace-dev&action=apply','slot=fixture-dev&action=prepare&pin='+pin,
+    'slot=workspace-dev&action=group','slot=workspace-prod&action=group&pin='+pin])
     assert.equal((await send(invalid)).status,400);
   assert.deepEqual(calls,[]);
   const html=await (await send(preview)).text();
@@ -851,10 +854,18 @@ test('Control previews and confirms a bounded production sample on DEV or HOM on
   assert.doesNotMatch(done,/value="apply"/);
   assert.deepEqual(calls.at(-1),['--apply','workspace-hom',pin]);
   assert.match(await (await send('slot=workspace-dev&action=prepare&pin='+pin)).text(),/Quadros preparados/);
-  assert.doesNotMatch(await (await send('slot=fixture-dev&action=plan')).text(),/value="apply"/);
+  const group=await (await send('slot=workspace-dev&action=plan')).text();
+  assert.match(group,/Criar Grupo de teste em Workspace · DEV/);
+  assert.doesNotMatch(group,/value="apply"/);
+  const create='slot=workspace-dev&action=group&pin=';
+  assert.equal((await send(create+pin,'observer')).status,403);
+  assert.equal((await send(create+'d'.repeat(64))).status,409);
+  assert.match(await (await send(create+pin)).text(),/Grupo criado no destino/);
+  assert.deepEqual(calls.at(-1),['--group','workspace-dev',pin]);
   const offline=await send('slot=forge-hom&action=plan');
   assert.equal(offline.status,503);
-  assert.doesNotMatch(await offline.text(),/private-database-error/);
+  assert.match(await offline.text(),/O banco de Forge · HOM está desligado/);
+  assert.doesNotMatch(await (await send('slot=forge-dev&action=plan')).text(),/private-database-error/);
 });
 
 test('card review is restricted to the local operator and never calls promotion or dispatch',async t=>{

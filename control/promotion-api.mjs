@@ -119,7 +119,7 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
         const form=new URLSearchParams(await readBody(req));
         const slot=form.get('slot'),action=form.get('action'),pin=form.get('pin');
         check(/^(workspace|forge)-(dev|hom)$/.test(slot)&&
-          ['plan','prepare','apply'].includes(action)&&(action!=='prepare'||slot.startsWith('workspace-'))&&
+          ['plan','group','prepare','apply'].includes(action)&&(action!=='prepare'||slot.startsWith('workspace-'))&&
           (action==='plan'?form.size===2:form.size===3&&hex.test(pin)),400);
         check(!busy,423);
         busy=true;
@@ -129,7 +129,7 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
           return reply(200,syncPage(slot,result),true);
         }catch(error){
           const stale=error.message==='sample-plan-changed';
-          return reply(stale?409:503,syncPage(slot,null,stale),true);
+          return reply(stale?409:503,syncPage(slot,null,error.message),true);
         }finally{busy=false;}
       }
       const download=req.method==='GET'&&/^\/v1\/hom-requests\/([a-f0-9]{64})$/.exec(req.url);

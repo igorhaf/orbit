@@ -92,28 +92,56 @@ function syncForm(slot,statuses=new Map()){
     <button name="action" value="plan">Ver prévia</button></form></section>`;
 }
 
-export function syncPage(slot,result,stale=false){
+// Only display known operator guidance. Never echo database or API errors.
+function syncIssue(code,name){
+  switch(code){
+    case 'sample-plan-changed':case 'stage-revision-changed':
+      return 'Os dados ou a versão mudaram. Gere outra prévia antes de continuar.';
+    case 'stage-offline':
+      return 'O banco de '+name+' está desligado. Inicie o ambiente de destino e gere outra prévia.';
+    case 'stage-owner-required':
+      return 'O destino precisa de uma única conta ROOT ativa e verificada para receber os dados.';
+    case 'wrong-stage-owner':case 'stage-login-rejected':case 'wrong-stage-login':
+      return 'Não foi possível autenticar a conta local de '+name+'. Confira o acesso antes de continuar.';
+    case 'stage-group-unconfirmed':
+      return 'Não foi possível confirmar a criação do Grupo. Confira os Grupos no destino e gere uma nova prévia.';
+    case 'stage-board-conflict':
+      return 'Um quadro local mudou ou foi substituído. Confira os quadros no destino antes de continuar.';
+    case 'stage-api-rejected':case 'stage-board-missing':
+      return 'A API de '+name+' não confirmou a preparação. Confira os Grupos e quadros locais e gere outra prévia.';
+    case 'stage-sync-busy':
+      return 'Já existe uma sincronização em andamento. Aguarde a conclusão e gere outra prévia.';
+    case 'unknown-source-project':
+      return 'Um quadro de produção está vinculado a um projeto ausente no catálogo de destino. Confira o vínculo no Workspace.';
+    default:
+      return 'Não foi possível confirmar a sincronização com '+name+'. Verifique o acesso ao ambiente e gere outra prévia.';
+  }
+}
+
+export function syncPage(slot,result,issue){
   const id=slot.slice(0,-4);
   const name=names[id]+' · '+slot.slice(-3).toUpperCase();
   const panel=content=>page('Produção → '+name,`<section class="sync">${content}</section>
     ${syncForm(slot)}<a href="/">Voltar às promoções</a>`);
-  if(!result)return panel(`<p role="alert">${stale?'Os dados mudaram. Gere outra prévia antes de aplicar.':
-    'Sincronização sem confirmação. Verifique se o banco de destino está ativo e compatível e gere outra prévia.'}</p>`);
+  if(!result)return panel(`<p role="alert">${escape(syncIssue(issue,name))}</p>`);
+  if(result.groupCreated)return panel('<p role="status">Grupo criado no destino. Gere outra prévia para continuar a importação.</p>');
   if(result.prepared)return panel(`<p>Quadros preparados pelo Workspace · ${result.prepared}. Gere outra prévia para conferir as listas e cartões.</p>`);
   const {action,counts,pin,applied}=result;
   const rows=[['Listas',counts.lists],['Cartões',counts.cards]].map(([label,c])=>
     `<tr><th scope="row">${label}</th><td>${c.total}</td><td>${c.insert}</td><td>${c.update}</td><td>${c.conflicts}</td></tr>`).join('');
   const message=applied?'Dados sincronizados e verificados.':{
     current:'Dados em dia.',review:'Há mudanças locais em conflito. Revise o destino antes de sincronizar.',
+    group:'Crie um Grupo de teste para receber os quadros. A importação virá na etapa seguinte.',
     prepare:'Prepare os quadros pelo Workspace e confira a nova prévia.',apply:'Confira as alterações antes de aplicar.'
   }[action];
+  const buttons={group:'Criar Grupo de teste',prepare:'Preparar quadros',apply:'Aplicar alterações'};
   return panel(`<h2>${message}</h2><p>Quadros de origem · ${counts.boards} &nbsp; Ausentes no destino · ${counts.missingBoards} &nbsp; Registros mantidos fora da amostra · ${counts.retained}</p>
     <div class="sync-table"><table aria-label="${applied?'Alterações aplicadas':'Prévia'}">
       <thead><tr><th>Dados</th><th>Total</th><th>Inclusões</th><th>Atualizações</th><th>Conflitos</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-    ${!applied&&['prepare','apply'].includes(action)?`<form method="post" action="/stage-sync">
+    ${!applied&&Object.hasOwn(buttons,action)?`<form method="post" action="/stage-sync">
       <input type="hidden" name="slot" value="${escape(slot)}"><input type="hidden" name="pin" value="${escape(pin)}">
-      <button name="action" value="${action}">${action==='prepare'?'Preparar quadros':'Aplicar alterações'} em ${name}</button></form>`:''}`);
+      <button name="action" value="${action}">${buttons[action]} em ${name}</button></form>`:''}`);
 }
 
 export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,issue,canSync=false,canReview=false){

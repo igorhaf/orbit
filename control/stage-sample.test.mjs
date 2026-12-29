@@ -5,17 +5,19 @@ import {createRequire} from 'node:module';
 import {join} from 'node:path';
 import {withFixtureDatabases} from './fixture-postgres.mjs';
 import {digest,readSample,planSample,applySample} from './stage-sample.mjs';
-import {selection,sourceOptions} from './refresh-stage.mjs';
+import {selection,sourceOptions,createStageGroup} from './refresh-stage.mjs';
 import {root} from './stage-layout.mjs';
 import {checkStageIdentity} from './prepare-stages.mjs';
 
 test('only stable local sources and exact non-production slots are accepted',()=>{
   const pin='a'.repeat(64);
   for(const args of [['--plan','workspace-prod'],['--plan','core-dev'],['--plan','fixture-hom','prod'],
-    ['--apply','workspace-dev'],['--apply','workspace-hom','yes'],['--prepare','fixture-dev',pin]])
+    ['--apply','workspace-dev'],['--apply','workspace-hom','yes'],['--prepare','fixture-dev',pin],
+    ['--group','workspace-dev'],['--group','workspace-prod',pin],['--apply','fixture-hom',pin]])
     assert.throws(()=>selection(args));
-  for(const slot of ['fixture-hom','forge-dev','example-b-dev','workspace-hom'])
-    assert.equal(selection(['--apply',slot,pin]).slot,slot);
+  for(const slot of ['forge-hom','forge-dev','workspace-dev','workspace-hom']){
+    for(const mode of ['--apply','--group'])assert.equal(selection([mode,slot,pin]).slot,slot);
+  }
   const env={DATABASE_URL:'postgresql://test:fixture@localhost:5432/orbit_native_dev'};
   assert.equal(sourceOptions('forge',env).database,'orbit_native_dev');
   assert.throws(()=>sourceOptions('workspace',env));
@@ -61,9 +63,23 @@ test('masked native rows, replays, conflicts, retention and rollback in isolated
       await db.query("SET LOCAL orbit.identity_namespace='DEV'");
       for(const name of ['schema.sql','pre-022-compat.sql'])await db.query(readFileSync(join(api,'sql',name),'utf8'));
       await applyVersionedMigrations(db,join(api,'sql/migrations'));
-      await db.query(`INSERT INTO users(name,email,password_hash,email_verified,is_root) VALUES ('Demo','sample@example.test','disabled',true,true);
-        INSERT INTO workspaces(name,owner_id) SELECT 'Test',id FROM users WHERE is_root`);
+      await db.query(`INSERT INTO users(name,email,password_hash,email_verified,is_root) VALUES ('Demo','sample@example.test','disabled',true,true)`);
+      const empty=await planSample(db,context,{boards:[],lists:[],cards:[]});
+      assert.equal(empty.summary.action,'current');
+      const fresh=await planSample(db,context,initial);
+      assert.equal(fresh.summary.action,'group');
+      assert.equal((await db.query('SELECT id FROM workspaces')).rowCount,0);
+      await assert.rejects(applySample(db,fresh,fresh.summary.pin),/sample-plan-changed/);
+      const post=async(path,body,token)=>{
+        if(path==='/auth/login')return {user:{id:fresh.owner,is_root:true},token:'local'};
+        assert.equal(path,'/workspaces');
+        assert.equal(token,'local');
+        return (await db.query('INSERT INTO workspaces(name,owner_id) VALUES($1,$2) RETURNING id',[body.name,fresh.owner])).rows[0];
+      };
+      await createStageGroup(db,fresh.owner,post,{});
+      await assert.rejects(createStageGroup(db,fresh.owner,post,{}),/sample-plan-changed/);
       const first=await planSample(db,context,initial);
+      assert.notEqual(first.summary.pin,fresh.summary.pin);
       assert.equal(first.summary.action,'prepare');
       await db.query("INSERT INTO project_environments(id,name) VALUES('orbit','Workspace')");
       await db.query("INSERT INTO boards(title,owner_id,workspace_id,project_environment_id) VALUES($1,$2,$3,'orbit')",
@@ -106,12 +122,12 @@ test('masked native rows, replays, conflicts, retention and rollback in isolated
   });
 });
 
-test('ExampleA HOM accepts ordinary boards without an environment registry and keeps local work separate',async()=>{
+test('Forge HOM accepts ordinary boards without an environment registry and keeps local work separate',async()=>{
   await withFixtureDatabases(async (source,target)=>{
     const db=await target.connect(),src=await source.connect();
-    const api=join(root,'products/dev/fixture/app/apps/api');
-    const {applyVersionedMigrations}=createRequire(import.meta.url)(join(root,'products/dev/workspace/apps/api/dist/migrations.js'));
-    const slot='fixture-hom',scope=digest([slot,'fixture']),context={slot,scope,commit:'test'};
+    const api=join(root,'products/dev/forge/apps/api');
+    const {applyVersionedMigrations}=createRequire(import.meta.url)(join(api,'dist/migrations.js'));
+    const slot='forge-hom',scope=digest([slot,'fixture']),context={slot,scope,commit:'test'};
     try{
       await src.query(`CREATE TABLE boards(id uuid DEFAULT gen_random_uuid(),is_inbox boolean DEFAULT false,
         is_collection boolean DEFAULT false,closed_at timestamptz);

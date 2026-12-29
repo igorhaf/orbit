@@ -78,7 +78,6 @@ export async function planSample(db,context,sample){
   check(owners.length===1,'stage-owner-required');
   const owner=owners[0].id;
   const group=(await db.query('SELECT id FROM public.workspaces WHERE owner_id=$1 ORDER BY created_at,id LIMIT 1',[owner])).rows[0]?.id;
-  check(group,'stage-group-required');
   const existing=(await db.query(`SELECT b.id,b.title,b.workspace_id,${workspace?'b.project_environment_id':'NULL'} AS project,
     b.owner_id,(${visible}) AS visible FROM public.boards b WHERE b.title=ANY($1::text[]) OR b.id=ANY($2::uuid[]) ORDER BY b.id`,
     [sample.boards.map(b=>b.title),sample.boards.map(b=>b.key)])).rows;
@@ -115,7 +114,8 @@ export async function planSample(db,context,sample){
     counts[table]={total:sample[table].length,insert:batch.insert.length,update:batch.update.length,conflicts:batch.conflicts};
     counts.retained-=sample[table].filter(row=>tracked.has(table+row.id)).length;
   }
-  const action=counts.lists.conflicts||counts.cards.conflicts?'review':workspace&&missing.length?'prepare':
+  const action=counts.lists.conflicts||counts.cards.conflicts?'review':
+    !group&&missing.length?'group':workspace&&missing.length?'prepare':
     missing.length||Object.values(changes).some(c=>c.insert.length+c.update.length)?'apply':'current';
   const pin=digest(['orbit.stage-sample/1',context,owner,group,sample,existing,[...tracked],counts,action]);
   return {summary:{slot,from:'prod',action,counts,pin},changes,missing,bindings,owner,group,scope};

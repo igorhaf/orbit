@@ -18,7 +18,7 @@ const require=createRequire(forgeApi),{Client}=require('pg');
 const sourceNames=new Map([['workspace','orbit_native_prod'],['forge','orbit_native_dev']]);
 export function selection(args){
   const [mode,slot,pin]=args;
-  check(['--plan','--prepare','--apply'].includes(mode)&&
+  check(['--plan','--group','--prepare','--apply'].includes(mode)&&
     /^(workspace|forge)-(dev|hom)$/.test(slot)&&
     (mode!=='--prepare'||slot.startsWith('workspace-'))&&
     (mode==='--plan'?args.length===2:args.length===3&&/^[a-f0-9]{64}$/.test(pin)),'invalid-stage-refresh-command');
@@ -67,7 +67,7 @@ export function stageOwnerLogin(plan,env){
   return {email,password:source.ORBIT_BOOTSTRAP_ROOT_PASSWORD};
 }
 
-async function prepareBoards(plan,db,proposal){
+async function prepareDestination(plan,db,proposal){
   const {owner}=proposal;
   const stage=join(stageBase,plan.slot);
   const path=join(stage,'acesso-'+plan.stage+'.env');
@@ -86,16 +86,27 @@ async function prepareBoards(plan,db,proposal){
     processEnv.includes('DATABASE_URL='+stageEnvironment(plan,'api').DATABASE_URL),'stage-api-database-mismatch');
   const data=join(stage,'data');
   check(processEnv.includes('ORBIT_ROOT_DIR='+data)&&!processEnv.some(v=>v.startsWith('ORBIT_ENVIRONMENT_CATALOG=')),'wrong-stage-catalog');
-  ensureStageCatalog(data,plan.stage,plans());
+  if(plan.component==='workspace')ensureStageCatalog(data,plan.stage,plans());
   async function post(route,body,token){
     await inspectEndpoint({...endpoint,identity});
     const response=await fetch('http://127.0.0.1:'+plan.apiPort+route,{method:'POST',redirect:'error',
       headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},
       body:JSON.stringify(body),signal:AbortSignal.timeout(5000)});
-    check(response.ok,'stage-api-rejected');
+    check(response.ok,route==='/auth/login'?'stage-login-rejected':'stage-api-rejected');
     return response.json();
   }
+  if(proposal.summary.action==='group')return createStageGroup(db,owner,post,{email,password});
   return createSampleBoards(db,proposal,post,{email,password});
+}
+
+export async function createStageGroup(db,owner,post,login){
+  const {user,token}=await post('/auth/login',login);
+  check(user?.is_root&&user.id===owner&&token,'wrong-stage-login');
+  const groups=()=>db.query('SELECT id FROM public.workspaces WHERE owner_id=$1 LIMIT 2',[owner]);
+  check((await groups()).rowCount===0,'sample-plan-changed');
+  const created=await post('/workspaces',{name:'Grupo de teste'},token);
+  const after=await groups();
+  check(after.rowCount===1&&after.rows[0].id===created.id,'stage-group-unconfirmed');
 }
 
 export async function createSampleBoards(db,{owner,group,missing},post,login){
@@ -143,9 +154,10 @@ export async function refresh(args){
       return {...summary,next};
     }
     check(summary.pin===pin&&mode==='--'+summary.action,'sample-plan-changed');
-    if(mode==='--prepare'){
+    if(mode==='--prepare'||mode==='--group'){
       await db.query('ROLLBACK');
-      await prepareBoards(plan,db,proposal);
+      await prepareDestination(plan,db,proposal);
+      if(mode==='--group')return {slot,groupCreated:true,next:'node control/refresh-stage.mjs --plan '+slot};
       return {slot,prepared:proposal.missing.length,next:'node control/refresh-stage.mjs --plan '+slot};
     }
     await db.query('SET LOCAL search_path=pg_catalog,public');
