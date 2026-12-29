@@ -25,6 +25,7 @@ test('failed preparation is informational and does not expose the conversation',
   const rows=await reviews.list();
   const html=reviewPage(rows);
   assert.match(html,/Dispensar aviso/);
+  assert.doesNotMatch(html,/Recife|\d{2}:\d{2}|\d{2}\/\d{2}\/\d{4}/);
   assert.match(html,/Nenhum cartão foi alterado/);
   assert.match(html,/&lt;quadro&gt;/);
   assert.doesNotMatch(html,/<quadro>|private-|Registrar revisão/);

@@ -790,6 +790,30 @@ test('operator prepares one private HOM request, detects drift, and rejects an u
   }finally{await server.close()}
 });
 
+test('Control nests each product’s versions in one table directly above the import selector',t=>{
+  const {root}=laboratory(t,true);
+  const html=bios(root,[],false,true,undefined,undefined,true,true);
+  assert.equal(html.match(/<table\b/g)?.length,1);
+  assert.match(html,/<\/header>\s*<section><table class="overview"/);
+  assert.match(html,/<\/table><\/section>\s*<section class="sync import">/);
+  assert.match(html,/<select name="slot">[\s\S]*?<option value="workspace-dev" selected>/);
+  assert.equal(html.match(/ selected/g)?.length,1);
+  assert.doesNotMatch(html,/Recife|Leitura às|\d{2}:\d{2}/);
+  const [supervisor,...matrix]=repositoryMatrix(root);
+  assert.ok(html.includes(supervisor.commit));
+  const groups=html.match(/<tbody>[\s\S]*?<\/tbody>/g);
+  assert.equal(groups.length,3);
+  for(const name of ['Core','Forge','Workspace']){
+    const group=groups.find(section=>section.includes('>'+name+'</th>'));
+    assert.match(group,/<tr class="versions"><td colspan="3"><details>/);
+    assert.equal(group.match(/<dt>/g)?.length,3);
+    for(const entry of matrix.filter(row=>row.component===name.toLowerCase())){
+      assert.ok(group.includes('>'+entry.branch+'</code>'));
+      assert.ok(group.includes(entry.commit));
+    }
+  }
+});
+
 test('Control previews and confirms a bounded production sample on DEV or HOM only',async t=>{
   const {promotionApi}=await import('./promotion-api.mjs');
   const {root}=laboratory(t,true),keys={...laboratoryAuthority(),stage:'laboratory'};

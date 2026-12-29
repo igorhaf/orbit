@@ -9,13 +9,12 @@ const routes={hom:'DEV → HOM',prod:'HOM → PROD'};
 const destinations={hom:'homologação',prod:'produção'};
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const revision=row=>`<code>${escape(row.branch)}</code><small title="${escape(row.commit)}">${escape(row.commit.slice(0,12))}</small>`;
-const time=value=>new Date(value).toLocaleTimeString('pt-BR',{timeZone:'America/Recife'});
 
-function page(title,content){
+function page(title,content,actions=''){
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'">
   <title>${title} · Orbita Control</title><style>${styles}</style></head>
-  <body><main><header><div><b>Orbita / Control</b><h1>${title}</h1></div></header>${content}</main></body></html>`;
+  <body><main><header><div><b>Orbita / Control</b><h1>${title}</h1></div>${actions}</header>${content}</main></body></html>`;
 }
 
 function review({operation,component,source,previous,from,to,proof,expires,mountedProduction,changes},index,expanded=false){
@@ -31,7 +30,7 @@ function review({operation,component,source,previous,from,to,proof,expires,mount
       <ol>${items.map(item=>`<li>${escape(names[item.component])} · <code>${escape(item.previous.slice(0,12))}</code> → <code>${escape(item.source.slice(0,12))}</code></li>`).join('')}</ol>
       ${changes?'<p>O Control segue a ordem acima. Em caso de interrupção, revise as versões já aplicadas.</p>':''}
       ${mountedProduction?'<p class="warning">Esta ação altera os arquivos locais de produção durante a manutenção aprovada.</p>':''}
-      <p>Confirme até ${escape(time(expires))} (Recife). Depois, atualize o painel.</p>
+      <p>Ao abrir a página, você tem ${Math.max(0,Math.floor((expires-Date.now())/1000))} s para confirmar. Se o prazo expirar, atualize o painel.</p>
       <input type="hidden" name="operation" value="${escape(operation)}">
       <input type="hidden" name="proof" value="${escape(proof)}">
       ${to==='hom'
@@ -41,25 +40,20 @@ function review({operation,component,source,previous,from,to,proof,expires,mount
     </form></details>`;
 }
 
-function technicalDetails(supervisor,matrix,statuses,request){
-  const rows=Object.entries(names).map(([id,name])=>{
-    const stages=matrix.filter(row=>row.component===id);
-    const same=new Set(stages.map(row=>row.commit)).size===1;
-    const cells=['dev','hom','prod'].map(stage=>{
-      const row=stages.find(item=>item.stage===stage);
-      const db=statuses.get(row.branch);
-      return `<td>${revision(row)}${db?'<small>'+escape(db)+'</small>':''}</td>`;
-    });
-    return `<tr><th scope="row">${name}${id==='core'?'<small>Validação sem runtime</small>':''}</th>
-      ${cells.join('')}<td>${same?'Mesmo commit':'Há diferenças'}</td></tr>`;
-  }).join('');
-  return `<details class="technical"><summary>Referências Git e bancos</summary>
-    ${request?.prepared?'<a href="/v1/hom-requests/'+escape(request.id)+'" download>Baixar pedido</a>':''}
-    <p>Supervisor · ${revision(supervisor)}</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Comparação de versões">
-      <table aria-label="Branches por produto"><thead><tr><th>Produto</th><th>DEV</th><th>Homologação</th><th>Produção</th><th>Comparação</th></tr></thead><tbody>${rows}</tbody></table>
-    </div><p>A comparação usa os commits locais. Confirme a versão em execução no recibo de implantação.</p>
-  </details>`;
+function productDetails(id,matrix,statuses){
+  const stages=matrix.filter(row=>row.component===id);
+  const same=new Set(stages.map(row=>row.commit)).size===1;
+  const items=['dev','hom','prod'].map(stage=>{
+    const row=stages.find(item=>item.stage===stage);
+    const db=statuses.get(row.branch);
+    return `<div><dt>${stage.toUpperCase()}</dt><dd>${revision(row)}${db?'<small>'+escape(db)+'</small>':''}</dd></div>`;
+  });
+  const label=id==='core'?'Referências Git':'Referências Git e bancos';
+  return `<tr class="versions"><td colspan="3"><details>
+    <summary aria-label="${label} de ${names[id]}">${label}</summary>
+    <dl>${items.join('')}</dl>
+    <small>${same?'Mesmo commit':'Há diferenças'}${id==='core'?' · Validação sem runtime':''}</small>
+  </details></td></tr>`;
 }
 
 function homPanel(request,issue){
@@ -81,7 +75,7 @@ function homPanel(request,issue){
       ${problem?'':`<p>${request.prepared?'Pedido salvo no Control. A promoção ficará disponível após a aprovação técnica.':
         'Prepare a revisão das mudanças de DEV. A homologação só começa quando você confirmar.'}</p>`}
       ${problem?'<p role="alert" class="warning">'+problem+'</p>':''}</div>
-    ${request.prepared?'<a class="refresh" href="/">Verificar aprovação</a>':
+    ${request.prepared?'<div class="bar"><a href="/v1/hom-requests/'+escape(request.id)+'" download>Baixar pedido</a><a class="refresh" href="/">Verificar aprovação</a></div>':
       '<form method="post" action="/prepare-hom"><input type="hidden" name="id" value="'+escape(request.id)+'"><button>Preparar homologação</button></form>'}
   </section>`;
 }
@@ -92,8 +86,8 @@ function syncForm(slot,statuses=new Map()){
     const migration=statuses.get(key)==='Aguarda migração do catálogo';
     return `<option value="${key}"${key===slot?' selected':''}${migration?' disabled':''}>${name} · ${stage.toUpperCase()}${migration?' (aguarda migração)':''}</option>`;
   }).join('')).join('');
-  return `<section class="sync"><h2>Sincronizar dados de produção</h2>
-    <p>Confira os quadros, listas e cartões antes de aplicar. Os textos são mascarados e as contas locais são preservadas. Produção fica em modo de leitura.</p>
+  return `<section class="sync import"><div><h2>Importar dados de produção</h2>
+    <p>Textos mascarados e contas locais preservadas. A prévia não altera dados.</p></div>
     <form method="post" action="/stage-sync"><label>Destino <select name="slot">${options}</select></label>
     <button name="action" value="plan">Ver prévia</button></form></section>`;
 }
@@ -160,9 +154,9 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,
     }
     return `<span class="status pending">${readOnly?'Há alterações':'Aguarda proposta'}</span>`;
   }
-  const rows=Object.entries(names).map(([id,name])=>`<tr><th scope="row">${name}</th>
+  const rows=Object.entries(names).map(([id,name])=>`<tbody><tr><th scope="rowgroup">${name}</th>
     ${Object.entries(routes).map(([to,route])=>`<td><span class="mobile">${route}</span><div>${transition(id,to)}</div></td>`).join('')}
-  </tr>`).join('');
+  </tr>${productDetails(id,matrix,statuses)}</tbody>`).join('');
   const guidance=interrupted?'<p role="alert" class="warning">Promoção coordenada em andamento ou interrompida. Confira as branches e os recibos antes de qualquer outra promoção.</p>'
     :readOnly?'<p role="status">Somente leitura. Use o painel de operação do Control com perfil de operador para promover.</p>'
     :available.length?'<p>Confira as versões e o destino antes de confirmar.</p>'
@@ -170,14 +164,11 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,
     :localOwner&&!matrix.some(row=>row.stage!=='prod'&&promotionStatus(matrix,row.component,row.stage==='dev'?'hom':'prod').changed)
       ?'<p role="status">Todas as versões estão em dia.</p>'
     :'<p role="status">Nenhuma promoção disponível. Atualize o painel após a aprovação técnica.</p>';
-  return page('Promoções',`<div class="bar"><span>${localOwner?'Controle local · ':''}Leitura às ${time(Date.now())} · Recife</span>
-    ${request?.prepared||root===undefined&&!available.length?'':'<a href="/">Atualizar painel</a>'}</div>
-    ${canReview?'<p><a href="/revisoes">Revisões de cartões</a></p>':''}
-    ${guidance}${groups}${homPanel(request,issue)}
-    <section><table class="overview" aria-label="Promoções por produto">
+  const actions=`<nav class="bar">${canReview?'<a href="/revisoes">Revisões de cartões</a>':''}
+    <a href="/">Atualizar painel</a></nav>`;
+  return page('Promoções',`<section><table class="overview" aria-label="Promoções por produto">
       <thead><tr><th scope="col">Produto</th><th scope="col">DEV → HOM</th><th scope="col">HOM → PROD</th></tr></thead>
-      <tbody>${rows}</tbody></table></section>
-    <p class="note">A promoção atualiza o Git local. A publicação e a troca da versão em execução são etapas separadas.</p>
+      ${rows}</table></section>
     ${canSync&&!interrupted?syncForm("workspace-dev",statuses): `<details class="technical"><summary>Dados de teste · Produção → DEV ou HOM</summary>
       <p>O Control reproduz quadros, listas e cartões com textos mascarados. Mantém os códigos locais e preserva alterações feitas no destino. Não copia contas, credenciais ou prontuários.</p>
       <p>Para visualizar a carga, execute na raiz do supervisor o comando do destino. A prévia não grava dados.</p>
@@ -186,7 +177,9 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,
         <p>Homologação<br><code>node control/refresh-stage.mjs --plan ${id}-hom</code></p></details>`).join('')}
       <p>O banco de destino precisa estar ativo. A preparação de quadros e a aplicação são operações manuais do Control.</p>
     </details>`}
-    ${technicalDetails(supervisor,matrix,statuses,request)}`);
+    ${guidance}${groups}${homPanel(request,issue)}
+    <p class="note">A promoção atualiza o Git local. A publicação e a troca da versão em execução são etapas separadas.</p>
+    <p class="supervisor">Supervisor · ${revision(supervisor)}</p>`,actions);
 }
 
 export function promotionError(status){
@@ -209,7 +202,6 @@ export function reviewPage(rows,stale=false){
   if(!rows)return page(title,nav+'<p role="alert">Não foi possível consultar ou registrar as revisões. Verifique o acesso ao Workspace e atualize a página.</p>');
   if(stale)return page(title,nav+'<p role="alert">A tentativa mudou, ainda está em andamento ou já foi conferida. Atualize as revisões antes de continuar.</p>');
   const state={failed:'Revisar',kept:'Mantido',changed:'Alterado',created:'Criado',reconciled:'Reconciliado',archived:'Arquivado'};
-  const date=value=>new Date(value).toLocaleString('pt-BR',{timeZone:'America/Recife'});
   const render=row=>{
     const board='http://127.0.0.1:3000/board/'+row.boardId;
     const active=row.status==='applying';
@@ -221,18 +213,18 @@ export function reviewPage(rows,stale=false){
       return `<li><strong>${state[card.state]}</strong> · ${card.id?`<a href="${href}" target="_blank" rel="noreferrer">${escape(card.title)}</a>`:escape(card.title)}</li>`;
     }).join('');
     return `<section class="card-review" id="${row.id}">
-      <small>${date(row.updatedAt)} · Recife</small>
+      <small>Tentativa ${escape(row.id.slice(0,8))}</small>
       <h2>${escape(row.boardTitle)} · ${active?'Em andamento':row.noChanges?'Falha antes de aplicar':'Conferir cartões'}</h2>
       <p>${guidance}</p>${cards?`<ul>${cards}</ul>`:''}
       <a href="${board}" target="_blank" rel="noreferrer">Abrir quadro no Workspace</a>
-      ${row.reviewedAt?`<p>Conferido em ${date(row.reviewedAt)}.</p>`:active?'':`<form method="post" action="/revisoes">
+      ${row.reviewedAt?'<p>Conferido</p>':active?'':`<form method="post" action="/revisoes">
         <input type="hidden" name="pin" value="${row.pin}">
         <label><input type="checkbox" name="checked" value="yes" required> ${row.noChanges?'Li o aviso de falha':'Conferi os resultados no quadro'}</label>
         <button type="submit">${row.noChanges?'Dispensar aviso':'Registrar revisão'}</button>
       </form>`}</section>`;
   };
   const pending=rows.filter(row=>!row.reviewedAt),done=rows.filter(row=>row.reviewedAt);
-  return page(title,`${nav}<p>Workspace de produção · até 20 tentativas recentes por ambiente do proprietário local. Horários de Recife.</p>
+  return page(title,`${nav}<p>Workspace de produção · até 20 tentativas recentes por ambiente do proprietário local.</p>
     <p>Registrar a revisão guarda a conferência no Control. Essa ação não repete pedidos, altera cartões ou libera código.</p>
     ${pending.map(render).join('')||'<p role="status">Nenhuma tentativa pendente no histórico consultado.</p>'}
     ${done.length?`<details><summary>Conferidas (${done.length})</summary>${done.map(render).join('')}</details>`:''}`);
