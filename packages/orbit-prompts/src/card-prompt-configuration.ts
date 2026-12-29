@@ -57,6 +57,12 @@ export function requireCommentPromptSettings(settings:ReturnType<typeof effectiv
 }
 
 /** Prompt configuration persistence. The host owns product policy, access, filesystem and audit. */
+// Control pins the approved repository context to a commit. This is not a card label.
+export function projectUsesLabel(project:{name:string;local_path:string}){
+  const context=project.local_path.match(/\/repository-context\/([^/]+)\/([a-f0-9]{40})$/);
+  return !context||project.name!==context[1]+' DEV · '+context[2].slice(0,12);
+}
+
 export class CardPromptConfiguration {
   constructor(private readonly db:Pick<DatabasePort,'one'|'query'|'pool'>,private readonly reject:Reject){}
 
@@ -164,8 +170,9 @@ export class CardPromptConfiguration {
   }
 
   private async projectLabel(client:PoolClient,projectId:string,boardId:string){
-    const project=(await client.query<{name:string}>('SELECT name FROM ai_projects WHERE id=$1',[projectId])).rows[0];
+    const project=(await client.query<{name:string;local_path:string}>('SELECT name,local_path FROM ai_projects WHERE id=$1',[projectId])).rows[0];
     if(!project)return this.reject('Projeto não encontrado.',404);
+    if(!projectUsesLabel(project))return null;
     const existing=(await client.query<{id:string}>('SELECT id FROM labels WHERE board_id=$1 AND name=$2 ORDER BY id LIMIT 1',[boardId,project.name])).rows[0];
     return existing?.id??(await client.query<{id:string}>('INSERT INTO labels(board_id,name,color) VALUES($1,$2,$3) RETURNING id',[boardId,project.name,'green_dark'])).rows[0].id;
   }
@@ -184,7 +191,7 @@ export class CardPromptConfiguration {
           AND EXISTS(SELECT 1 FROM ai_projects project WHERE project.owner_id=$2 AND project.name=label.name)`,[boardId,userId]);
       if(projectId){
         const labelId=await this.projectLabel(client,projectId,boardId);
-        await client.query('INSERT INTO card_labels(card_id,label_id) SELECT c.id,$2 FROM cards c JOIN lists l ON l.id=c.list_id WHERE l.board_id=$1 AND c.ai_project_id IS NULL AND c.archived_at IS NULL ON CONFLICT DO NOTHING',[boardId,labelId]);
+        if(labelId)await client.query('INSERT INTO card_labels(card_id,label_id) SELECT c.id,$2 FROM cards c JOIN lists l ON l.id=c.list_id WHERE l.board_id=$1 AND c.ai_project_id IS NULL AND c.archived_at IS NULL ON CONFLICT DO NOTHING',[boardId,labelId]);
       }
       return updated;
     });
@@ -210,7 +217,7 @@ export class CardPromptConfiguration {
       const effective=projectId||board.ai_default_project_id;
       if(effective){
         const labelId=await this.projectLabel(client,effective,boardId);
-        await client.query('INSERT INTO card_labels(card_id,label_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[cardId,labelId]);
+        if(labelId)await client.query('INSERT INTO card_labels(card_id,label_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[cardId,labelId]);
       }
       return updated;
     });

@@ -2042,7 +2042,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.61",
+      "version": "1.0.62",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -2295,7 +2295,7 @@
     {
       "id": "@orbit/native-source",
       "path": "products/forge/packages/orbit-native",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "files": [
         {
           "source": "sql/migrations/325_discovery_review_authority.sql",

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stage": "dev",
-  "supervisor": "79071ee58626022abdb69edbe0699316e50e2a1f",
-  "verification": "dev-retire-external-tracking",
+  "supervisor": "2abcd956b3b2380f609c6e907330ebeb8849020f",
+  "verification": "dev-planning-and-project-labels",
   "components": [
     {
       "id": "workspace",
-      "commit": "5b36666af7c4740b2e6f4c951bab8e803be33f9c",
-      "tree": "8fc2c2fd6f82886aac25c814084aa08480d8ec5a",
+      "commit": "188976beb3769ac33d48830176ad9573048852ba",
+      "tree": "4ad3ff3655c827cfda74694ed54e29dd4d03672f",
       "branch": "workspace-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
@@ -15,8 +15,8 @@
     },
     {
       "id": "forge",
-      "commit": "98c02dcc47e315c5eabc9a3626263853bf57ab77",
-      "tree": "91dd2baf5135a99f304cb70e0db776c8fcff9800",
+      "commit": "fc4b3cc082c4466764606c6b4502276ad2b1dd9b",
+      "tree": "cf972081502a2936cc6b815b65bbdf5542b303ca",
       "branch": "forge-dev",
       "read": "apps/api/src/runtime-identity.ts",
       "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
@@ -40,33 +40,32 @@
   },
   "evidence": {
     "native-compatibility.json": "eb4fb7a89748600c698da93ac78ad8375f7cb87612891e733bbdf70fce4594e6",
-    "forge.tests": "0759e189161cb470d5f1f67c771754ed889f156b8f5a74ff25259fb3e330fab8",
-    "workspace.tests": "e4b1e22ab8f803589ca5acfc21a7aff16d7e231485e40392e1ac83590b83ffea",
-    "core.tests": "ce9378517bfb9b81d1abc16037b9e3b61c2a8749092f51b9dc14641faf6c246a",
-    "architecture.tests": "ce9a175f21be44e67f05ce52051172eb7da58be4ff69ec400d6e5d24a2abb41f",
-    "dbtest.log": "4af8c6f00138f8dc482f4414d11d024fd67d42fd71cb4d49ac5aea8aa2486b28",
-    "sync.log": "bd413008d59a400d1fd1d12165f8f6ba665d4e5172bc48fa3ae5b682b25b212d",
+    "forge.tests": "43e365d43d7f76b5abfee58ebd14b9e52b9cb5af3e8cfb1f2b4b01cca88669b3",
+    "workspace.tests": "499c71e2fbea53edf5e3c5f2bb85aa1c9d1cd52bbcbc4762d7c0630ad0a28478",
+    "shared.tests": "4698bf8a75ee58c17107abb9ac3fa5c14799a94e43d55c157e8448a435d7c4e5",
+    "core.tests": "22bd1acb4e6be5fb65a7dca7d6c14873c24c9d31d00d76d930158e43613794ba",
+    "dom.log": "b6421ec92d424b55604386bc941ba2e044c1bf5330c4804d7e09e46a79ffe06f",
+    "dom-history.log": "dcae14aaba8f9d838f264d1a2c7aa1d1d677edfbb423fea7230b8fc6ca7c893b",
+    "sync.log": "d5706cff0018a10a7c4febec5b1f3b907922a68b1e5131c74b039c1239e5f58e",
     "compat.log": "48fbb88f352a18ed2b8c9b1c05d3cc0bf737d0449c4fa622a29cf2b21816fdd9",
-    "forge.build2": "bbeccafe9bb968d15439cc0a426945f68666cad5d8b8305a22df7374150a95f4",
-    "workspace.build2": "a799bd019cade8595f32fb94621617c7b9f69d82cab133f3ff6c59e7c088d9b5",
-    "http.log": "35bcca5da1f9fa9e73a3cf47757576171a38bdb553ca3592b2b0a2754362dc2e",
-    "web.log": "7d37ea9b8d8241000b36d82bed7dd2b2982fb02ea9f2011b4242d47ce3b75bfb",
-    "forge-migration.log": "95fcc766fb718f2924b0de05221c29769cc3c8e09e9f4fbb6c90941b590b82bf",
-    "workspace-migration.log": "df5c7a1f3a34d29d42894a784d6cbaf176f9be7ccce3e26e93e10179cb2bb44d",
-    "stable.log": "d97b40b111e211d88330d41d1d8434405d4c3c956698862fe3f5e86d5d5d9047"
+    "forge.full": "1cd21b334c9f9950d15981a77b43a958c95eba789134678cf16c672d586b506d",
+    "workspace.build": "674257b4f8ac2de3c1e0ee4977d5332048cecde3d89cfda577b048052ab2b37a",
+    "http.log": "104898d40813f1b18dcbd71e57e5eef6f1db0a3c3500d910a141cf5023d39fd4",
+    "web.log": "d675188cb8152fe0d8302d54cc64dd38042abcb1ac80f662ddc2d2ca08fd173b",
+    "stable.log": "3a6e2fafe2717c9320a75d879d712f845146dec6c5d75e7c01860289fc509b93"
   },
   "checkpoint": {
-    "goal": "15835032-191c-41ba-8716-bcde86727dd5",
-    "workspaceGoal": "a38b89d6-c16d-4f78-9140-cc6c917c3f75",
-    "area": "retire-external-tracking",
-    "migration": "356_retire_external_tracking.sql",
+    "goal": "1e3feaec-44d1-4492-98a5-01bd6ca60983",
+    "workspaceGoal": "5880cf8b-bf7f-4c40-9ab2-b789971537f5",
+    "area": "planning-and-project-labels",
     "tests": {
-      "passed": 108,
+      "passed": 72,
       "database": "isolated-postgres",
       "http": "authenticated-dev-api",
-      "web": "dev-http"
+      "web": "mocked-dom-and-dev-http",
+      "provider": "not-invoked"
     },
     "build": "forge-workspace-api-and-web",
-    "stableComparison": "pending-promotion-observability-and-previous-drift"
+    "stableComparison": "pending-promotion"
   }
 }

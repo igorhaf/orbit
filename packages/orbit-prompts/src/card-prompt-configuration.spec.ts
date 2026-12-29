@@ -78,6 +78,16 @@ test('configuration writes serialize independent patches and preserve project an
     await configs.updateBoard(board,owner,{ai_default_project_id:null});
     assert.deepEqual(await db.one('SELECT count(*)::int AS n FROM card_labels'),{n:0});
 
+    const pin=await configs.createProject(owner,{name:'workspace DEV · abcdef123456',localPath:'/fixture/repository-context/workspace/'+'abcdef123456'.padEnd(40,'0'),internal:true});
+    await configs.updateBoard(board,owner,{ai_default_project_id:pin.id});
+    await configs.updateCard(card,board,owner,{ai_project_id:pin.id});
+    assert.deepEqual(await db.one('SELECT ai_project_id FROM cards WHERE id=$1',[card]),{ai_project_id:pin.id});
+    assert.deepEqual(await db.one('SELECT count(*)::int AS n FROM labels WHERE board_id=$1',[board]),{n:1});
+    assert.deepEqual(await db.one('SELECT count(*)::int AS n FROM card_labels'),{n:0});
+    await configs.updateCard(card,board,owner,{ai_project_id:null});
+    await configs.updateBoard(board,owner,{ai_default_project_id:null});
+    await configs.deleteProject(owner,pin.id);
+
     const policy={isRoot:async()=>false,localPath:async(value:unknown)=>String(value)};
     await assert.rejects(configs.updateProject(owner,project.id,{is_internal_orbit:true},policy),status(403));
     const sibling=await configs.createProject(owner,{name:'Vizinho',localPath:'/fixture/neighbour',internal:false});
