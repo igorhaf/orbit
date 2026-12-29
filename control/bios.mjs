@@ -122,7 +122,7 @@ export function syncPage(slot,result,stale=false){
       <button name="action" value="${action}">${action==='prepare'?'Preparar quadros':'Aplicar alterações'} em ${name}</button></form>`:''}`);
 }
 
-export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,issue,canSync=false){
+export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,issue,canSync=false,canReview=false){
   const [supervisor,...matrix]=repositoryMatrix(root);
   const databaseLabels={prepared:'Banco preparado',absent:'Banco pendente',stale:'Revisão diferente',
     'in-use':'Verificar processo','migration-required':'Aguarda migração do catálogo',unverified:'Banco não verificado'};
@@ -172,6 +172,7 @@ export function bios(root,proposals=[],readOnly=false,localOwner=false,requests,
     :'<p role="status">Nenhuma promoção disponível. Atualize o painel após a aprovação técnica.</p>';
   return page('Promoções',`<div class="bar"><span>${localOwner?'Controle local · ':''}Leitura às ${time(Date.now())} · Recife</span>
     ${request?.prepared||root===undefined&&!available.length?'':'<a href="/">Atualizar painel</a>'}</div>
+    ${canReview?'<p><a href="/revisoes">Revisões de cartões</a></p>':''}
     ${guidance}${groups}${homPanel(request,issue)}
     <section><table class="overview" aria-label="Promoções por produto">
       <thead><tr><th scope="col">Produto</th><th scope="col">DEV → HOM</th><th scope="col">HOM → PROD</th></tr></thead>
@@ -201,3 +202,38 @@ export function promotionError(status){
 }
 
 if(process.argv[1]===import.meta.filename)process.stdout.write(bios(undefined,[],true));
+
+export function reviewPage(rows,stale=false){
+  const title='Revisões de cartões';
+  const nav='<nav class="bar"><a href="/">Voltar ao Control</a><a href="/revisoes">Atualizar revisões</a></nav>';
+  if(!rows)return page(title,nav+'<p role="alert">Não foi possível consultar ou registrar as revisões. Verifique o acesso ao Workspace e atualize a página.</p>');
+  if(stale)return page(title,nav+'<p role="alert">A tentativa mudou, ainda está em andamento ou já foi conferida. Atualize as revisões antes de continuar.</p>');
+  const state={failed:'Revisar',kept:'Mantido',changed:'Alterado',created:'Criado',reconciled:'Reconciliado',archived:'Arquivado'};
+  const date=value=>new Date(value).toLocaleString('pt-BR',{timeZone:'America/Recife'});
+  const render=row=>{
+    const board='http://127.0.0.1:3000/board/'+row.boardId;
+    const active=row.status==='applying';
+    const guidance=active?'Atualização ainda sem confirmação. Não repita o pedido. Atualize esta página para conferir o andamento.'
+      :row.noChanges?'Nenhum cartão foi alterado. Não há revisão obrigatória. Confira o login do Codex no Forge e reenvie o pedido em Atualizar cartões no Workspace.'
+      :'Confira cada resultado no quadro. Corrija o que faltar nos cartões e envie apenas as pendências em um novo pedido.';
+    const cards=row.cards.map(card=>{
+      const href=board+'?'+(card.state==='archived'?'archivedCard':'card')+'='+card.id;
+      return `<li><strong>${state[card.state]}</strong> · ${card.id?`<a href="${href}" target="_blank" rel="noreferrer">${escape(card.title)}</a>`:escape(card.title)}</li>`;
+    }).join('');
+    return `<section class="card-review" id="${row.id}">
+      <small>${date(row.updatedAt)} · Recife</small>
+      <h2>${escape(row.boardTitle)} · ${active?'Em andamento':row.noChanges?'Falha antes de aplicar':'Conferir cartões'}</h2>
+      <p>${guidance}</p>${cards?`<ul>${cards}</ul>`:''}
+      <a href="${board}" target="_blank" rel="noreferrer">Abrir quadro no Workspace</a>
+      ${row.reviewedAt?`<p>Conferido em ${date(row.reviewedAt)}.</p>`:active?'':`<form method="post" action="/revisoes">
+        <input type="hidden" name="pin" value="${row.pin}">
+        <label><input type="checkbox" name="checked" value="yes" required> ${row.noChanges?'Li o aviso de falha':'Conferi os resultados no quadro'}</label>
+        <button type="submit">${row.noChanges?'Dispensar aviso':'Registrar revisão'}</button>
+      </form>`}</section>`;
+  };
+  const pending=rows.filter(row=>!row.reviewedAt),done=rows.filter(row=>row.reviewedAt);
+  return page(title,`${nav}<p>Workspace de produção · até 20 tentativas recentes por ambiente do proprietário local. Horários de Recife.</p>
+    <p>Registrar a revisão guarda a conferência no Control. Essa ação não repete pedidos, altera cartões ou libera código.</p>
+    ${pending.map(render).join('')||'<p role="status">Nenhuma tentativa pendente no histórico consultado.</p>'}
+    ${done.length?`<details><summary>Conferidas (${done.length})</summary>${done.map(render).join('')}</details>`:''}`);
+}

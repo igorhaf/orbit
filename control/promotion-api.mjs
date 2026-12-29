@@ -3,7 +3,7 @@
 import {createServer} from 'node:http';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {resolve} from 'node:path';
-import {bios,promotionError,syncPage} from './bios.mjs';
+import {bios,promotionError,syncPage,reviewPage} from './bios.mjs';
 import {repositoryMatrix} from './inventory.mjs';
 
 const hex=/^[a-f0-9]{64}$/;
@@ -28,7 +28,7 @@ async function readBody(req){
   }
   return Buffer.concat(parts).toString('utf8');
 }
-export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,readOnly=false,localOwner=false,checkCurrent,homRequests,stageRefresh,...dependencies}){
+export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials,pending,readOnly=false,localOwner=false,checkCurrent,homRequests,stageRefresh,reviews,...dependencies}){
   check(['operator','observer'].every(role=>typeof credentials?.[role]==='string'&&hex.test(credentials[role]))&&
     credentials.operator!==credentials.observer&&typeof pending==='function',403);
   check(typeof readOnly==='boolean',403);
@@ -92,10 +92,26 @@ export function promotionApi({root=resolve(import.meta.dirname,'..'),credentials
       const canPromote=!readOnly&&actor==='operator';
       const requests=canPromote&&localOwner&&homRequests;
       const canSync=canPromote&&localOwner&&typeof stageRefresh==='function';
+      const canReview=canPromote&&localOwner&&Boolean(reviews);
+      if(req.url==='/revisoes'){
+        check(canReview,403);
+        if(req.method==='GET'){
+          try{return reply(200,reviewPage(await reviews.list()),true);}
+          catch{return reply(503,reviewPage(null),true);}
+        }
+        check(req.method==='POST'&&req.headers.origin==='http://'+endpoint&&
+          /^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(req.headers['content-type']),403);
+        const form=new URLSearchParams(await readBody(req));
+        check([...form.keys()].join(',')==='pin,checked'&&hex.test(form.get('pin'))&&form.get('checked')==='yes',400);
+        try{
+          if(!await reviews.acknowledge(form.get('pin')))return reply(409,reviewPage([],true),true);
+        }catch{return reply(503,reviewPage(null),true);}
+        res.writeHead(303,{Location:'/revisoes','Cache-Control':'no-store'});return res.end();
+      }
       if(req.method==='GET'&&req.url==='/'){
         const feedback={};
         const available=canPromote?await proposals(true,feedback):[];
-        return reply(200,bios(root,available,!canPromote,localOwner,requests,feedback.issue,canSync),true);
+        return reply(200,bios(root,available,!canPromote,localOwner,requests,feedback.issue,canSync,canReview),true);
       }
       if(req.method==='POST'&&req.url==='/stage-sync'){
         check(canSync&&req.headers.origin==='http://'+endpoint&&

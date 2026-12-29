@@ -19,7 +19,7 @@ import {nativeSettings} from './native-promotions.mjs';
 import {createRequire} from 'node:module';
 const {withWorkspaceWriteLease}=createRequire(forgeApi)('./dist/execution/workspace-coordinator.js');
 
-function laboratory(t){
+function laboratory(t,nativeOnly=false){
   const base=mkdtempSync(join(tmpdir(),'orbit-repository-control-'));
   t.after(()=>rmSync(base,{recursive:true,force:true}));
   const root=join(base,'orbit'),storage=join(base,'orbit-repositories');
@@ -38,6 +38,7 @@ function laboratory(t){
     git(dev,'branch',c.branches.prod);
     git(dev,'worktree','add','-b',c.branches.hom,join(root,c.homCheckout));
   }
+  if(nativeOnly)return {root,composition};
   const dev=join(root,'products/dev/fixture');
   writeFileSync(join(dev,'source'),'next');
   git(dev,'add','source');
@@ -248,7 +249,7 @@ test('Control restricts both Git hops to approved commits with current GRG, inte
 
 test('read-only native BIOS checks both roles without a manager and revokes access when settings change',async t=>{
   const {promotionApi}=await import('./promotion-api.mjs');
-  const {root}=laboratory(t),keys=laboratoryAuthority();
+  const {root,composition}=laboratory(t,true),keys=laboratoryAuthority();
   const directory=join(root,'../private');
   mkdirSync(directory,{mode:0o700});
   const file=join(directory,'settings.json');
@@ -261,7 +262,7 @@ test('read-only native BIOS checks both roles without a manager and revokes acce
   let inboxReads=0;
   const server=promotionApi({...options,readOnly:true,pending:()=>{inboxReads++;throw Error('unexpected-inbox');}});
   const result=await checkBiosAccess(server,credentials,repositoryMatrix(root));
-  assert.deepEqual(result,{readOnly:true,authenticatedRoles:2,branches:16,writeRoutesDenied:2});
+  assert.deepEqual(result,{readOnly:true,authenticatedRoles:2,branches:1+3*composition.components.length,writeRoutesDenied:2});
   assert.equal(inboxReads,0);
   const url=await server.open();
   try{
@@ -791,7 +792,7 @@ test('operator prepares one private HOM request, detects drift, and rejects an u
 
 test('Control previews and confirms a bounded production sample on DEV or HOM only',async t=>{
   const {promotionApi}=await import('./promotion-api.mjs');
-  const {root}=laboratory(t),keys={...laboratoryAuthority(),stage:'laboratory'};
+  const {root}=laboratory(t,true),keys={...laboratoryAuthority(),stage:'laboratory'};
   const credentials={operator:'a'.repeat(64),observer:'b'.repeat(64)},pin='c'.repeat(64);
   const calls=[],counts={boards:1,missingBoards:0,retained:0};
   counts.cards=counts.lists={total:2,insert:1,update:0,conflicts:0};
@@ -830,4 +831,30 @@ test('Control previews and confirms a bounded production sample on DEV or HOM on
   const offline=await send('slot=forge-hom&action=plan');
   assert.equal(offline.status,503);
   assert.doesNotMatch(await offline.text(),/private-database-error/);
+});
+
+test('card review is restricted to the local operator and never calls promotion or dispatch',async t=>{
+  const {promotionApi}=await import('./promotion-api.mjs');
+  const {root}=laboratory(t,true),keys={...laboratoryAuthority(),stage:'laboratory'};
+  const credentials={operator:'a'.repeat(64),observer:'b'.repeat(64)},pin='c'.repeat(64);
+  const calls=[];
+  const server=promotionApi({root,keys,credentials,localOwner:true,pending:()=>[],observe:()=>assert.fail(),
+    coordinationPool:{connect:()=>assert.fail()},reviews:{
+      list:async()=>[],acknowledge:async key=>{calls.push(key);return key===pin;}
+    }});
+  const url=await server.open();
+  t.after(()=>server.close());
+  const send=(body,role='operator',origin=url)=>fetch(url+'/revisoes',{method:body?'POST':'GET',body,redirect:'manual',
+    headers:{authorization:'Bearer '+credentials[role],origin,'content-type':'application/x-www-form-urlencoded'}});
+  assert.equal((await send(undefined,'observer')).status,403);
+  assert.match(await (await send()).text(),/Nenhuma tentativa pendente/);
+  const data='pin='+pin+'&checked=yes';
+  assert.equal((await send(data,'observer')).status,403);
+  assert.equal((await send(data,'operator','http://localhost')).status,403);
+  assert.equal((await send('pin='+pin)).status,400);
+  assert.equal((await send(data+'&checked=yes')).status,400);
+  assert.deepEqual(calls,[]);
+  assert.equal((await send(data)).status,303);
+  assert.deepEqual(calls,[pin]);
+  assert.equal((await send('pin='+'d'.repeat(64)+'&checked=yes')).status,409);
 });

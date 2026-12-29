@@ -2295,7 +2295,7 @@
     {
       "id": "@orbit/native-source",
       "path": "products/forge/packages/orbit-native",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "files": [
         {
           "source": "sql/migrations/325_discovery_review_authority.sql",

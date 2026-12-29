@@ -134,6 +134,13 @@ export async function checkRegistration(components,request){
   return {catalog:components.length,route,status};
 }
 
+export async function workspaceReviewSource(){
+  const workspace=host('prod',4000,layout(root).composition.dispatch.hostStage);
+  const {owner}=await workspace.inspect();
+  const request=await workspace.authorize(owner);
+  return {owner,get:path=>request(path,undefined,'GET')};
+}
+
 export async function workspaceRepositories(){
   const workspace=host('prod',4000,layout(root).composition.dispatch.hostStage);
   const {owner}=await workspace.inspect();

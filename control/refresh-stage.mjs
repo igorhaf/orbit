@@ -55,6 +55,18 @@ async function snapshot(plan,cluster){
   }finally{await db.end();}
 }
 
+// Only explicitly paired local Workspace profiles use the owner's existing
+// login. Never write the production password into a second credentials file.
+export function stageOwnerLogin(plan,env){
+  const email=env.ORBIT_BOOTSTRAP_ROOT_EMAIL,password=env.ORBIT_BOOTSTRAP_ROOT_PASSWORD;
+  if(password!=='workspace-owner://local')return {email,password};
+  check(plan.component==='workspace'&&['dev','hom'].includes(plan.stage)&&plan.slot==='workspace-'+plan.stage,'invalid-owner-reference');
+  const runtime=JSON.parse(readFileSync(join(root,'orbit.workspace.json'))).runtimes.find(r=>r.id==='prod');
+  const source=runtimeEnvironment(root,runtime);
+  check(source.ORBIT_BOOTSTRAP_ROOT_EMAIL===email&&source.ORBIT_BOOTSTRAP_ROOT_PASSWORD,'unexpected-workspace-owner');
+  return {email,password:source.ORBIT_BOOTSTRAP_ROOT_PASSWORD};
+}
+
 async function prepareBoards(plan,db,proposal){
   const {owner}=proposal;
   const stage=join(stageBase,plan.slot);
@@ -62,7 +74,7 @@ async function prepareBoards(plan,db,proposal){
   const info=lstatSync(path);
   check(info.isFile()&&info.nlink===1&&info.uid===process.getuid()&&!(info.mode&0o077)&&realpathSync(path)===path,'invalid-stage-login');
   const env=require('dotenv').parse(readFileSync(path));
-  const email=env.ORBIT_BOOTSTRAP_ROOT_EMAIL,password=env.ORBIT_BOOTSTRAP_ROOT_PASSWORD;
+  const {email,password}=stageOwnerLogin(plan,env);
   check(email&&password&&(await db.query('SELECT 1 FROM public.users WHERE id=$1 AND lower(email)=lower($2)',[owner,email])).rowCount===1,'wrong-stage-owner');
   const endpoint={port:plan.apiPort,channel:'api',expected:{cwd:join(root,plan.app,'apps/api'),unit:'orbita-'+plan.slot+'-api.service'}};
   const identity=await inspectEndpoint(endpoint);

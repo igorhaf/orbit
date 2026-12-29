@@ -71,3 +71,8 @@ button{background:#2056b1;color:white;border:0;border-radius:8px;font-size:14px;
 .sync select{max-width:100%;padding:10px;border:1px solid #8093ae;border-radius:8px;font:inherit;color:inherit;background:white}
 .sync button{margin:0}
 .sync-table{overflow-x:auto;margin-bottom:16px}
+.card-review{padding:18px 22px;overflow-wrap:anywhere}
+.card-review:target{border-color:#2056b1}
+.card-review h2{font-size:19px;margin:4px 0}
+.card-review form{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:14px;border-top:1px solid #d8e1ea;padding-top:10px}
+.card-review li{padding:4px 0}
